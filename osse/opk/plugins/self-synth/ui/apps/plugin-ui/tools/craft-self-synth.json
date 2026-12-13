@@ -1,0 +1,15 @@
+[
+  { "id": "file.new", "params": { "name": "self-synth-vignette", "width": 1280, "height": 800, "units": "Pixels", "colorMode": "rgb", "backgroundContents": "transparent" } },
+  { "id": "shape.rectangle", "params": { "x": 0, "y": 0, "width": 1280, "height": 800 } },
+  { "id": "paint.editGradient", "params": {
+      "kind": "radial",
+      "method": "perceptual",
+      "dither": true,
+      "stops": [
+        { "offset": 0, "color": "#f5c451", "opacity": 0.06 },
+        { "offset": 0.45, "color": "#000000", "opacity": 0.0 },
+        { "offset": 1, "color": "#05060a", "opacity": 0.64 }
+      ]
+  } },
+  { "id": "document.export", "params": { "path": "C:/Users/hh/Desktop/VST AUDIT/VSTS/Self-Synth-AppData/source/Self Synth/ui/apps/plugin-ui/src/assets/self-synth-vignette.png", "format": "png", "scale": 1, "background": "transparent" } }
+]

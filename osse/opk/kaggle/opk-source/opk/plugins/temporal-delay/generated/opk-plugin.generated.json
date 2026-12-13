@@ -1,0 +1,97 @@
+{
+  "id": "temporal-delay",
+  "name": "Temporal Delay",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 447102356,
+  "parameters": [
+    {
+      "id": "time_ms",
+      "vst3Id": 2043953845,
+      "min": 2,
+      "max": 2000,
+      "default": 375
+    },
+    {
+      "id": "feedback",
+      "vst3Id": 914662914,
+      "min": 0,
+      "max": 0.97,
+      "default": 0.42
+    },
+    {
+      "id": "diffusion",
+      "vst3Id": 1218701316,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "ping_pong",
+      "vst3Id": 1044248952,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "low_cut",
+      "vst3Id": 1006817082,
+      "min": 20,
+      "max": 1000,
+      "default": 90
+    },
+    {
+      "id": "high_cut",
+      "vst3Id": 951769982,
+      "min": 500,
+      "max": 20000,
+      "default": 9000
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "width",
+      "vst3Id": 361197087,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:5340b7866464bc890d9880c32d1d055bb7d80280f2ab34fee806439815d70814",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:5303901ca7e5c77856f88294b5d2ea9f608751c8d2a1bdc2e8d03a7c5dcc993c",
+    "surface": "sha256:3204cc65d939eda3a9e6a0fee5ab91ae1ce89d064dad0e971dff285935e8e32b"
+  }
+}

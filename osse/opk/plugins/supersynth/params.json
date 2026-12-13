@@ -1,0 +1,1512 @@
+{
+  "plugin": {
+    "id": "supersynth",
+    "name": "SuperSynth",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 195240475
+  },
+  "params": [
+    {
+      "id": "engine",
+      "name": "Engine",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 45,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Engine"
+      }
+    },
+    {
+      "id": "gain",
+      "name": "Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "dx7.voice",
+      "name": "DX7 Voice",
+      "unit": "",
+      "kind": "int",
+      "min": 0,
+      "max": 63,
+      "default": 7,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "DX7"
+      }
+    },
+    {
+      "id": "linn.s0.on",
+      "name": "Bass On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s0.gain",
+      "name": "Bass Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s0.tune",
+      "name": "Bass Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s0.pan",
+      "name": "Bass Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s1.on",
+      "name": "Snare On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s1.gain",
+      "name": "Snare Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s1.tune",
+      "name": "Snare Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s1.pan",
+      "name": "Snare Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s2.on",
+      "name": "Clap On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s2.gain",
+      "name": "Clap Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s2.tune",
+      "name": "Clap Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s2.pan",
+      "name": "Clap Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s3.on",
+      "name": "Hat On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s3.gain",
+      "name": "Hat Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s3.tune",
+      "name": "Hat Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s3.pan",
+      "name": "Hat Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s4.on",
+      "name": "Conga On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s4.gain",
+      "name": "Conga Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s4.tune",
+      "name": "Conga Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s4.pan",
+      "name": "Conga Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s5.on",
+      "name": "Cowbell On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s5.gain",
+      "name": "Cowbell Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s5.tune",
+      "name": "Cowbell Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s5.pan",
+      "name": "Cowbell Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s6.on",
+      "name": "Tamb On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s6.gain",
+      "name": "Tamb Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s6.tune",
+      "name": "Tamb Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s6.pan",
+      "name": "Tamb Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s7.on",
+      "name": "Tom On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s7.gain",
+      "name": "Tom Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s7.tune",
+      "name": "Tom Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s7.pan",
+      "name": "Tom Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s8.on",
+      "name": "Sidestick On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s8.gain",
+      "name": "Sidestick Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s8.tune",
+      "name": "Sidestick Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s8.pan",
+      "name": "Sidestick Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s9.on",
+      "name": "Cabasa On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s9.gain",
+      "name": "Cabasa Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s9.tune",
+      "name": "Cabasa Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "linn.s9.pan",
+      "name": "Cabasa Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Linn 9000"
+      }
+    },
+    {
+      "id": "synth.cutoff",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 8000,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.3
+    },
+    {
+      "id": "synth.resonance",
+      "name": "Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 12,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.4
+    },
+    {
+      "id": "synth.envamount",
+      "name": "Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.attack",
+      "name": "Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "synth.decay",
+      "name": "Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 8,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "synth.sustain",
+      "name": "Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.release",
+      "name": "Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 10,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "synth.lforate",
+      "name": "LFO Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "synth.lfodepth",
+      "name": "LFO Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.wave",
+      "name": "Wave/Position",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.drive",
+      "name": "Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.keytrack",
+      "name": "Keytrack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "synth.glide",
+      "name": "Glide",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "synth.spread",
+      "name": "Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "mod.lfo1.rate",
+      "name": "LFO1 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.lfo1.depth",
+      "name": "LFO1 Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo1.shape",
+      "name": "LFO1 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo2.rate",
+      "name": "LFO2 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.lfo2.depth",
+      "name": "LFO2 Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo2.shape",
+      "name": "LFO2 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.env1.attack",
+      "name": "Env1 Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env1.decay",
+      "name": "Env1 Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 8,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env1.sustain",
+      "name": "Env1 Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.env1.release",
+      "name": "Env1 Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env1.amount",
+      "name": "Env1 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.env2.attack",
+      "name": "Env2 Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env2.decay",
+      "name": "Env2 Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 8,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env2.sustain",
+      "name": "Env2 Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.env2.release",
+      "name": "Env2 Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 0.35
+    },
+    {
+      "id": "mod.env2.amount",
+      "name": "Env2 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.slot1.src",
+      "name": "Mod1 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot1.dst",
+      "name": "Mod1 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot1.amt",
+      "name": "Mod1 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot1.on",
+      "name": "Mod1 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot2.src",
+      "name": "Mod2 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot2.dst",
+      "name": "Mod2 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot2.amt",
+      "name": "Mod2 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot2.on",
+      "name": "Mod2 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot3.src",
+      "name": "Mod3 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot3.dst",
+      "name": "Mod3 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot3.amt",
+      "name": "Mod3 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot3.on",
+      "name": "Mod3 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot4.src",
+      "name": "Mod4 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot4.dst",
+      "name": "Mod4 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot4.amt",
+      "name": "Mod4 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot4.on",
+      "name": "Mod4 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot5.src",
+      "name": "Mod5 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot5.dst",
+      "name": "Mod5 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot5.amt",
+      "name": "Mod5 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot5.on",
+      "name": "Mod5 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot6.src",
+      "name": "Mod6 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot6.dst",
+      "name": "Mod6 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot6.amt",
+      "name": "Mod6 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot6.on",
+      "name": "Mod6 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot7.src",
+      "name": "Mod7 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot7.dst",
+      "name": "Mod7 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot7.amt",
+      "name": "Mod7 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot7.on",
+      "name": "Mod7 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot8.src",
+      "name": "Mod8 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot8.dst",
+      "name": "Mod8 Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot8.amt",
+      "name": "Mod8 Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mod Matrix"
+      }
+    },
+    {
+      "id": "mod.slot8.on",
+      "name": "Mod8 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mod Matrix"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

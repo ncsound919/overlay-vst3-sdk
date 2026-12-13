@@ -1,0 +1,19 @@
+{
+  "plugin": { "id": "temporal-delay", "name": "Temporal Delay", "vendor": "Overlay", "version": "0.1.0", "uniqueId": 447102356 },
+  "params": [
+    { "id": "time_ms", "name": "Time", "unit": "ms", "kind": "continuous", "min": 2, "max": 2000, "default": 375, "smoothMs": 40, "ui": { "control": "knob", "group": "Delay" } },
+    { "id": "feedback", "name": "Feedback", "unit": "%", "kind": "continuous", "min": 0, "max": 0.97, "default": 0.42, "smoothMs": 20, "ui": { "control": "knob", "group": "Delay" } },
+    { "id": "diffusion", "name": "Diffusion", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.25, "smoothMs": 20, "ui": { "control": "knob", "group": "Delay" } },
+    { "id": "ping_pong", "name": "Ping Pong", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Delay" } },
+    { "id": "low_cut", "name": "Low Cut", "unit": "Hz", "kind": "continuous", "min": 20, "max": 1000, "default": 90, "smoothMs": 30, "ui": { "control": "knob", "group": "Tone" } },
+    { "id": "high_cut", "name": "High Cut", "unit": "Hz", "kind": "continuous", "min": 500, "max": 20000, "default": 9000, "smoothMs": 30, "ui": { "control": "knob", "group": "Tone" } },
+    { "id": "drive", "name": "Drive", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.15, "smoothMs": 20, "ui": { "control": "knob", "group": "Tone" } },
+    { "id": "width", "name": "Width", "unit": "%", "kind": "continuous", "min": 0, "max": 2, "default": 1, "smoothMs": 20, "ui": { "control": "knob", "group": "Space" } },
+    { "id": "mix", "name": "Mix", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "Space" } },
+    { "id": "output", "name": "Output", "unit": "dB", "kind": "continuous", "min": -24, "max": 12, "default": 0, "smoothMs": 20, "ui": { "control": "slider", "group": "Space" } }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

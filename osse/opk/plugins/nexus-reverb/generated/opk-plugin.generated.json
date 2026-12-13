@@ -1,0 +1,160 @@
+{
+  "id": "nexus-reverb",
+  "name": "Nexus Reverb",
+  "vendor": "Overlay",
+  "version": "1.0.0",
+  "uniqueId": 1577163001,
+  "parameters": [
+    {
+      "id": "mode",
+      "vst3Id": 1819205650,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "size",
+      "vst3Id": 597743964,
+      "min": 0,
+      "max": 100,
+      "default": 60
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0.2,
+      "max": 20,
+      "default": 3.2
+    },
+    {
+      "id": "damping",
+      "vst3Id": 996259989,
+      "min": 0,
+      "max": 100,
+      "default": 45
+    },
+    {
+      "id": "predelay",
+      "vst3Id": 1291689769,
+      "min": 0,
+      "max": 250,
+      "default": 20
+    },
+    {
+      "id": "diffusion",
+      "vst3Id": 1218701316,
+      "min": 0,
+      "max": 100,
+      "default": 70
+    },
+    {
+      "id": "early",
+      "vst3Id": 892360348,
+      "min": 0,
+      "max": 100,
+      "default": 40
+    },
+    {
+      "id": "moddepth",
+      "vst3Id": 2102366156,
+      "min": 0,
+      "max": 100,
+      "default": 20
+    },
+    {
+      "id": "modrate",
+      "vst3Id": 2034146825,
+      "min": 0.05,
+      "max": 8,
+      "default": 0.55
+    },
+    {
+      "id": "stereo",
+      "vst3Id": 1283958349,
+      "min": 0,
+      "max": 25,
+      "default": 15
+    },
+    {
+      "id": "width",
+      "vst3Id": 361197087,
+      "min": 0,
+      "max": 200,
+      "default": 100
+    },
+    {
+      "id": "eqlow",
+      "vst3Id": 472677235,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "eqmid",
+      "vst3Id": 1313881575,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "eqhigh",
+      "vst3Id": 761944143,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "lowcut",
+      "vst3Id": 259206535,
+      "min": 20,
+      "max": 1000,
+      "default": 40
+    },
+    {
+      "id": "highcut",
+      "vst3Id": 451318795,
+      "min": 1000,
+      "max": 20000,
+      "default": 12000
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 100,
+      "default": 30
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "freeze",
+      "vst3Id": 818349986,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:b42d40329143a2294bd80db33ac9faf4a4f7c95baaf00298969c52427b658968",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:c80d7082649d4aff224949ca1443320dac16d16914a239c5d71089b60e1578bd",
+    "surface": "sha256:ec85d55dae9788bf6f9af2b135d89071ff3d27ef95cf628bffe974902930b417"
+  }
+}

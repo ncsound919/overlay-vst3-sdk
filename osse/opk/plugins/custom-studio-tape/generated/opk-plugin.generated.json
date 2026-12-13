@@ -1,0 +1,226 @@
+{
+  "id": "custom-studio-tape",
+  "name": "Custom Studio Tape",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 451496807,
+  "parameters": [
+    {
+      "id": "bypass",
+      "vst3Id": 1573592237,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "engine",
+      "vst3Id": 1845876795,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "neural_tape",
+      "vst3Id": 1268643691,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "input_gain_db",
+      "vst3Id": 2081438074,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "output_gain_db",
+      "vst3Id": 1218313769,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "bias",
+      "vst3Id": 977698500,
+      "min": -1,
+      "max": 1,
+      "default": -0.15
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.65
+    },
+    {
+      "id": "headroom",
+      "vst3Id": 1566481204,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "wow_flutter",
+      "vst3Id": 1425808141,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "noise",
+      "vst3Id": 272897745,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "crosstalk",
+      "vst3Id": 606598649,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "print_through",
+      "vst3Id": 1017778090,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "dry_wet",
+      "vst3Id": 1454451725,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "tape_speed",
+      "vst3Id": 330107057,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "eq_standard",
+      "vst3Id": 446137,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "oversampling",
+      "vst3Id": 1919884502,
+      "min": 0,
+      "max": 3,
+      "default": 3
+    },
+    {
+      "id": "component.chassis",
+      "vst3Id": 1350965082,
+      "min": 0,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "component.transport",
+      "vst3Id": 247484991,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "component.preampin",
+      "vst3Id": 2050703008,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "component.erasehead",
+      "vst3Id": 962239234,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "component.recordhead",
+      "vst3Id": 869709733,
+      "min": 0,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "component.tapeformula",
+      "vst3Id": 1971252820,
+      "min": 0,
+      "max": 15,
+      "default": 6
+    },
+    {
+      "id": "component.capstan",
+      "vst3Id": 331991182,
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    {
+      "id": "component.playhead",
+      "vst3Id": 162376262,
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    {
+      "id": "component.preampout",
+      "vst3Id": 509982949,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "component.meterbridge",
+      "vst3Id": 1304246898,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "component.knobset",
+      "vst3Id": 1849352374,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "vu.l",
+      "min": -20,
+      "max": 3
+    },
+    {
+      "id": "vu.r",
+      "min": -20,
+      "max": 3
+    },
+    {
+      "id": "peak.l",
+      "min": -60,
+      "max": 0
+    },
+    {
+      "id": "peak.r",
+      "min": -60,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:27c3f04a70c3158d36c8b9beb7f8330473a92d5ed13caad45d8f1e526c4dbbaf",
+    "meters": "sha256:4d4816fa9783d0a72af7795c3a2148c50d9cd3b1a9254eb287105cfd8dbf3966",
+    "plugin": "sha256:bddaa0275a7da4c7062249a7dd9ca5c21f42bd03de38be84a62599af1e539d9f",
+    "surface": "sha256:20788741c968ca4ec2693bf68bb252b8825ba3639735813c56cc9c559e26d6c7"
+  }
+}

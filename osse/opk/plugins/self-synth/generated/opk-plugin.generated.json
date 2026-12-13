@@ -1,0 +1,90 @@
+{
+  "id": "self-synth",
+  "name": "Self-Synth",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 281023943,
+  "parameters": [
+    {
+      "id": "seed",
+      "vst3Id": 1346747564,
+      "min": 1,
+      "max": 999999,
+      "default": 1
+    },
+    {
+      "id": "macro_brightness",
+      "vst3Id": 1421347115,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_width",
+      "vst3Id": 1920148320,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_character",
+      "vst3Id": 1699134379,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_space",
+      "vst3Id": 351758842,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_motion",
+      "vst3Id": 344042670,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_drive",
+      "vst3Id": 1862338380,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_depth",
+      "vst3Id": 1646499609,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "macro_tone",
+      "vst3Id": 1525630836,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:248432233dfebcac21e1bd7cc983c2db2e6c40686f858283f947c532061e5d4e",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:2a1f3ed97a007a513dbd779b68ccf6d809cdfb8bdc626f062c79f774c0effe3a",
+    "surface": "sha256:88504224ef20579e1da3ff1c10d84a665514915da113328fa2d3d62c89ca3298"
+  }
+}

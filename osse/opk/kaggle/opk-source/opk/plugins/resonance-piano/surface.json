@@ -1,0 +1,66 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Hammer & String",
+          "span": 5,
+          "widgets": [
+            { "kind": "knob", "param": "piano.hammer_hardness", "size": "lg" },
+            { "kind": "knob", "param": "piano.inharmonicity" },
+            { "kind": "knob", "param": "piano.unison_detune" }
+          ]
+        },
+        {
+          "title": "Body",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "piano.soundboard_warmth" },
+            { "kind": "knob", "param": "piano.lid_angle" },
+            { "kind": "knob", "param": "piano.sympathetic_res" }
+          ]
+        },
+        {
+          "title": "Microphones",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "piano.mic_close_y" },
+            { "kind": "knob", "param": "piano.mic_room_y" }
+          ]
+        },
+        {
+          "title": "Performance",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "piano.pedal_una_corda" },
+            { "kind": "toggle", "param": "pedal" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "fader", "param": "level" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        { "title": "Waveform", "span": 5, "widgets": [{ "kind": "scope" }] },
+        { "title": "Spectrum", "span": 4, "widgets": [{ "kind": "spectrum" }] },
+        { "title": "Stereo", "span": 3, "widgets": [{ "kind": "stereo" }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "plugin": {
+    "id": "beat-house",
+    "name": "Beat House",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1329113867
+  },
+  "params": [
+    {
+      "id": "kit.level",
+      "name": "Level",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 6,
+      "default": -6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "kit.tune",
+      "name": "Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "kit.decay",
+      "name": "Decay",
+      "unit": "x",
+      "kind": "continuous",
+      "min": 0.25,
+      "max": 4,
+      "default": 1,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "kit.tone",
+      "name": "Tone",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "kit.punch",
+      "name": "Punch",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "kit.width",
+      "name": "Width",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Kit"
+      }
+    },
+    {
+      "id": "groove.velocity_layers",
+      "name": "Velocity Layers",
+      "unit": "",
+      "kind": "choice",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Groove"
+      }
+    },
+    {
+      "id": "groove.round_robin",
+      "name": "Round Robin",
+      "unit": "",
+      "kind": "choice",
+      "min": 1,
+      "max": 8,
+      "default": 1,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Groove"
+      }
+    },
+    {
+      "id": "groove.micro_timing",
+      "name": "Micro Timing",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": -20,
+      "max": 20,
+      "default": 0,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "knob",
+        "group": "Groove"
+      }
+    },
+    {
+      "id": "seq.enabled",
+      "name": "Sequencer",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Sequencer"
+      }
+    },
+    {
+      "id": "seq.bars",
+      "name": "Seq Bars",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 64,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Sequencer"
+      }
+    },
+    {
+      "id": "player.key",
+      "name": "Key",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 23,
+      "default": 13,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Session Player"
+      }
+    },
+    {
+      "id": "player.bars",
+      "name": "Player Bars",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 8,
+      "default": 4,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "knob",
+        "group": "Session Player"
+      }
+    },
+    {
+      "id": "player.density",
+      "name": "Density",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Session Player"
+      }
+    },
+    {
+      "id": "player.seed",
+      "name": "Seed",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 65535,
+      "default": 4660,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "knob",
+        "group": "Session Player"
+      }
+    },
+    {
+      "id": "clip.bars",
+      "name": "Clip Bars",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 64,
+      "default": 4,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "knob",
+        "group": "Clip"
+      }
+    },
+    {
+      "id": "clip.loop",
+      "name": "Clip Loop",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "toggle",
+        "group": "Clip"
+      }
+    },
+    {
+      "id": "chop.slices_per_bar",
+      "name": "Slices / Bar",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Chop"
+      }
+    },
+    {
+      "id": "chop.pad",
+      "name": "Chop Pad",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 23,
+      "default": 3,
+      "smoothMs": 0,
+      "automatable": false,
+      "ui": {
+        "control": "choice",
+        "group": "Chop"
+      }
+    },
+    {
+      "id": "choke.hats",
+      "name": "Hat Choke",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Choke Groups"
+      }
+    },
+    {
+      "id": "choke.cymbals",
+      "name": "Cymbal Choke",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Choke Groups"
+      }
+    },
+    {
+      "id": "pads.base_note",
+      "name": "Base Note",
+      "unit": "",
+      "kind": "int",
+      "min": 0,
+      "max": 104,
+      "default": 36,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Pad Map"
+      }
+    },
+    {
+      "id": "pads.wrap",
+      "name": "Keyboard Wrap",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Map"
+      }
+    },
+    {
+      "id": "pad.01.mute",
+      "name": "808 Kick Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.02.mute",
+      "name": "909 Kick Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.03.mute",
+      "name": "Acoustic Kick Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.04.mute",
+      "name": "Trap Snare Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.05.mute",
+      "name": "Acoustic Snare Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.06.mute",
+      "name": "Ghost Snare Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.07.mute",
+      "name": "Clap Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.08.mute",
+      "name": "Rim Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.09.mute",
+      "name": "Cowbell Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.10.mute",
+      "name": "Hat Closed Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.11.mute",
+      "name": "Hat Open Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.12.mute",
+      "name": "Hat Pedal Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.13.mute",
+      "name": "Hat Variant 1 Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.14.mute",
+      "name": "Hat Variant 2 Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.15.mute",
+      "name": "Hat Variant 3 Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.16.mute",
+      "name": "Hat Variant 4 Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.17.mute",
+      "name": "Shaker Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.18.mute",
+      "name": "Clave Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.19.mute",
+      "name": "Ride Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.20.mute",
+      "name": "Crash Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.21.mute",
+      "name": "Tamb Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.22.mute",
+      "name": "Toms Low Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.23.mute",
+      "name": "Toms Mid Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    },
+    {
+      "id": "pad.24.mute",
+      "name": "Toms High Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Pad Mutes"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "name": "Voices",
+      "unit": "",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "seq.step",
+      "name": "Seq Step",
+      "unit": "",
+      "min": 0,
+      "max": 15
+    },
+    {
+      "id": "hits",
+      "name": "Pattern Hits",
+      "unit": "",
+      "min": 0,
+      "max": 2048
+    }
+  ]
+}

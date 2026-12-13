@@ -1,0 +1,65 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Shape",
+          "span": 5,
+          "widgets": [
+            { "kind": "knob", "param": "morph", "size": "lg" },
+            { "kind": "knob", "param": "detune" },
+            { "kind": "knob", "param": "unison" },
+            { "kind": "knob", "param": "stereo_spread" }
+          ]
+        },
+        {
+          "title": "Motion",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "motion" },
+            { "kind": "knob", "param": "sub_level" }
+          ]
+        },
+        {
+          "title": "Envelope",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "attack" },
+            { "kind": "knob", "param": "decay" },
+            { "kind": "knob", "param": "sustain" },
+            { "kind": "knob", "param": "release" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "readout", "param": "level" }
+          ]
+        },
+        {
+          "title": "Level",
+          "span": 6,
+          "widgets": [{ "kind": "fader", "param": "level" }]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        { "title": "Waveform", "span": 5, "widgets": [{ "kind": "scope" }] },
+        { "title": "Spectrum", "span": 4, "widgets": [{ "kind": "spectrum" }] },
+        { "title": "Stereo", "span": 3, "widgets": [{ "kind": "stereo" }] }
+      ]
+    }
+  ]
+}

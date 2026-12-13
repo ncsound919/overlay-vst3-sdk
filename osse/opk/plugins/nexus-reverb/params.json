@@ -1,0 +1,228 @@
+{
+  "plugin": {
+    "id": "nexus-reverb",
+    "name": "Nexus Reverb",
+    "vendor": "Overlay",
+    "version": "1.0.0",
+    "uniqueId": 1577163001
+  },
+  "params": [
+    {
+      "id": "mode",
+      "name": "Space",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Space" }
+    },
+    {
+      "id": "size",
+      "name": "Size",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Space" }
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.2,
+      "max": 20,
+      "default": 3.2,
+      "skew": 0.3543583976937076,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Space" }
+    },
+    {
+      "id": "damping",
+      "name": "Damping",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Space" }
+    },
+    {
+      "id": "predelay",
+      "name": "Pre-Delay",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 250,
+      "default": 20,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Space" }
+    },
+    {
+      "id": "diffusion",
+      "name": "Diffusion",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "early",
+      "name": "Early Refl.",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "moddepth",
+      "name": "Mod Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Modulation" }
+    },
+    {
+      "id": "modrate",
+      "name": "Mod Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 8,
+      "default": 0.55,
+      "skew": 0.2595076238513275,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Modulation" }
+    },
+    {
+      "id": "stereo",
+      "name": "Stereo Offset",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 25,
+      "default": 15,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 200,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "eqlow",
+      "name": "EQ Low",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone" }
+    },
+    {
+      "id": "eqmid",
+      "name": "EQ Mid",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone" }
+    },
+    {
+      "id": "eqhigh",
+      "name": "EQ High",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone" }
+    },
+    {
+      "id": "lowcut",
+      "name": "Low Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 1000,
+      "default": 40,
+      "skew": 0.3036945890004702,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone" }
+    },
+    {
+      "id": "highcut",
+      "name": "High Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 12000,
+      "skew": 0.6941684202376052,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone" }
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 0,
+      "ui": { "control": "slider", "group": "Output" }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Output" }
+    }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

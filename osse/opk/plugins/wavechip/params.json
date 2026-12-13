@@ -1,0 +1,1588 @@
+{
+  "plugin": {
+    "id": "wavechip",
+    "name": "Wavechip",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 737503105
+  },
+  "params": [
+    {
+      "id": "master_gain",
+      "name": "Master Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "tune_cents",
+      "name": "Tune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "attack_seconds",
+      "name": "Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.01,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      },
+      "skew": 6.499
+    },
+    {
+      "id": "decay_seconds",
+      "name": "Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      },
+      "skew": 6.499
+    },
+    {
+      "id": "sustain_level",
+      "name": "Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "release_seconds",
+      "name": "Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 16,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      },
+      "skew": 6.994
+    },
+    {
+      "id": "filter_cutoff_hz",
+      "name": "Filter Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 20000,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      },
+      "skew": 5.028
+    },
+    {
+      "id": "drift_amount",
+      "name": "Drift Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_rate",
+      "name": "Drift Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "drift_spread",
+      "name": "Drift Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_warmup",
+      "name": "Drift Warmup",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0,
+      "max": 60,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_age",
+      "name": "Drift Age",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "vector_x",
+      "name": "Vector X",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "vector_y",
+      "name": "Vector Y",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "vector_env_loop",
+      "name": "Vector Env Loop",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "wave_frame",
+      "name": "Wave Frame",
+      "unit": "",
+      "kind": "int",
+      "min": 0,
+      "max": 63,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "wave_mips",
+      "name": "Wave Mips",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "chipify_enabled",
+      "name": "Chipify Active",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "chipify_bits",
+      "name": "Chipify Bits",
+      "unit": "bit",
+      "kind": "int",
+      "min": 4,
+      "max": 16,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "chipify_aliasing",
+      "name": "Chipify Aliasing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "chip_to_wave_mode",
+      "name": "Chip to Wave Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "chip_to_wave_amount",
+      "name": "Chip to Wave Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "wave_to_chip_mode",
+      "name": "Wave to Chip Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "wave_to_chip_rate",
+      "name": "Wave to Chip Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Fuse"
+      }
+    },
+    {
+      "id": "chip_family",
+      "name": "Chip Family",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_variant",
+      "name": "Chip Variant",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_rack_instances",
+      "name": "Rack Instances",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 8,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_authentic_tuning",
+      "name": "Authentic Tuning",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_wave_tri",
+      "name": "Chip Wave Tri",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_wave_saw",
+      "name": "Chip Wave Saw",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_wave_pulse",
+      "name": "Chip Wave Pulse",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_wave_noise",
+      "name": "Chip Wave Noise",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_pulse_width",
+      "name": "Chip Pulse Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_attack",
+      "name": "Chip Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 5,
+      "default": 0.05,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_decay",
+      "name": "Chip Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 5,
+      "default": 0.45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_sustain",
+      "name": "Chip Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.65,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_release",
+      "name": "Chip Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_filter_mode",
+      "name": "Chip Filter Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_cutoff",
+      "name": "Chip Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_resonance",
+      "name": "Chip Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_filter_curve",
+      "name": "Chip Filter Curve",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_filter_bias",
+      "name": "Chip Filter Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_clock",
+      "name": "Chip Clock",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Silicon"
+      }
+    },
+    {
+      "id": "chip_dac_bits",
+      "name": "Chip DAC Bits",
+      "unit": "bit",
+      "kind": "int",
+      "min": 4,
+      "max": 12,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Silicon"
+      }
+    },
+    {
+      "id": "chip_fm_algo",
+      "name": "Chip FM Algo",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_fm_feedback",
+      "name": "Chip FM Feedback",
+      "unit": "",
+      "kind": "int",
+      "min": 0,
+      "max": 7,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_noise_lfsr",
+      "name": "Chip Noise LFSR",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Silicon"
+      }
+    },
+    {
+      "id": "chip_wave_ram_len",
+      "name": "Chip Wave RAM Length",
+      "unit": "",
+      "kind": "choice",
+      "min": 16,
+      "max": 128,
+      "default": 32,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Silicon"
+      }
+    },
+    {
+      "id": "chip_pwm_rate",
+      "name": "Chip PWM Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "chip_pwm_depth",
+      "name": "Chip PWM Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "drift_temp_corr",
+      "name": "Drift Temp Corr",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_seed",
+      "name": "Drift Seed",
+      "unit": "",
+      "kind": "int",
+      "min": 1000,
+      "max": 9999,
+      "default": 4242,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "analog_sat",
+      "name": "Analog Saturation",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "analog_lpf",
+      "name": "Post Analog LPF",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "chorus_mix",
+      "name": "Chorus Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "chorus_rate",
+      "name": "Chorus Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "delay_mix",
+      "name": "Delay Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "delay_time",
+      "name": "Delay Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.42,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "reverb_mix",
+      "name": "Reverb Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.32,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "lfo1_rate_hz",
+      "name": "LFO 1 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 5.515
+    },
+    {
+      "id": "lfo1_shape",
+      "name": "LFO 1 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "lfo1_sync",
+      "name": "LFO 1 Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "lfo1_sync_div",
+      "name": "LFO 1 Sync Div",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 15,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "lfo2_rate_hz",
+      "name": "LFO 2 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 0.125,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 5.515
+    },
+    {
+      "id": "lfo2_shape",
+      "name": "LFO 2 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "lfo2_sync",
+      "name": "LFO 2 Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "lfo2_sync_div",
+      "name": "LFO 2 Sync Div",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 15,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "filter_env_attack",
+      "name": "Filter Env Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.01,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "filter_env_decay",
+      "name": "Filter Env Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "filter_env_sustain",
+      "name": "Filter Env Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "filter_env_release",
+      "name": "Filter Env Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "mod_env_attack",
+      "name": "Mod Env Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.01,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "mod_env_decay",
+      "name": "Mod Env Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "mod_env_sustain",
+      "name": "Mod Env Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod_env_release",
+      "name": "Mod Env Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 10,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      },
+      "skew": 6.658
+    },
+    {
+      "id": "wave_warp",
+      "name": "Wave Warp",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "wave_bend",
+      "name": "Wave Bend",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "chip_noise_filter_route",
+      "name": "Chip Noise Filter Route",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Chip"
+      }
+    },
+    {
+      "id": "voice_filter_reso",
+      "name": "Voice Filter Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "filter_env_amount",
+      "name": "Filter Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "glide_time",
+      "name": "Glide Time",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "legato",
+      "name": "Legato",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "bend_range",
+      "name": "Pitch Bend Range",
+      "unit": "st",
+      "kind": "int",
+      "min": 1,
+      "max": 24,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "mono_mode",
+      "name": "Mono Mode",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "unison_voices",
+      "name": "Unison Voices",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 7,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "unison_detune",
+      "name": "Unison Detune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "unison_spread",
+      "name": "Unison Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "sub_level",
+      "name": "Sub Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "sub_octave",
+      "name": "Sub Octave",
+      "unit": "",
+      "kind": "int",
+      "min": -2,
+      "max": 0,
+      "default": -1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "sub_shape",
+      "name": "Sub Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "voice_filter_mode",
+      "name": "Filter Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "voice_filter_drive",
+      "name": "Filter Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "voice_filter_keytrack",
+      "name": "Filter Keytrack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Wave"
+      }
+    },
+    {
+      "id": "arp_enabled",
+      "name": "Arp Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Arp"
+      }
+    },
+    {
+      "id": "arp_mode",
+      "name": "Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Arp"
+      }
+    },
+    {
+      "id": "arp_rate_hz",
+      "name": "Arp Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.5,
+      "max": 30,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp"
+      },
+      "skew": 3.129
+    },
+    {
+      "id": "arp_gate",
+      "name": "Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.65,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp"
+      }
+    },
+    {
+      "id": "arp_octaves",
+      "name": "Arp Octaves",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp"
+      }
+    },
+    {
+      "id": "fx_comp_amount",
+      "name": "FX Comp",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_stereo_width",
+      "name": "FX Stereo Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_delay_feedback",
+      "name": "Delay Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.92,
+      "default": 0.45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_reverb_size",
+      "name": "Reverb Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "macro1",
+      "name": "Macro 1",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro2",
+      "name": "Macro 2",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro3",
+      "name": "Macro 3",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro4",
+      "name": "Macro 4",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro5",
+      "name": "Macro 5",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro6",
+      "name": "Macro 6",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro7",
+      "name": "Macro 7",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro8",
+      "name": "Macro 8",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "name": "Active Voices",
+      "unit": "",
+      "min": 0,
+      "max": 8
+    }
+  ]
+}

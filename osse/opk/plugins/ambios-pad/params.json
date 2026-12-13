@@ -1,0 +1,136 @@
+{
+  "plugin": {
+    "id": "ambios-pad",
+    "name": "Ambios Pad",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 289836419
+  },
+  "params": [
+    {
+      "id": "morph",
+      "name": "Morph",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 40,
+      "ui": { "control": "knob", "group": "Shape" }
+    },
+    {
+      "id": "detune",
+      "name": "Detune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": 0,
+      "max": 60,
+      "default": 14,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Shape" }
+    },
+    {
+      "id": "unison",
+      "name": "Unison",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 7,
+      "default": 5,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Shape" }
+    },
+    {
+      "id": "stereo_spread",
+      "name": "Stereo Spread",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Shape" }
+    },
+    {
+      "id": "sub_level",
+      "name": "Sub Level",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Motion" }
+    },
+    {
+      "id": "motion",
+      "name": "Analog Motion",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Motion" }
+    },
+    {
+      "id": "attack",
+      "name": "Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.002,
+      "max": 10,
+      "default": 1.5,
+      "smoothMs": 50,
+      "ui": { "control": "knob", "group": "Envelope" }
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 10,
+      "default": 2,
+      "smoothMs": 50,
+      "ui": { "control": "knob", "group": "Envelope" }
+    },
+    {
+      "id": "sustain",
+      "name": "Sustain",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 50,
+      "ui": { "control": "knob", "group": "Envelope" }
+    },
+    {
+      "id": "release",
+      "name": "Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 15,
+      "default": 3,
+      "smoothMs": 50,
+      "ui": { "control": "knob", "group": "Envelope" }
+    },
+    {
+      "id": "level",
+      "name": "Level",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": { "control": "slider", "group": "Output" }
+    }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

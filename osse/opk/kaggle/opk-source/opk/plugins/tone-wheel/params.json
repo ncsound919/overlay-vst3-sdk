@@ -1,0 +1,55 @@
+{
+  "plugin": {
+    "id": "tone-wheel",
+    "name": "Tone Wheel",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 77825950
+  },
+  "params": [
+    {
+      "id": "gain",
+      "name": "Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Main"
+      }
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Main"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug (Ninja + MinGW g++)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_COMPILER": "gcc"
+      }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release (Ninja + MinGW g++)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_COMPILER": "gcc"
+      }
+    },
+    {
+      "name": "windows-msvc-debug",
+      "displayName": "Windows Debug (Ninja + MSVC, run from vcvars64)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/msvc-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
+      "name": "windows-release-bench",
+      "displayName": "Windows Release + Google Benchmark (Ninja + MinGW g++)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release-bench",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_COMPILER": "gcc",
+        "OPK_BUILD_BENCHMARKS": "ON"
+      }
+    },
+    {
+      "name": "windows-debug-tracy",
+      "displayName": "Windows Debug + Tracy (Ninja + MinGW g++)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug-tracy",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_COMPILER": "gcc",
+        "OPK_ENABLE_TRACY": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-asan",
+      "displayName": "Windows RelWithDebInfo + ASan (Ninja + Clang, run from vcvars64, LLVM on PATH)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang-asan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_COMPILER": "clang",
+        "OPK_ENABLE_ASAN": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-ubsan",
+      "displayName": "Windows RelWithDebInfo + UBSan (Ninja + Clang, run from vcvars64, LLVM on PATH)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang-ubsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_COMPILER": "clang",
+        "OPK_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "windows-clang-fuzz",
+      "displayName": "Windows RelWithDebInfo + libFuzzer (Ninja + Clang, run from vcvars64, LLVM on PATH)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang-fuzz",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_COMPILER": "clang",
+        "OPK_BUILD_FUZZERS": "ON"
+      }
+    },
+    {
+      "name": "unix-clang-rtsan",
+      "displayName": "Linux/macOS Debug + RealtimeSanitizer (Ninja + Clang)",
+      "condition": {
+        "type": "notEquals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/clang-rtsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_COMPILER": "clang",
+        "OPK_ENABLE_RTSAN": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-debug", "configurePreset": "windows-debug" },
+    { "name": "windows-release", "configurePreset": "windows-release" },
+    { "name": "windows-msvc-debug", "configurePreset": "windows-msvc-debug" },
+    { "name": "windows-release-bench", "configurePreset": "windows-release-bench" },
+    { "name": "windows-debug-tracy", "configurePreset": "windows-debug-tracy" },
+    { "name": "windows-clang-asan", "configurePreset": "windows-clang-asan" },
+    { "name": "windows-clang-ubsan", "configurePreset": "windows-clang-ubsan" },
+    { "name": "windows-clang-fuzz", "configurePreset": "windows-clang-fuzz" },
+    { "name": "unix-clang-rtsan", "configurePreset": "unix-clang-rtsan" }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-debug",
+      "configurePreset": "windows-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-release",
+      "configurePreset": "windows-release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-msvc-debug",
+      "configurePreset": "windows-msvc-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-clang-asan",
+      "configurePreset": "windows-clang-asan",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-clang-ubsan",
+      "configurePreset": "windows-clang-ubsan",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "unix-clang-rtsan",
+      "configurePreset": "unix-clang-rtsan",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

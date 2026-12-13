@@ -1,0 +1,874 @@
+{
+  "id": "overlay-lo-fi",
+  "name": "Overlay Lo-Fi",
+  "vendor": "Overlay",
+  "version": "0.2.0",
+  "uniqueId": 1282365545,
+  "parameters": [
+    {
+      "id": "noise_on",
+      "vst3Id": 472693699,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "noise_type",
+      "vst3Id": 1694675434,
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    {
+      "id": "noise_level",
+      "vst3Id": 1553737864,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "noise_tone",
+      "vst3Id": 459619522,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "noise_follow",
+      "vst3Id": 1379159767,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "noise_duck",
+      "vst3Id": 633132883,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "noise_pre_post",
+      "vst3Id": 1409535230,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "noise_cut_lo",
+      "vst3Id": 515355298,
+      "min": 20,
+      "max": 2000,
+      "default": 20
+    },
+    {
+      "id": "noise_cut_hi",
+      "vst3Id": 12718276,
+      "min": 1000,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "wobble_on",
+      "vst3Id": 196167368,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "wobble_balance",
+      "vst3Id": 991422771,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "wobble_rate",
+      "vst3Id": 933280223,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.6
+    },
+    {
+      "id": "wobble_depth",
+      "vst3Id": 1965599970,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "wobble_stereo",
+      "vst3Id": 1552577685,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "wobble_mix",
+      "vst3Id": 1156908537,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "wobble_flutter_rate",
+      "vst3Id": 789322328,
+      "min": 2,
+      "max": 20,
+      "default": 4.8
+    },
+    {
+      "id": "wobble_shape",
+      "vst3Id": 660518654,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "wobble_warp",
+      "vst3Id": 1524766663,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "wobble_focus_lo",
+      "vst3Id": 1920534861,
+      "min": 20,
+      "max": 2000,
+      "default": 20
+    },
+    {
+      "id": "wobble_focus_hi",
+      "vst3Id": 1954781647,
+      "min": 200,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "distort_on",
+      "vst3Id": 2024388324,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "distort_mode",
+      "vst3Id": 1070065046,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "distort_drive",
+      "vst3Id": 1726446507,
+      "min": 0,
+      "max": 24,
+      "default": 8
+    },
+    {
+      "id": "distort_lo",
+      "vst3Id": 2041018848,
+      "min": 20,
+      "max": 2000,
+      "default": 200
+    },
+    {
+      "id": "distort_hi",
+      "vst3Id": 2006875230,
+      "min": 200,
+      "max": 20000,
+      "default": 8000
+    },
+    {
+      "id": "distort_mix",
+      "vst3Id": 1014001685,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "distort_overload",
+      "vst3Id": 793758859,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "distort_cut",
+      "vst3Id": 973752047,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "digital_on",
+      "vst3Id": 902668853,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "digital_rate",
+      "vst3Id": 948776062,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "digital_bits",
+      "vst3Id": 1777431916,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "digital_balance",
+      "vst3Id": 1288599440,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "digital_smooth",
+      "vst3Id": 1138251146,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "digital_mix",
+      "vst3Id": 681424130,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "digital_lo",
+      "vst3Id": 348566141,
+      "min": 20,
+      "max": 2000,
+      "default": 20
+    },
+    {
+      "id": "digital_hi",
+      "vst3Id": 382812927,
+      "min": 200,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "digital_cut",
+      "vst3Id": 485858148,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "digital_drive",
+      "vst3Id": 474075956,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "digital_sputter",
+      "vst3Id": 475939297,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "space_on",
+      "vst3Id": 524080903,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "space_decay",
+      "vst3Id": 1680219028,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "space_predelay",
+      "vst3Id": 1781847478,
+      "min": 0,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "space_damping",
+      "vst3Id": 1285480152,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "space_width",
+      "vst3Id": 1935553962,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "space_mix",
+      "vst3Id": 1992711256,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "space_type",
+      "vst3Id": 259917774,
+      "min": 0,
+      "max": 23,
+      "default": 0
+    },
+    {
+      "id": "space_duck",
+      "vst3Id": 183371751,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "space_focus_lo",
+      "vst3Id": 1658700138,
+      "min": 20,
+      "max": 2000,
+      "default": 20
+    },
+    {
+      "id": "space_focus_hi",
+      "vst3Id": 1692946924,
+      "min": 200,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "space_stretch",
+      "vst3Id": 658107163,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "space_pan",
+      "vst3Id": 1798608061,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "magnetic_on",
+      "vst3Id": 1641491309,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "magnetic_wear",
+      "vst3Id": 2028631447,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "magnetic_flutter",
+      "vst3Id": 1265127914,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "magnetic_mix",
+      "vst3Id": 1087864826,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "magnetic_dropouts",
+      "vst3Id": 317959400,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "magnetic_stereo",
+      "vst3Id": 317598016,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "magnetic_rate",
+      "vst3Id": 1462214422,
+      "min": 1,
+      "max": 30,
+      "default": 7
+    },
+    {
+      "id": "magnetic_tone",
+      "vst3Id": 2049097396,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "magnetic_mode",
+      "vst3Id": 120016935,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_quality",
+      "vst3Id": 214118363,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "codec_noise",
+      "vst3Id": 2144071512,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "codec_width",
+      "vst3Id": 90999098,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "codec_lossy_formant",
+      "vst3Id": 1533848288,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_dropouts",
+      "vst3Id": 1583585554,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_dropout_mode",
+      "vst3Id": 578505029,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "codec_stretch",
+      "vst3Id": 136136043,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_blur",
+      "vst3Id": 1857668783,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_mix",
+      "vst3Id": 1346862280,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "codec_speed",
+      "vst3Id": 1242526849,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "codec_gate",
+      "vst3Id": 278199185,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_jitter",
+      "vst3Id": 1698589924,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_auto_gain",
+      "vst3Id": 1801952189,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_stereo_mode",
+      "vst3Id": 1510677420,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "codec_inverse",
+      "vst3Id": 159406302,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_cut",
+      "vst3Id": 314113318,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_weighting",
+      "vst3Id": 1905721738,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_disorder",
+      "vst3Id": 541487066,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_smear",
+      "vst3Id": 103076774,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_algorithm",
+      "vst3Id": 1644596939,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "codec_bitrate",
+      "vst3Id": 1129905499,
+      "min": 8,
+      "max": 320,
+      "default": 64
+    },
+    {
+      "id": "codec_focus_lo",
+      "vst3Id": 1244747898,
+      "min": 20,
+      "max": 2000,
+      "default": 20
+    },
+    {
+      "id": "echo_on",
+      "vst3Id": 883214028,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_time",
+      "vst3Id": 1889433336,
+      "min": 10,
+      "max": 2000,
+      "default": 320
+    },
+    {
+      "id": "echo_sync",
+      "vst3Id": 229009950,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_div",
+      "vst3Id": 914223100,
+      "min": 0,
+      "max": 10,
+      "default": 4
+    },
+    {
+      "id": "echo_feedback",
+      "vst3Id": 1301883406,
+      "min": 0,
+      "max": 1.2,
+      "default": 0.35
+    },
+    {
+      "id": "echo_tone",
+      "vst3Id": 1762984157,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_width",
+      "vst3Id": 1169396459,
+      "min": 0,
+      "max": 2,
+      "default": 0.6
+    },
+    {
+      "id": "echo_mix",
+      "vst3Id": 1079710717,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "echo_duck",
+      "vst3Id": 608274084,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_mod",
+      "vst3Id": 1079416527,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_ping_pong",
+      "vst3Id": 1486089548,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "echo_cut_lo",
+      "vst3Id": 1696498681,
+      "min": 20,
+      "max": 2000,
+      "default": 80
+    },
+    {
+      "id": "echo_cut_hi",
+      "vst3Id": 1595141419,
+      "min": 1000,
+      "max": 20000,
+      "default": 12000
+    },
+    {
+      "id": "echo_smooth",
+      "vst3Id": 1883976987,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "magnitude",
+      "vst3Id": 1195911285,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "flux",
+      "vst3Id": 1258869346,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "tone",
+      "vst3Id": 1550929537,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "width",
+      "vst3Id": 361197087,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "input_gain",
+      "vst3Id": 1810561487,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "eq_on",
+      "vst3Id": 35009245,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "tone_mode",
+      "vst3Id": 1501623041,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "low_cut",
+      "vst3Id": 1006817082,
+      "min": 20,
+      "max": 1000,
+      "default": 80
+    },
+    {
+      "id": "high_cut",
+      "vst3Id": 951769982,
+      "min": 1000,
+      "max": 20000,
+      "default": 16000
+    },
+    {
+      "id": "cut_slope",
+      "vst3Id": 286956995,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "width_in",
+      "vst3Id": 2114689791,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "compress",
+      "vst3Id": 670600589,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "clip",
+      "vst3Id": 1393659643,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "drift_on",
+      "vst3Id": 903728428,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "drift_amount",
+      "vst3Id": 771625613,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "drift_rate",
+      "vst3Id": 1203137651,
+      "min": 0.05,
+      "max": 2,
+      "default": 0.4
+    },
+    {
+      "id": "drift_stereo",
+      "vst3Id": 210762217,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "drift_mix",
+      "vst3Id": 1293976029,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sat_on",
+      "vst3Id": 1273973217,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sat_model",
+      "vst3Id": 1628742789,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "sat_second",
+      "vst3Id": 521071956,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "sat_third",
+      "vst3Id": 412164481,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "sat_gain",
+      "vst3Id": 1856673883,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "sat_mix",
+      "vst3Id": 1264417406,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:e7d0030f5c848156ab9b87479b11cd3953e61f547067550342d42ba530976ed9",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:c3238a0eb419ab527650556d7bd011de1b37d6bcfa956a6d5d3dc2cd098d17ec",
+    "surface": "sha256:1dbb144598cb00feee1cc0c22165da6a60a7b0ca3743d8618984561e8d419f13"
+  }
+}

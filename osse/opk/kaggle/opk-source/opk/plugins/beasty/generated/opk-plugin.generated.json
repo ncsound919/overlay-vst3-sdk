@@ -1,0 +1,111 @@
+{
+  "id": "beasty",
+  "name": "Beasty",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 522431907,
+  "parameters": [
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 40,
+      "max": 18000,
+      "default": 1800
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "env_amount",
+      "vst3Id": 822582813,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "filter_attack",
+      "vst3Id": 1879252772,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.005
+    },
+    {
+      "id": "filter_decay",
+      "vst3Id": 1102263806,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.4
+    },
+    {
+      "id": "filter_sustain",
+      "vst3Id": 1895657329,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "filter_release",
+      "vst3Id": 740239797,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3
+    },
+    {
+      "id": "drift",
+      "vst3Id": 780660388,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "unison",
+      "vst3Id": 1033428263,
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "stereo_spread",
+      "vst3Id": 1130629693,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:f1d3d4a80de347f2a8b39ff6c7c09e7489b4ed797eb7260bd7fff6e5722a4642",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:a084da0040e114a8449efbbd4a3512c58f34cac1b7ce9998df472116461969e1",
+    "surface": "sha256:cc1988740b60a6b140034603aef2b3c7a44377904e0a10303260143fd2424b59"
+  }
+}

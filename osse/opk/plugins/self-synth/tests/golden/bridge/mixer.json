@@ -1,0 +1,72 @@
+{
+  "type": "mixer",
+  "data": {
+    "tracks": [
+      {
+        "id": "pad",
+        "name": "Pad",
+        "soundId": "pad_warm",
+        "gain": 0.8,
+        "pan": 0.0,
+        "muted": false,
+        "soloed": false,
+        "delaySend": 0.2,
+        "layers": [
+          {
+            "soundId": "pad_warm",
+            "label": "Warm Pad",
+            "gain": 1.0,
+            "pan": 0.0,
+            "transpose": 0,
+            "detuneCents": 0.0
+          }
+        ],
+        "sounds": [
+          { "id": "pad_warm", "label": "Warm Pad" }
+        ]
+      }
+    ],
+    "masterGain": 0.9,
+    "masterPeak": 0.0,
+    "masterRms": 0.0,
+    "engine": "native",
+    "fx": {
+      "enabled": true,
+      "chorusMix": 0.2,
+      "chorusRate": 0.8,
+      "tapeMix": 0.0,
+      "tapeDrive": 0.0,
+      "crusher": false,
+      "crusherBits": 12.0,
+      "crusherHold": 1.0,
+      "hiss": 0.0,
+      "hum": 0.0,
+      "reverbMix": 0.15,
+      "reverbSize": 0.6,
+      "reverbDamping": 0.4,
+      "flangerMix": 0.0,
+      "flangerRate": 0.2,
+      "flangerDepth": 0.5,
+      "flangerFeedback": 0.0,
+      "phaserMix": 0.0,
+      "phaserRate": 0.3,
+      "phaserDepth": 0.5,
+      "phaserFeedback": 0.0,
+      "width": 1.0
+    },
+    "masterStrip": {
+      "eqEnabled": false,
+      "lowDb": 0.0,
+      "midDb": 0.0,
+      "highDb": 0.0,
+      "compEnabled": false,
+      "thresholdDb": -12.0,
+      "ratio": 2.0,
+      "makeupDb": 0.0,
+      "limiterEnabled": true,
+      "ceilingDb": -0.3,
+      "reductionDb": 0.0,
+      "limiterReductionDb": 0.0
+    }
+  }
+}

@@ -1,0 +1,1446 @@
+{
+  "plugin": {
+    "id": "overlay-channel-strip",
+    "name": "Overlay Channel Strip",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1200652294
+  },
+  "params": [
+    {
+      "id": "input",
+      "name": "Input",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "hpf_on",
+      "name": "HPF On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hpf_freq",
+      "name": "HPF Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 16,
+      "max": 350,
+      "default": 80,
+      "skew": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "eq_on",
+      "name": "EQ On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "eq_mode",
+      "name": "EQ Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_gain",
+      "name": "Low Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": -3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_freq",
+      "name": "Low Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 30,
+      "max": 450,
+      "default": 120,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_q",
+      "name": "Low Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_gain",
+      "name": "LMF Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_freq",
+      "name": "LMF Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200,
+      "max": 2500,
+      "default": 700,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_q",
+      "name": "LMF Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_gain",
+      "name": "HMF Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 2.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_freq",
+      "name": "HMF Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 600,
+      "max": 7000,
+      "default": 3000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_q",
+      "name": "HMF Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_gain",
+      "name": "High Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_freq",
+      "name": "High Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1500,
+      "max": 16000,
+      "default": 10000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_q",
+      "name": "High Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lpf_on",
+      "name": "LPF On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lpf_freq",
+      "name": "LPF Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 20000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hpf_slope",
+      "name": "HPF Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lpf_slope",
+      "name": "LPF Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_shape",
+      "name": "Low Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_slope",
+      "name": "Low Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_dyn_on",
+      "name": "Low Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_dyn_thresh",
+      "name": "Low Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "low_dyn_range",
+      "name": "Low Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_shape",
+      "name": "LMF Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_slope",
+      "name": "LMF Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_dyn_on",
+      "name": "LMF Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_dyn_thresh",
+      "name": "LMF Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "lmf_dyn_range",
+      "name": "LMF Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_shape",
+      "name": "HMF Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_slope",
+      "name": "HMF Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_dyn_on",
+      "name": "HMF Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_dyn_thresh",
+      "name": "HMF Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "hmf_dyn_range",
+      "name": "HMF Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_shape",
+      "name": "High Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_slope",
+      "name": "High Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_dyn_on",
+      "name": "High Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_dyn_thresh",
+      "name": "High Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "high_dyn_range",
+      "name": "High Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_shape",
+      "name": "Band 5 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_slope",
+      "name": "Band 5 Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_freq",
+      "name": "Band 5 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 30,
+      "max": 2000,
+      "default": 250,
+      "skew": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_gain",
+      "name": "Band 5 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_q",
+      "name": "Band 5 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_dyn_on",
+      "name": "Band 5 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_dyn_thresh",
+      "name": "Band 5 Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b5_dyn_range",
+      "name": "Band 5 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_shape",
+      "name": "Band 6 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_slope",
+      "name": "Band 6 Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_freq",
+      "name": "Band 6 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200,
+      "max": 8000,
+      "default": 1600,
+      "skew": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_gain",
+      "name": "Band 6 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_q",
+      "name": "Band 6 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_dyn_on",
+      "name": "Band 6 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_dyn_thresh",
+      "name": "Band 6 Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b6_dyn_range",
+      "name": "Band 6 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_shape",
+      "name": "Band 7 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_slope",
+      "name": "Band 7 Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_freq",
+      "name": "Band 7 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 16000,
+      "default": 6000,
+      "skew": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_gain",
+      "name": "Band 7 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_q",
+      "name": "Band 7 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_dyn_on",
+      "name": "Band 7 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_dyn_thresh",
+      "name": "Band 7 Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b7_dyn_range",
+      "name": "Band 7 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_shape",
+      "name": "Band 8 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_slope",
+      "name": "Band 8 Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_freq",
+      "name": "Band 8 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 4000,
+      "max": 20000,
+      "default": 14000,
+      "skew": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_gain",
+      "name": "Band 8 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_q",
+      "name": "Band 8 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_dyn_on",
+      "name": "Band 8 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_dyn_thresh",
+      "name": "Band 8 Dyn Thresh",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 0,
+      "default": -20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "b8_dyn_range",
+      "name": "Band 8 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "dyn_atk",
+      "name": "Dyn EQ Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.5,
+      "max": 100,
+      "default": 10,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Dynamics"
+      }
+    },
+    {
+      "id": "dyn_rel",
+      "name": "Dyn EQ Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 1000,
+      "default": 120,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Dynamics"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "toggle",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "comp_on",
+      "name": "Comp On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_type",
+      "name": "Comp Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_thresh",
+      "name": "Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -48,
+      "max": 6,
+      "default": -18,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_ratio",
+      "name": "Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_attack",
+      "name": "Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 120,
+      "default": 10,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_release",
+      "name": "Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 1000,
+      "default": 120,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_knee",
+      "name": "Knee",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_makeup",
+      "name": "Makeup",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_mix",
+      "name": "Comp Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "sc_hpf",
+      "name": "SC HPF",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 500,
+      "default": 20,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_look",
+      "name": "Lookahead",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 20,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "comp_auto_gain",
+      "name": "Auto Gain",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "sc_eq_freq",
+      "name": "SC EQ Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 1000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "sc_eq_gain",
+      "name": "SC EQ Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "sc_eq_q",
+      "name": "SC EQ Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 8,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "sat_on",
+      "name": "Sat On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_drive",
+      "name": "Drive",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_mix",
+      "name": "Sat Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_mode",
+      "name": "Sat Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_oversample",
+      "name": "Sat Oversample",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "chain_order",
+      "name": "Chain Order",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Saturation"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "in",
+      "name": "Input",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

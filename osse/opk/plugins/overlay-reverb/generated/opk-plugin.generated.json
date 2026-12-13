@@ -1,0 +1,118 @@
+{
+  "id": "overlay-reverb",
+  "name": "Overlay Reverb",
+  "vendor": "Overlay",
+  "version": "0.2.0",
+  "uniqueId": 1730619312,
+  "parameters": [
+    {
+      "id": "ir_length",
+      "vst3Id": 1948854023,
+      "min": 10,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "reverse_ir",
+      "vst3Id": 1265404565,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "normalise",
+      "vst3Id": 1919027401,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "quality",
+      "vst3Id": 450187302,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "predelay",
+      "vst3Id": 1291689769,
+      "min": 0,
+      "max": 250,
+      "default": 0
+    },
+    {
+      "id": "low_cut",
+      "vst3Id": 1006817082,
+      "min": 20,
+      "max": 1000,
+      "default": 20
+    },
+    {
+      "id": "high_cut",
+      "vst3Id": 951769982,
+      "min": 1000,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "tilt",
+      "vst3Id": 1614438918,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "width",
+      "vst3Id": 361197087,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "mod_rate",
+      "vst3Id": 1779452102,
+      "min": 0.05,
+      "max": 5,
+      "default": 0.3
+    },
+    {
+      "id": "mod_depth",
+      "vst3Id": 859268329,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:ae6f0e82013a31756817d1d946b38fafd66122b348e238af48ab1f715e82ca57",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:bbb094955abccdefc08707eb5cbbab62b2c8f4e3d74990472e08a012bcace586",
+    "surface": "sha256:614e1914598ac259e4e4b72015cab67bc0eab15179d602e8dd24b3031c2ff071"
+  }
+}

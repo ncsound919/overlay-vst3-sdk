@@ -1,0 +1,422 @@
+{
+  "id": "effecto",
+  "name": "Effecto",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1647389341,
+  "parameters": [
+    {
+      "id": "sdiv",
+      "vst3Id": 2015417973,
+      "min": 0,
+      "max": 4,
+      "default": 2
+    },
+    {
+      "id": "sfeel",
+      "vst3Id": 1515384274,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "sgate",
+      "vst3Id": 1999074685,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "srev",
+      "vst3Id": 1205591259,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "gchop",
+      "vst3Id": 1245744634,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "gskip",
+      "vst3Id": 472509469,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "grev",
+      "vst3Id": 1032858359,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "gseed",
+      "vst3Id": 2143389823,
+      "min": 0,
+      "max": 999,
+      "default": 1
+    },
+    {
+      "id": "vrate",
+      "vst3Id": 2023255035,
+      "min": 0.05,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "vcurve",
+      "vst3Id": 1754177576,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "vmix",
+      "vst3Id": 257950117,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "rfreq",
+      "vst3Id": 1262309703,
+      "min": 20,
+      "max": 4000,
+      "default": 220
+    },
+    {
+      "id": "rfm",
+      "vst3Id": 704424812,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "rres",
+      "vst3Id": 72533193,
+      "min": 0.5,
+      "max": 20,
+      "default": 4
+    },
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 20,
+      "max": 20000,
+      "default": 12000
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0.71,
+      "max": 8,
+      "default": 1.2
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "bits",
+      "vst3Id": 576860025,
+      "min": 4,
+      "max": 16,
+      "default": 16
+    },
+    {
+      "id": "rate",
+      "vst3Id": 780377191,
+      "min": 1,
+      "max": 48,
+      "default": 48
+    },
+    {
+      "id": "noise",
+      "vst3Id": 272897745,
+      "min": 0,
+      "max": 1,
+      "default": 0.1
+    },
+    {
+      "id": "droplen",
+      "vst3Id": 2102420195,
+      "min": 0.25,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "dropdepth",
+      "vst3Id": 1144593633,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "dropcurve",
+      "vst3Id": 1519091943,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "trate",
+      "vst3Id": 1901965353,
+      "min": 0.25,
+      "max": 2,
+      "default": 0.5
+    },
+    {
+      "id": "tcurve",
+      "vst3Id": 1364186770,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "tmix",
+      "vst3Id": 377548979,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "gtdiv",
+      "vst3Id": 1837488961,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "gtlen",
+      "vst3Id": 1543420333,
+      "min": 0.05,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "gtmix",
+      "vst3Id": 853159104,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "phrate",
+      "vst3Id": 177761575,
+      "min": 0.05,
+      "max": 8,
+      "default": 0.8
+    },
+    {
+      "id": "phdepth",
+      "vst3Id": 1601836970,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "phfb",
+      "vst3Id": 302117089,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "sldiv",
+      "vst3Id": 620711613,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "sldepth",
+      "vst3Id": 2117883011,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "slmix",
+      "vst3Id": 584222068,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "frate",
+      "vst3Id": 1573760715,
+      "min": 0.1,
+      "max": 12,
+      "default": 3.2
+    },
+    {
+      "id": "fdepth",
+      "vst3Id": 600890078,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "fmix",
+      "vst3Id": 1620319733,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "cfreq",
+      "vst3Id": 491420932,
+      "min": 20,
+      "max": 2000,
+      "default": 320
+    },
+    {
+      "id": "cfb",
+      "vst3Id": 443988506,
+      "min": 0,
+      "max": 0.95,
+      "default": 0.55
+    },
+    {
+      "id": "cmix",
+      "vst3Id": 1028957852,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "shdrive",
+      "vst3Id": 1685455506,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "shtone",
+      "vst3Id": 1549581014,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "shmix",
+      "vst3Id": 286724296,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "spsize",
+      "vst3Id": 1397142775,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "spdamp",
+      "vst3Id": 324658504,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "spmix",
+      "vst3Id": 2023539776,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "triggerquantize",
+      "vst3Id": 1854026796,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "intensity",
+      "vst3Id": 90432778,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "macrorate",
+      "vst3Id": 1652545881,
+      "min": 0.25,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "sync",
+      "vst3Id": 159043482,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "midithru",
+      "vst3Id": 798273569,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "dictator",
+      "vst3Id": 443069641,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "in.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "in.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:feb1f82330040e30f46a638e89965902be120896d59bc89f5759bac8bc64c3a0",
+    "meters": "sha256:ac9d4d6753d3bdb9418c11f566715fc2d102da7c771b2e1345ad068fac2b911b",
+    "plugin": "sha256:e40f5214b353e028b3c3528e31698b15cc98e430ec7c0475ed66f722b55b23e8",
+    "surface": "sha256:b5b3a5224a596164d58d2ea381639174f2a8067daf2b6ab6ad43bee9a952a364"
+  }
+}

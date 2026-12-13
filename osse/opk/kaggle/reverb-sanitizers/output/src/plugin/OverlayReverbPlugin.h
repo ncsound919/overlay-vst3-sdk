@@ -1,0 +1,818 @@
+#pragma once
+
+// Overlay Reverb on OPK: the IR-convolution reverb engine from the JUCE
+// plugin, re-expressed against opk::Plugin.
+//
+//   input -> predelay -> convolution -> low/high cut -> tilt ->
+//   modulated delay -> width -> output gain -> dry/wet -> output
+//
+// The convolution is zero-latency (direct head FIR + partitioned FFT tail),
+// so the adapter has no latency to report and the dry/wet mix stays aligned.
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cmath>
+#include <condition_variable>
+#include <cstdint>
+#include <cstdio>
+#include <memory>
+#include <mutex>
+#include <thread>
+#include <span>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include <opk/plugin.h>
+#include <opk/rt/ScopedNoDenormals.h>
+#include <opk/rt/realtime.h>
+#include <opk/scope.h>
+#include <synth_foundation/SmoothedValue.h>
+
+#include "dsp/Biquad.h"
+#include "dsp/Convolution.h"
+#include "dsp/IrLoader.h"
+#include "opk_params.generated.h"
+
+namespace opk::plugins {
+
+namespace dsp = ::overlay::reverb::dsp;
+
+// The convolution engine is published lock-free: the message thread builds a
+// new engine and atomically exchanges it in; the audio thread loads the active
+// pointer once per block and never locks. Retired engines are freed only after
+// the audio epoch has advanced, so the audio thread can never touch a freed
+// engine (see retired_ and collectRetired()).
+
+class OverlayReverbPlugin final : public Plugin {
+  public:
+    enum Param : int {
+        kIrLength = 0,
+        kReverseIr,
+        kNormalise,
+        kQuality,
+        kPredelay,
+        kLowCut,
+        kHighCut,
+        kTilt,
+        kWidth,
+        kModRate,
+        kModDepth,
+        kMix,
+        kOutput,
+        kNumParams,
+    };
+
+    OverlayReverbPlugin() noexcept {
+        static_assert(opk::generated::kOverlayReverbParams.size() == kNumParams,
+                      "params.json and the Param enum are out of sync");
+        opk::generated::registerOverlayReverbParams(params_);
+        opk::generated::registerOverlayReverbMeters(meters_);
+        meterL_ = meters_.find("out.l");
+        meterR_ = meters_.find("out.r");
+        for (int i = 0; i < kNumParams; ++i) {
+            targets_[static_cast<std::size_t>(i)].store(params_.info(i).defaultValue,
+                                                        std::memory_order_relaxed);
+        }
+    }
+
+    ~OverlayReverbPlugin() override {
+        stopIrWorker();
+        delete convActive_.exchange(nullptr, std::memory_order_acq_rel);
+        for (auto& retired : retired_) delete retired.engine;
+        retired_.clear();
+    }
+
+    const PluginInfo& info() const noexcept override {
+        static const PluginInfo kInfo{opk::generated::kPluginName,
+                                      opk::generated::kPluginVendor,
+                                      opk::generated::kPluginVersion,
+                                      opk::generated::kPluginUniqueId,
+                                      false};
+        return kInfo;
+    }
+
+    ParamRegistry& params() noexcept override { return params_; }
+    MeterRegistry& meters() noexcept override { return meters_; }
+    Scope* scope() noexcept override { return &scope_; }
+
+    // ------------------------------------------------------------------ IR --
+    // Message thread. Returns false when the file is unreadable/unsupported.
+    bool loadIrFile(const std::string& path) {
+        {
+            std::lock_guard lock(irMutex_);
+            dsp::IrFile file = dsp::loadWav(path);
+            if (!file.ok()) return false;
+
+            irRawL_ = dsp::resample(file.left, file.sampleRate, sampleRate_);
+            irRawR_ = dsp::resample(file.right, file.sampleRate, sampleRate_);
+            irPath_ = path;
+            irName_ = baseName(path);
+            irSourceVersion_.fetch_add(1, std::memory_order_release);
+        }
+        rebuildIrSync();
+        return true;
+    }
+
+    // Message thread. Feeds an in-memory IR (tests, host-side embedding).
+    void loadIrSamples(const float* left, const float* right, int frames, double sampleRate) {
+        if (frames <= 0) return;
+        {
+            std::lock_guard lock(irMutex_);
+            std::vector<float> sourceL(left, left + frames);
+            std::vector<float> sourceR(right != nullptr ? right : left,
+                                       (right != nullptr ? right : left) + frames);
+            irRawL_ = dsp::resample(sourceL, sampleRate, sampleRate_);
+            irRawR_ = dsp::resample(sourceR, sampleRate, sampleRate_);
+            irPath_.clear();
+            irName_ = "In-memory IR";
+            irSourceVersion_.fetch_add(1, std::memory_order_release);
+        }
+        rebuildIrSync();
+    }
+
+    bool hasIr() const noexcept { return !irRawL_.empty(); }
+    const std::string& irPath() const noexcept { return irPath_; }
+
+    // ------------------------------------------------------------ UI extras --
+    std::string uiStateJson() override {
+        std::lock_guard lock(irMutex_);
+
+        std::string json = "{\"ir\":{\"name\":\"";
+        json += jsonEscaped(irName_);
+        json += "\",\"envelope\":[";
+        char number[32];
+        for (std::size_t i = 0; i < irEnvelope_.size(); ++i) {
+            std::snprintf(number, sizeof(number), i == 0 ? "%.4f" : ",%.4f",
+                          static_cast<double>(irEnvelope_[i]));
+            json += number;
+        }
+        json += "]}}";
+        return json;
+    }
+
+    std::string uiAction(std::string_view actionId, std::string_view payload) override {
+        if (actionId == "loadIr" && !payload.empty()) {
+            (void) loadIrFile(std::string(payload));
+            return uiStateJson();
+        }
+        return {};
+    }
+
+    // ------------------------------------------------------------ lifecycle --
+    void prepare(const PrepareContext& context) override {
+        sampleRate_ = context.sampleRate > 0.0 ? context.sampleRate : kDefaultSampleRate;
+        maxBlockSize_ = std::max(1, context.maxBlockSize);
+
+        for (auto& smoother : smoothed_) smoother.setSampleRate(sampleRate_);
+        for (int i = 0; i < kNumParams; ++i) {
+            smoothed_[static_cast<std::size_t>(i)].setSmoothTimeMs(params_.info(i).smoothMs);
+        }
+
+        scratchL_.assign(static_cast<std::size_t>(maxBlockSize_), 0.0f);
+        scratchR_.assign(static_cast<std::size_t>(maxBlockSize_), 0.0f);
+
+        predelayL_.prepare(static_cast<int>(0.250 * sampleRate_) + 8);
+        predelayR_.prepare(static_cast<int>(0.250 * sampleRate_) + 8);
+        modL_.prepare(static_cast<int>(0.020 * sampleRate_) + 8);
+        modR_.prepare(static_cast<int>(0.020 * sampleRate_) + 8);
+
+        modLfoL_.prepare(sampleRate_);
+        modLfoR_.prepare(sampleRate_, 0.25);
+
+        prepared_ = true;
+
+        // Re-derive the IR at the new rate: the stored file IR is resampled,
+        // the factory IR is regenerated.
+        {
+            std::lock_guard lock(irMutex_);
+            reloadIrSourceLocked();
+        }
+        rebuildIrSync();
+        startIrWorker();
+        reset();
+    }
+
+    void reset() override {
+        for (int i = 0; i < kNumParams; ++i) {
+            smoothed_[static_cast<std::size_t>(i)].setImmediate(
+                targets_[static_cast<std::size_t>(i)].load(std::memory_order_relaxed));
+        }
+
+        predelayL_.reset();
+        predelayR_.reset();
+        modL_.reset();
+        modR_.reset();
+        modLfoL_.reset();
+        modLfoR_.prepare(sampleRate_, 0.25);
+
+        lowCut_.reset();
+        highCut_.reset();
+        tiltLow_.reset();
+        tiltHigh_.reset();
+
+        {
+            // The worker may be rebuilding: do not reset an engine it could
+            // retire and free underneath us.
+            std::lock_guard rebuild(rebuildMutex_);
+            if (dsp::Convolution* engine = convActive_.load(std::memory_order_acquire)) {
+                engine->reset();
+            }
+        }
+
+        lastLowCut_ = -1.0f;
+        lastHighCut_ = -1.0f;
+        lastTilt_ = -2.0f;
+        lastModRate_ = -1.0f;
+
+        for (int i = 0; i < meters_.size(); ++i) meters_.setValue(i, meters_.info(i).min);
+        scope_.clear();
+    }
+
+    // -------------------------------------------------------------- process --
+    OPK_NONBLOCKING void process(const ProcessContext&, const AudioBlock& audio,
+                                 std::span<const Event> events) noexcept override {
+        const rt::ScopedNoDenormals noDenormals;
+        if (!audio.valid() || !prepared_) return;
+
+        for (const Event& event : events) {
+            if (event.type == EventType::ParamValue && event.param >= 0 &&
+                event.param < kNumParams) {
+                targets_[static_cast<std::size_t>(event.param)].store(
+                    params_.denormalise(event.param, event.value), std::memory_order_relaxed);
+            }
+        }
+
+        // Marks this process call: a rebuild retired during it is not freed
+        // until the epoch advances, i.e. until this call has finished.
+        audioEpoch_.fetch_add(1, std::memory_order_acq_rel);
+        dsp::Convolution* engine = convActive_.load(std::memory_order_acquire);
+
+        const int capacity = static_cast<int>(scratchL_.size());
+        const int channels = std::min(audio.numChannels, 2);
+        float peakL = 0.0f;
+        float peakR = 0.0f;
+
+        for (int offset = 0; offset < audio.numFrames; offset += capacity) {
+            const int n = std::min(audio.numFrames - offset, capacity);
+            updateControl();
+
+            for (int i = 0; i < n; ++i) {
+                const float inL = audio.channels[0][offset + i];
+                const float inR = channels > 1 ? audio.channels[1][offset + i] : inL;
+
+                const float delay = predelayActive_ ? predelaySamples_ : 1.0f;
+                const float dl = predelayL_.read(delay);
+                const float dr = predelayR_.read(delay);
+                predelayL_.write(inL);
+                predelayR_.write(inR);
+
+                scratchL_[static_cast<std::size_t>(i)] = predelayActive_ ? dl : inL;
+                scratchR_[static_cast<std::size_t>(i)] = predelayActive_ ? dr : inR;
+            }
+
+            bool wetActive = false;
+            if (engine && engine->hasIr()) {
+                engine->process(scratchL_.data(), scratchR_.data(), n);
+                wetActive = true;
+            }
+
+            for (int i = 0; i < n; ++i) {
+                if (i != 0 && (i & 15) == 0) updateControl();
+
+                const float inL = audio.channels[0][offset + i];
+                const float inR = channels > 1 ? audio.channels[1][offset + i] : inL;
+
+                float outL = 0.0f;
+                float outR = 0.0f;
+
+                if (!wetActive) {
+                    outL = inL * outGain_;
+                    outR = inR * outGain_;
+                } else {
+                    float wl = scratchL_[static_cast<std::size_t>(i)];
+                    float wr = scratchR_[static_cast<std::size_t>(i)];
+
+                    lowCut_.process(wl, wr);
+                    highCut_.process(wl, wr);
+                    tiltLow_.process(wl, wr);
+                    tiltHigh_.process(wl, wr);
+
+                    const float lL = modLfoL_.process();
+                    const float lR = modLfoR_.process();
+                    const float mL = modActive_ ? std::max(1.0f, 4.0f + modDepthSamples_ * lL) : 1.0f;
+                    const float mR = modActive_ ? std::max(1.0f, 4.0f + modDepthSamples_ * lR) : 1.0f;
+                    const float dl = modL_.read(mL);
+                    const float dr = modR_.read(mR);
+                    modL_.write(wl);
+                    modR_.write(wr);
+
+                    if (modActive_) {
+                        wl = dl;
+                        wr = dr;
+                    }
+
+                    if (std::abs(width_ - 1.0f) > 1.0e-4f) {
+                        const float mid = (wl + wr) * 0.5f;
+                        const float side = (wl - wr) * 0.5f * width_;
+                        wl = mid + side;
+                        wr = mid - side;
+                    }
+
+                    wl = std::clamp(wl * outGain_, -4.0f, 4.0f);
+                    wr = std::clamp(wr * outGain_, -4.0f, 4.0f);
+
+                    outL = inL * (1.0f - mix_) + wl * mix_;
+                    outR = inR * (1.0f - mix_) + wr * mix_;
+                }
+
+                outL = std::isfinite(outL) ? outL : 0.0f;
+                outR = std::isfinite(outR) ? outR : 0.0f;
+
+                audio.channels[0][offset + i] = outL;
+                if (channels > 1) audio.channels[1][offset + i] = outR;
+
+                peakL = std::max(peakL, std::fabs(outL));
+                peakR = std::max(peakR, std::fabs(outR));
+                scope_.write(outL, outR);
+            }
+        }
+
+        meters_.setValue(meterL_, 20.0f * std::log10(std::max(peakL, 1e-6f)));
+        meters_.setValue(meterR_, 20.0f * std::log10(std::max(peakR, 1e-6f)));
+    }
+
+    // --------------------------------------------------------------- params --
+    void paramChanged(ParamIndex index, float plainValue) noexcept override {
+        if (index < 0 || index >= kNumParams) return;
+        targets_[static_cast<std::size_t>(index)].store(plainValue, std::memory_order_relaxed);
+
+        // IR shape and quality rebuild the convolution on the background
+        // worker. The parameter thread only sets a flag and wakes it, so a
+        // parameter storm can never block on an FFT; requests coalesce and an
+        // unchanged shape is a no-op inside the worker.
+        if (index == kIrLength || index == kReverseIr || index == kNormalise ||
+            index == kQuality) {
+            requestIrRebuild();
+        }
+    }
+
+    float paramValue(ParamIndex index) const noexcept override {
+        if (index < 0 || index >= kNumParams) return 0.0f;
+        return targets_[static_cast<std::size_t>(index)].load(std::memory_order_relaxed);
+    }
+
+    // ---------------------------------------------------------------- state --
+    void saveState(StateWriter& writer) const override {
+        writer.writeU32(static_cast<std::uint32_t>(kNumParams));
+        for (int i = 0; i < kNumParams; ++i) {
+            writer.writeU64(params_.stableId(i));
+            writer.writeF32(params_.normalise(
+                i, targets_[static_cast<std::size_t>(i)].load(std::memory_order_relaxed)));
+        }
+        // loadState may rewrite the path from another thread: copy under lock.
+        std::string path;
+        {
+            std::lock_guard lock(irMutex_);
+            path = irPath_;
+        }
+        writer.writeString(path);
+    }
+
+    bool loadState(StateReader& reader) override {
+        std::uint32_t count = 0;
+        if (!reader.readU32(count)) return false;
+        if (count > static_cast<std::uint32_t>(kMaxParams)) return false;
+
+        for (std::uint32_t n = 0; n < count; ++n) {
+            std::uint64_t id = 0;
+            float normalised = 0.0f;
+            if (!reader.readU64(id) || !reader.readF32(normalised)) return false;
+            const ParamIndex index = params_.find(id);
+            if (index != kInvalidParam) {
+                const float plain = params_.denormalise(index, normalised);
+                targets_[static_cast<std::size_t>(index)].store(plain,
+                                                               std::memory_order_relaxed);
+                // Do not touch the smoother here: loadState can run on another
+                // thread while process() reads it. The audio thread's
+                // updateControl() picks the target up (TSan: data race).
+            }
+        }
+
+        if (reader.remaining() > 0) {
+            std::string_view path;
+            if (reader.readString(path)) irPath_ = std::string(path);
+        }
+
+        if (prepared_) {
+            {
+                std::lock_guard lock(irMutex_);
+                reloadIrSourceLocked();
+            }
+            rebuildIrSync();
+        }
+        return true;
+    }
+
+  private:
+    // ------------------------------------------------------------ IR build --
+    void buildFactoryIr() {
+        const double rate = sampleRate_ > 0.0 ? sampleRate_ : kDefaultSampleRate;
+        const int frames = std::max(1, static_cast<int>(std::llround(rate * 1.2)));
+        irRawL_.assign(static_cast<std::size_t>(frames), 0.0f);
+        irRawR_.assign(static_cast<std::size_t>(frames), 0.0f);
+
+        std::uint32_t rngL = 0x12345678u;
+        std::uint32_t rngR = 0x9abcdef0u;
+        float lpL = 0.0f;
+        float lpR = 0.0f;
+        constexpr float kLp = 0.4f;
+        constexpr double kTau = 0.35;
+
+        auto next = [](std::uint32_t& state) noexcept {
+            state = state * 1664525u + 1013904223u;
+            return static_cast<float>((state >> 8) & 0xffffffu) * (1.0f / 8388608.0f) - 1.0f;
+        };
+
+        for (int i = 0; i < frames; ++i) {
+            const double t = static_cast<double>(i) / rate;
+            const float envelope = static_cast<float>(std::exp(-t / kTau));
+            lpL += kLp * (next(rngL) - lpL);
+            lpR += kLp * (next(rngR) - lpR);
+            irRawL_[static_cast<std::size_t>(i)] = lpL * envelope;
+            irRawR_[static_cast<std::size_t>(i)] = lpR * envelope;
+        }
+    }
+
+    int partitionSizeForQuality() const noexcept {
+        const float quality =
+            targets_[static_cast<std::size_t>(kQuality)].load(std::memory_order_relaxed);
+        if (quality < 0.5f) return 128;
+        if (quality < 1.5f) return 256;
+        return 512;
+    }
+
+    int quantisedIrPercent() const noexcept {
+        const float percent =
+            targets_[static_cast<std::size_t>(kIrLength)].load(std::memory_order_relaxed);
+        return static_cast<int>(std::lround(std::clamp(percent, 10.0f, 100.0f)));
+    }
+
+    bool irShapeChanged() const noexcept {
+        return builtPercent_ != quantisedIrPercent() ||
+               builtQuality_ != partitionSizeForQuality() ||
+               builtReverse_ !=
+                   (targets_[static_cast<std::size_t>(kReverseIr)].load(
+                        std::memory_order_relaxed) > 0.5f) ||
+               builtNormalise_ !=
+                   (targets_[static_cast<std::size_t>(kNormalise)].load(
+                        std::memory_order_relaxed) > 0.5f);
+    }
+
+    void rememberIrShape() noexcept {
+        builtSourceVersion_ = irSourceVersion_.load(std::memory_order_acquire);
+        // (called only after a successful publish)
+        builtPercent_ = quantisedIrPercent();
+        builtQuality_ = partitionSizeForQuality();
+        builtReverse_ =
+            targets_[static_cast<std::size_t>(kReverseIr)].load(std::memory_order_relaxed) > 0.5f;
+        builtNormalise_ =
+            targets_[static_cast<std::size_t>(kNormalise)].load(std::memory_order_relaxed) > 0.5f;
+    }
+
+    // ------------------------------------------------------- IR publication --
+    // Lock order: rebuildMutex_ -> irMutex_. Parameter changes take neither;
+    // they only wake the worker.
+
+    // A rebuild is only needed when the shape or the source actually changed.
+    // Caller holds rebuildMutex_.
+    bool irBuildNeeded() const {
+        return irShapeChanged() ||
+               builtSourceVersion_ != irSourceVersion_.load(std::memory_order_acquire);
+    }
+
+    // Message thread: source loads and prepare need the result immediately.
+    void rebuildIrSync() {
+        std::lock_guard rebuild(rebuildMutex_);
+        for (int attempt = 0; attempt < 3; ++attempt) {
+            if (!irBuildNeeded()) return;
+            if (rebuildEngine()) {
+                rememberIrShape();
+                return;
+            }
+        }
+    }
+
+    void requestIrRebuild() {
+        if (!prepared_) return;
+        {
+            std::lock_guard lock(irRequestMutex_);
+            irRequest_ = true;
+        }
+        irWake_.notify_one();
+    }
+
+    void startIrWorker() {
+        std::lock_guard lock(irRequestMutex_);
+        if (irWorker_.joinable()) return;
+        irQuit_ = false;
+        irWorker_ = std::thread([this] { irWorkerLoop(); });
+    }
+
+    void stopIrWorker() {
+        {
+            std::lock_guard lock(irRequestMutex_);
+            irQuit_ = true;
+        }
+        irWake_.notify_all();
+        if (irWorker_.joinable()) irWorker_.join();
+    }
+
+    void irWorkerLoop() {
+        std::unique_lock lock(irRequestMutex_);
+        while (true) {
+            irWake_.wait(lock, [this] { return irQuit_ || irRequest_; });
+            if (irQuit_) return;
+            irRequest_ = false;
+            lock.unlock();
+
+            bool retry = false;
+            {
+                // Coalesced: many requests during one build collapse into one
+                // more pass with the latest values.
+                std::lock_guard rebuild(rebuildMutex_);
+                if (irBuildNeeded()) {
+                    if (rebuildEngine()) {
+                        rememberIrShape();
+                    } else {
+                        retry = true; // source changed mid-build
+                    }
+                }
+            }
+            if (retry) requestIrRebuild();
+
+            lock.lock();
+        }
+    }
+
+    // Caller holds rebuildMutex_. Returns true when the result was published;
+    // a stale build is dropped so it can never overwrite a newer IR.
+    bool rebuildEngine() {
+        if (!prepared_) return false;
+
+        std::vector<float> sourceL;
+        std::vector<float> sourceR;
+        std::uint64_t sourceVersion = 0;
+        {
+            std::lock_guard lock(irMutex_);
+            sourceL = irRawL_;
+            sourceR = irRawR_;
+            sourceVersion = irSourceVersion_.load(std::memory_order_relaxed);
+        }
+
+        auto engine = std::make_unique<dsp::Convolution>();
+        engine->prepare(partitionSizeForQuality());
+
+        const int framesTotal = static_cast<int>(sourceL.size());
+        int frames = 0;
+        if (framesTotal > 0) {
+            const float fraction = static_cast<float>(quantisedIrPercent()) * 0.01f;
+            frames = static_cast<int>(std::llround(static_cast<double>(framesTotal) *
+                                                  static_cast<double>(fraction)));
+            frames = std::clamp(frames, 1, framesTotal);
+
+            const bool normalise =
+                targets_[static_cast<std::size_t>(kNormalise)].load(std::memory_order_relaxed) >
+                0.5f;
+            const bool reverse =
+                targets_[static_cast<std::size_t>(kReverseIr)].load(std::memory_order_relaxed) >
+                0.5f;
+
+            engine->loadIr(sourceL.data(), sourceR.data(), frames, normalise, reverse);
+        }
+
+        {
+            std::lock_guard lock(irMutex_);
+            if (irSourceVersion_.load(std::memory_order_acquire) != sourceVersion) {
+                return false; // a newer IR landed while building; the next request wins
+            }
+            // Publish: the audio thread sees either the old or the new engine,
+            // never a partial one. The old engine is freed after the epoch moves.
+            dsp::Convolution* previous =
+                convActive_.exchange(engine.release(), std::memory_order_acq_rel);
+            if (previous) {
+                retired_.push_back({previous, audioEpoch_.load(std::memory_order_acquire)});
+            }
+            collectRetired();
+            updateIrEnvelope(sourceL, sourceR, frames);
+        }
+        return true;
+    }
+
+    // 256-point peak envelope of the effective IR for the UI graph. Takes the
+    // source snapshot, not the live vectors: a concurrent IR load may have
+    // replaced them with a shorter one.
+    void updateIrEnvelope(const std::vector<float>& left, const std::vector<float>& right,
+                          int frames) {
+        constexpr int kPoints = 256;
+        irEnvelope_.fill(0.0f);
+        frames = std::min(frames, static_cast<int>(std::min(left.size(), right.size())));
+        if (frames < 1) return;
+
+        float peak = 0.0f;
+        for (int point = 0; point < kPoints; ++point) {
+            const int begin = (point * frames) / kPoints;
+            const int end = std::min(frames, std::max(begin + 1, ((point + 1) * frames) / kPoints));
+            float maximum = 0.0f;
+            for (int i = begin; i < end; ++i) {
+                maximum = std::max({maximum, std::fabs(left[static_cast<std::size_t>(i)]),
+                                    std::fabs(right[static_cast<std::size_t>(i)])});
+            }
+            irEnvelope_[static_cast<std::size_t>(point)] = maximum;
+            peak = std::max(peak, maximum);
+        }
+        if (peak > 1.0e-9f) {
+            for (auto& value : irEnvelope_) value = std::clamp(value / peak, 0.0f, 1.0f);
+        }
+    }
+
+    void reloadIrSourceLocked() {
+        if (!irPath_.empty()) {
+            dsp::IrFile file = dsp::loadWav(irPath_);
+            if (file.ok()) {
+                irRawL_ = dsp::resample(file.left, file.sampleRate, sampleRate_);
+                irRawR_ = dsp::resample(file.right, file.sampleRate, sampleRate_);
+                irName_ = baseName(irPath_);
+                irSourceVersion_.fetch_add(1, std::memory_order_release);
+                return;
+            }
+        }
+        buildFactoryIr();
+        irName_ = "Factory IR";
+        irSourceVersion_.fetch_add(1, std::memory_order_release);
+    }
+
+    static std::string baseName(const std::string& path) {
+        const std::size_t slash = path.find_last_of("\\/");
+        return slash == std::string::npos ? path : path.substr(slash + 1);
+    }
+
+    static std::string jsonEscaped(const std::string& text) {
+        std::string out;
+        out.reserve(text.size() + 8);
+        for (const char c : text) {
+            if (c == '"' || c == '\\') {
+                out += '\\';
+                out += c;
+            } else if (static_cast<unsigned char>(c) < 0x20) {
+                out += ' ';
+            } else {
+                out += c;
+            }
+        }
+        return out;
+    }
+
+    // ----------------------------------------------------------- per-block --
+    void updateControl() noexcept {
+        for (int p = 0; p < kNumParams; ++p) {
+            smoothed_[static_cast<std::size_t>(p)].setTarget(
+                targets_[static_cast<std::size_t>(p)].load(std::memory_order_relaxed));
+        }
+
+        (void) smoothed_[kIrLength].next();
+
+        const float predelayMs = smoothed_[kPredelay].next();
+        predelaySamples_ = std::max(0.0f, predelayMs * 0.001f * static_cast<float>(sampleRate_));
+        predelayActive_ = predelaySamples_ >= 1.0f;
+
+        const float lowCut = smoothed_[kLowCut].next();
+        const float highCut = smoothed_[kHighCut].next();
+        const float tilt = smoothed_[kTilt].next();
+        const float modRate = smoothed_[kModRate].next();
+        const float modDepth = smoothed_[kModDepth].next();
+
+        width_ = std::clamp(smoothed_[kWidth].next(), 0.0f, 2.0f);
+        mix_ = std::clamp(smoothed_[kMix].next(), 0.0f, 1.0f);
+        outGain_ = std::pow(10.0f, smoothed_[kOutput].next() * 0.05f);
+
+        modDepthSamples_ = modDepth * 0.0025f * static_cast<float>(sampleRate_);
+        modActive_ = modDepthSamples_ >= 1.0f;
+
+        if (std::abs(lowCut - lastLowCut_) > 1.0e-4f) {
+            lowCut_.set(dsp::FilterType::highPass, sampleRate_, lowCut, 0.707, 0.0);
+            lastLowCut_ = lowCut;
+        }
+        if (std::abs(highCut - lastHighCut_) > 1.0e-4f) {
+            highCut_.set(dsp::FilterType::lowPass, sampleRate_, highCut, 0.707, 0.0);
+            lastHighCut_ = highCut;
+        }
+        if (std::abs(tilt - lastTilt_) > 1.0e-4f) {
+            tiltLow_.set(dsp::FilterType::lowShelf, sampleRate_, 700.0, 0.707,
+                         static_cast<double>(-tilt * 6.0f));
+            tiltHigh_.set(dsp::FilterType::highShelf, sampleRate_, 700.0, 0.707,
+                          static_cast<double>(tilt * 6.0f));
+            lastTilt_ = tilt;
+        }
+        if (std::abs(modRate - lastModRate_) > 1.0e-4f) {
+            modLfoL_.setRate(modRate);
+            modLfoR_.setRate(modRate);
+            lastModRate_ = modRate;
+        }
+    }
+
+    ParamRegistry params_;
+    MeterRegistry meters_;
+    MeterIndex meterL_ = kInvalidMeter;
+    MeterIndex meterR_ = kInvalidMeter;
+    Scope scope_;
+
+    std::array<synth_foundation::SmoothedValue, kNumParams> smoothed_{};
+    std::array<std::atomic<float>, kNumParams> targets_{};
+
+    double sampleRate_ = kDefaultSampleRate;
+    int maxBlockSize_ = kDefaultBlockSize;
+    bool prepared_ = false;
+
+    // Lock-free convolution publication. The audio thread loads convActive_
+    // once per block; the message thread exchanges it and only frees a retired
+    // engine once audioEpoch_ has moved past the epoch it was retired in.
+    struct RetiredEngine {
+        dsp::Convolution* engine;
+        std::uint64_t epoch;
+    };
+    std::atomic<dsp::Convolution*> convActive_{nullptr};
+    std::vector<RetiredEngine> retired_; // guarded by irMutex_
+    std::atomic<std::uint64_t> audioEpoch_{0};
+
+    // Serialises complete rebuilds between the worker and message-thread
+    // source loads. Never taken by paramChanged or process.
+    std::mutex rebuildMutex_;
+    std::thread irWorker_;
+    std::mutex irRequestMutex_;
+    std::condition_variable irWake_;
+    bool irRequest_ = false;
+    bool irQuit_ = false;
+
+    void collectRetired() {
+        const std::uint64_t epoch = audioEpoch_.load(std::memory_order_acquire);
+        auto it = retired_.begin();
+        while (it != retired_.end()) {
+            if (it->epoch != epoch) {
+                delete it->engine;
+                it = retired_.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+
+    dsp::StereoBiquad lowCut_;
+    dsp::StereoBiquad highCut_;
+    dsp::StereoBiquad tiltLow_;
+    dsp::StereoBiquad tiltHigh_;
+
+    dsp::SineLfo modLfoL_;
+    dsp::SineLfo modLfoR_;
+    dsp::DelayLine predelayL_;
+    dsp::DelayLine predelayR_;
+    dsp::DelayLine modL_;
+    dsp::DelayLine modR_;
+
+    std::vector<float> scratchL_;
+    std::vector<float> scratchR_;
+    std::vector<float> irRawL_;
+    std::vector<float> irRawR_;
+    std::string irPath_;
+    std::string irName_ = "Factory IR";
+    std::array<float, 256> irEnvelope_{};
+
+    // Guards the IR source data and the convolution swap against the UI
+    // thread (file actions) and the host automation thread. Never taken on
+    // the audio thread.
+    mutable std::mutex irMutex_;
+
+    float outGain_ = 1.0f;
+    float mix_ = 0.25f;
+    float width_ = 1.0f;
+    float predelaySamples_ = 0.0f;
+    float modDepthSamples_ = 0.0f;
+    bool predelayActive_ = false;
+    bool modActive_ = false;
+    float lastLowCut_ = -1.0f;
+    float lastHighCut_ = -1.0f;
+    float lastTilt_ = -2.0f;
+    float lastModRate_ = -1.0f;
+
+    // Guarded by rebuildMutex_.
+    std::uint64_t builtSourceVersion_ = 0;
+    int builtPercent_ = -1;
+    int builtQuality_ = -1;
+    bool builtReverse_ = false;
+    bool builtNormalise_ = false;
+    // Bumped whenever irRawL_/irRawR_ change (guarded by irMutex_).
+    std::atomic<std::uint64_t> irSourceVersion_{0};
+};
+
+} // namespace opk::plugins

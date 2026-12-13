@@ -1,0 +1,321 @@
+{
+  "id": "chop-station",
+  "name": "Chop Station",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1122213712,
+  "parameters": [
+    {
+      "id": "pitch",
+      "vst3Id": 1026706097,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "fine",
+      "vst3Id": 1055950573,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "pan",
+      "vst3Id": 1331031788,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "reverse",
+      "vst3Id": 558918661,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 0.0005,
+      "max": 2,
+      "default": 0.002
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0.001,
+      "max": 4,
+      "default": 0.35
+    },
+    {
+      "id": "sustain",
+      "vst3Id": 1103988874,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 0.005,
+      "max": 4,
+      "default": 0.08
+    },
+    {
+      "id": "choke",
+      "vst3Id": 1396310999,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "filtertype",
+      "vst3Id": 1279034543,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 20,
+      "max": 20000,
+      "default": 18000
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0.1,
+      "max": 20,
+      "default": 1
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "bits",
+      "vst3Id": 576860025,
+      "min": 4,
+      "max": 16,
+      "default": 16
+    },
+    {
+      "id": "stretch",
+      "vst3Id": 1395318314,
+      "min": 0.5,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "lofi",
+      "vst3Id": 1895870325,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lofibits",
+      "vst3Id": 62538601,
+      "min": 4,
+      "max": 16,
+      "default": 12
+    },
+    {
+      "id": "lofirate",
+      "vst3Id": 891194455,
+      "min": 1,
+      "max": 16,
+      "default": 1
+    },
+    {
+      "id": "delaymix",
+      "vst3Id": 1662813758,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "delaytime",
+      "vst3Id": 402141105,
+      "min": 0.01,
+      "max": 2,
+      "default": 0.25
+    },
+    {
+      "id": "delayfb",
+      "vst3Id": 1456293608,
+      "min": 0,
+      "max": 0.95,
+      "default": 0.35
+    },
+    {
+      "id": "reverbmix",
+      "vst3Id": 1237917025,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mastergain",
+      "vst3Id": 919633004,
+      "min": 0,
+      "max": 2,
+      "default": 0.85
+    },
+    {
+      "id": "bpm",
+      "vst3Id": 1575106246,
+      "min": 40,
+      "max": 240,
+      "default": 120
+    },
+    {
+      "id": "seqplay",
+      "vst3Id": 62090086,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sensitivity",
+      "vst3Id": 2083328012,
+      "min": 0,
+      "max": 1,
+      "default": 0.45
+    },
+    {
+      "id": "slices",
+      "vst3Id": 532694406,
+      "min": 1,
+      "max": 32,
+      "default": 16
+    },
+    {
+      "id": "swing",
+      "vst3Id": 876997961,
+      "min": 50,
+      "max": 75,
+      "default": 50
+    },
+    {
+      "id": "noterepeat",
+      "vst3Id": 1291828354,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "repeatrate",
+      "vst3Id": 1496330968,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "chopmode",
+      "vst3Id": 797465750,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "griddiv",
+      "vst3Id": 1858424972,
+      "min": 0,
+      "max": 4,
+      "default": 3
+    },
+    {
+      "id": "warpmode",
+      "vst3Id": 901365544,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "srctempo",
+      "vst3Id": 1624466036,
+      "min": 40,
+      "max": 240,
+      "default": 120
+    },
+    {
+      "id": "scaletype",
+      "vst3Id": 2012596825,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "arpon",
+      "vst3Id": 1449536791,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "arpmode",
+      "vst3Id": 400600197,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "arprate",
+      "vst3Id": 1353244028,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "arpoctaves",
+      "vst3Id": 417296499,
+      "min": 1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "arpgate",
+      "vst3Id": 420999025,
+      "min": 0.05,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "clocksync",
+      "vst3Id": 1060119058,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:e9b805f3edc8a32d3ddd9d4998b0b49903c9b4b24e2204d9121e593defccbe5d",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:8573284d8473a3dec06e4e520b23c8fda956c8b2aea1586e04c459f120e81337",
+    "surface": "sha256:440ce4352cdab62a3e098f4679c2aea656255e7402d21798af19e59b7ae477f8"
+  }
+}

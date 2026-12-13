@@ -1,0 +1,749 @@
+[{"stream_name":"stdout","time":13.897691367,"data":"[opk] source: /kaggle/working/opk\n"}
+,{"stream_name":"stdout","time":13.897801833,"data":"[opk] synth-foundation: /kaggle/working/synth-foundation\n"}
+,{"stream_name":"stdout","time":13.902427598,"data":"[opk] apt-get update -qq \u0026\u0026 apt-get install -y -qq clang ninja-build\n"}
+,{"stream_name":"stderr","time":21.230465554,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stdout","time":44.577351098,"data":"Preconfiguring packages ...\n"}
+,{"stream_name":"stdout","time":45.449766517,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":45.453941384,"data":"Preparing to unpack .../00-libc6-dev_2.39-0ubuntu8.13_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":45.487297933,"data":"Unpacking libc6-dev:amd64 (2.39-0ubuntu8.13) over (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":49.868857694,"data":"Preparing to unpack .../01-libc-dev-bin_2.39-0ubuntu8.13_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":49.903010618,"data":"Unpacking libc-dev-bin (2.39-0ubuntu8.13) over (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":50.080067369,"data":"Preparing to unpack .../02-libubsan1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":50.130596455,"data":"Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":50.321465437,"data":"Preparing to unpack .../03-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":50.353174461,"data":"Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":57.455925759,"data":"Preparing to unpack .../04-libgfortran-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":57.49000378,"data":"Unpacking libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":57.708323315,"data":"Preparing to unpack .../05-gfortran-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":57.745739884,"data":"Unpacking gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":58.50854441,"data":"Preparing to unpack .../06-gfortran-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":58.541113281,"data":"Unpacking gfortran-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":58.649375504,"data":"Preparing to unpack .../07-gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":58.68843154,"data":"Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":58.918373546,"data":"Preparing to unpack .../08-g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":58.954536924,"data":"Unpacking g++-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":59.080919972,"data":"Preparing to unpack .../09-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":59.117538885,"data":"Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":59.774368612,"data":"Preparing to unpack .../10-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":59.809192197,"data":"Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":61.096751629,"data":"Preparing to unpack .../11-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":61.131253977,"data":"Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":61.72154074,"data":"Preparing to unpack .../12-cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":61.759134982,"data":"Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":61.864915752,"data":"Preparing to unpack .../13-gcc-13-base_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":61.898396659,"data":"Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":62.050442847,"data":"Preparing to unpack .../14-libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":62.082510228,"data":"Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":63.801840517,"data":"Preparing to unpack .../15-libtsan2_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":63.836713244,"data":"Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":64.103851988,"data":"Preparing to unpack .../16-libquadmath0_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":64.135477329,"data":"Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":64.27909543,"data":"Preparing to unpack .../17-liblsan0_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":64.313365878,"data":"Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":64.51359799,"data":"Preparing to unpack .../18-libitm1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":64.549830403,"data":"Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":64.701326119,"data":"Preparing to unpack .../19-libhwasan0_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":64.737251185,"data":"Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":64.964168982,"data":"Preparing to unpack .../20-libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":64.996066533,"data":"Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":65.14064363,"data":"Preparing to unpack .../21-libgfortran5_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":65.178012871,"data":"Unpacking libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":65.345836837,"data":"Preparing to unpack .../22-gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":65.381745403,"data":"Unpacking gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":65.559935156,"data":"Setting up gcc-14-base:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":65.773649324,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":65.777678834,"data":"Preparing to unpack .../libgcc-s1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":65.811285087,"data":"Unpacking libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":65.962254917,"data":"Setting up libgcc-s1:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":66.170056035,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":66.174129895,"data":"Preparing to unpack .../libcc1-0_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":66.207957087,"data":"Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":66.343726002,"data":"Preparing to unpack .../libatomic1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":66.379722244,"data":"Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":66.525577794,"data":"Preparing to unpack .../libasan8_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":66.560176132,"data":"Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":66.875460064,"data":"Preparing to unpack .../libstdc++6_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":66.97197354,"data":"Unpacking libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.2) over (14.2.0-4ubuntu2~24.04.1) ...\r\n"}
+,{"stream_name":"stdout","time":67.220267577,"data":"Setting up libstdc++6:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":67.477899594,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":67.481918607,"data":"Preparing to unpack .../libc6_2.39-0ubuntu8.13_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":67.689350952,"data":"Unpacking libc6:amd64 (2.39-0ubuntu8.13) over (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":70.582610911,"data":"Setting up libc6:amd64 (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":71.969427876,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":71.973848795,"data":"Preparing to unpack .../libc-bin_2.39-0ubuntu8.13_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":72.011377242,"data":"Unpacking libc-bin (2.39-0ubuntu8.13) over (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":72.450520606,"data":"Setting up libc-bin (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":72.697196644,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.69722476,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697230212,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697234941,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697239224,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697244119,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697393178,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697401406,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697405535,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697409942,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697414038,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697418814,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697444411,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697477948,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697483161,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697487785,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697495546,"data":"/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.69750033,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697639107,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.69764738,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697651809,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697684124,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697692733,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.69769813,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697702674,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697707423,"data":"\r\n"}
+,{"stream_name":"stdout","time":72.697711937,"data":"/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":72.697716612,"data":"\r\n"}
+,{"stream_name":"stdout","time":73.719210864,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 125687 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":73.723223178,"data":"Preparing to unpack .../00-locales_2.39-0ubuntu8.13_all.deb ...\r\n"}
+,{"stream_name":"stdout","time":73.761855403,"data":"Unpacking locales (2.39-0ubuntu8.13) over (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":79.041560114,"data":"Selecting previously unselected package python3-pygments.\r\n"}
+,{"stream_name":"stdout","time":79.056899307,"data":"Preparing to unpack .../01-python3-pygments_2.17.2+dfsg-1_all.deb ...\r\n"}
+,{"stream_name":"stdout","time":79.069691119,"data":"Unpacking python3-pygments (2.17.2+dfsg-1) ...\r\n"}
+,{"stream_name":"stdout","time":79.218857345,"data":"Selecting previously unselected package python3-yaml.\r\n"}
+,{"stream_name":"stdout","time":79.234069793,"data":"Preparing to unpack .../02-python3-yaml_6.0.1-2build2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":79.252088645,"data":"Unpacking python3-yaml (6.0.1-2build2) ...\r\n"}
+,{"stream_name":"stdout","time":79.341572948,"data":"Selecting previously unselected package libllvm18:amd64.\r\n"}
+,{"stream_name":"stdout","time":79.356531164,"data":"Preparing to unpack .../03-libllvm18_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":79.378299472,"data":"Unpacking libllvm18:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":80.128789006,"data":"Selecting previously unselected package libclang-cpp18.\r\n"}
+,{"stream_name":"stdout","time":80.143872498,"data":"Preparing to unpack .../04-libclang-cpp18_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":80.157416297,"data":"Unpacking libclang-cpp18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":80.565409807,"data":"Selecting previously unselected package libgc1:amd64.\r\n"}
+,{"stream_name":"stdout","time":80.580412953,"data":"Preparing to unpack .../05-libgc1_1%3a8.2.6-1build1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":80.592169483,"data":"Unpacking libgc1:amd64 (1:8.2.6-1build1) ...\r\n"}
+,{"stream_name":"stdout","time":80.684591038,"data":"Selecting previously unselected package libobjc4:amd64.\r\n"}
+,{"stream_name":"stdout","time":80.699607372,"data":"Preparing to unpack .../06-libobjc4_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":80.711693427,"data":"Unpacking libobjc4:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":80.794117416,"data":"Selecting previously unselected package libobjc-13-dev:amd64.\r\n"}
+,{"stream_name":"stdout","time":80.80923684,"data":"Preparing to unpack .../07-libobjc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":80.823980016,"data":"Unpacking libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":80.909592605,"data":"Selecting previously unselected package libclang-common-18-dev:amd64.\r\n"}
+,{"stream_name":"stdout","time":80.924959796,"data":"Preparing to unpack .../08-libclang-common-18-dev_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":80.936847154,"data":"Unpacking libclang-common-18-dev:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":81.101856897,"data":"Selecting previously unselected package llvm-18-linker-tools.\r\n"}
+,{"stream_name":"stdout","time":81.116942513,"data":"Preparing to unpack .../09-llvm-18-linker-tools_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":81.127989996,"data":"Unpacking llvm-18-linker-tools (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":81.244874445,"data":"Selecting previously unselected package libclang1-18.\r\n"}
+,{"stream_name":"stdout","time":81.260105553,"data":"Preparing to unpack .../10-libclang1-18_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":81.271450512,"data":"Unpacking libclang1-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":81.530420203,"data":"Selecting previously unselected package clang-18.\r\n"}
+,{"stream_name":"stdout","time":81.545554679,"data":"Preparing to unpack .../11-clang-18_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":81.557528945,"data":"Unpacking clang-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":81.642143298,"data":"Selecting previously unselected package clang.\r\n"}
+,{"stream_name":"stdout","time":81.657375939,"data":"Preparing to unpack .../12-clang_1%3a18.0-59~exp2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":81.672068278,"data":"Unpacking clang (1:18.0-59~exp2) ...\r\n"}
+,{"stream_name":"stdout","time":81.789464634,"data":"Selecting previously unselected package libc6-i386.\r\n"}
+,{"stream_name":"stdout","time":81.804625107,"data":"Preparing to unpack .../13-libc6-i386_2.39-0ubuntu8.13_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":81.823198982,"data":"Unpacking libc6-i386 (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":82.033984158,"data":"Selecting previously unselected package lib32gcc-s1.\r\n"}
+,{"stream_name":"stdout","time":82.049259087,"data":"Preparing to unpack .../14-lib32gcc-s1_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.061467444,"data":"Unpacking lib32gcc-s1 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":82.182898559,"data":"Selecting previously unselected package lib32stdc++6.\r\n"}
+,{"stream_name":"stdout","time":82.198715222,"data":"Preparing to unpack .../15-lib32stdc++6_14.2.0-4ubuntu2~24.04.2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.21129271,"data":"Unpacking lib32stdc++6 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":82.30474725,"data":"Selecting previously unselected package libclang-rt-18-dev:amd64.\r\n"}
+,{"stream_name":"stdout","time":82.319902853,"data":"Preparing to unpack .../16-libclang-rt-18-dev_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.332406323,"data":"Unpacking libclang-rt-18-dev:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":82.618141169,"data":"Selecting previously unselected package llvm-18-runtime.\r\n"}
+,{"stream_name":"stdout","time":82.633358246,"data":"Preparing to unpack .../17-llvm-18-runtime_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.646616503,"data":"Unpacking llvm-18-runtime (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":82.764394532,"data":"Selecting previously unselected package libpfm4:amd64.\r\n"}
+,{"stream_name":"stdout","time":82.779407375,"data":"Preparing to unpack .../18-libpfm4_4.13.0+git32-g0d4ed0e-1ubuntu0.1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.791638974,"data":"Unpacking libpfm4:amd64 (4.13.0+git32-g0d4ed0e-1ubuntu0.1) ...\r\n"}
+,{"stream_name":"stdout","time":82.883886412,"data":"Selecting previously unselected package llvm-18.\r\n"}
+,{"stream_name":"stdout","time":82.899029085,"data":"Preparing to unpack .../19-llvm-18_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":82.91025429,"data":"Unpacking llvm-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":83.668344076,"data":"Selecting previously unselected package llvm-18-tools.\r\n"}
+,{"stream_name":"stdout","time":83.683649829,"data":"Preparing to unpack .../20-llvm-18-tools_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":83.696959832,"data":"Unpacking llvm-18-tools (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":83.877164349,"data":"Selecting previously unselected package libz3-4:amd64.\r\n"}
+,{"stream_name":"stdout","time":83.892551899,"data":"Preparing to unpack .../21-libz3-4_4.8.12-3.1build1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":83.905361416,"data":"Unpacking libz3-4:amd64 (4.8.12-3.1build1) ...\r\n"}
+,{"stream_name":"stdout","time":84.085530236,"data":"Selecting previously unselected package libz3-dev:amd64.\r\n"}
+,{"stream_name":"stdout","time":84.10087064,"data":"Preparing to unpack .../22-libz3-dev_4.8.12-3.1build1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":84.112606159,"data":"Unpacking libz3-dev:amd64 (4.8.12-3.1build1) ...\r\n"}
+,{"stream_name":"stdout","time":84.200057113,"data":"Selecting previously unselected package llvm-18-dev.\r\n"}
+,{"stream_name":"stdout","time":84.215329234,"data":"Preparing to unpack .../23-llvm-18-dev_1%3a18.1.3-1ubuntu1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":84.230151623,"data":"Unpacking llvm-18-dev (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":86.098015691,"data":"Selecting previously unselected package ninja-build.\r\n"}
+,{"stream_name":"stdout","time":86.114638218,"data":"Preparing to unpack .../24-ninja-build_1.11.1-2_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":86.12898645,"data":"Unpacking ninja-build (1.11.1-2) ...\r\n"}
+,{"stream_name":"stdout","time":86.264601344,"data":"Setting up python3-yaml (6.0.1-2build2) ...\r\n"}
+,{"stream_name":"stdout","time":86.746332265,"data":"Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":86.779312354,"data":"Setting up locales (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":87.618411216,"data":"Generating locales (this might take a while)...\r\n"}
+,{"stream_name":"stdout","time":89.629475679,"data":"  en_US.UTF-8... done\r\n"}
+,{"stream_name":"stdout","time":89.629865706,"data":"Generation complete.\r\n"}
+,{"stream_name":"stdout","time":89.702067875,"data":"Setting up ninja-build (1.11.1-2) ...\r\n"}
+,{"stream_name":"stdout","time":89.73914697,"data":"Setting up python3-pygments (2.17.2+dfsg-1) ...\r\n"}
+,{"stream_name":"stdout","time":90.927617509,"data":"Setting up libz3-4:amd64 (4.8.12-3.1build1) ...\r\n"}
+,{"stream_name":"stdout","time":90.963721059,"data":"Setting up libpfm4:amd64 (4.13.0+git32-g0d4ed0e-1ubuntu0.1) ...\r\n"}
+,{"stream_name":"stdout","time":91.005713516,"data":"Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.042294423,"data":"Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.077498759,"data":"Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.113829503,"data":"Setting up libclang-common-18-dev:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":91.14704045,"data":"Setting up libgc1:amd64 (1:8.2.6-1build1) ...\r\n"}
+,{"stream_name":"stdout","time":91.183811877,"data":"Setting up libgfortran5:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.220179978,"data":"Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.259845573,"data":"Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.298237462,"data":"Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.335883612,"data":"Setting up libc6-i386 (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":91.389030482,"data":"Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.423815643,"data":"Setting up libc-dev-bin (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":91.466241999,"data":"Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.500255499,"data":"Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.542709954,"data":"Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.578073122,"data":"Setting up libllvm18:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":91.614086749,"data":"Setting up libclang1-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":91.654056275,"data":"Setting up libz3-dev:amd64 (4.8.12-3.1build1) ...\r\n"}
+,{"stream_name":"stdout","time":91.689337864,"data":"Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.724432792,"data":"Setting up libobjc4:amd64 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.761097235,"data":"Setting up llvm-18-tools (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":91.798493713,"data":"Setting up lib32gcc-s1 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.834696225,"data":"Setting up lib32stdc++6 (14.2.0-4ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.86974973,"data":"Setting up llvm-18-linker-tools (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":91.904283965,"data":"Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":91.941896321,"data":"Setting up libc6-dev:amd64 (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":91.975345048,"data":"Setting up libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":92.011623787,"data":"Setting up llvm-18-runtime (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":92.047142633,"data":"Setting up libclang-cpp18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":92.082494925,"data":"Setting up libclang-rt-18-dev:amd64 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":92.433293039,"data":"Setting up libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.231467366,"data":"Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.263797846,"data":"Setting up cpp-13 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.298327786,"data":"Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.332854497,"data":"Setting up clang-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":93.369073079,"data":"Setting up gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.404090442,"data":"Setting up clang (1:18.0-59~exp2) ...\r\n"}
+,{"stream_name":"stdout","time":93.535200418,"data":"Setting up gcc-13 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.569200854,"data":"Setting up llvm-18 (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":93.60542803,"data":"Setting up llvm-18-dev (1:18.1.3-1ubuntu1) ...\r\n"}
+,{"stream_name":"stdout","time":93.639329452,"data":"Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.676120174,"data":"Setting up gfortran-13 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.709748273,"data":"Setting up g++-13 (13.3.0-6ubuntu2~24.04.2) ...\r\n"}
+,{"stream_name":"stdout","time":93.748817152,"data":"Processing triggers for systemd (255.4-1ubuntu8.18) ...\r\n"}
+,{"stream_name":"stdout","time":93.775048785,"data":"Processing triggers for man-db (2.12.0-4build2) ...\r\n"}
+,{"stream_name":"stdout","time":96.861807775,"data":"Processing triggers for libc-bin (2.39-0ubuntu8.13) ...\r\n"}
+,{"stream_name":"stdout","time":96.877537072,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877564233,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877570128,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877574915,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877578836,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.87758343,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877646442,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877681132,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877692475,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877761137,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877769795,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.87781357,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877817658,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.87782239,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877826722,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.8778313,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877898868,"data":"/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877906375,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877911354,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877916333,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877920805,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877941999,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877947295,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.877952238,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.877986255,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.87799518,"data":"\r\n"}
+,{"stream_name":"stdout","time":96.878037843,"data":"/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":96.87804599,"data":"\r\n"}
+,{"stream_name":"stdout","time":97.020470458,"data":"[opk] === asan ===\n"}
+,{"stream_name":"stdout","time":97.020502943,"data":"[opk] cmake -S /kaggle/working/opk -B /kaggle/working/build-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DOPK_SYNTH_FOUNDATION_DIR=/kaggle/working/synth-foundation -DOPK_BUILD_VST3=OFF -DOPK_BUILD_CLAP=OFF -DOPK_BUILD_AAX=OFF -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++  -DOPK_ENABLE_ASAN=ON\n"}
+,{"stream_name":"stdout","time":97.704454508,"data":"-- The CXX compiler identification is Clang 18.1.3\n"}
+,{"stream_name":"stdout","time":97.735750893,"data":"-- Detecting CXX compiler ABI info\n"}
+,{"stream_name":"stdout","time":97.928177902,"data":"-- Detecting CXX compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":97.947345441,"data":"-- Check for working CXX compiler: /usr/bin/clang++ - skipped\n"}
+,{"stream_name":"stdout","time":97.948762537,"data":"-- Detecting CXX compile features\n"}
+,{"stream_name":"stdout","time":97.951763111,"data":"-- Detecting CXX compile features - done\n"}
+,{"stream_name":"stdout","time":97.973506999,"data":"-- OPK: AddressSanitizer enabled\n"}
+,{"stream_name":"stdout","time":97.979213539,"data":"-- OPK: analog       = /kaggle/working/opk/third_party/analog\n"}
+,{"stream_name":"stdout","time":97.97923626,"data":"-- OPK: synth-foundation = /kaggle/working/synth-foundation\n"}
+,{"stream_name":"stdout","time":101.049997347,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_asan__deps_catch2_src__\n"}
+,{"stream_name":"stdout","time":101.213074239,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_asan__deps_catch2_src__ - Success\n"}
+,{"stream_name":"stdout","time":101.226278815,"data":"-- OPK: bun not found; opk_codegen targets disabled\n"}
+,{"stream_name":"stdout","time":101.226790118,"data":"-- Configuring done (3.8s)\n"}
+,{"stream_name":"stderr","time":101.259094911,"data":"CMake Warning:\n"}
+,{"stream_name":"stderr","time":101.259120567,"data":"  Manually-specified variables were not used by the project:\n"}
+,{"stream_name":"stderr","time":101.25912637,"data":"\n"}
+,{"stream_name":"stderr","time":101.259131164,"data":"    CMAKE_C_COMPILER\n"}
+,{"stream_name":"stderr","time":101.25913566,"data":"\n"}
+,{"stream_name":"stdout","time":101.25911057,"data":"-- Generating done (0.0s)\n"}
+,{"stream_name":"stderr","time":101.259139771,"data":"\n"}
+,{"stream_name":"stdout","time":101.259893598,"data":"-- Build files have been written to: /kaggle/working/build-asan\n"}
+,{"stream_name":"stdout","time":101.267234059,"data":"[opk] cmake --build /kaggle/working/build-asan -j4\n"}
+,{"stream_name":"stdout","time":104.564715487,"data":"[1/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/catch_chronometer.cpp.o\n"}
+,{"stream_name":"stdout","time":104.624866784,"data":"[2/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_run_for_at_least.cpp.o\n"}
+,{"stream_name":"stdout","time":104.701616447,"data":"[3/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_benchmark_function.cpp.o\n"}
+,{"stream_name":"stdout","time":104.741103179,"data":"[4/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generator_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":104.824512663,"data":"[5/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_analyse.cpp.o\n"}
+,{"stream_name":"stdout","time":106.662291931,"data":"[6/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_stats.cpp.o\n"}
+,{"stream_name":"stdout","time":107.840792538,"data":"[7/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators.cpp.o\n"}
+,{"stream_name":"stdout","time":108.144498833,"data":"[8/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o\n"}
+,{"stream_name":"stdout","time":108.405761393,"data":"[9/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o\n"}
+,{"stream_name":"stdout","time":109.907390373,"data":"[10/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o\n"}
+,{"stream_name":"stdout","time":111.197855948,"data":"[11/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o\n"}
+,{"stream_name":"stdout","time":111.911363635,"data":"[12/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_console.cpp.o\n"}
+,{"stream_name":"stdout","time":112.346736048,"data":"[13/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o\n"}
+,{"stream_name":"stdout","time":113.05090394,"data":"[14/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_event_listener.cpp.o\n"}
+,{"stream_name":"stdout","time":115.106134745,"data":"[15/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_helpers.cpp.o\n"}
+,{"stream_name":"stdout","time":115.954972785,"data":"[16/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_registrars.cpp.o\n"}
+,{"stream_name":"stdout","time":116.076535046,"data":"[17/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_json.cpp.o\n"}
+,{"stream_name":"stdout","time":116.352301446,"data":"[18/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_junit.cpp.o\n"}
+,{"stream_name":"stdout","time":116.382906867,"data":"[19/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_multi.cpp.o\n"}
+,{"stream_name":"stdout","time":119.296961897,"data":"[20/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_streaming_base.cpp.o\n"}
+,{"stream_name":"stdout","time":119.71520681,"data":"[21/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_sonarqube.cpp.o\n"}
+,{"stream_name":"stdout","time":119.87819385,"data":"[22/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_tap.cpp.o\n"}
+,{"stream_name":"stdout","time":119.938980983,"data":"[23/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_teamcity.cpp.o\n"}
+,{"stream_name":"stdout","time":120.923713968,"data":"[24/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":121.792653244,"data":"[25/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_generatortracker.cpp.o\n"}
+,{"stream_name":"stdout","time":122.710317734,"data":"[26/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_registry_hub.cpp.o\n"}
+,{"stream_name":"stdout","time":122.749447485,"data":"[27/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_capture.cpp.o\n"}
+,{"stream_name":"stdout","time":122.937241047,"data":"[28/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_config.cpp.o\n"}
+,{"stream_name":"stdout","time":123.157125739,"data":"[29/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_xml.cpp.o\n"}
+,{"stream_name":"stdout","time":123.635080411,"data":"[30/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_testcase.cpp.o\n"}
+,{"stream_name":"stdout","time":123.675227846,"data":"[31/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_reporter_factory.cpp.o\n"}
+,{"stream_name":"stdout","time":124.847206085,"data":"[32/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_assertion_result.cpp.o\n"}
+,{"stream_name":"stdout","time":126.220430705,"data":"[33/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_reporter.cpp.o\n"}
+,{"stream_name":"stdout","time":126.530455567,"data":"[34/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_approx.cpp.o\n"}
+,{"stream_name":"stdout","time":127.596637787,"data":"[35/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_config.cpp.o\n"}
+,{"stream_name":"stdout","time":127.878347367,"data":"[36/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_get_random_seed.cpp.o\n"}
+,{"stream_name":"stdout","time":128.742492699,"data":"[37/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_tag_alias_autoregistrar.cpp.o\n"}
+,{"stream_name":"stdout","time":129.558683103,"data":"[38/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_message.cpp.o\n"}
+,{"stream_name":"stdout","time":129.87504403,"data":"[39/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_registry_hub.cpp.o\n"}
+,{"stream_name":"stdout","time":130.553615943,"data":"[40/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_test_case_info.cpp.o\n"}
+,{"stream_name":"stdout","time":132.883202025,"data":"[41/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_timer.cpp.o\n"}
+,{"stream_name":"stdout","time":132.978640315,"data":"[42/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_totals.cpp.o\n"}
+,{"stream_name":"stdout","time":133.117287635,"data":"[43/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_session.cpp.o\n"}
+,{"stream_name":"stdout","time":133.132017711,"data":"[44/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_test_spec.cpp.o\n"}
+,{"stream_name":"stdout","time":134.034737437,"data":"[45/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_translate_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":134.226998633,"data":"[46/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_version.cpp.o\n"}
+,{"stream_name":"stdout","time":134.322941784,"data":"[47/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_tostring.cpp.o\n"}
+,{"stream_name":"stdout","time":135.181847684,"data":"[48/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_case_insensitive_comparisons.cpp.o\n"}
+,{"stream_name":"stdout","time":136.280858188,"data":"[49/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_assertion_handler.cpp.o\n"}
+,{"stream_name":"stdout","time":136.352159819,"data":"[50/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_context.cpp.o\n"}
+,{"stream_name":"stdout","time":137.377913099,"data":"[51/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_debug_console.cpp.o\n"}
+,{"stream_name":"stdout","time":137.634939119,"data":"[52/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_clara.cpp.o\n"}
+,{"stream_name":"stdout","time":138.200923556,"data":"[53/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_console_colour.cpp.o\n"}
+,{"stream_name":"stdout","time":138.53623524099999,"data":"[54/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_debugger.cpp.o\n"}
+,{"stream_name":"stdout","time":139.240891891,"data":"[55/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_enforce.cpp.o\n"}
+,{"stream_name":"stdout","time":139.295691298,"data":"[56/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_errno_guard.cpp.o\n"}
+,{"stream_name":"stdout","time":139.834272912,"data":"[57/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_enum_values_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":140.172955571,"data":"[58/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_commandline.cpp.o\n"}
+,{"stream_name":"stdout","time":140.610267909,"data":"[59/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_decomposer.cpp.o\n"}
+,{"stream_name":"stdout","time":140.645910768,"data":"[60/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_exception_translator_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":140.691372828,"data":"[61/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_getenv.cpp.o\n"}
+,{"stream_name":"stdout","time":140.726878076,"data":"[62/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_floating_point_helpers.cpp.o\n"}
+,{"stream_name":"stdout","time":141.869024096,"data":"[63/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_jsonwriter.cpp.o\n"}
+,{"stream_name":"stdout","time":142.134229211,"data":"[64/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_istream.cpp.o\n"}
+,{"stream_name":"stdout","time":142.760604415,"data":"[65/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_leak_detector.cpp.o\n"}
+,{"stream_name":"stdout","time":143.046584465,"data":"[66/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_fatal_condition_handler.cpp.o\n"}
+,{"stream_name":"stdout","time":143.684292979,"data":"[67/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_message_info.cpp.o\n"}
+,{"stream_name":"stdout","time":143.917510252,"data":"[68/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_lazy_expr.cpp.o\n"}
+,{"stream_name":"stdout","time":144.318987754,"data":"[69/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_output_redirect.cpp.o\n"}
+,{"stream_name":"stdout","time":144.382133098,"data":"[70/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_random_number_generator.cpp.o\n"}
+,{"stream_name":"stdout","time":144.489762347,"data":"[71/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_polyfills.cpp.o\n"}
+,{"stream_name":"stdout","time":144.765761129,"data":"[72/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_parse_numbers.cpp.o\n"}
+,{"stream_name":"stdout","time":146.130388402,"data":"[73/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_random_seed_generation.cpp.o\n"}
+,{"stream_name":"stdout","time":146.217993984,"data":"[74/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_list.cpp.o\n"}
+,{"stream_name":"stdout","time":147.613638201,"data":"[75/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reusable_string_stream.cpp.o\n"}
+,{"stream_name":"stdout","time":148.32151231,"data":"[76/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reporter_spec_parser.cpp.o\n"}
+,{"stream_name":"stdout","time":148.497096621,"data":"[77/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reporter_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":148.9800938,"data":"[78/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_singletons.cpp.o\n"}
+,{"stream_name":"stdout","time":149.53355659,"data":"[79/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_source_line_info.cpp.o\n"}
+,{"stream_name":"stdout","time":149.639996256,"data":"[80/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_startup_exception_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":150.383076919,"data":"[81/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_run_context.cpp.o\n"}
+,{"stream_name":"stdout","time":150.589320397,"data":"[82/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_stdstreams.cpp.o\n"}
+,{"stream_name":"stdout","time":150.616216376,"data":"[83/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_section.cpp.o\n"}
+,{"stream_name":"stdout","time":151.111887067,"data":"[84/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_string_manip.cpp.o\n"}
+,{"stream_name":"stdout","time":151.611560521,"data":"[85/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_info_hasher.cpp.o\n"}
+,{"stream_name":"stdout","time":151.632642264,"data":"[86/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_stringref.cpp.o\n"}
+,{"stream_name":"stdout","time":152.269362144,"data":"[87/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_tag_alias_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":152.786947643,"data":"[88/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_failure_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":153.656997455,"data":"[89/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_tracker.cpp.o\n"}
+,{"stream_name":"stdout","time":153.693229437,"data":"[90/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":153.828415577,"data":"[91/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_uncaught_exceptions.cpp.o\n"}
+,{"stream_name":"stdout","time":154.427181873,"data":"[92/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_spec_parser.cpp.o\n"}
+,{"stream_name":"stdout","time":155.152500473,"data":"[93/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_wildcard_pattern.cpp.o\n"}
+,{"stream_name":"stdout","time":155.592520956,"data":"[94/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_registry_impl.cpp.o\n"}
+,{"stream_name":"stdout","time":155.620478502,"data":"[95/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_textflow.cpp.o\n"}
+,{"stream_name":"stdout","time":156.097490208,"data":"[96/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_xmlwriter.cpp.o\n"}
+,{"stream_name":"stdout","time":158.23034128,"data":"[97/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers.cpp.o\n"}
+,{"stream_name":"stdout","time":158.734073467,"data":"[98/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":158.762109291,"data":"[99/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_container_properties.cpp.o\n"}
+,{"stream_name":"stdout","time":159.70586402,"data":"[100/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_floating_point.cpp.o\n"}
+,{"stream_name":"stdout","time":161.304993508,"data":"[101/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_predicate.cpp.o\n"}
+,{"stream_name":"stdout","time":161.907894464,"data":"[102/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_quantifiers.cpp.o\n"}
+,{"stream_name":"stdout","time":162.647747283,"data":"[103/119] Building CXX object CMakeFiles/opk_core.dir/src/meters.cpp.o\n"}
+,{"stream_name":"stdout","time":162.994557536,"data":"[104/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_templated.cpp.o\n"}
+,{"stream_name":"stdout","time":163.152479477,"data":"[105/119] Building CXX object CMakeFiles/opk_core.dir/src/params.cpp.o\n"}
+,{"stream_name":"stdout","time":163.483244796,"data":"[106/119] Building CXX object CMakeFiles/opk_core.dir/src/response.cpp.o\n"}
+,{"stream_name":"stdout","time":163.896379898,"data":"[107/119] Building CXX object CMakeFiles/opk_core.dir/src/scope.cpp.o\n"}
+,{"stream_name":"stdout","time":164.046016688,"data":"[108/119] Building CXX object CMakeFiles/opk_core.dir/src/rt.cpp.o\n"}
+,{"stream_name":"stdout","time":164.13002169,"data":"[109/119] Building CXX object CMakeFiles/opk_core.dir/src/state.cpp.o\n"}
+,{"stream_name":"stdout","time":164.205983986,"data":"[110/119] Linking CXX static library libopk_core.a\n"}
+,{"stream_name":"stdout","time":164.447914436,"data":"[111/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/internal/catch_matchers_impl.cpp.o\n"}
+,{"stream_name":"stdout","time":166.006870708,"data":"[112/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_string.cpp.o\n"}
+,{"stream_name":"stdout","time":166.56650179,"data":"[113/119] Linking CXX static library _deps/catch2-build/src/libCatch2d.a\n"}
+,{"stream_name":"stdout","time":167.356540327,"data":"[114/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2WithMain.dir/catch2/internal/catch_main.cpp.o\n"}
+,{"stream_name":"stdout","time":167.419214182,"data":"[115/119] Linking CXX static library _deps/catch2-build/src/libCatch2Maind.a\n"}
+,{"stream_name":"stdout","time":167.894574097,"data":"[116/119] Building CXX object examples/hello_analog/CMakeFiles/opk_hello_analog_tests.dir/hello_analog_test.cpp.o\n"}
+,{"stream_name":"stdout","time":168.044718918,"data":"[117/119] Building CXX object tests/CMakeFiles/opk_core_tests.dir/opk_core_tests.cpp.o\n"}
+,{"stream_name":"stdout","time":168.687288775,"data":"[118/119] Linking CXX executable examples/hello_analog/opk_hello_analog_tests\n"}
+,{"stream_name":"stdout","time":168.836798992,"data":"[119/119] Linking CXX executable tests/opk_core_tests\n"}
+,{"stream_name":"stdout","time":168.838392372,"data":"[opk] ctest --test-dir /kaggle/working/build-asan --output-on-failure\n"}
+,{"stream_name":"stdout","time":169.120521031,"data":"Internal ctest changing into directory: /kaggle/working/build-asan\n"}
+,{"stream_name":"stdout","time":169.135261565,"data":"Test project /kaggle/working/build-asan\n"}
+,{"stream_name":"stdout","time":169.146712532,"data":"      Start  1: stable parameter ids are deterministic and distinct\n"}
+,{"stream_name":"stdout","time":169.172008639,"data":" 1/17 Test  #1: stable parameter ids are deterministic and distinct ...   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.174605722,"data":"      Start  2: parameter registry\n"}
+,{"stream_name":"stdout","time":169.199358635,"data":" 2/17 Test  #2: parameter registry ....................................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.199722199,"data":"      Start  3: state chunk round trip\n"}
+,{"stream_name":"stdout","time":169.224275147,"data":" 3/17 Test  #3: state chunk round trip ................................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.224614784,"data":"      Start  4: state reader rejects corruption\n"}
+,{"stream_name":"stdout","time":169.248966001,"data":" 4/17 Test  #4: state reader rejects corruption .......................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.249342113,"data":"      Start  5: state writer overflow latches failure\n"}
+,{"stream_name":"stdout","time":169.273639773,"data":" 5/17 Test  #5: state writer overflow latches failure .................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.273988945,"data":"      Start  6: crc32 matches IEEE reference\n"}
+,{"stream_name":"stdout","time":169.298960203,"data":" 6/17 Test  #6: crc32 matches IEEE reference ..........................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.29929468,"data":"      Start  7: state reader survives random and mutated input\n"}
+,{"stream_name":"stdout","time":169.350445079,"data":" 7/17 Test  #7: state reader survives random and mutated input ........   Passed    0.05 sec\n"}
+,{"stream_name":"stdout","time":169.350759341,"data":"      Start  8: scope ring keeps the newest frames\n"}
+,{"stream_name":"stdout","time":169.375068022,"data":" 8/17 Test  #8: scope ring keeps the newest frames ....................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.375385195,"data":"      Start  9: response curve publishes a frequency grid\n"}
+,{"stream_name":"stdout","time":169.399831472,"data":" 9/17 Test  #9: response curve publishes a frequency grid .............   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.400162794,"data":"      Start 10: meter registry\n"}
+,{"stream_name":"stdout","time":169.424727957,"data":"10/17 Test #10: meter registry ........................................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":169.425042482,"data":"      Start 11: hello analog parameter registry\n"}
+,{"stream_name":"stdout","time":169.450455563,"data":"11/17 Test #11: hello analog parameter registry .......................   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":169.450759135,"data":"      Start 12: hello analog output is finite and audible\n"}
+,{"stream_name":"stdout","time":169.482860377,"data":"12/17 Test #12: hello analog output is finite and audible .............   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":169.483216618,"data":"      Start 13: hello analog render is deterministic\n"}
+,{"stream_name":"stdout","time":169.521638965,"data":"13/17 Test #13: hello analog render is deterministic ..................   Passed    0.04 sec\n"}
+,{"stream_name":"stdout","time":169.521980747,"data":"      Start 14: parameter events change the sound\n"}
+,{"stream_name":"stdout","time":169.561086208,"data":"14/17 Test #14: parameter events change the sound .....................   Passed    0.04 sec\n"}
+,{"stream_name":"stdout","time":169.561453306,"data":"      Start 15: hello analog state round trip\n"}
+,{"stream_name":"stdout","time":169.587380998,"data":"15/17 Test #15: hello analog state round trip .........................   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":169.587761067,"data":"      Start 16: hello analog publishes output meters\n"}
+,{"stream_name":"stdout","time":169.620123798,"data":"16/17 Test #16: hello analog publishes output meters ..................   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":169.620455405,"data":"      Start 17: hello analog edge cases stay finite\n"}
+,{"stream_name":"stdout","time":169.648198139,"data":"17/17 Test #17: hello analog edge cases stay finite ...................   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":169.64883809,"data":"\n"}
+,{"stream_name":"stdout","time":169.648849085,"data":"100% tests passed, 0 tests failed out of 17\n"}
+,{"stream_name":"stdout","time":169.648854202,"data":"\n"}
+,{"stream_name":"stdout","time":169.648858736,"data":"Total Test time (real) =   0.51 sec\n"}
+,{"stream_name":"stdout","time":169.654875036,"data":"[opk] === asan: PASS ===\n"}
+,{"stream_name":"stdout","time":169.654906213,"data":"[opk] === ubsan ===\n"}
+,{"stream_name":"stdout","time":169.654911152,"data":"[opk] cmake -S /kaggle/working/opk -B /kaggle/working/build-ubsan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DOPK_SYNTH_FOUNDATION_DIR=/kaggle/working/synth-foundation -DOPK_BUILD_VST3=OFF -DOPK_BUILD_CLAP=OFF -DOPK_BUILD_AAX=OFF -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++  -DOPK_ENABLE_UBSAN=ON\n"}
+,{"stream_name":"stdout","time":170.10884747,"data":"-- The CXX compiler identification is Clang 18.1.3\n"}
+,{"stream_name":"stdout","time":170.123038357,"data":"-- Detecting CXX compiler ABI info\n"}
+,{"stream_name":"stdout","time":170.287229527,"data":"-- Detecting CXX compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":170.306604425,"data":"-- Check for working CXX compiler: /usr/bin/clang++ - skipped\n"}
+,{"stream_name":"stdout","time":170.30724346,"data":"-- Detecting CXX compile features\n"}
+,{"stream_name":"stdout","time":170.309216212,"data":"-- Detecting CXX compile features - done\n"}
+,{"stream_name":"stdout","time":170.324950114,"data":"-- OPK: UndefinedBehaviorSanitizer enabled\n"}
+,{"stream_name":"stdout","time":170.326135905,"data":"-- OPK: analog       = /kaggle/working/opk/third_party/analog\n"}
+,{"stream_name":"stdout","time":170.326147266,"data":"-- OPK: synth-foundation = /kaggle/working/synth-foundation\n"}
+,{"stream_name":"stdout","time":174.118179115,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_ubsan__deps_catch2_src__\n"}
+,{"stream_name":"stdout","time":174.312706694,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_ubsan__deps_catch2_src__ - Success\n"}
+,{"stream_name":"stdout","time":174.325931668,"data":"-- OPK: bun not found; opk_codegen targets disabled\n"}
+,{"stream_name":"stdout","time":174.326397863,"data":"-- Configuring done (4.4s)\n"}
+,{"stream_name":"stderr","time":174.356820251,"data":"CMake Warning:\n"}
+,{"stream_name":"stderr","time":174.356846067,"data":"  Manually-specified variables were not used by the project:\n"}
+,{"stream_name":"stderr","time":174.356851809,"data":"\n"}
+,{"stream_name":"stderr","time":174.356856279,"data":"    CMAKE_C_COMPILER\n"}
+,{"stream_name":"stderr","time":174.356861364,"data":"\n"}
+,{"stream_name":"stderr","time":174.356865704,"data":"\n"}
+,{"stream_name":"stdout","time":174.35689658,"data":"-- Generating done (0.0s)\n"}
+,{"stream_name":"stdout","time":174.357521552,"data":"-- Build files have been written to: /kaggle/working/build-ubsan\n"}
+,{"stream_name":"stdout","time":174.364144742,"data":"[opk] cmake --build /kaggle/working/build-ubsan -j4\n"}
+,{"stream_name":"stdout","time":177.511005947,"data":"[1/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/catch_chronometer.cpp.o\n"}
+,{"stream_name":"stdout","time":177.52689913,"data":"[2/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_benchmark_function.cpp.o\n"}
+,{"stream_name":"stdout","time":177.527956609,"data":"[3/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_run_for_at_least.cpp.o\n"}
+,{"stream_name":"stdout","time":177.640290818,"data":"[4/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generator_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":177.776209704,"data":"[5/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_analyse.cpp.o\n"}
+,{"stream_name":"stdout","time":179.549459515,"data":"[6/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/benchmark/detail/catch_stats.cpp.o\n"}
+,{"stream_name":"stdout","time":180.545831475,"data":"[7/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators.cpp.o\n"}
+,{"stream_name":"stdout","time":180.997337625,"data":"[8/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_automake.cpp.o\n"}
+,{"stream_name":"stdout","time":181.172275148,"data":"[9/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/generators/catch_generators_random.cpp.o\n"}
+,{"stream_name":"stdout","time":182.938494532,"data":"[10/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_common_base.cpp.o\n"}
+,{"stream_name":"stdout","time":184.080719617,"data":"[11/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_compact.cpp.o\n"}
+,{"stream_name":"stdout","time":185.08686187,"data":"[12/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_console.cpp.o\n"}
+,{"stream_name":"stdout","time":185.313453084,"data":"[13/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_cumulative_base.cpp.o\n"}
+,{"stream_name":"stdout","time":186.20063559,"data":"[14/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_event_listener.cpp.o\n"}
+,{"stream_name":"stdout","time":187.995860389,"data":"[15/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_helpers.cpp.o\n"}
+,{"stream_name":"stdout","time":188.839426112,"data":"[16/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_registrars.cpp.o\n"}
+,{"stream_name":"stdout","time":189.240480006,"data":"[17/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_json.cpp.o\n"}
+,{"stream_name":"stdout","time":189.242015617,"data":"[18/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_junit.cpp.o\n"}
+,{"stream_name":"stdout","time":189.532023747,"data":"[19/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_multi.cpp.o\n"}
+,{"stream_name":"stdout","time":192.486298618,"data":"[20/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_streaming_base.cpp.o\n"}
+,{"stream_name":"stdout","time":192.727824256,"data":"[21/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_sonarqube.cpp.o\n"}
+,{"stream_name":"stdout","time":192.766518243,"data":"[22/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_tap.cpp.o\n"}
+,{"stream_name":"stdout","time":193.130353752,"data":"[23/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_teamcity.cpp.o\n"}
+,{"stream_name":"stdout","time":194.151754174,"data":"[24/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":195.015415213,"data":"[25/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_generatortracker.cpp.o\n"}
+,{"stream_name":"stdout","time":195.783324614,"data":"[26/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_capture.cpp.o\n"}
+,{"stream_name":"stdout","time":195.821484202,"data":"[27/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_config.cpp.o\n"}
+,{"stream_name":"stdout","time":195.828520828,"data":"[28/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_registry_hub.cpp.o\n"}
+,{"stream_name":"stdout","time":196.273898389,"data":"[29/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/reporters/catch_reporter_xml.cpp.o\n"}
+,{"stream_name":"stdout","time":196.390353981,"data":"[30/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_testcase.cpp.o\n"}
+,{"stream_name":"stdout","time":196.66681182,"data":"[31/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_reporter_factory.cpp.o\n"}
+,{"stream_name":"stdout","time":197.585607274,"data":"[32/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_assertion_result.cpp.o\n"}
+,{"stream_name":"stdout","time":199.191291423,"data":"[33/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/interfaces/catch_interfaces_reporter.cpp.o\n"}
+,{"stream_name":"stdout","time":199.560431374,"data":"[34/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_approx.cpp.o\n"}
+,{"stream_name":"stdout","time":200.631771994,"data":"[35/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_get_random_seed.cpp.o\n"}
+,{"stream_name":"stdout","time":200.639747594,"data":"[36/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_config.cpp.o\n"}
+,{"stream_name":"stdout","time":201.500166675,"data":"[37/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_tag_alias_autoregistrar.cpp.o\n"}
+,{"stream_name":"stdout","time":202.649475395,"data":"[38/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_message.cpp.o\n"}
+,{"stream_name":"stdout","time":202.970585563,"data":"[39/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_registry_hub.cpp.o\n"}
+,{"stream_name":"stdout","time":203.380816449,"data":"[40/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_test_case_info.cpp.o\n"}
+,{"stream_name":"stdout","time":205.887632632,"data":"[41/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_timer.cpp.o\n"}
+,{"stream_name":"stdout","time":205.958232906,"data":"[42/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_totals.cpp.o\n"}
+,{"stream_name":"stdout","time":206.178412877,"data":"[43/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_test_spec.cpp.o\n"}
+,{"stream_name":"stdout","time":206.262171049,"data":"[44/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_session.cpp.o\n"}
+,{"stream_name":"stdout","time":206.905626155,"data":"[45/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_translate_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":206.920728437,"data":"[46/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_tostring.cpp.o\n"}
+,{"stream_name":"stdout","time":207.194436666,"data":"[47/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/catch_version.cpp.o\n"}
+,{"stream_name":"stdout","time":208.056096447,"data":"[48/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_case_insensitive_comparisons.cpp.o\n"}
+,{"stream_name":"stdout","time":209.326469842,"data":"[49/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_assertion_handler.cpp.o\n"}
+,{"stream_name":"stdout","time":209.395526136,"data":"[50/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_context.cpp.o\n"}
+,{"stream_name":"stdout","time":210.427130431,"data":"[51/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_debug_console.cpp.o\n"}
+,{"stream_name":"stdout","time":210.52210305,"data":"[52/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_clara.cpp.o\n"}
+,{"stream_name":"stdout","time":211.113837139,"data":"[53/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_console_colour.cpp.o\n"}
+,{"stream_name":"stdout","time":211.587242296,"data":"[54/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_debugger.cpp.o\n"}
+,{"stream_name":"stdout","time":212.162729951,"data":"[55/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_enforce.cpp.o\n"}
+,{"stream_name":"stdout","time":212.253810027,"data":"[56/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_errno_guard.cpp.o\n"}
+,{"stream_name":"stdout","time":212.970844516,"data":"[57/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_enum_values_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":213.286509618,"data":"[58/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_commandline.cpp.o\n"}
+,{"stream_name":"stdout","time":213.572338391,"data":"[59/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_decomposer.cpp.o\n"}
+,{"stream_name":"stdout","time":213.618606851,"data":"[60/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_exception_translator_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":213.653505456,"data":"[61/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_getenv.cpp.o\n"}
+,{"stream_name":"stdout","time":213.825464957,"data":"[62/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_floating_point_helpers.cpp.o\n"}
+,{"stream_name":"stdout","time":214.824702215,"data":"[63/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_jsonwriter.cpp.o\n"}
+,{"stream_name":"stdout","time":215.104089516,"data":"[64/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_istream.cpp.o\n"}
+,{"stream_name":"stdout","time":215.635548799,"data":"[65/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_leak_detector.cpp.o\n"}
+,{"stream_name":"stdout","time":216.029489857,"data":"[66/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_fatal_condition_handler.cpp.o\n"}
+,{"stream_name":"stdout","time":216.473696338,"data":"[67/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_message_info.cpp.o\n"}
+,{"stream_name":"stdout","time":216.831888259,"data":"[68/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_lazy_expr.cpp.o\n"}
+,{"stream_name":"stdout","time":217.245149596,"data":"[69/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_output_redirect.cpp.o\n"}
+,{"stream_name":"stdout","time":217.307556922,"data":"[70/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_random_number_generator.cpp.o\n"}
+,{"stream_name":"stdout","time":217.372468238,"data":"[71/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_polyfills.cpp.o\n"}
+,{"stream_name":"stdout","time":217.528914403,"data":"[72/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_parse_numbers.cpp.o\n"}
+,{"stream_name":"stdout","time":219.04999197,"data":"[73/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_list.cpp.o\n"}
+,{"stream_name":"stdout","time":219.053355395,"data":"[74/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_random_seed_generation.cpp.o\n"}
+,{"stream_name":"stdout","time":220.57222364,"data":"[75/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reusable_string_stream.cpp.o\n"}
+,{"stream_name":"stdout","time":221.106386736,"data":"[76/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reporter_spec_parser.cpp.o\n"}
+,{"stream_name":"stdout","time":221.471760465,"data":"[77/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_reporter_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":221.782777207,"data":"[78/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_singletons.cpp.o\n"}
+,{"stream_name":"stdout","time":222.520337805,"data":"[79/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_startup_exception_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":222.552538807,"data":"[80/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_source_line_info.cpp.o\n"}
+,{"stream_name":"stdout","time":223.409569958,"data":"[81/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_run_context.cpp.o\n"}
+,{"stream_name":"stdout","time":223.585804579,"data":"[82/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_stdstreams.cpp.o\n"}
+,{"stream_name":"stdout","time":223.670887532,"data":"[83/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_section.cpp.o\n"}
+,{"stream_name":"stdout","time":224.025013678,"data":"[84/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_string_manip.cpp.o\n"}
+,{"stream_name":"stdout","time":224.669610763,"data":"[85/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_stringref.cpp.o\n"}
+,{"stream_name":"stdout","time":224.693396813,"data":"[86/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_info_hasher.cpp.o\n"}
+,{"stream_name":"stdout","time":225.220871849,"data":"[87/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_tag_alias_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":225.719244781,"data":"[88/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_failure_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":226.570168664,"data":"[89/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_registry.cpp.o\n"}
+,{"stream_name":"stdout","time":226.659599845,"data":"[90/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_tracker.cpp.o\n"}
+,{"stream_name":"stdout","time":226.773028513,"data":"[91/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_uncaught_exceptions.cpp.o\n"}
+,{"stream_name":"stdout","time":227.345389417,"data":"[92/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_spec_parser.cpp.o\n"}
+,{"stream_name":"stdout","time":228.058804293,"data":"[93/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_wildcard_pattern.cpp.o\n"}
+,{"stream_name":"stdout","time":228.367729062,"data":"[94/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_test_case_registry_impl.cpp.o\n"}
+,{"stream_name":"stdout","time":228.496241357,"data":"[95/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_textflow.cpp.o\n"}
+,{"stream_name":"stdout","time":229.070872399,"data":"[96/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/internal/catch_xmlwriter.cpp.o\n"}
+,{"stream_name":"stdout","time":231.109475024,"data":"[97/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers.cpp.o\n"}
+,{"stream_name":"stdout","time":231.534681252,"data":"[98/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_container_properties.cpp.o\n"}
+,{"stream_name":"stdout","time":231.600030664,"data":"[99/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_exception.cpp.o\n"}
+,{"stream_name":"stdout","time":232.706314599,"data":"[100/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_floating_point.cpp.o\n"}
+,{"stream_name":"stdout","time":234.302785003,"data":"[101/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_predicate.cpp.o\n"}
+,{"stream_name":"stdout","time":234.795540567,"data":"[102/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_quantifiers.cpp.o\n"}
+,{"stream_name":"stdout","time":235.448503833,"data":"[103/119] Building CXX object CMakeFiles/opk_core.dir/src/meters.cpp.o\n"}
+,{"stream_name":"stdout","time":235.873896969,"data":"[104/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_templated.cpp.o\n"}
+,{"stream_name":"stdout","time":235.953231066,"data":"[105/119] Building CXX object CMakeFiles/opk_core.dir/src/params.cpp.o\n"}
+,{"stream_name":"stdout","time":236.321405201,"data":"[106/119] Building CXX object CMakeFiles/opk_core.dir/src/response.cpp.o\n"}
+,{"stream_name":"stdout","time":236.640579108,"data":"[107/119] Building CXX object CMakeFiles/opk_core.dir/src/scope.cpp.o\n"}
+,{"stream_name":"stdout","time":236.791225226,"data":"[108/119] Building CXX object CMakeFiles/opk_core.dir/src/rt.cpp.o\n"}
+,{"stream_name":"stdout","time":236.943216377,"data":"[109/119] Building CXX object CMakeFiles/opk_core.dir/src/state.cpp.o\n"}
+,{"stream_name":"stdout","time":237.014834028,"data":"[110/119] Linking CXX static library libopk_core.a\n"}
+,{"stream_name":"stdout","time":237.32445041,"data":"[111/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/internal/catch_matchers_impl.cpp.o\n"}
+,{"stream_name":"stdout","time":239.007248133,"data":"[112/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2.dir/catch2/matchers/catch_matchers_string.cpp.o\n"}
+,{"stream_name":"stdout","time":239.588526762,"data":"[113/119] Linking CXX static library _deps/catch2-build/src/libCatch2d.a\n"}
+,{"stream_name":"stdout","time":240.078218903,"data":"[114/119] Building CXX object _deps/catch2-build/src/CMakeFiles/Catch2WithMain.dir/catch2/internal/catch_main.cpp.o\n"}
+,{"stream_name":"stdout","time":240.140564996,"data":"[115/119] Linking CXX static library _deps/catch2-build/src/libCatch2Maind.a\n"}
+,{"stream_name":"stdout","time":240.452986604,"data":"[116/119] Building CXX object tests/CMakeFiles/opk_core_tests.dir/opk_core_tests.cpp.o\n"}
+,{"stream_name":"stdout","time":241.02102846,"data":"[117/119] Building CXX object examples/hello_analog/CMakeFiles/opk_hello_analog_tests.dir/hello_analog_test.cpp.o\n"}
+,{"stream_name":"stdout","time":241.13223101,"data":"[118/119] Linking CXX executable tests/opk_core_tests\n"}
+,{"stream_name":"stdout","time":241.701577359,"data":"[119/119] Linking CXX executable examples/hello_analog/opk_hello_analog_tests\n"}
+,{"stream_name":"stdout","time":241.703154927,"data":"[opk] ctest --test-dir /kaggle/working/build-ubsan --output-on-failure\n"}
+,{"stream_name":"stdout","time":241.944209017,"data":"Internal ctest changing into directory: /kaggle/working/build-ubsan\n"}
+,{"stream_name":"stdout","time":241.944602026,"data":"Test project /kaggle/working/build-ubsan\n"}
+,{"stream_name":"stdout","time":241.946265706,"data":"      Start  1: stable parameter ids are deterministic and distinct\n"}
+,{"stream_name":"stdout","time":241.954844408,"data":" 1/17 Test  #1: stable parameter ids are deterministic and distinct ...   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.955262961,"data":"      Start  2: parameter registry\n"}
+,{"stream_name":"stdout","time":241.96365379,"data":" 2/17 Test  #2: parameter registry ....................................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.964041309,"data":"      Start  3: state chunk round trip\n"}
+,{"stream_name":"stdout","time":241.972151286,"data":" 3/17 Test  #3: state chunk round trip ................................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.972474728,"data":"      Start  4: state reader rejects corruption\n"}
+,{"stream_name":"stdout","time":241.980557479,"data":" 4/17 Test  #4: state reader rejects corruption .......................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.980933299,"data":"      Start  5: state writer overflow latches failure\n"}
+,{"stream_name":"stdout","time":241.989645036,"data":" 5/17 Test  #5: state writer overflow latches failure .................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.990033448,"data":"      Start  6: crc32 matches IEEE reference\n"}
+,{"stream_name":"stdout","time":241.998161497,"data":" 6/17 Test  #6: crc32 matches IEEE reference ..........................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":241.998532292,"data":"      Start  7: state reader survives random and mutated input\n"}
+,{"stream_name":"stdout","time":242.024062091,"data":" 7/17 Test  #7: state reader survives random and mutated input ........   Passed    0.03 sec\n"}
+,{"stream_name":"stdout","time":242.024375751,"data":"      Start  8: scope ring keeps the newest frames\n"}
+,{"stream_name":"stdout","time":242.032721964,"data":" 8/17 Test  #8: scope ring keeps the newest frames ....................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.032988541,"data":"      Start  9: response curve publishes a frequency grid\n"}
+,{"stream_name":"stdout","time":242.041242643,"data":" 9/17 Test  #9: response curve publishes a frequency grid .............   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.041541453,"data":"      Start 10: meter registry\n"}
+,{"stream_name":"stdout","time":242.049685804,"data":"10/17 Test #10: meter registry ........................................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.049952726,"data":"      Start 11: hello analog parameter registry\n"}
+,{"stream_name":"stdout","time":242.058276224,"data":"11/17 Test #11: hello analog parameter registry .......................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.058605649,"data":"      Start 12: hello analog output is finite and audible\n"}
+,{"stream_name":"stdout","time":242.072843014,"data":"12/17 Test #12: hello analog output is finite and audible .............   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.073137072,"data":"      Start 13: hello analog render is deterministic\n"}
+,{"stream_name":"stdout","time":242.094526168,"data":"13/17 Test #13: hello analog render is deterministic ..................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":242.094959586,"data":"      Start 14: parameter events change the sound\n"}
+,{"stream_name":"stdout","time":242.119767457,"data":"14/17 Test #14: parameter events change the sound .....................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":242.119793779,"data":"      Start 15: hello analog state round trip\n"}
+,{"stream_name":"stdout","time":242.130397603,"data":"15/17 Test #15: hello analog state round trip .........................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.130780501,"data":"      Start 16: hello analog publishes output meters\n"}
+,{"stream_name":"stdout","time":242.147755556,"data":"16/17 Test #16: hello analog publishes output meters ..................   Passed    0.02 sec\n"}
+,{"stream_name":"stdout","time":242.147779309,"data":"      Start 17: hello analog edge cases stay finite\n"}
+,{"stream_name":"stdout","time":242.158433083,"data":"17/17 Test #17: hello analog edge cases stay finite ...................   Passed    0.01 sec\n"}
+,{"stream_name":"stdout","time":242.159080659,"data":"\n"}
+,{"stream_name":"stdout","time":242.159097831,"data":"100% tests passed, 0 tests failed out of 17\n"}
+,{"stream_name":"stdout","time":242.159103077,"data":"\n"}
+,{"stream_name":"stdout","time":242.15910746,"data":"Total Test time (real) =   0.21 sec\n"}
+,{"stream_name":"stdout","time":242.160547953,"data":"[opk] === ubsan: PASS ===\n"}
+,{"stream_name":"stdout","time":242.160577347,"data":"[opk] === fuzz ===\n"}
+,{"stream_name":"stdout","time":242.160686346,"data":"[opk] cmake -S /kaggle/working/opk -B /kaggle/working/build-fuzz -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DOPK_SYNTH_FOUNDATION_DIR=/kaggle/working/synth-foundation -DOPK_BUILD_VST3=OFF -DOPK_BUILD_CLAP=OFF -DOPK_BUILD_AAX=OFF -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++  -DOPK_BUILD_FUZZERS=ON\n"}
+,{"stream_name":"stdout","time":242.616891139,"data":"-- The CXX compiler identification is Clang 18.1.3\n"}
+,{"stream_name":"stdout","time":242.63056586,"data":"-- Detecting CXX compiler ABI info\n"}
+,{"stream_name":"stdout","time":242.794025971,"data":"-- Detecting CXX compiler ABI info - done\n"}
+,{"stream_name":"stdout","time":242.814139066,"data":"-- Check for working CXX compiler: /usr/bin/clang++ - skipped\n"}
+,{"stream_name":"stdout","time":242.814830669,"data":"-- Detecting CXX compile features\n"}
+,{"stream_name":"stdout","time":242.816745004,"data":"-- Detecting CXX compile features - done\n"}
+,{"stream_name":"stdout","time":242.833444786,"data":"-- OPK: analog       = /kaggle/working/opk/third_party/analog\n"}
+,{"stream_name":"stdout","time":242.833471314,"data":"-- OPK: synth-foundation = /kaggle/working/synth-foundation\n"}
+,{"stream_name":"stdout","time":245.605289232,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_fuzz__deps_catch2_src__\n"}
+,{"stream_name":"stdout","time":245.770637578,"data":"-- Performing Test HAVE_FLAG__ffile_prefix_map__kaggle_working_build_fuzz__deps_catch2_src__ - Success\n"}
+,{"stream_name":"stdout","time":245.783767604,"data":"-- OPK: bun not found; opk_codegen targets disabled\n"}
+,{"stream_name":"stdout","time":245.785033087,"data":"-- Configuring done (3.4s)\n"}
+,{"stream_name":"stdout","time":245.818235122,"data":"-- Generating done (0.0s)\n"}
+,{"stream_name":"stderr","time":245.81823129,"data":"CMake Warning:\n"}
+,{"stream_name":"stderr","time":245.818294904,"data":"  Manually-specified variables were not used by the project:\n"}
+,{"stream_name":"stderr","time":245.818301522,"data":"\n"}
+,{"stream_name":"stderr","time":245.818306225,"data":"    CMAKE_C_COMPILER\n"}
+,{"stream_name":"stderr","time":245.818311206,"data":"\n"}
+,{"stream_name":"stderr","time":245.818315688,"data":"\n"}
+,{"stream_name":"stdout","time":245.818985135,"data":"-- Build files have been written to: /kaggle/working/build-fuzz\n"}
+,{"stream_name":"stdout","time":245.826405672,"data":"[opk] cmake --build /kaggle/working/build-fuzz --target opk_state_fuzzer -j4\n"}
+,{"stream_name":"stdout","time":246.541636749,"data":"[1/9] Building CXX object CMakeFiles/opk_core.dir/src/response.cpp.o\n"}
+,{"stream_name":"stdout","time":246.639015439,"data":"[2/9] Building CXX object CMakeFiles/opk_core.dir/src/params.cpp.o\n"}
+,{"stream_name":"stdout","time":246.757291458,"data":"[3/9] Building CXX object CMakeFiles/opk_core.dir/src/meters.cpp.o\n"}
+,{"stream_name":"stdout","time":246.778726911,"data":"[4/9] Building CXX object CMakeFiles/opk_core.dir/src/scope.cpp.o\n"}
+,{"stream_name":"stdout","time":246.791448226,"data":"[5/9] Building CXX object CMakeFiles/opk_core.dir/src/rt.cpp.o\n"}
+,{"stream_name":"stdout","time":247.124490845,"data":"[6/9] Building CXX object CMakeFiles/opk_core.dir/src/state.cpp.o\n"}
+,{"stream_name":"stdout","time":247.174024888,"data":"[7/9] Linking CXX static library libopk_core.a\n"}
+,{"stream_name":"stdout","time":249.134980363,"data":"[8/9] Building CXX object fuzz/CMakeFiles/opk_state_fuzzer.dir/state_fuzz.cpp.o\n"}
+,{"stream_name":"stdout","time":249.428731805,"data":"[9/9] Linking CXX executable fuzz/opk_state_fuzzer\n"}
+,{"stream_name":"stdout","time":249.430459368,"data":"[opk] /kaggle/working/build-fuzz/fuzz/opk_state_fuzzer -max_total_time=180 -rss_limit_mb=4096 -print_final_stats=1 /kaggle/working/opk/fuzz/corpus/state\n"}
+,{"stream_name":"stderr","time":249.438503028,"data":"INFO: Running with entropic power schedule (0xFF, 100).\n"}
+,{"stream_name":"stderr","time":249.438534173,"data":"INFO: Seed: 1117610042\n"}
+,{"stream_name":"stderr","time":249.458637658,"data":"INFO: Loaded 1 modules   (499 inline 8-bit counters): 499 [0x58b04b28d1a8, 0x58b04b28d39b), \n"}
+,{"stream_name":"stderr","time":249.458690376,"data":"INFO: Loaded 1 PC tables (499 PCs): 499 [0x58b04b28d3a0,0x58b04b28f2d0), \n"}
+,{"stream_name":"stderr","time":249.459737524,"data":"INFO:       17 files found in /kaggle/working/opk/fuzz/corpus/state\n"}
+,{"stream_name":"stderr","time":249.459757446,"data":"INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes\n"}
+,{"stream_name":"stderr","time":249.460188148,"data":"INFO: seed corpus: files: 17 min: 1b max: 68b total: 456b rss: 32Mb\n"}
+,{"stream_name":"stderr","time":249.463463881,"data":"#18\tINITED cov: 57 ft: 58 corp: 3/85b exec/s: 0 rss: 34Mb\n"}
+,{"stream_name":"stderr","time":252.326172489,"data":"#65536\tpulse  cov: 57 ft: 58 corp: 3/85b lim: 715 exec/s: 32768 rss: 43Mb\n"}
+,{"stream_name":"stderr","time":255.110359385,"data":"#131072\tpulse  cov: 57 ft: 58 corp: 3/85b lim: 1370 exec/s: 26214 rss: 51Mb\n"}
+,{"stream_name":"stderr","time":260.663755182,"data":"#262144\tpulse  cov: 57 ft: 58 corp: 3/85b lim: 2666 exec/s: 23831 rss: 66Mb\n"}
+,{"stream_name":"stderr","time":271.8108078,"data":"#524288\tpulse  cov: 57 ft: 58 corp: 3/85b lim: 4096 exec/s: 23831 rss: 95Mb\n"}
+,{"stream_name":"stderr","time":277.99137559,"data":"#669295\tNEW    cov: 59 ft: 61 corp: 4/109b lim: 4096 exec/s: 23903 rss: 111Mb L: 24/68 MS: 2 ChangeBit-CMP- DE: \"\\377\\377\\377\\377\\377\\377\\377\\377\"-\n"}
+,{"stream_name":"stderr","time":287.929041091,"data":"#903120\tREDUCE cov: 59 ft: 61 corp: 4/107b lim: 4096 exec/s: 23766 rss: 137Mb L: 22/68 MS: 5 EraseBytes-ChangeByte-ChangeBinInt-CrossOver-ShuffleBytes-\n"}
+,{"stream_name":"stderr","time":288.067727985,"data":"#906361\tREDUCE cov: 59 ft: 61 corp: 4/105b lim: 4096 exec/s: 23851 rss: 138Mb L: 20/68 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":294.110615199,"data":"#1048576\tpulse  cov: 59 ft: 61 corp: 4/105b lim: 4096 exec/s: 23831 rss: 153Mb\n"}
+,{"stream_name":"stderr","time":308.477196675,"data":"#1387344\tNEW    cov: 60 ft: 64 corp: 5/231b lim: 4096 exec/s: 23514 rss: 190Mb L: 126/126 MS: 3 PersAutoDict-InsertByte-InsertRepeatedBytes- DE: \"\\377\\377\\377\\377\\377\\377\\377\\377\"-\n"}
+,{"stream_name":"stderr","time":308.48622876,"data":"#1387547\tREDUCE cov: 60 ft: 64 corp: 5/196b lim: 4096 exec/s: 23517 rss: 190Mb L: 91/91 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-\n"}
+,{"stream_name":"stderr","time":308.491093044,"data":"#1387654\tREDUCE cov: 60 ft: 64 corp: 5/160b lim: 4096 exec/s: 23519 rss: 190Mb L: 55/68 MS: 2 InsertByte-EraseBytes-\n"}
+,{"stream_name":"stderr","time":308.504180883,"data":"#1387955\tREDUCE cov: 60 ft: 64 corp: 5/142b lim: 4096 exec/s: 23524 rss: 190Mb L: 37/68 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":308.613187744,"data":"#1390526\tREDUCE cov: 60 ft: 64 corp: 5/140b lim: 4096 exec/s: 23568 rss: 190Mb L: 35/68 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":308.74412641,"data":"#1393612\tREDUCE cov: 60 ft: 64 corp: 5/137b lim: 4096 exec/s: 23620 rss: 191Mb L: 32/68 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":318.628280259,"data":"#1627093\tREDUCE cov: 61 ft: 65 corp: 6/169b lim: 4096 exec/s: 23581 rss: 216Mb L: 32/68 MS: 1 ChangeBinInt-\n"}
+,{"stream_name":"stderr","time":318.937742232,"data":"#1634414\tREDUCE cov: 61 ft: 65 corp: 6/165b lim: 4096 exec/s: 23687 rss: 217Mb L: 28/68 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.665329822,"data":"#1698923\tNEW    cov: 61 ft: 67 corp: 7/333b lim: 4096 exec/s: 23596 rss: 224Mb L: 168/168 MS: 4 InsertRepeatedBytes-PersAutoDict-InsertByte-ChangeBinInt- DE: \"\\377\\377\\377\\377\\377\\377\\377\\377\"-\n"}
+,{"stream_name":"stderr","time":321.666805552,"data":"#1698949\tREDUCE cov: 61 ft: 67 corp: 7/298b lim: 4096 exec/s: 23596 rss: 224Mb L: 133/133 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.687141479,"data":"#1699411\tREDUCE cov: 61 ft: 67 corp: 7/285b lim: 4096 exec/s: 23602 rss: 224Mb L: 120/120 MS: 2 ChangeByte-EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.690256186,"data":"#1699478\tREDUCE cov: 61 ft: 67 corp: 7/284b lim: 4096 exec/s: 23603 rss: 224Mb L: 119/119 MS: 2 ShuffleBytes-EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.695356439,"data":"#1699586\tREDUCE cov: 61 ft: 67 corp: 7/277b lim: 4096 exec/s: 23605 rss: 224Mb L: 112/112 MS: 3 InsertRepeatedBytes-ChangeBit-EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.734904648,"data":"#1700507\tREDUCE cov: 61 ft: 67 corp: 7/274b lim: 4096 exec/s: 23618 rss: 224Mb L: 109/109 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.783326886,"data":"#1701633\tREDUCE cov: 61 ft: 67 corp: 7/250b lim: 4096 exec/s: 23633 rss: 225Mb L: 85/85 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.784264226,"data":"#1701649\tREDUCE cov: 61 ft: 67 corp: 7/245b lim: 4096 exec/s: 23634 rss: 225Mb L: 80/80 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":321.884038583,"data":"#1703991\tREDUCE cov: 61 ft: 69 corp: 8/325b lim: 4096 exec/s: 23666 rss: 225Mb L: 80/80 MS: 2 ChangeBinInt-ChangeASCIIInt-\n"}
+,{"stream_name":"stderr","time":321.948203863,"data":"#1705417\tREDUCE cov: 61 ft: 69 corp: 8/324b lim: 4096 exec/s: 23686 rss: 225Mb L: 79/80 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":322.095068159,"data":"#1708768\tREDUCE cov: 61 ft: 69 corp: 8/319b lim: 4096 exec/s: 23732 rss: 226Mb L: 74/80 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":322.280019616,"data":"#1712599\tREDUCE cov: 61 ft: 69 corp: 8/318b lim: 4096 exec/s: 23786 rss: 226Mb L: 73/80 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":322.498753504,"data":"#1717746\tREDUCE cov: 61 ft: 69 corp: 8/310b lim: 4096 exec/s: 23530 rss: 227Mb L: 72/73 MS: 2 CopyPart-EraseBytes-\n"}
+,{"stream_name":"stderr","time":324.764523937,"data":"#1771027\tREDUCE cov: 61 ft: 69 corp: 8/308b lim: 4096 exec/s: 23613 rss: 233Mb L: 71/72 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":325.171348905,"data":"#1780539\tREDUCE cov: 61 ft: 69 corp: 8/307b lim: 4096 exec/s: 23740 rss: 235Mb L: 71/71 MS: 2 CopyPart-EraseBytes-\n"}
+,{"stream_name":"stderr","time":325.262034834,"data":"#1782670\tREDUCE cov: 61 ft: 69 corp: 8/305b lim: 4096 exec/s: 23768 rss: 235Mb L: 69/71 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":325.611091998,"data":"#1790922\tREDUCE cov: 61 ft: 72 corp: 9/385b lim: 4096 exec/s: 23564 rss: 236Mb L: 80/80 MS: 2 ChangeByte-InsertRepeatedBytes-\n"}
+,{"stream_name":"stderr","time":325.612120144,"data":"#1790939\tREDUCE cov: 61 ft: 72 corp: 9/358b lim: 4096 exec/s: 23564 rss: 236Mb L: 53/71 MS: 2 ShuffleBytes-EraseBytes-\n"}
+,{"stream_name":"stderr","time":325.988809191,"data":"#1799765\tREDUCE cov: 61 ft: 72 corp: 9/357b lim: 4096 exec/s: 23681 rss: 237Mb L: 52/71 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":326.769308441,"data":"#1818136\tREDUCE cov: 61 ft: 72 corp: 9/356b lim: 4096 exec/s: 23612 rss: 240Mb L: 68/71 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":327.211954992,"data":"#1828549\tREDUCE cov: 61 ft: 72 corp: 9/350b lim: 4096 exec/s: 23747 rss: 241Mb L: 62/71 MS: 3 EraseBytes-ChangeByte-InsertRepeatedBytes-\n"}
+,{"stream_name":"stderr","time":327.44337317,"data":"#1834005\tREDUCE cov: 61 ft: 72 corp: 9/345b lim: 4096 exec/s: 23818 rss: 242Mb L: 57/71 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":338.640306255,"data":"#2097152\tpulse  cov: 61 ft: 72 corp: 9/345b lim: 4096 exec/s: 23563 rss: 274Mb\n"}
+,{"stream_name":"stderr","time":342.205112394,"data":"#2180596\tREDUCE cov: 61 ft: 72 corp: 9/343b lim: 4096 exec/s: 23702 rss: 284Mb L: 69/69 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":350.295713236,"data":"#2371027\tREDUCE cov: 61 ft: 72 corp: 9/342b lim: 4096 exec/s: 23710 rss: 308Mb L: 56/69 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":381.103228072,"data":"#3095034\tREDUCE cov: 61 ft: 75 corp: 10/489b lim: 4096 exec/s: 23626 rss: 397Mb L: 147/147 MS: 2 ChangeByte-InsertRepeatedBytes-\n"}
+,{"stream_name":"stderr","time":381.325074595,"data":"#3100180\tREDUCE cov: 61 ft: 75 corp: 10/487b lim: 4096 exec/s: 23665 rss: 398Mb L: 145/145 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":381.520548867,"data":"#3104771\tREDUCE cov: 61 ft: 75 corp: 10/484b lim: 4096 exec/s: 23520 rss: 398Mb L: 142/142 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":393.6281508,"data":"#3388152\tREDUCE cov: 61 ft: 75 corp: 10/483b lim: 4096 exec/s: 23528 rss: 437Mb L: 68/142 MS: 1 EraseBytes-\n"}
+,{"stream_name":"stderr","time":427.969299502,"data":"#4194304\tpulse  cov: 61 ft: 75 corp: 10/483b lim: 4096 exec/s: 23563 rss: 499Mb\n"}
+,{"stream_name":"stderr","time":430.45876833,"data":"#4253177\tDONE   cov: 61 ft: 75 corp: 10/483b lim: 4096 exec/s: 23498 rss: 499Mb\n"}
+,{"stream_name":"stderr","time":430.45880717,"data":"###### Recommended dictionary. ######\n"}
+,{"stream_name":"stderr","time":430.45881406,"data":"\"\\377\\377\\377\\377\\377\\377\\377\\377\" # Uses: 318425\n"}
+,{"stream_name":"stderr","time":430.458820157,"data":"###### End of recommended dictionary. ######\n"}
+,{"stream_name":"stderr","time":430.458825423,"data":"Done 4253177 runs in 181 second(s)\n"}
+,{"stream_name":"stderr","time":430.458830699,"data":"stat::number_of_executed_units: 4253177\n"}
+,{"stream_name":"stderr","time":430.458835944,"data":"stat::average_exec_per_sec:     23498\n"}
+,{"stream_name":"stderr","time":430.45884123,"data":"stat::new_units_added:          39\n"}
+,{"stream_name":"stderr","time":430.458846636,"data":"stat::slowest_unit_time_sec:    0\n"}
+,{"stream_name":"stderr","time":430.45885176,"data":"stat::peak_rss_mb:              499\n"}
+,{"stream_name":"stdout","time":430.791049352,"data":"[opk] === fuzz: PASS ===\n"}
+,{"stream_name":"stdout","time":430.817749978,"data":"# OPK sanitizer run\n"}
+,{"stream_name":"stdout","time":430.817777421,"data":"\n"}
+,{"stream_name":"stdout","time":430.817783911,"data":"- Started: 2026-12-12 02:56:21\n"}
+,{"stream_name":"stdout","time":430.817789811,"data":"- Finished: 2026-12-12 03:03:31\n"}
+,{"stream_name":"stdout","time":430.817795403,"data":"- Compiler: Ubuntu clang version 18.1.3 (1ubuntu1)\n"}
+,{"stream_name":"stdout","time":430.817801465,"data":"\n"}
+,{"stream_name":"stdout","time":430.817807071,"data":"| Job | Verdict |\n"}
+,{"stream_name":"stdout","time":430.817812311,"data":"|---|---|\n"}
+,{"stream_name":"stdout","time":430.817817693,"data":"| asan | PASS |\n"}
+,{"stream_name":"stdout","time":430.817823055,"data":"| ubsan | PASS |\n"}
+,{"stream_name":"stdout","time":430.817828464,"data":"| fuzz | PASS |\n"}
+,{"stream_name":"stdout","time":430.817833667,"data":"\n"}
+,{"stream_name":"stderr","time":433.824817442,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":433.824870987,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":434.110800358,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":434.110828013,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":435.660060037,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":436.84089435,"data":"[NbConvertApp] Writing 304651 bytes to __results__.html\n"}
+]

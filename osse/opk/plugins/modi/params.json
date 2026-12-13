@@ -1,0 +1,2412 @@
+{
+  "plugin": {
+    "id": "modi",
+    "name": "Modi",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 533738119
+  },
+  "params": [
+    {
+      "id": "osc1_range",
+      "name": "Osc 1 Range",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc2_range",
+      "name": "Osc 2 Range",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc3_range",
+      "name": "Osc 3 Range",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc1_wave",
+      "name": "Osc 1 Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc2_wave",
+      "name": "Osc 2 Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc3_wave",
+      "name": "Osc 3 Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc2_freq",
+      "name": "Osc 2 Fine",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "osc3_freq",
+      "name": "Osc 3 Fine",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": -5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "mix_osc1",
+      "name": "Osc 1 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix_osc2",
+      "name": "Osc 2 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix_osc3",
+      "name": "Osc 3 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix_noise",
+      "name": "Noise Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "filter_cutoff",
+      "name": "Filter Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 1800,
+      "smoothMs": 0,
+      "skew": 0.3,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "filter_res",
+      "name": "Filter Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "filter_drive",
+      "name": "Filter Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "filter_env",
+      "name": "Filter Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "filter_keytrack",
+      "name": "Filter Key Track",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "fenv_attack",
+      "name": "Filter Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.005,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "fenv_decay",
+      "name": "Filter Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.4,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "fenv_sustain",
+      "name": "Filter Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "fenv_release",
+      "name": "Filter Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.3,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "aenv_attack",
+      "name": "Amp Attack",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.005,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "aenv_decay",
+      "name": "Amp Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.3,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "aenv_sustain",
+      "name": "Amp Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "aenv_release",
+      "name": "Amp Release",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.001,
+      "max": 8,
+      "default": 0.25,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "analog_drift",
+      "name": "Analog Drift",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "master_volume",
+      "name": "Master Volume",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "transpose",
+      "name": "Transpose",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "voice_count",
+      "name": "Voice Count",
+      "unit": "v",
+      "kind": "continuous",
+      "min": 1,
+      "max": 8,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "pitch_offset",
+      "name": "Pitch Offset",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "fine_tune",
+      "name": "Fine Tune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "legato",
+      "name": "Legato",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "glide_time",
+      "name": "Glide Time",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.04,
+      "smoothMs": 0,
+      "skew": 0.45,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "bend_range",
+      "name": "Pitch Bend Range",
+      "unit": "st",
+      "kind": "continuous",
+      "min": 1,
+      "max": 24,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "lfo1_rate",
+      "name": "LFO 1 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 18,
+      "default": 2.2,
+      "smoothMs": 0,
+      "skew": 0.45,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "lfo1_wave",
+      "name": "LFO 1 Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "lfo1_depth",
+      "name": "LFO 1 Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "lfo2_rate",
+      "name": "LFO 2 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 18,
+      "default": 0.45,
+      "smoothMs": 0,
+      "skew": 0.45,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "lfo2_wave",
+      "name": "LFO 2 Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "lfo2_depth",
+      "name": "LFO 2 Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod1_src",
+      "name": "Mod 1 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod1_dst",
+      "name": "Mod 1 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod1_amt",
+      "name": "Mod 1 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod2_src",
+      "name": "Mod 2 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod2_dst",
+      "name": "Mod 2 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod2_amt",
+      "name": "Mod 2 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod3_src",
+      "name": "Mod 3 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod3_dst",
+      "name": "Mod 3 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod3_amt",
+      "name": "Mod 3 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod4_src",
+      "name": "Mod 4 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod4_dst",
+      "name": "Mod 4 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod4_amt",
+      "name": "Mod 4 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod5_src",
+      "name": "Mod 5 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod5_dst",
+      "name": "Mod 5 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod5_amt",
+      "name": "Mod 5 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod6_src",
+      "name": "Mod 6 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod6_dst",
+      "name": "Mod 6 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod6_amt",
+      "name": "Mod 6 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod7_src",
+      "name": "Mod 7 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod7_dst",
+      "name": "Mod 7 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod7_amt",
+      "name": "Mod 7 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod8_src",
+      "name": "Mod 8 Src",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod8_dst",
+      "name": "Mod 8 Dst",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod8_amt",
+      "name": "Mod 8 Amt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "fx_delay_on",
+      "name": "Delay On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_delay_mix",
+      "name": "Delay Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.28,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_delay_time",
+      "name": "Delay Time",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.04,
+      "max": 0.85,
+      "default": 0.34,
+      "smoothMs": 0,
+      "skew": 0.6,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_delay_feedback",
+      "name": "Delay Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.88,
+      "default": 0.44,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_delay_tone",
+      "name": "Delay Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.62,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_reverb_on",
+      "name": "Reverb On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_reverb_mix",
+      "name": "Reverb Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_reverb_size",
+      "name": "Reverb Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_reverb_damp",
+      "name": "Reverb Damp",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_phaser_on",
+      "name": "Phaser On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_phaser_mix",
+      "name": "Phaser Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_phaser_rate",
+      "name": "Phaser Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.08,
+      "max": 5,
+      "default": 0.65,
+      "smoothMs": 0,
+      "skew": 0.5,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_phaser_depth",
+      "name": "Phaser Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_phaser_fb",
+      "name": "Phaser FB",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.85,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_flanger_on",
+      "name": "Flanger On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_flanger_mix",
+      "name": "Flanger Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.42,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_flanger_depth",
+      "name": "Flanger Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_flanger_rate",
+      "name": "Flanger Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 4,
+      "default": 0.35,
+      "smoothMs": 0,
+      "skew": 0.5,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_flanger_fb",
+      "name": "Flanger FB",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.85,
+      "default": 0.42,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_sat_on",
+      "name": "Sat On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_sat_drive",
+      "name": "Sat Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.42,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_sat_tone",
+      "name": "Sat Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.65,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_sat_mix",
+      "name": "Sat Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.85,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_sat_mode",
+      "name": "Sat Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_on",
+      "name": "FX Filter On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_type",
+      "name": "FX Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_cutoff",
+      "name": "FX Filter Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 40,
+      "max": 18000,
+      "default": 2600,
+      "smoothMs": 0,
+      "skew": 0.3,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_lp",
+      "name": "FX Filter LP",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 60,
+      "max": 18000,
+      "default": 14000,
+      "smoothMs": 0,
+      "skew": 0.3,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_hp",
+      "name": "FX Filter HP",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 8000,
+      "default": 28,
+      "smoothMs": 0,
+      "skew": 0.32,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_res",
+      "name": "FX Filter Res",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.36,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_drive",
+      "name": "FX Filter Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_filter_mix",
+      "name": "FX Filter Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "synth_mode",
+      "name": "Synth Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fm_ratio",
+      "name": "FM Ratio",
+      "unit": "x",
+      "kind": "continuous",
+      "min": 0.25,
+      "max": 16,
+      "default": 2,
+      "smoothMs": 0,
+      "skew": 0.5,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fm_index",
+      "name": "FM Index",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "harm_count",
+      "name": "Harmonics",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 16,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "harm_tilt",
+      "name": "Harmonic Tilt",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fold_amount",
+      "name": "Fold Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "uni_voices",
+      "name": "Unison Voices",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 7,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "uni_detune",
+      "name": "Unison Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "comb_on",
+      "name": "Comb On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "comb_mode",
+      "name": "Comb Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "comb_balance",
+      "name": "Comb Balance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "comb_detune",
+      "name": "Comb Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "comb_spread",
+      "name": "Comb Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_x",
+      "name": "XY X",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_y",
+      "name": "XY Y",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_x_dst",
+      "name": "XY X Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_x_amt",
+      "name": "XY X Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_y_dst",
+      "name": "XY Y Dest",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "xy_y_amt",
+      "name": "XY Y Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Comb/XY"
+      }
+    },
+    {
+      "id": "arp_on",
+      "name": "Arp On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_mode",
+      "name": "Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_rate",
+      "name": "Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_octaves",
+      "name": "Arp Octaves",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_gate",
+      "name": "Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_swing",
+      "name": "Arp Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_steps",
+      "name": "Arp Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 16,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_prob",
+      "name": "Arp Probability",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_accent",
+      "name": "Arp Accent",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_latch",
+      "name": "Arp Latch",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "arp_bpm",
+      "name": "Arp Tempo",
+      "unit": "bpm",
+      "kind": "continuous",
+      "min": 40,
+      "max": 240,
+      "default": 120,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "ana_spread",
+      "name": "Voice Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fm_feed",
+      "name": "FM Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "harm_odd",
+      "name": "Odd Balance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fold_bias",
+      "name": "Fold Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "uni_sub",
+      "name": "Unison Sub",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "ana_pwm",
+      "name": "Pulse Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fm_algo",
+      "name": "FM Algorithm",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "harm_stretch",
+      "name": "Spectral Stretch",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "fold_stages",
+      "name": "Fold Stages",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "uni_phase",
+      "name": "Phase Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Synth"
+      }
+    },
+    {
+      "id": "filter_type",
+      "name": "Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Filter/Env"
+      }
+    },
+    {
+      "id": "macro1",
+      "name": "Macro 1",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro2",
+      "name": "Macro 2",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro3",
+      "name": "Macro 3",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro4",
+      "name": "Macro 4",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro5",
+      "name": "Macro 5",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro6",
+      "name": "Macro 6",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro7",
+      "name": "Macro 7",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "macro8",
+      "name": "Macro 8",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Arp/Macros"
+      }
+    },
+    {
+      "id": "fx_chorus_on",
+      "name": "Chorus On",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_chorus_mix",
+      "name": "Chorus Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_chorus_rate",
+      "name": "Chorus Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.8,
+      "smoothMs": 0,
+      "skew": 0.45,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_chorus_depth",
+      "name": "Chorus Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "fx_chorus_tone",
+      "name": "Chorus Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "FX"
+      }
+    },
+    {
+      "id": "mod1_offset",
+      "name": "Mod 1 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod1_lock",
+      "name": "Mod 1 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod2_offset",
+      "name": "Mod 2 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod2_lock",
+      "name": "Mod 2 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod3_offset",
+      "name": "Mod 3 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod3_lock",
+      "name": "Mod 3 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod4_offset",
+      "name": "Mod 4 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod4_lock",
+      "name": "Mod 4 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod5_offset",
+      "name": "Mod 5 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod5_lock",
+      "name": "Mod 5 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod6_offset",
+      "name": "Mod 6 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod6_lock",
+      "name": "Mod 6 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod7_offset",
+      "name": "Mod 7 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod7_lock",
+      "name": "Mod 7 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod8_offset",
+      "name": "Mod 8 Offset",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "mod8_lock",
+      "name": "Mod 8 Lock",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "LFO/Mod"
+      }
+    },
+    {
+      "id": "osc_sync",
+      "name": "Osc Sync",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "cross_mod",
+      "name": "Cross Mod",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Oscillator"
+      }
+    },
+    {
+      "id": "hpf_cutoff",
+      "name": "HPF Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 2000,
+      "default": 20,
+      "smoothMs": 0,
+      "skew": 0.35,
+      "ui": {
+        "control": "knob",
+        "group": "Filter/Env"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

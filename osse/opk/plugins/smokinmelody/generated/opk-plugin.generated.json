@@ -1,0 +1,48 @@
+{
+  "id": "smokinmelody",
+  "name": "SmokinMelody",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 769081041,
+  "parameters": [
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 20,
+      "max": 20000,
+      "default": 1800
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "level",
+      "vst3Id": 463071197,
+      "min": -24,
+      "max": 6,
+      "default": -6
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:d2584d35ff5ed43ef260c26d4189bc3470d1cee8d7deda927c209ac14823965a",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:e370626ad839e85ac4c8853c3f0bfd3d4f9255097b2971c5a5429b5735b2c50f",
+    "surface": "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea"
+  }
+}

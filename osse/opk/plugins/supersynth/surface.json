@@ -1,0 +1,973 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Engine",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "engine",
+              "options": [
+                "Linn 9000 ROM",
+                "Triton EXB-PCM01",
+                "DX7 Voice ROM2 (FM)",
+                "Korg M1 AI",
+                "E-MU Proteus 1 XR / VK+",
+                "Kurzweil K1000 GX",
+                "Roland JD-990 SAS",
+                "Korg DW-8000 DWGS",
+                "Ensoniq ESQ-1",
+                "Kawai K3",
+                "PPG Wave 2.3",
+                "E-mu SP-12",
+                "Casio RZ-1",
+                "Oberheim DMX",
+                "Roland D-50 LA",
+                "Korg Wavestation EX",
+                "Yamaha DX11",
+                "Waldorf MicroWave",
+                "Roland Jupiter-6",
+                "Korg PolySix",
+                "Casio CZ-101",
+                "Elka Synthex",
+                "Moog MemoryMoog",
+                "Moog Source",
+                "Oberheim Matrix-12",
+                "Akai AX80",
+                "Elka Oscar",
+                "Crumar Bit One",
+                "Akai AX60",
+                "Akai VX600",
+                "Roland Juno-6",
+                "Roland JP-8000",
+                "Combinator 8-Layer",
+                "Roland TR-808",
+                "LinnDrum LM-2",
+                "E-mu Drumulator",
+                "Boss DR-550",
+                "Korg M1 Drums",
+                "Korg Minipops",
+                "Linn LM-1",
+                "Linn LM-2",
+                "Oberheim DMX WAV",
+                "Simmons SDS-5",
+                "Vermona DRM1",
+                "Vox DrumBox",
+                "WT+Granular Hybrid"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "dx7.voice"
+            }
+          ]
+        },
+        {
+          "title": "Master",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "gain",
+              "size": "lg"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "scope"
+            },
+            {
+              "kind": "keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linn",
+      "title": "Linn 9000",
+      "groups": [
+        {
+          "title": "Bass",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s0.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s0.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s0.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s0.pan"
+            }
+          ]
+        },
+        {
+          "title": "Snare",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s1.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s1.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s1.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s1.pan"
+            }
+          ]
+        },
+        {
+          "title": "Clap",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s2.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s2.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s2.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s2.pan"
+            }
+          ]
+        },
+        {
+          "title": "Hat",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s3.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s3.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s3.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s3.pan"
+            }
+          ]
+        },
+        {
+          "title": "Conga",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s4.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s4.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s4.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s4.pan"
+            }
+          ]
+        },
+        {
+          "title": "Cowbell",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s5.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s5.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s5.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s5.pan"
+            }
+          ]
+        },
+        {
+          "title": "Tamb",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s6.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s6.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s6.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s6.pan"
+            }
+          ]
+        },
+        {
+          "title": "Tom",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s7.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s7.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s7.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s7.pan"
+            }
+          ]
+        },
+        {
+          "title": "Sidestick",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s8.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s8.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s8.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s8.pan"
+            }
+          ]
+        },
+        {
+          "title": "Cabasa",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "linn.s9.on"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s9.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s9.tune"
+            },
+            {
+              "kind": "knob",
+              "param": "linn.s9.pan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth",
+      "title": "Synth",
+      "groups": [
+        {
+          "title": "Filter",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "synth.cutoff",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.resonance"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.envamount"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.keytrack"
+            }
+          ]
+        },
+        {
+          "title": "Amp Envelope",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "synth.attack"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.decay"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.release"
+            }
+          ]
+        },
+        {
+          "title": "LFO / Osc",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "synth.lforate"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.lfodepth"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.wave"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.drive"
+            }
+          ]
+        },
+        {
+          "title": "Voice",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "synth.glide"
+            },
+            {
+              "kind": "knob",
+              "param": "synth.spread"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod",
+      "title": "Modulation",
+      "groups": [
+        {
+          "title": "LFO1",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod.lfo1.rate"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.lfo1.depth"
+            },
+            {
+              "kind": "select",
+              "param": "mod.lfo1.shape",
+              "options": [
+                "Sine",
+                "Triangle",
+                "Saw",
+                "Square",
+                "S&H"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LFO2",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod.lfo2.rate"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.lfo2.depth"
+            },
+            {
+              "kind": "select",
+              "param": "mod.lfo2.shape",
+              "options": [
+                "Sine",
+                "Triangle",
+                "Saw",
+                "Square",
+                "S&H"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Env1",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod.env1.attack"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env1.decay"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env1.sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env1.release"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env1.amount"
+            }
+          ]
+        },
+        {
+          "title": "Env2",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod.env2.attack"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env2.decay"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env2.sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env2.release"
+            },
+            {
+              "kind": "knob",
+              "param": "mod.env2.amount"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "title": "Mod Matrix",
+      "groups": [
+        {
+          "title": "Slot 1",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot1.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot1.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot1.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot1.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 2",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot2.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot2.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot2.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot2.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 3",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot3.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot3.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot3.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot3.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 4",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot4.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot4.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot4.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot4.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 5",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot5.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot5.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot5.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot5.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 6",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot6.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot6.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot6.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot6.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 7",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot7.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot7.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot7.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot7.amt"
+            }
+          ]
+        },
+        {
+          "title": "Slot 8",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mod.slot8.on"
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot8.src",
+              "options": [
+                "Off",
+                "LFO1",
+                "LFO2",
+                "Env1",
+                "Env2",
+                "ModWheel",
+                "Aftertouch",
+                "PitchBend",
+                "Velocity"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod.slot8.dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Env Amount",
+                "Attack",
+                "Decay",
+                "Sustain",
+                "Release",
+                "LFO1 Rate",
+                "LFO1 Depth",
+                "LFO2 Rate",
+                "LFO2 Depth",
+                "Env1 Amount",
+                "Env2 Amount",
+                "Wave/Position",
+                "Master Gain",
+                "Drive",
+                "Keytrack",
+                "Glide",
+                "Spread"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod.slot8.amt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

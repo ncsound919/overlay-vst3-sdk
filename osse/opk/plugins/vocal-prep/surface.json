@@ -1,0 +1,236 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Gain",
+      "groups": [
+        {
+          "title": "Gain Staging",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "gain", "size": "lg" },
+            { "kind": "toggle", "param": "pad" },
+            { "kind": "toggle", "param": "in_auto" },
+            { "kind": "knob", "param": "stage_target" },
+            { "kind": "knob", "param": "out_trim" },
+            { "kind": "meter", "meter": "in.l" },
+            { "kind": "meter", "meter": "in.r" }
+          ]
+        },
+        {
+          "title": "Presets",
+          "span": 3,
+          "widgets": [{ "kind": "preset" }]
+        },
+        {
+          "title": "Output",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "meter", "meter": "ride_gain" },
+            { "kind": "meter", "meter": "stage_level" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "title": "Filter",
+      "groups": [
+        {
+          "title": "High-Pass",
+          "span": 3,
+          "widgets": [
+            { "kind": "toggle", "param": "hpf_on" },
+            { "kind": "knob", "param": "hpf_freq", "size": "lg" },
+            {
+              "kind": "select",
+              "param": "hpf_slope",
+              "options": ["12 dB/oct", "24 dB/oct", "36 dB/oct", "48 dB/oct"]
+            }
+          ]
+        },
+        {
+          "title": "Low Bell",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "lo_gain", "size": "lg" },
+            { "kind": "knob", "param": "lo_freq" },
+            { "kind": "knob", "param": "lo_q" }
+          ]
+        },
+        {
+          "title": "Mid Bell",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "mid_gain", "size": "lg" },
+            { "kind": "knob", "param": "mid_freq" },
+            { "kind": "knob", "param": "mid_q" }
+          ]
+        },
+        {
+          "title": "High Bell",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "hi_gain", "size": "lg" },
+            { "kind": "knob", "param": "hi_freq" },
+            { "kind": "knob", "param": "hi_q" }
+          ]
+        },
+        {
+          "title": "Low-Pass",
+          "span": 3,
+          "widgets": [
+            { "kind": "toggle", "param": "lpf_on" },
+            { "kind": "knob", "param": "lpf_freq", "size": "lg" },
+            {
+              "kind": "select",
+              "param": "lpf_slope",
+              "options": ["12 dB/oct", "24 dB/oct", "36 dB/oct", "48 dB/oct"]
+            }
+          ]
+        },
+        {
+          "title": "Response",
+          "span": 9,
+          "widgets": [{ "kind": "response" }]
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Noise Reduction",
+      "groups": [
+        {
+          "title": "Denoiser",
+          "span": 4,
+          "widgets": [
+            { "kind": "toggle", "param": "nr" },
+            { "kind": "knob", "param": "amount", "size": "lg" },
+            { "kind": "knob", "param": "floor" }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 8,
+          "widgets": [{ "kind": "spectrum" }]
+        }
+      ]
+    },
+    {
+      "id": "preamp",
+      "title": "Preamp",
+      "groups": [
+        {
+          "title": "Model",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "pre_model",
+              "options": ["Clean", "Warm", "Iron", "Tube"]
+            },
+            { "kind": "knob", "param": "pre_gain", "size": "lg" },
+            { "kind": "knob", "param": "pre_char", "size": "lg" }
+          ]
+        },
+        {
+          "title": "Colour",
+          "span": 5,
+          "widgets": [
+            { "kind": "knob", "param": "pre_h2" },
+            { "kind": "knob", "param": "pre_h3" },
+            { "kind": "knob", "param": "pre_trafo" },
+            { "kind": "knob", "param": "pre_hyst" },
+            { "kind": "knob", "param": "pre_low_freq" },
+            { "kind": "knob", "param": "pre_low_gain" }
+          ]
+        },
+        {
+          "title": "Preamp I/O",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "toggle", "param": "pre_auto" },
+            { "kind": "toggle", "param": "pre_pad" },
+            { "kind": "toggle", "param": "pre_phase" },
+            { "kind": "knob", "param": "pre_out" }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 12,
+          "widgets": [{ "kind": "scope" }]
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "title": "Rider",
+      "groups": [
+        {
+          "title": "Rider",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "ride" },
+            { "kind": "knob", "param": "target", "size": "lg" },
+            { "kind": "knob", "param": "attack" },
+            { "kind": "knob", "param": "release" },
+            { "kind": "knob", "param": "ride_amount" },
+            { "kind": "knob", "param": "ride_range" },
+            {
+              "kind": "select",
+              "param": "ride_mode",
+              "options": ["Down", "Both", "Up"]
+            },
+            {
+              "kind": "select",
+              "param": "ride_detector",
+              "options": ["Peak", "RMS"]
+            }
+          ]
+        },
+        {
+          "title": "Movement",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "ride_gain" },
+            { "kind": "meter", "meter": "stage_level" }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 3,
+          "widgets": [{ "kind": "scope" }]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 4,
+          "widgets": [{ "kind": "scope" }]
+        },
+        {
+          "title": "Spectrum",
+          "span": 4,
+          "widgets": [{ "kind": "spectrum" }]
+        },
+        {
+          "title": "Response",
+          "span": 4,
+          "widgets": [{ "kind": "response" }]
+        }
+      ]
+    }
+  ]
+}

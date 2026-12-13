@@ -1,0 +1,104 @@
+{
+  "id": "ambios-pad",
+  "name": "Ambios Pad",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 289836419,
+  "parameters": [
+    {
+      "id": "morph",
+      "vst3Id": 1416239749,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "detune",
+      "vst3Id": 996138284,
+      "min": 0,
+      "max": 60,
+      "default": 14
+    },
+    {
+      "id": "unison",
+      "vst3Id": 1033428263,
+      "min": 1,
+      "max": 7,
+      "default": 5
+    },
+    {
+      "id": "stereo_spread",
+      "vst3Id": 1130629693,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "sub_level",
+      "vst3Id": 1133439196,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "motion",
+      "vst3Id": 1030989351,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 0.002,
+      "max": 10,
+      "default": 1.5
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0.01,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "id": "sustain",
+      "vst3Id": 1103988874,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 0.01,
+      "max": 15,
+      "default": 3
+    },
+    {
+      "id": "level",
+      "vst3Id": 463071197,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.7
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:c8dc98e2c231e0797f614efeedf78125603aced77b4ff98b12f26d9320bc5b72",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:bcd561b6a72f86fe4d3897f6452585c1de2e85e0ebe8d243c9870e51c49f8902",
+    "surface": "sha256:a12c014d50501fbdb56c24ec0456bb9866176fa5b8adefd33875430cc4cdc678"
+  }
+}

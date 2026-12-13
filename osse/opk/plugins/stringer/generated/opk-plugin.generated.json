@@ -1,0 +1,287 @@
+{
+  "id": "stringer",
+  "name": "Stringer",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1487842215,
+  "parameters": [
+    {
+      "id": "instrument",
+      "vst3Id": 443022128,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "quality",
+      "vst3Id": 450187302,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "outputlevel",
+      "vst3Id": 1886533914,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "stereowidth",
+      "vst3Id": 238581943,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "stringgauge",
+      "vst3Id": 555788939,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "stringmode",
+      "vst3Id": 1311016459,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "tuning",
+      "vst3Id": 2028352116,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "capo",
+      "vst3Id": 824384700,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "brightness",
+      "vst3Id": 886071850,
+      "min": 0,
+      "max": 1,
+      "default": 0.52
+    },
+    {
+      "id": "inharmonicity",
+      "vst3Id": 300378435,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "detune",
+      "vst3Id": 996138284,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "bodyresonance",
+      "vst3Id": 298120687,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "bodyq",
+      "vst3Id": 1365016908,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "bodycoupling",
+      "vst3Id": 90103990,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "sympathy",
+      "vst3Id": 424937310,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "aircavity",
+      "vst3Id": 14615365,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "pluckposition",
+      "vst3Id": 1303419573,
+      "min": 0.02,
+      "max": 0.48,
+      "default": 0.14
+    },
+    {
+      "id": "pluckforce",
+      "vst3Id": 1022970353,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "pickmaterial",
+      "vst3Id": 2131488929,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "fretnoise",
+      "vst3Id": 1132231146,
+      "min": 0,
+      "max": 1,
+      "default": 0.22
+    },
+    {
+      "id": "humanize",
+      "vst3Id": 1156082404,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "selector",
+      "vst3Id": 872080380,
+      "min": 0,
+      "max": 4,
+      "default": 4
+    },
+    {
+      "id": "pickupheight",
+      "vst3Id": 1550095106,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "pickupinductance",
+      "vst3Id": 1326805113,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "cablecapacitance",
+      "vst3Id": 1412813632,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "volume",
+      "vst3Id": 786459023,
+      "min": 0,
+      "max": 1,
+      "default": 0.85
+    },
+    {
+      "id": "tone",
+      "vst3Id": 1550929537,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "tonecap",
+      "vst3Id": 1626511,
+      "min": 0,
+      "max": 2,
+      "default": 2
+    },
+    {
+      "id": "micposition",
+      "vst3Id": 1127211875,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "micdistance",
+      "vst3Id": 1174486203,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "articulation",
+      "vst3Id": 308752668,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "bendrange",
+      "vst3Id": 744385079,
+      "min": 1,
+      "max": 24,
+      "default": 2
+    },
+    {
+      "id": "glide",
+      "vst3Id": 1899544050,
+      "min": 0,
+      "max": 2,
+      "default": 0.15
+    },
+    {
+      "id": "velocitycurve",
+      "vst3Id": 44073045,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "id": "clip",
+      "min": 0,
+      "max": 64
+    },
+    {
+      "id": "cpu",
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:b0a8244e8a0cab2b22c22705b60e77d23e663300497dff32f95df46de002245f",
+    "meters": "sha256:2e0810271c6eea8be2757da8a93e90c903662d2d15f9ed746b86faa886ae59a7",
+    "plugin": "sha256:c465be4943cf496353ecf0fc85ec153716190aed8ff44b70ef693d73334bcdf3",
+    "surface": "sha256:23d5ab953b39d160a789a990681baa307c2a60508fd617a0314da4d75448cd70"
+  }
+}

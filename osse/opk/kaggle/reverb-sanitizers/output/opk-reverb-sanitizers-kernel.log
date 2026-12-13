@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":13.196994181,"data":"compilers: /usr/bin/g++ None\n"}
+,{"stream_name":"stdout","time":13.197059287,"data":"$ g++ -std=c++20 -g -fno-omit-frame-pointer -O1 -fsanitize=thread -I /kaggle/working/src -I /kaggle/working/src/include -I /kaggle/working/src/plugin /kaggle/working/src/stress.cpp /kaggle/working/src/src/meters.cpp /kaggle/working/src/src/params.cpp /kaggle/working/src/src/response.cpp /kaggle/working/src/src/rt.cpp /kaggle/working/src/src/scope.cpp /kaggle/working/src/src/state.cpp /kaggle/working/src/plugin/dsp/ConvolutionMac.cpp /kaggle/working/src/plugin/dsp/ConvolutionMacAvx2.cpp -o /kaggle/working/tsan -pthread\n"}
+,{"stream_name":"stdout","time":20.270153204,"data":"--- tsan: RUN ---\n"}
+,{"stream_name":"stdout","time":25.492919596,"data":"finite=1\n"}
+,{"stream_name":"stdout","time":25.492958614,"data":"\n"}
+,{"stream_name":"stdout","time":25.492971144,"data":"\n"}
+,{"stream_name":"stdout","time":25.49297516,"data":"--- tsan: exit 0 ---\n"}
+,{"stream_name":"stdout","time":25.492978877,"data":"TSAN: CLEAN\n"}
+,{"stream_name":"stdout","time":25.501167643,"data":"RTSAN: NOT RUN (no clang++)\n"}
+,{"stream_name":"stdout","time":25.501204421,"data":"DONE\n"}
+,{"stream_name":"stderr","time":28.889323535,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":28.889364426,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":29.365520339,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":29.365553138,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":31.956404464,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":33.610527808,"data":"[NbConvertApp] Writing 290752 bytes to __results__.html\n"}
+]

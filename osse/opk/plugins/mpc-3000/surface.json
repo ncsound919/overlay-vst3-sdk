@@ -1,0 +1,415 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Master",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "master.gain",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "master.mix"
+            },
+            {
+              "kind": "segmented",
+              "param": "master.character",
+              "options": [
+                "Clean",
+                "MPC3000",
+                "Driven"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Filter",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "segmented",
+              "param": "filter.mode",
+              "options": [
+                "Authentic",
+                "Enhanced"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Program",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "program.transpose"
+            },
+            {
+              "kind": "knob",
+              "param": "program.tune"
+            }
+          ]
+        },
+        {
+          "title": "Sequencer",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "seq.swing"
+            },
+            {
+              "kind": "knob",
+              "param": "seq.strength"
+            }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "keys"
+            }
+          ]
+        },
+        {
+          "title": "Import",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "file",
+              "action": "file.import",
+              "label": "Import MPC file"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx",
+      "title": "FX",
+      "groups": [
+        {
+          "title": "Compressor",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.comp.threshold"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.comp.ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.comp.attack"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.comp.release"
+            }
+          ]
+        },
+        {
+          "title": "Saturation",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.sat.drive"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.sat.tone"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.sat.mix"
+            }
+          ]
+        },
+        {
+          "title": "EQ",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.eq.low"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.eq.mid"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.eq.high"
+            }
+          ]
+        },
+        {
+          "title": "Delay",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.delay.time"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.delay.feedback"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.delay.mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.delay.width"
+            }
+          ]
+        },
+        {
+          "title": "Limiter",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.limiter.ceiling"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.limiter.release"
+            }
+          ]
+        },
+        {
+          "title": "Chorus",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.chorus.rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.chorus.depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.chorus.mix"
+            }
+          ]
+        },
+        {
+          "title": "Phaser",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.phaser.rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.phaser.depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.phaser.feedback"
+            }
+          ]
+        },
+        {
+          "title": "Reverb",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.reverb.size"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.reverb.decay"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.reverb.mix"
+            }
+          ]
+        },
+        {
+          "title": "FX Filter",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.filter.cutoff"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.filter.reso"
+            }
+          ]
+        },
+        {
+          "title": "Crush",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx.crush.bits"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.crush.rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx.crush.mix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": "Output",
+      "groups": [
+        {
+          "title": "Output Stage",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "outstage.drive"
+            },
+            {
+              "kind": "knob",
+              "param": "outstage.reconfc"
+            },
+            {
+              "kind": "toggle",
+              "param": "outstage.deemphasis"
+            },
+            {
+              "kind": "knob",
+              "param": "outstage.noise"
+            },
+            {
+              "kind": "knob",
+              "param": "outstage.crosstalk"
+            },
+            {
+              "kind": "segmented",
+              "param": "outstage.osfactor",
+              "options": [
+                "Auto",
+                "4x",
+                "8x"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mixer Master",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "fader",
+              "param": "mix.master.gain"
+            },
+            {
+              "kind": "knob",
+              "param": "mix.master.pan"
+            }
+          ]
+        },
+        {
+          "title": "Mixer Channels",
+          "span": 8,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "fader",
+              "param": "mix.ch-1.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-2.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-3.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-4.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-5.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-6.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-7.gain"
+            },
+            {
+              "kind": "fader",
+              "param": "mix.ch-8.gain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "meter",
+              "meter": "voices"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

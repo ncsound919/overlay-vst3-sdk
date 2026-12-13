@@ -1,0 +1,369 @@
+{
+  "id": "percussion",
+  "name": "Percussion",
+  "vendor": "Overlay",
+  "version": "1.0.0",
+  "uniqueId": 2123745712,
+  "parameters": [
+    {
+      "id": "tune",
+      "vst3Id": 1749091475,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "tone",
+      "vst3Id": 1550929537,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "snap",
+      "vst3Id": 460599709,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "level",
+      "vst3Id": 463071197,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.9
+    },
+    {
+      "id": "wave",
+      "vst3Id": 703600596,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "pitchdrop",
+      "vst3Id": 1746223832,
+      "min": 0,
+      "max": 36,
+      "default": 12
+    },
+    {
+      "id": "pitchdecay",
+      "vst3Id": 1390967217,
+      "min": 5,
+      "max": 200,
+      "default": 30
+    },
+    {
+      "id": "submix",
+      "vst3Id": 2079000689,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 200,
+      "max": 20000,
+      "default": 12000
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "glide",
+      "vst3Id": 1899544050,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "glidetime",
+      "vst3Id": 1309892019,
+      "min": 5,
+      "max": 500,
+      "default": 120
+    },
+    {
+      "id": "bpm",
+      "vst3Id": 1575106246,
+      "min": 40,
+      "max": 240,
+      "default": 120
+    },
+    {
+      "id": "noterepeat",
+      "vst3Id": 1291828354,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "repeatrate",
+      "vst3Id": 1496330968,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "levels",
+      "vst3Id": 558348010,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "levelsbase",
+      "vst3Id": 1650206791,
+      "min": 1,
+      "max": 24,
+      "default": 1
+    },
+    {
+      "id": "roundrobin",
+      "vst3Id": 1201219829,
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "velocitylayers",
+      "vst3Id": 501574212,
+      "min": 1,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "delaytime",
+      "vst3Id": 402141105,
+      "min": 0.01,
+      "max": 2,
+      "default": 0.25
+    },
+    {
+      "id": "delayfb",
+      "vst3Id": 1456293608,
+      "min": 0,
+      "max": 0.9,
+      "default": 0.35
+    },
+    {
+      "id": "delayreturn",
+      "vst3Id": 343480174,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "reverbreturn",
+      "vst3Id": 729812415,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "arpmode",
+      "vst3Id": 400600197,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "arprate",
+      "vst3Id": 1353244028,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "clocksync",
+      "vst3Id": 1060119058,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "uni_mix",
+      "vst3Id": 1811249836,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "uni_oversample",
+      "vst3Id": 1842363730,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "uni_autogain",
+      "vst3Id": 967099462,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "id": "pad.01",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.02",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.03",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.04",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.05",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.06",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.07",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.08",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.09",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.10",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.11",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.12",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.13",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.14",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.15",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.16",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.17",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.18",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.19",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.20",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.21",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.22",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.23",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.24",
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:ec9dad48ddc89b0b0c30d2a2961ad8d7fef1d4aa5bfd151754e08533e2c10eca",
+    "meters": "sha256:aff99948189d7bcf46c46f395407decfed21958d0ae2ec076f87597e0ebbae67",
+    "plugin": "sha256:e891a6765599901dc046c138c6f9c8f80c8d3086c0be6d8da5eb4580bb96a4c6",
+    "surface": "sha256:25e1231226d603d8f8a824e474152b0484c62d18f87876fee4b0ac7e8c8855c3"
+  }
+}

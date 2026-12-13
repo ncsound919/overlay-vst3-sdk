@@ -1,0 +1,799 @@
+{
+  "plugin": {
+    "id": "mpc-3000",
+    "name": "MPC 3000",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1908355750
+  },
+  "params": [
+    {
+      "id": "master.gain",
+      "name": "Master Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "master.mix",
+      "name": "Master Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "master.character",
+      "name": "Master Character",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "filter.mode",
+      "name": "Filter Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "program.transpose",
+      "name": "Program Transpose",
+      "unit": "st",
+      "kind": "int",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Program"
+      }
+    },
+    {
+      "id": "program.tune",
+      "name": "Program Tune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Program"
+      }
+    },
+    {
+      "id": "seq.swing",
+      "name": "Seq Swing",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 50,
+      "max": 75,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Sequencer"
+      }
+    },
+    {
+      "id": "seq.strength",
+      "name": "Seq Strength",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Sequencer"
+      }
+    },
+    {
+      "id": "fx.comp.threshold",
+      "name": "Comp Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -40,
+      "max": 0,
+      "default": -12,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "fx.comp.ratio",
+      "name": "Comp Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      }
+    },
+    {
+      "id": "fx.comp.attack",
+      "name": "Comp Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 100,
+      "default": 10,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      },
+      "skew": 5.027808
+    },
+    {
+      "id": "fx.comp.release",
+      "name": "Comp Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 1000,
+      "default": 150,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor"
+      },
+      "skew": 3.459432
+    },
+    {
+      "id": "fx.sat.drive",
+      "name": "Sat Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "fx.sat.tone",
+      "name": "Sat Tone",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "fx.sat.mix",
+      "name": "Sat Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "fx.eq.low",
+      "name": "Eq Low",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "fx.eq.mid",
+      "name": "Eq Mid",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "fx.eq.high",
+      "name": "Eq High",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "EQ"
+      }
+    },
+    {
+      "id": "fx.delay.time",
+      "name": "Delay Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1000,
+      "default": 250,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "fx.delay.feedback",
+      "name": "Delay Feedback",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 95,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "fx.delay.mix",
+      "name": "Delay Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "fx.delay.width",
+      "name": "Delay Width",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "fx.limiter.ceiling",
+      "name": "Limiter Ceiling",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 0,
+      "default": -0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Limiter"
+      }
+    },
+    {
+      "id": "fx.limiter.release",
+      "name": "Limiter Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 500,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Limiter"
+      },
+      "skew": 3.01276
+    },
+    {
+      "id": "fx.chorus.rate",
+      "name": "Chorus Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      },
+      "skew": 3.459432
+    },
+    {
+      "id": "fx.chorus.depth",
+      "name": "Chorus Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.mix",
+      "name": "Chorus Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "fx.phaser.rate",
+      "name": "Phaser Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      },
+      "skew": 3.459432
+    },
+    {
+      "id": "fx.phaser.depth",
+      "name": "Phaser Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.feedback",
+      "name": "Phaser Feedback",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 95,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "fx.reverb.size",
+      "name": "Reverb Size",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 55,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.decay",
+      "name": "Reverb Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.2,
+      "max": 10,
+      "default": 2.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb"
+      },
+      "skew": 3.01276
+    },
+    {
+      "id": "fx.reverb.mix",
+      "name": "Reverb Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb"
+      }
+    },
+    {
+      "id": "fx.filter.cutoff",
+      "name": "Filter Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 18000,
+      "default": 2000,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "FX Filter"
+      },
+      "skew": 4.954196
+    },
+    {
+      "id": "fx.filter.reso",
+      "name": "Filter Reso",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "FX Filter"
+      }
+    },
+    {
+      "id": "fx.crush.bits",
+      "name": "Crush Bits",
+      "unit": "bit",
+      "kind": "continuous",
+      "min": 4,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Crush"
+      }
+    },
+    {
+      "id": "fx.crush.rate",
+      "name": "Crush Rate",
+      "unit": "x",
+      "kind": "int",
+      "min": 1,
+      "max": 32,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Crush"
+      }
+    },
+    {
+      "id": "fx.crush.mix",
+      "name": "Crush Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Crush"
+      }
+    },
+    {
+      "id": "outstage.drive",
+      "name": "Outstage Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output Stage"
+      }
+    },
+    {
+      "id": "outstage.reconfc",
+      "name": "Outstage Reconfc",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 10000,
+      "max": 40000,
+      "default": 26000,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output Stage"
+      }
+    },
+    {
+      "id": "outstage.deemphasis",
+      "name": "Outstage Deemphasis",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Output Stage"
+      },
+      "automatable": false
+    },
+    {
+      "id": "outstage.noise",
+      "name": "Outstage Noise",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output Stage"
+      }
+    },
+    {
+      "id": "outstage.crosstalk",
+      "name": "Outstage Crosstalk",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output Stage"
+      }
+    },
+    {
+      "id": "outstage.osfactor",
+      "name": "Outstage Osfactor",
+      "unit": "x",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Output Stage"
+      },
+      "automatable": false
+    },
+    {
+      "id": "mix.master.gain",
+      "name": "Mix Master Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.master.pan",
+      "name": "Mix Master Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-1.gain",
+      "name": "Mix Ch 1 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-2.gain",
+      "name": "Mix Ch 2 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-3.gain",
+      "name": "Mix Ch 3 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-4.gain",
+      "name": "Mix Ch 4 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-5.gain",
+      "name": "Mix Ch 5 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-6.gain",
+      "name": "Mix Ch 6 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-7.gain",
+      "name": "Mix Ch 7 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    },
+    {
+      "id": "mix.ch-8.gain",
+      "name": "Mix Ch 8 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Mixer"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "name": "Voices",
+      "unit": "",
+      "min": 0,
+      "max": 32
+    }
+  ]
+}

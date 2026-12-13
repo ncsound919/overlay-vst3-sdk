@@ -1,0 +1,104 @@
+{
+  "id": "ve-1-vinyl",
+  "name": "VE-1 Vinyl",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 946777338,
+  "parameters": [
+    {
+      "id": "record_condition",
+      "vst3Id": 1820478986,
+      "min": 0,
+      "max": 100,
+      "default": 88
+    },
+    {
+      "id": "phono_colour",
+      "vst3Id": 1042620922,
+      "min": 0,
+      "max": 100,
+      "default": 28
+    },
+    {
+      "id": "wow_flutter",
+      "vst3Id": 1425808141,
+      "min": 0,
+      "max": 100,
+      "default": 25
+    },
+    {
+      "id": "crackle",
+      "vst3Id": 139170902,
+      "min": 0,
+      "max": 100,
+      "default": 16
+    },
+    {
+      "id": "surface_noise",
+      "vst3Id": 816912325,
+      "min": -96,
+      "max": -24,
+      "default": -68
+    },
+    {
+      "id": "hum",
+      "vst3Id": 1804431345,
+      "min": -110,
+      "max": -42,
+      "default": -86
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 100,
+      "default": 22
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "tip_radius",
+      "vst3Id": 1274366317,
+      "min": 2,
+      "max": 25,
+      "default": 7.5
+    },
+    {
+      "id": "tracing",
+      "vst3Id": 1781902137,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:7fa366f80eedbcf68f65a7150fe64780d74093275a3f8e3cf9565984fa92d712",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:038d856d7c6ec4daa2e78135e728587a6e60121924bad7f045841321789bd9b2",
+    "surface": "sha256:a47d22e644fff62e3de03e22d2d55a6c6ef813e9c683168cf9856fde73f5b950"
+  }
+}

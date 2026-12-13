@@ -1,0 +1,282 @@
+{
+  "id": "mixology",
+  "name": "Mixology",
+  "vendor": "Overlay",
+  "version": "0.9.0",
+  "uniqueId": 1198644730,
+  "parameters": [
+    {
+      "id": "eq_freq",
+      "vst3Id": 1040046734,
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "id": "eq_gain",
+      "vst3Id": 1276584599,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq_q",
+      "vst3Id": 1386175743,
+      "min": 0.1,
+      "max": 10,
+      "default": 1.4
+    },
+    {
+      "id": "comp_threshold",
+      "vst3Id": 2005634410,
+      "min": -60,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "id": "comp_ratio",
+      "vst3Id": 1559226218,
+      "min": 1,
+      "max": 20,
+      "default": 1
+    },
+    {
+      "id": "comp_attack",
+      "vst3Id": 1299059815,
+      "min": 0.1,
+      "max": 100,
+      "default": 10
+    },
+    {
+      "id": "comp_release",
+      "vst3Id": 613089892,
+      "min": 10,
+      "max": 1000,
+      "default": 100
+    },
+    {
+      "id": "comp_makeup",
+      "vst3Id": 1181529432,
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "limit_ceiling",
+      "vst3Id": 107090420,
+      "min": -24,
+      "max": 0,
+      "default": -0.1
+    },
+    {
+      "id": "limit_lookahead",
+      "vst3Id": 2006907727,
+      "min": 0.1,
+      "max": 20,
+      "default": 5
+    },
+    {
+      "id": "ab_source",
+      "vst3Id": 540668618,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ab_match",
+      "vst3Id": 1286911640,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ab_ref_gain",
+      "vst3Id": 1585510182,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pan",
+      "vst3Id": 1331031788,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "autonomy_mode",
+      "vst3Id": 932359655,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "bypass",
+      "vst3Id": 1573592237,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "uni_mix",
+      "vst3Id": 1811249836,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "uni_oversample",
+      "vst3Id": 1842363730,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "uni_autogain",
+      "vst3Id": 967099462,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "lufs.momentary",
+      "min": -70,
+      "max": 0
+    },
+    {
+      "id": "lufs.shortterm",
+      "min": -70,
+      "max": 0
+    },
+    {
+      "id": "lufs.integrated",
+      "min": -70,
+      "max": 0
+    },
+    {
+      "id": "true_peak",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "centroid",
+      "min": 0,
+      "max": 20000
+    },
+    {
+      "id": "bpm",
+      "min": 0,
+      "max": 300
+    },
+    {
+      "id": "gain_reduction",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "band.0",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.1",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.2",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.3",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.4",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.5",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.6",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.7",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.8",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.9",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.10",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.11",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.12",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.13",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.14",
+      "min": -120,
+      "max": 0
+    },
+    {
+      "id": "band.15",
+      "min": -120,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:9d4e3bf7c810cd1c7c0c34f81217202196e593f92bf413f3378cc83044ba2e8f",
+    "meters": "sha256:2472cadea043fb846f87a8a46b7e43b272f96069bd9dbd643ea55ce4bd035ca5",
+    "plugin": "sha256:701dc2dd5c7ed72603a9b2f4ba8a750534cdbcef5a09f8a89aff8326687964e9",
+    "surface": "sha256:c4ba2ec012a9865769063d9b047e2804948b6ea0f900c30129434a3869b7fdd1"
+  }
+}

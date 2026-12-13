@@ -1,0 +1,64 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Impulse",
+          "span": 6,
+          "widgets": [
+            { "kind": "ir", "span": 2 },
+            { "kind": "file", "action": "loadIr", "label": "Load IR" },
+            { "kind": "knob", "param": "ir_length", "size": "lg" },
+            { "kind": "select", "param": "quality", "options": ["Zero Latency", "Balanced", "Low CPU"] },
+            { "kind": "toggle", "param": "reverse_ir" },
+            { "kind": "toggle", "param": "normalise" }
+          ]
+        },
+        {
+          "title": "Space",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "predelay" },
+            { "kind": "knob", "param": "low_cut" },
+            { "kind": "knob", "param": "high_cut" },
+            { "kind": "knob", "param": "tilt" },
+            { "kind": "knob", "param": "width" }
+          ]
+        },
+        {
+          "title": "Modulation",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "mod_rate" },
+            { "kind": "knob", "param": "mod_depth" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 8,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "fader", "param": "mix" },
+            { "kind": "knob", "param": "output" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        { "title": "Waveform", "span": 5, "widgets": [{ "kind": "scope" }] },
+        { "title": "Spectrum", "span": 4, "widgets": [{ "kind": "spectrum" }] },
+        { "title": "Stereo", "span": 3, "widgets": [{ "kind": "stereo" }] }
+      ]
+    }
+  ]
+}

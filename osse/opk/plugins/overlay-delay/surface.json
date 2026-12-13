@@ -1,0 +1,470 @@
+{
+  "version": "opk.ui/2",
+  "theme": "tape",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Character",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "select",
+              "param": "mode",
+              "options": [
+                "Digital",
+                "Tape",
+                "BBD",
+                "Pitch",
+                "Reverse",
+                "Ghost"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style",
+              "options": [
+                "Single",
+                "Dual",
+                "PingPong",
+                "Ratio",
+                "Rhythm"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "freeze"
+            }
+          ]
+        },
+        {
+          "title": "Time",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "sync"
+            },
+            {
+              "kind": "knob",
+              "param": "time_ms"
+            },
+            {
+              "kind": "select",
+              "param": "note_div",
+              "options": [
+                "1/64",
+                "1/32T",
+                "1/32",
+                "1/32D",
+                "1/16T",
+                "1/16",
+                "1/16D",
+                "1/8T",
+                "1/8",
+                "1/8D",
+                "1/4T",
+                "1/4",
+                "1/4D",
+                "1/2T",
+                "1/2",
+                "1/2D",
+                "1/1T",
+                "1/1",
+                "1/1D",
+                "2/1"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "ratio",
+              "options": [
+                "1:2",
+                "2:3",
+                "3:4",
+                "4:5",
+                "1:1",
+                "5:4",
+                "4:3",
+                "3:2",
+                "2:1"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "groove"
+            },
+            {
+              "kind": "knob",
+              "param": "feel"
+            },
+            {
+              "kind": "knob",
+              "param": "accent"
+            },
+            {
+              "kind": "knob",
+              "param": "feedback"
+            },
+            {
+              "kind": "select",
+              "param": "division",
+              "options": [
+                "1/32",
+                "1/16T",
+                "1/16",
+                "1/8T",
+                "1/8",
+                "1/4T",
+                "1/4",
+                "1/2",
+                "1/1"
+              ]
+            },
+            {
+              "kind": "button",
+              "action": "tapTempo",
+              "label": "Tap"
+            },
+            {
+              "kind": "button",
+              "action": "halveTime",
+              "label": "1/2"
+            },
+            {
+              "kind": "button",
+              "action": "doubleTime",
+              "label": "2x"
+            }
+          ]
+        },
+        {
+          "title": "Echo Pattern",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "echo"
+            }
+          ]
+        },
+        {
+          "title": "Color",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "drive"
+            },
+            {
+              "kind": "knob",
+              "param": "age"
+            },
+            {
+              "kind": "select",
+              "param": "sat_type",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Modulation",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "mod_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "pitch_semis"
+            },
+            {
+              "kind": "knob",
+              "param": "ghost_shift"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "low_cut"
+            },
+            {
+              "kind": "knob",
+              "param": "high_cut"
+            },
+            {
+              "kind": "knob",
+              "param": "width"
+            },
+            {
+              "kind": "fader",
+              "param": "mix"
+            },
+            {
+              "kind": "knob",
+              "param": "input_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "output"
+            }
+          ]
+        },
+        {
+          "title": "Sync",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "sync_group",
+              "options": [
+                "Off",
+                "Group 1",
+                "Group 2",
+                "Group 3",
+                "Group 4",
+                "Group 5",
+                "Group 6",
+                "Group 7",
+                "Group 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "sync_source",
+              "options": [
+                "Host",
+                "Linked",
+                "Internal"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sync_tempo"
+            }
+          ]
+        },
+        {
+          "title": "Unified",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "uni_mix"
+            },
+            {
+              "kind": "select",
+              "param": "uni_oversample",
+              "options": [
+                "1x",
+                "2x",
+                "4x"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "uni_autogain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rhythm",
+      "title": "Rhythm",
+      "groups": [
+        {
+          "title": "Rhythm",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "rhythm_length",
+              "options": [
+                "1 beat",
+                "2 beats",
+                "3 beats",
+                "4 beats",
+                "5 beats",
+                "6 beats",
+                "7 beats",
+                "8 beats"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "rhythm_grid",
+              "options": [
+                "1/4",
+                "1/8",
+                "1/8T",
+                "1/16",
+                "1/16T",
+                "1/32"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "rhythm_taps",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "rhythm_shape",
+              "options": [
+                "Custom",
+                "Decay",
+                "Reverse",
+                "Swell",
+                "Fade"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "rhythm_pan",
+              "options": [
+                "Center",
+                "Alternate",
+                "Sweep L",
+                "Sweep R"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_one"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos1"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl1"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos2"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl2"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos3"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl3"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos4"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl4"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos5"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl5"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos6"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl6"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos7"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl7"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_pos8"
+            },
+            {
+              "kind": "knob",
+              "param": "rhythm_lvl8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 5,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "spectrum"
+            }
+          ]
+        },
+        {
+          "title": "Stereo",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "stereo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":3.312861636,"data":"$ g++ -std=c++17 -O2 -DNDEBUG -I /kaggle/working/src /kaggle/working/src/bench.cpp /kaggle/working/src/dsp/ConvolutionMac.cpp -o /kaggle/working/build/bench_release\n"}
+,{"stream_name":"stdout","time":5.725204881,"data":"--- release (runtime dispatch) ---\n"}
+,{"stream_name":"stdout","time":8.223431863,"data":"rendered 30 s in 2.460 s (12.2x realtime), peak 618.6119, checksum 1647513211.371\n"}
+,{"stream_name":"stdout","time":8.223466486,"data":" \n"}
+,{"stream_name":"stdout","time":8.223472718,"data":"$ g++ -std=c++17 -O2 -DNDEBUG -mavx2 -mfma -DOVERLAY_HAVE_AVX2 -I /kaggle/working/src /kaggle/working/src/bench.cpp /kaggle/working/src/dsp/ConvolutionMac.cpp /kaggle/working/src/dsp/ConvolutionMacAvx2.cpp -o /kaggle/working/build/bench_avx2\n"}
+,{"stream_name":"stdout","time":10.810010308,"data":"--- release AVX2+FMA ---\n"}
+,{"stream_name":"stdout","time":13.227615086,"data":"rendered 30 s in 2.389 s (12.6x realtime), peak 618.6119, checksum 1647513211.101\n"}
+,{"stream_name":"stdout","time":13.227654443,"data":" \n"}
+,{"stream_name":"stdout","time":13.227660406,"data":"$ g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -I /kaggle/working/src /kaggle/working/src/bench.cpp /kaggle/working/src/dsp/ConvolutionMac.cpp -o /kaggle/working/build/bench_asan\n"}
+,{"stream_name":"stdout","time":18.508898468,"data":"--- asan+ubsan ---\n"}
+,{"stream_name":"stdout","time":28.847911829,"data":"rendered 30 s in 10.253 s (2.9x realtime), peak 618.6119, checksum 1647513211.371\n"}
+,{"stream_name":"stdout","time":28.847951148,"data":" \n"}
+,{"stream_name":"stdout","time":28.847956053,"data":"ALL OK\n"}
+,{"stream_name":"stderr","time":32.04377506,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32.043836031,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32.422924305,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32.422954064,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":34.396993767,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35.784432708,"data":"[NbConvertApp] Writing 287800 bytes to __results__.html\n"}
+]

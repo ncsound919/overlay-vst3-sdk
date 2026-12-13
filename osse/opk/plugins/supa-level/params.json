@@ -1,0 +1,244 @@
+{
+  "plugin": {
+    "id": "supa-level",
+    "name": "Supa Level",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1825773391
+  },
+  "params": [
+    {
+      "id": "recover",
+      "name": "Recover",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "tame",
+      "name": "Tame",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "bias",
+      "name": "Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "brighten",
+      "name": "Brighten",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "boost",
+      "name": "Boost",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "listen",
+      "name": "Listen",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "limit",
+      "name": "Limiter",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "out_gain",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "link",
+      "name": "Stereo Link",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "min_phase",
+      "name": "Min Phase",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "ear_wt",
+      "name": "Ear Weight",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "loud_match",
+      "name": "Loud Match",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "tone_learn",
+      "name": "Tone Learn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Supa Level"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "true_peak",
+      "name": "True Peak",
+      "unit": "dB",
+      "min": -140,
+      "max": 12
+    },
+    {
+      "id": "match_db",
+      "name": "Match",
+      "unit": "dB",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "id": "limit_active",
+      "name": "Limiter Active",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    }
+  ]
+}

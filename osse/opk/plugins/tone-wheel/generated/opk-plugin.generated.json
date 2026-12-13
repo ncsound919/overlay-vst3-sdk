@@ -1,0 +1,69 @@
+{
+  "id": "tone-wheel",
+  "name": "Tone Wheel",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 77825950,
+  "parameters": [
+    {
+      "id": "bass",
+      "vst3Id": 1406973818,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "mid",
+      "vst3Id": 1133460453,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "treble",
+      "vst3Id": 963582531,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 6,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:deb124a9f878d883f79b5d934fb89f91f591d66c6750e8e05b208206a2cd38a9",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:2caefbd9b8e98d47b3fce6286935b1e1442a8d2d3acf40e99ffacf42b40da6f4",
+    "surface": "sha256:da9e6a619d270b54fed00721103330aae82525695de617847424d12e9df2da01"
+  }
+}

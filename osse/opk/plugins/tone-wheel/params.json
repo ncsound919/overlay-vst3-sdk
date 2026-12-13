@@ -1,0 +1,111 @@
+{
+  "plugin": {
+    "id": "tone-wheel",
+    "name": "Tone Wheel",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 77825950
+  },
+  "params": [
+    {
+      "id": "bass",
+      "name": "16' Bass",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "mid",
+      "name": "8' Body",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "treble",
+      "name": "1' Brilliance",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

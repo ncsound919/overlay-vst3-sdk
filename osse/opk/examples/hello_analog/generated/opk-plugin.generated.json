@@ -1,0 +1,55 @@
+{
+  "id": "hello-analog",
+  "name": "Hello Analog",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1330666312,
+  "parameters": [
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 20,
+      "max": 20000,
+      "default": 1800
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "level",
+      "vst3Id": 463071197,
+      "min": -24,
+      "max": 6,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:7211e4c780487a3c442bc173242d22ec8e948b3dcf5d1796ea133014f43c0124",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:8983c40735c623955acc979a078c7dd0371187e1122cecfeec5dd987647fabf6",
+    "surface": "sha256:9f337a727e806a39ab363d26eb38fec3435ec94cbae5c3b3961cc79d5221db04"
+  }
+}

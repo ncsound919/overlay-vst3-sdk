@@ -1,0 +1,1292 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Master",
+      "groups": [
+        {
+          "title": "Global",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "meter",
+              "meter": "max.gr"
+            },
+            {
+              "kind": "meter",
+              "meter": "corr"
+            },
+            {
+              "kind": "knob",
+              "param": "output_trim"
+            },
+            {
+              "kind": "toggle",
+              "param": "compare"
+            }
+          ]
+        },
+        {
+          "title": "Monitor",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mon_mono"
+            },
+            {
+              "kind": "toggle",
+              "param": "mon_dim"
+            },
+            {
+              "kind": "toggle",
+              "param": "mon_phase_l"
+            },
+            {
+              "kind": "toggle",
+              "param": "mon_phase_r"
+            },
+            {
+              "kind": "knob",
+              "param": "mon_balance"
+            },
+            {
+              "kind": "knob",
+              "param": "mon_width"
+            }
+          ]
+        },
+        {
+          "title": "Maximizer",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "max_on"
+            },
+            {
+              "kind": "knob",
+              "param": "max_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "max_ceiling"
+            },
+            {
+              "kind": "knob",
+              "param": "max_release"
+            },
+            {
+              "kind": "select",
+              "param": "max_oversample",
+              "options": [
+                "2x",
+                "4x",
+                "8x",
+                "16x"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "max_mode",
+              "options": [
+                "Clean",
+                "Smooth",
+                "Punch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "max_transient"
+            },
+            {
+              "kind": "knob",
+              "param": "max_link"
+            },
+            {
+              "kind": "toggle",
+              "param": "max_isp_safe"
+            }
+          ]
+        },
+        {
+          "title": "Dither",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dither_on"
+            },
+            {
+              "kind": "select",
+              "param": "dither_bits",
+              "options": [
+                "16",
+                "24"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "dither_shaped"
+            },
+            {
+              "kind": "toggle",
+              "param": "dither_auto_blank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eq",
+      "title": "EQ",
+      "groups": [
+        {
+          "title": "EQ",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq_mode",
+              "options": [
+                "Min Phase",
+                "Linear Phase"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 1",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq1_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq1_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq1_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq1_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 2",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq2_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq2_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq2_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq2_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 3",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq3_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq3_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq3_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq3_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 4",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq4_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq4_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq4_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq4_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 5",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq5_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq5_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq5_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq5_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 6",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq6_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq6_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq6_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq6_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 7",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq7_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq7_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq7_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq7_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EQ 8",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq8_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq8_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut",
+                "High Cut",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_q"
+            },
+            {
+              "kind": "select",
+              "param": "eq8_slope",
+              "options": [
+                "12 dB/oct",
+                "24 dB/oct",
+                "36 dB/oct",
+                "48 dB/oct"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "eq8_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dynamics",
+      "title": "Dynamics",
+      "groups": [
+        {
+          "title": "Dyn EQ",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "deq_on"
+            }
+          ]
+        },
+        {
+          "title": "Dyn EQ 1",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "deq1_on"
+            },
+            {
+              "kind": "select",
+              "param": "deq1_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_q"
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_range"
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "deq1_rel"
+            },
+            {
+              "kind": "select",
+              "param": "deq1_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dyn EQ 2",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "deq2_on"
+            },
+            {
+              "kind": "select",
+              "param": "deq2_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_q"
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_range"
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "deq2_rel"
+            },
+            {
+              "kind": "select",
+              "param": "deq2_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dyn EQ 3",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "deq3_on"
+            },
+            {
+              "kind": "select",
+              "param": "deq3_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_q"
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_range"
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "deq3_rel"
+            },
+            {
+              "kind": "select",
+              "param": "deq3_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dyn EQ 4",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "deq4_on"
+            },
+            {
+              "kind": "select",
+              "param": "deq4_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_q"
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_range"
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "deq4_rel"
+            },
+            {
+              "kind": "select",
+              "param": "deq4_ch",
+              "options": [
+                "Stereo",
+                "Mid",
+                "Side"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dynamics",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dyn_on"
+            },
+            {
+              "kind": "select",
+              "param": "dyn_bands",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_x1"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_x2"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_x3"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_knee"
+            },
+            {
+              "kind": "select",
+              "param": "dyn_detect",
+              "options": [
+                "Peak",
+                "RMS"
+              ]
+            },
+            {
+              "kind": "fader",
+              "param": "dyn_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_look"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_hold"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_range"
+            },
+            {
+              "kind": "toggle",
+              "param": "dyn_auto_rel"
+            },
+            {
+              "kind": "toggle",
+              "param": "dyn_auto_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_amount"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn_sc_hpf"
+            },
+            {
+              "kind": "select",
+              "param": "dyn_solo",
+              "options": [
+                "Off",
+                "Band 1",
+                "Band 2",
+                "Band 3",
+                "Band 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dynamics 1",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dyn1_on"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn1_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn1_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn1_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn1_rel"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn1_gain"
+            }
+          ]
+        },
+        {
+          "title": "Dynamics 2",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dyn2_on"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn2_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn2_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn2_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn2_rel"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn2_gain"
+            }
+          ]
+        },
+        {
+          "title": "Dynamics 3",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dyn3_on"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn3_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn3_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn3_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn3_rel"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn3_gain"
+            }
+          ]
+        },
+        {
+          "title": "Dynamics 4",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "dyn4_on"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn4_thresh"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn4_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn4_atk"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn4_rel"
+            },
+            {
+              "kind": "knob",
+              "param": "dyn4_gain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color",
+      "groups": [
+        {
+          "title": "Exciter",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "exc_on"
+            },
+            {
+              "kind": "select",
+              "param": "exc_bands",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "exc_x1"
+            },
+            {
+              "kind": "knob",
+              "param": "exc_x2"
+            },
+            {
+              "kind": "knob",
+              "param": "exc_x3"
+            },
+            {
+              "kind": "select",
+              "param": "exc_solo",
+              "options": [
+                "Off",
+                "Band 1",
+                "Band 2",
+                "Band 3",
+                "Band 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exciter 1",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "exc1_drive"
+            },
+            {
+              "kind": "fader",
+              "param": "exc1_mix"
+            },
+            {
+              "kind": "select",
+              "param": "exc1_mode",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exciter 2",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "exc2_drive"
+            },
+            {
+              "kind": "fader",
+              "param": "exc2_mix"
+            },
+            {
+              "kind": "select",
+              "param": "exc2_mode",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exciter 3",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "exc3_drive"
+            },
+            {
+              "kind": "fader",
+              "param": "exc3_mix"
+            },
+            {
+              "kind": "select",
+              "param": "exc3_mode",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exciter 4",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "exc4_drive"
+            },
+            {
+              "kind": "fader",
+              "param": "exc4_mix"
+            },
+            {
+              "kind": "select",
+              "param": "exc4_mode",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Imager",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "img_on"
+            },
+            {
+              "kind": "select",
+              "param": "img_bands",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "img_x1"
+            },
+            {
+              "kind": "knob",
+              "param": "img_x2"
+            },
+            {
+              "kind": "knob",
+              "param": "img_x3"
+            },
+            {
+              "kind": "knob",
+              "param": "img_mono"
+            },
+            {
+              "kind": "select",
+              "param": "img_solo",
+              "options": [
+                "Off",
+                "Band 1",
+                "Band 2",
+                "Band 3",
+                "Band 4"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Imager 1",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "img1_width"
+            }
+          ]
+        },
+        {
+          "title": "Imager 2",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "img2_width"
+            }
+          ]
+        },
+        {
+          "title": "Imager 3",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "img3_width"
+            }
+          ]
+        },
+        {
+          "title": "Imager 4",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "img4_width"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 5,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "spectrum"
+            }
+          ]
+        },
+        {
+          "title": "Stereo",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "stereo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

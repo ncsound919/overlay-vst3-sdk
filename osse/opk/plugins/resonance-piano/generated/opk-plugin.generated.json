@@ -1,0 +1,104 @@
+{
+  "id": "resonance-piano",
+  "name": "Resonance Piano",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 258711486,
+  "parameters": [
+    {
+      "id": "piano.hammer_hardness",
+      "vst3Id": 1914860365,
+      "min": 0,
+      "max": 100,
+      "default": 58
+    },
+    {
+      "id": "piano.inharmonicity",
+      "vst3Id": 1809116772,
+      "min": 0,
+      "max": 10,
+      "default": 2.9
+    },
+    {
+      "id": "piano.unison_detune",
+      "vst3Id": 966613394,
+      "min": 0,
+      "max": 12,
+      "default": 0.7
+    },
+    {
+      "id": "piano.soundboard_warmth",
+      "vst3Id": 848057287,
+      "min": 0,
+      "max": 100,
+      "default": 72
+    },
+    {
+      "id": "piano.lid_angle",
+      "vst3Id": 651221505,
+      "min": 0,
+      "max": 60,
+      "default": 48
+    },
+    {
+      "id": "piano.sympathetic_res",
+      "vst3Id": 1415077100,
+      "min": 0,
+      "max": 100,
+      "default": 64
+    },
+    {
+      "id": "piano.mic_close_y",
+      "vst3Id": 671840892,
+      "min": 0.2,
+      "max": 2.5,
+      "default": 0.85
+    },
+    {
+      "id": "piano.mic_room_y",
+      "vst3Id": 222151843,
+      "min": 1,
+      "max": 4.5,
+      "default": 2.4
+    },
+    {
+      "id": "piano.pedal_una_corda",
+      "vst3Id": 414215005,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pedal",
+      "vst3Id": 565481635,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "level",
+      "vst3Id": 463071197,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:c142b2e949d4e28175d376edc65c7f2d69ad3c348859aa50bd094b937bee194e",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:9ac8e567bcf52330aeee87a61e33cf0866503cccdcfee87f37910d19d6662155",
+    "surface": "sha256:a679a4a7063eaa8c15d517ea131275014f96732b3fea2227e6af9bf837b2e0ce"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tone-wheel",
+  "name": "Tone Wheel",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 77825950,
+  "parameters": [
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:825883b92a3c7c801184178ad62dab69bb85af0566e743e671d598587cc3dd50",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:7e93661f6ac4d1ddd5eee88d215c862f0e5b96fc129e2335715a39e89d35b7e1",
+    "surface": "sha256:cb571b1194ee862ce46412201fb55e41dc278729112938e143ff815e60ab8396"
+  }
+}

@@ -1,0 +1,76 @@
+/* Self-Synth plugin UI — global base styles — AGPL-3.0-or-later
+ *
+ * All tokens come from ../../packages/design/tokens.css (imported in main.tsx).
+ * This file only sets resets and global rules that Tailwind or a framework
+ * would otherwise handle; no layout or component styles belong here.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--ss-canvas);
+  background-image: url("../assets/self-synth-vignette.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--ss-ink);
+  font-family: var(--ss-font-body);
+  font-size: var(--ss-text-base);
+  line-height: var(--ss-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul { padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--ss-focus-ring);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--ss-surface);
+  border-radius: var(--ss-radius-md);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ss-accent) 55%, transparent),
+    rgba(34, 211, 238, 0.45)
+  );
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ss-accent) 40%, transparent) transparent;
+}
+
+@media (max-height: 840px) {
+  :root { --ss-panel-gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

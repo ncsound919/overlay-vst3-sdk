@@ -1,0 +1,419 @@
+{
+  "plugin": {
+    "id": "custom-studio-tape",
+    "name": "Custom Studio Tape",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 451496807
+  },
+  "params": [
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Engine"
+      }
+    },
+    {
+      "id": "neural_tape",
+      "name": "Neural Tape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Engine"
+      }
+    },
+    {
+      "id": "input_gain_db",
+      "name": "Input Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "output_gain_db",
+      "name": "Output Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "bias",
+      "name": "Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": -0.15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.65,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "wow_flutter",
+      "name": "Wow & Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "noise",
+      "name": "Noise",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "crosstalk",
+      "name": "Crosstalk",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "print_through",
+      "name": "Print Through",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Globals"
+      }
+    },
+    {
+      "id": "dry_wet",
+      "name": "Dry/Wet",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "tape_speed",
+      "name": "Tape Speed",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "eq_standard",
+      "name": "EQ Standard",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "oversampling",
+      "name": "Oversampling",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.chassis",
+      "name": "Chassis Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.transport",
+      "name": "Transport Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.preampin",
+      "name": "Input Preamp Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.erasehead",
+      "name": "Erase Head Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.recordhead",
+      "name": "Record Head Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.tapeformula",
+      "name": "Tape Formula Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 15,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.capstan",
+      "name": "Capstan Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.playhead",
+      "name": "Play Head Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.preampout",
+      "name": "Output Preamp Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.meterbridge",
+      "name": "Meter Bridge Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    },
+    {
+      "id": "component.knobset",
+      "name": "Knob Set Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Machine"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "vu.l",
+      "name": "VU L",
+      "unit": "VU",
+      "min": -20,
+      "max": 3
+    },
+    {
+      "id": "vu.r",
+      "name": "VU R",
+      "unit": "VU",
+      "min": -20,
+      "max": 3
+    },
+    {
+      "id": "peak.l",
+      "name": "Peak L",
+      "unit": "dB",
+      "min": -60,
+      "max": 0
+    },
+    {
+      "id": "peak.r",
+      "name": "Peak R",
+      "unit": "dB",
+      "min": -60,
+      "max": 0
+    }
+  ]
+}

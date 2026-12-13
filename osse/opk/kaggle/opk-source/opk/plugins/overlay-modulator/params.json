@@ -1,0 +1,1150 @@
+{
+  "plugin": {
+    "id": "overlay-modulator",
+    "name": "Overlay Modulator",
+    "vendor": "Overlay",
+    "version": "0.2.0",
+    "uniqueId": 2098244284
+  },
+  "params": [
+    {
+      "id": "wave",
+      "name": "LFO Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "ring_on",
+      "name": "Ring On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ring"
+      }
+    },
+    {
+      "id": "ring_freq",
+      "name": "Ring Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 2000,
+      "default": 220,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ring"
+      }
+    },
+    {
+      "id": "ring_mix",
+      "name": "Ring Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ring"
+      }
+    },
+    {
+      "id": "fmod_on",
+      "name": "Filter Mod On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "fmod_rate",
+      "name": "Filter Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 10,
+      "default": 0.5,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "fmod_depth",
+      "name": "Filter Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "fmod_cutoff",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 100,
+      "max": 12000,
+      "default": 1200,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "fmod_reso",
+      "name": "Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 8,
+      "default": 1,
+      "skew": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "fmod_mix",
+      "name": "Filter Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Filter"
+      }
+    },
+    {
+      "id": "chorus_on",
+      "name": "Chorus On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "chorus_rate",
+      "name": "Chorus Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 4,
+      "default": 0.6,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "chorus_depth",
+      "name": "Chorus Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "chorus_mix",
+      "name": "Chorus Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "chorus_fb",
+      "name": "Chorus FB",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.7,
+      "default": 0.1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "chorus_width",
+      "name": "Chorus Width",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.85,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Chorus"
+      }
+    },
+    {
+      "id": "flanger_on",
+      "name": "Flanger On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Flanger"
+      }
+    },
+    {
+      "id": "flanger_rate",
+      "name": "Flanger Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 2,
+      "default": 0.25,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Flanger"
+      }
+    },
+    {
+      "id": "flanger_depth",
+      "name": "Flanger Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Flanger"
+      }
+    },
+    {
+      "id": "flanger_mix",
+      "name": "Flanger Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Flanger"
+      }
+    },
+    {
+      "id": "flanger_fb",
+      "name": "Flanger FB",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.9,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Flanger"
+      }
+    },
+    {
+      "id": "phaser_on",
+      "name": "Phaser On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "phaser_rate",
+      "name": "Phaser Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.4,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "phaser_depth",
+      "name": "Phaser Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "phaser_mix",
+      "name": "Phaser Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "phaser_fb",
+      "name": "Phaser FB",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.9,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "phaser_stages",
+      "name": "Phaser Stages",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Phaser"
+      }
+    },
+    {
+      "id": "trem_on",
+      "name": "Tremolo On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Tremolo"
+      }
+    },
+    {
+      "id": "trem_rate",
+      "name": "Tremolo Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 20,
+      "default": 5,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Tremolo"
+      }
+    },
+    {
+      "id": "trem_depth",
+      "name": "Tremolo Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Tremolo"
+      }
+    },
+    {
+      "id": "trem_shape",
+      "name": "Tremolo Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Tremolo"
+      }
+    },
+    {
+      "id": "trem_stereo",
+      "name": "Tremolo Stereo",
+      "unit": "deg",
+      "kind": "continuous",
+      "min": 0,
+      "max": 180,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Tremolo"
+      }
+    },
+    {
+      "id": "pan_on",
+      "name": "Auto-Pan On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Auto-Pan"
+      }
+    },
+    {
+      "id": "pan_rate",
+      "name": "Pan Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 10,
+      "default": 0.5,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Auto-Pan"
+      }
+    },
+    {
+      "id": "pan_depth",
+      "name": "Pan Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Auto-Pan"
+      }
+    },
+    {
+      "id": "rotary_on",
+      "name": "Rotary On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rotary"
+      }
+    },
+    {
+      "id": "rotary_rate",
+      "name": "Rotary Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 10,
+      "default": 2,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rotary"
+      }
+    },
+    {
+      "id": "rotary_depth",
+      "name": "Rotary Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rotary"
+      }
+    },
+    {
+      "id": "rotary_mix",
+      "name": "Rotary Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rotary"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "sh_vol_on",
+      "name": "Volume Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Volume"
+      }
+    },
+    {
+      "id": "sh_vol_rate",
+      "name": "Volume Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Volume"
+      }
+    },
+    {
+      "id": "sh_vol_depth",
+      "name": "Volume Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Volume"
+      }
+    },
+    {
+      "id": "sh_vol_env",
+      "name": "Volume Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Volume"
+      }
+    },
+    {
+      "id": "sh_flt_on",
+      "name": "Filter Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Filter"
+      }
+    },
+    {
+      "id": "sh_flt_rate",
+      "name": "Filter Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Filter"
+      }
+    },
+    {
+      "id": "sh_flt_depth",
+      "name": "Filter Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Filter"
+      }
+    },
+    {
+      "id": "sh_flt_env",
+      "name": "Filter Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Filter"
+      }
+    },
+    {
+      "id": "sh_pan_on",
+      "name": "Pan Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Pan"
+      }
+    },
+    {
+      "id": "sh_pan_rate",
+      "name": "Pan Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Pan"
+      }
+    },
+    {
+      "id": "sh_pan_depth",
+      "name": "Pan Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Pan"
+      }
+    },
+    {
+      "id": "sh_pan_env",
+      "name": "Pan Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Pan"
+      }
+    },
+    {
+      "id": "sh_wid_on",
+      "name": "Width Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Width"
+      }
+    },
+    {
+      "id": "sh_wid_rate",
+      "name": "Width Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Width"
+      }
+    },
+    {
+      "id": "sh_wid_depth",
+      "name": "Width Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Width"
+      }
+    },
+    {
+      "id": "sh_wid_env",
+      "name": "Width Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Width"
+      }
+    },
+    {
+      "id": "sh_crs_on",
+      "name": "Crush Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Crush"
+      }
+    },
+    {
+      "id": "sh_crs_rate",
+      "name": "Crush Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Crush"
+      }
+    },
+    {
+      "id": "sh_crs_depth",
+      "name": "Crush Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Crush"
+      }
+    },
+    {
+      "id": "sh_crs_env",
+      "name": "Crush Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Crush"
+      }
+    },
+    {
+      "id": "sh_drv_on",
+      "name": "Drive Shaper On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Shaper Drive"
+      }
+    },
+    {
+      "id": "sh_drv_rate",
+      "name": "Drive Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Drive"
+      }
+    },
+    {
+      "id": "sh_drv_depth",
+      "name": "Drive Depth",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Drive"
+      }
+    },
+    {
+      "id": "sh_drv_env",
+      "name": "Drive Envelope",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Drive"
+      }
+    },
+    {
+      "id": "flt_type",
+      "name": "Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "flt_lo",
+      "name": "Filter Low",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 250,
+      "skew": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "flt_hi",
+      "name": "Filter High",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 8000,
+      "skew": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "flt_reso",
+      "name": "Filter Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.5,
+      "max": 8,
+      "default": 1,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "crs_bits",
+      "name": "Crush Bits",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 16,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "crs_down",
+      "name": "Crush Downsample",
+      "unit": "x",
+      "kind": "continuous",
+      "min": 1,
+      "max": 32,
+      "default": 8,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "drv_max",
+      "name": "Drive Amount",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 36,
+      "default": 18,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "drv_type",
+      "name": "Drive Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Shape"
+      }
+    },
+    {
+      "id": "trig_mode",
+      "name": "Trigger",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "trig_threshold",
+      "name": "Trigger Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "env_attack",
+      "name": "Envelope Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.5,
+      "max": 200,
+      "default": 5,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "env_release",
+      "name": "Envelope Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 2000,
+      "default": 150,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "env_gain",
+      "name": "Envelope Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "smooth",
+      "name": "Smoothing",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 50,
+      "default": 1,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    },
+    {
+      "id": "shaper_mix",
+      "name": "Shaper Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Shaper Clock"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

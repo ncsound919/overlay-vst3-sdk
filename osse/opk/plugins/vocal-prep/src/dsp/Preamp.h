@@ -1,0 +1,121 @@
+#pragma once
+
+// Mic preamp stage for Vocal Prep: smoothed pre-gain, a selectable soft
+// saturation model, explicit 2nd/3rd harmonic injection, a transformer core
+// with Jiles-Atherton-style hysteresis, and a low shelf, all followed by an
+// auto-gain makeup and an output trim. The non-linear section runs at 4x
+// oversampling (see Halfband.h).
+//
+// Re-expressed without JUCE from E:\VST PLUGINS\VocalPrep\Source\Dsp\Preamp.*:
+// juce::dsp::Oversampling is replaced by the fleet's JUCE-free halfband
+// oversampler; every coefficient, envelope and transfer function is kept.
+
+#include <cmath>
+
+#include "Biquad.h"
+#include "Halfband.h"
+#include "Smoother.h"
+
+namespace vocalprep {
+
+enum class PreModel {
+    clean = 0, // symmetric tanh - odd harmonics
+    warm = 1,  // asymmetric bias - even harmonics
+    iron = 2,  // summed odd harmonics - transformer colour
+    tube = 3   // stronger asymmetric bias - valve colour
+};
+
+class Preamp {
+  public:
+    Preamp() = default;
+
+    // `maxBlockSize` is kept for API parity with the original; the halfband
+    // oversampler is per-sample and needs no block bound.
+    void prepare(double sr, int maxBlockSize);
+    int latencyInSamples() const noexcept { return os_.latencySamples(); }
+
+    void setPreGainDb(double db) noexcept { gainSmoother_.setTarget(dbToLinear(db)); }
+    void setChar(double c) noexcept; // 0..1, non-linearity drive
+    void setHarmonics(double percent2, double percent3) noexcept;
+    void setTransformer(double percent) noexcept;
+    void setHysteresis(double percent) noexcept; // core loop width
+    void setOutputDb(double db) noexcept { outSmoother_.setTarget(dbToLinear(db)); }
+    void setAutoGain(bool on) noexcept { autoGain_ = on; }
+
+    // Stereo link: copy the auto-gain envelopes and smoother from another
+    // instance so both channels apply the same makeup gain.
+    void copyDynamicsFrom(const Preamp& other) noexcept {
+        autoPreEnv_ = other.autoPreEnv_;
+        autoPostEnv_ = other.autoPostEnv_;
+        autoSmoother_ = other.autoSmoother_;
+    }
+
+    void setLowShelf(double freqHz, double gainDb) noexcept;
+    void setPad(bool on) noexcept { pad_ = on; } // -20 dB input pad
+    void setPhase(bool invert) noexcept { phase_ = invert; }
+    void setModel(PreModel model) noexcept {
+        if (model == model_) return;
+        model_ = model;
+        updateModelCoeffs();
+    }
+
+    void process(float* x, int n) noexcept;
+
+    // Clears the running state without reallocating (OPK reset()).
+    void reset() noexcept;
+
+  private:
+    static float dbToLinear(double db) noexcept {
+        return static_cast<float>(std::pow(10.0, db / 20.0));
+    }
+    float saturate(float x, float d) const noexcept;
+    double hysteresis(double H) noexcept;
+    void updateTrafoCoeffs() noexcept;
+    void updateModelCoeffs() noexcept;
+
+    Oversampler4x os_;
+
+    Smoother gainSmoother_;
+    Smoother driveSmoother_, h2Smoother_, h3Smoother_;
+    Biquad lowShelf_;
+    Biquad trafoHf_;
+    Biquad modelHp_, modelLp_; // per-model coupling caps / stage bandwidth
+    int maxBlock_ = 512;
+    double sr_ = 48000.0;
+    double osSr_ = 192000.0;
+    float drive_ = 1.0f;
+    float h2_ = 0.0f;
+    float h3_ = 0.0f;
+    float trafo_ = 0.0f;
+    float hyst_ = 0.5f;
+    double lowShelfFreq_ = 0.0;
+    double lowShelfGain_ = 0.0;
+    bool lowShelfValid_ = false;
+    bool pad_ = false;
+    bool phase_ = false;
+    PreModel model_ = PreModel::warm;
+
+    // Transformer core: flux (leaky integrator) -> J-A hysteresis -> diff.
+    double fluxA_ = 0.9998;
+    double flux_ = 0.0;
+    double hystM_ = 0.0;    // magnetization state
+    double hystMirr_ = 0.0; // irreversible magnetization
+    double hystH_ = 0.0;    // previous field
+    double hystPrev_ = 0.0; // previous magnetization (differentiator)
+
+    // Auto gain (RMS compensation of the non-linear stage).
+    bool autoGain_ = true;
+    double autoPreEnv_ = 0.0;
+    double autoPostEnv_ = 0.0;
+    double kEnvBase_ = 0.0001;
+    double kEnvOs_ = 0.000025;
+    Smoother autoSmoother_;
+    Smoother outSmoother_;
+
+    // One-pole DC blocker, running at the oversampled rate.
+    double dcR_ = 0.9998;
+    float dcX1_ = 0.0f;
+    float dcY1_ = 0.0f;
+};
+
+} // namespace vocalprep

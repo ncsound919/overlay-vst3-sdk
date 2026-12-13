@@ -1,0 +1,16 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result,
+  performance-*,
+  portability-*,
+  -portability-avoid-pragma-once,
+  modernize-use-override,
+  modernize-use-nullptr,
+  modernize-use-equals-default
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*opk[\\/](include|src|examples|tests)[\\/].*'
+FormatStyle: file

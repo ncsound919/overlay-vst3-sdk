@@ -1,0 +1,844 @@
+{
+  "plugin": {
+    "id": "overlay-delay",
+    "name": "Overlay Delay",
+    "vendor": "Overlay",
+    "version": "0.2.0",
+    "uniqueId": 1282365563
+  },
+  "params": [
+    {
+      "id": "mode",
+      "name": "Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "style",
+      "name": "Style",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "sync",
+      "name": "Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "time_ms",
+      "name": "Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 1,
+      "max": 2000,
+      "default": 375,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "note_div",
+      "name": "Note",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "ratio",
+      "name": "L:R Ratio",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "groove",
+      "name": "Groove",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "feel",
+      "name": "Feel",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "accent",
+      "name": "Accent",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "feedback",
+      "name": "Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.1,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Color"
+      }
+    },
+    {
+      "id": "age",
+      "name": "Age",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Color"
+      }
+    },
+    {
+      "id": "sat_type",
+      "name": "Saturation",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Color"
+      }
+    },
+    {
+      "id": "mod_rate",
+      "name": "Mod Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 8,
+      "default": 0.5,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod_depth",
+      "name": "Mod Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "pitch_semis",
+      "name": "Pitch",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "ghost_shift",
+      "name": "Ghost Shift",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "diffusion",
+      "name": "Diffusion",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Diffusion"
+      }
+    },
+    {
+      "id": "diffusion_size",
+      "name": "Diffusion Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Diffusion"
+      }
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Diffusion"
+      }
+    },
+    {
+      "id": "duck_threshold",
+      "name": "Duck Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Diffusion"
+      }
+    },
+    {
+      "id": "duck_release",
+      "name": "Duck Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 20,
+      "max": 2000,
+      "default": 100,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Diffusion"
+      }
+    },
+    {
+      "id": "low_cut",
+      "name": "Low Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 1000,
+      "default": 120,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "high_cut",
+      "name": "High Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 8000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "input_gain",
+      "name": "Input",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "rhythm_length",
+      "name": "Rhythm Length",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_grid",
+      "name": "Rhythm Grid",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_taps",
+      "name": "Rhythm Taps",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_shape",
+      "name": "Rhythm Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pan",
+      "name": "Rhythm Pan",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_one",
+      "name": "Rhythm One",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos1",
+      "name": "Tap 1 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.375,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl1",
+      "name": "Tap 1 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos2",
+      "name": "Tap 2 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl2",
+      "name": "Tap 2 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos3",
+      "name": "Tap 3 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.125,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl3",
+      "name": "Tap 3 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos4",
+      "name": "Tap 4 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl4",
+      "name": "Tap 4 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos5",
+      "name": "Tap 5 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.625,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl5",
+      "name": "Tap 5 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.45,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos6",
+      "name": "Tap 6 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.875,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl6",
+      "name": "Tap 6 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos7",
+      "name": "Tap 7 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl7",
+      "name": "Tap 7 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_pos8",
+      "name": "Tap 8 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.9375,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "rhythm_lvl8",
+      "name": "Tap 8 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhythm"
+      }
+    },
+    {
+      "id": "sync_group",
+      "name": "Sync Group",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Sync"
+      }
+    },
+    {
+      "id": "sync_source",
+      "name": "Sync Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Sync"
+      }
+    },
+    {
+      "id": "sync_tempo",
+      "name": "Sync Tempo",
+      "unit": "BPM",
+      "kind": "continuous",
+      "min": 20,
+      "max": 300,
+      "default": 120,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Sync"
+      }
+    },
+    {
+      "id": "division",
+      "name": "Division (old)",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Time"
+      }
+    },
+    {
+      "id": "uni_mix",
+      "name": "Uni Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Unified"
+      }
+    },
+    {
+      "id": "uni_oversample",
+      "name": "Uni Oversample",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Unified"
+      }
+    },
+    {
+      "id": "uni_autogain",
+      "name": "Uni Auto Gain",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Unified"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

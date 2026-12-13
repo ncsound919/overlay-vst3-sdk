@@ -1,0 +1,725 @@
+{
+  "id": "overlay-channel-strip",
+  "name": "Overlay Channel Strip",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1200652294,
+  "parameters": [
+    {
+      "id": "input",
+      "vst3Id": 2044227451,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "hpf_on",
+      "vst3Id": 984690187,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "hpf_freq",
+      "vst3Id": 24034756,
+      "min": 16,
+      "max": 350,
+      "default": 80
+    },
+    {
+      "id": "eq_on",
+      "vst3Id": 35009245,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq_mode",
+      "vst3Id": 1920686679,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "low_gain",
+      "vst3Id": 1824277629,
+      "min": -18,
+      "max": 18,
+      "default": -3
+    },
+    {
+      "id": "low_freq",
+      "vst3Id": 1847213356,
+      "min": 30,
+      "max": 450,
+      "default": 120
+    },
+    {
+      "id": "low_q",
+      "vst3Id": 806220369,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707
+    },
+    {
+      "id": "lmf_gain",
+      "vst3Id": 1606161954,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "lmf_freq",
+      "vst3Id": 252614667,
+      "min": 200,
+      "max": 2500,
+      "default": 700
+    },
+    {
+      "id": "lmf_q",
+      "vst3Id": 1160771736,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "hmf_gain",
+      "vst3Id": 1741100574,
+      "min": -18,
+      "max": 18,
+      "default": 2.5
+    },
+    {
+      "id": "hmf_freq",
+      "vst3Id": 1554171671,
+      "min": 600,
+      "max": 7000,
+      "default": 3000
+    },
+    {
+      "id": "hmf_q",
+      "vst3Id": 794237180,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "high_gain",
+      "vst3Id": 1304167353,
+      "min": -18,
+      "max": 18,
+      "default": 2
+    },
+    {
+      "id": "high_freq",
+      "vst3Id": 965913576,
+      "min": 1500,
+      "max": 16000,
+      "default": 10000
+    },
+    {
+      "id": "high_q",
+      "vst3Id": 2058160469,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707
+    },
+    {
+      "id": "lpf_on",
+      "vst3Id": 1610847431,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lpf_freq",
+      "vst3Id": 304777776,
+      "min": 1000,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "hpf_slope",
+      "vst3Id": 1995247653,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lpf_slope",
+      "vst3Id": 1372867489,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "low_shape",
+      "vst3Id": 2076247223,
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    {
+      "id": "low_slope",
+      "vst3Id": 812969693,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "low_dyn_on",
+      "vst3Id": 944877495,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "low_dyn_thresh",
+      "vst3Id": 1261141364,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "low_dyn_range",
+      "vst3Id": 8089131,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "lmf_shape",
+      "vst3Id": 1568403082,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "lmf_slope",
+      "vst3Id": 107086172,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lmf_dyn_on",
+      "vst3Id": 112403908,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lmf_dyn_thresh",
+      "vst3Id": 1632563899,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "lmf_dyn_range",
+      "vst3Id": 862156518,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "hmf_shape",
+      "vst3Id": 1454601926,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "hmf_slope",
+      "vst3Id": 402101672,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "hmf_dyn_on",
+      "vst3Id": 109729800,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "hmf_dyn_thresh",
+      "vst3Id": 4407535,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "hmf_dyn_range",
+      "vst3Id": 1215826666,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "high_shape",
+      "vst3Id": 1039565731,
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    {
+      "id": "high_slope",
+      "vst3Id": 1171003273,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "high_dyn_on",
+      "vst3Id": 1694841547,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "high_dyn_thresh",
+      "vst3Id": 1371613928,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "high_dyn_range",
+      "vst3Id": 819758431,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b5_shape",
+      "vst3Id": 379313502,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "b5_slope",
+      "vst3Id": 1078467152,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "b5_freq",
+      "vst3Id": 1986314799,
+      "min": 30,
+      "max": 2000,
+      "default": 250
+    },
+    {
+      "id": "b5_gain",
+      "vst3Id": 1757559670,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b5_q",
+      "vst3Id": 634918244,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "b5_dyn_on",
+      "vst3Id": 1887942576,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "b5_dyn_thresh",
+      "vst3Id": 129933943,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "b5_dyn_range",
+      "vst3Id": 1194263090,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b6_shape",
+      "vst3Id": 340161631,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "b6_slope",
+      "vst3Id": 1832529397,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "b6_freq",
+      "vst3Id": 1986838388,
+      "min": 200,
+      "max": 8000,
+      "default": 1600
+    },
+    {
+      "id": "b6_gain",
+      "vst3Id": 39547781,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b6_q",
+      "vst3Id": 1508683721,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "b6_dyn_on",
+      "vst3Id": 1533443343,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "b6_dyn_thresh",
+      "vst3Id": 157825932,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "b6_dyn_range",
+      "vst3Id": 1030468291,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b7_shape",
+      "vst3Id": 172373748,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "b7_slope",
+      "vst3Id": 124939722,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "b7_freq",
+      "vst3Id": 2093265581,
+      "min": 1000,
+      "max": 16000,
+      "default": 6000
+    },
+    {
+      "id": "b7_gain",
+      "vst3Id": 950966020,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b7_q",
+      "vst3Id": 2093295086,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "b7_dyn_on",
+      "vst3Id": 1210073814,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "b7_dyn_thresh",
+      "vst3Id": 500725477,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "b7_dyn_range",
+      "vst3Id": 1294982704,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b8_shape",
+      "vst3Id": 525813021,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "b8_slope",
+      "vst3Id": 1802180631,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "b8_freq",
+      "vst3Id": 1350054962,
+      "min": 4000,
+      "max": 20000,
+      "default": 14000
+    },
+    {
+      "id": "b8_gain",
+      "vst3Id": 451724523,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "b8_q",
+      "vst3Id": 633129627,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.707
+    },
+    {
+      "id": "b8_dyn_on",
+      "vst3Id": 1533008293,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "b8_dyn_thresh",
+      "vst3Id": 1088819298,
+      "min": -48,
+      "max": 0,
+      "default": -20
+    },
+    {
+      "id": "b8_dyn_range",
+      "vst3Id": 1071486401,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "dyn_atk",
+      "vst3Id": 633366417,
+      "min": 0.5,
+      "max": 100,
+      "default": 10
+    },
+    {
+      "id": "dyn_rel",
+      "vst3Id": 523081676,
+      "min": 10,
+      "max": 1000,
+      "default": 120
+    },
+    {
+      "id": "output",
+      "vst3Id": 2041138948,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "width",
+      "vst3Id": 361197087,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "mono",
+      "vst3Id": 1921445482,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "comp_on",
+      "vst3Id": 1951812266,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "comp_type",
+      "vst3Id": 1464741079,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "comp_thresh",
+      "vst3Id": 667841913,
+      "min": -48,
+      "max": 6,
+      "default": -18
+    },
+    {
+      "id": "comp_ratio",
+      "vst3Id": 1559226218,
+      "min": 1,
+      "max": 20,
+      "default": 4
+    },
+    {
+      "id": "comp_attack",
+      "vst3Id": 1299059815,
+      "min": 0.1,
+      "max": 120,
+      "default": 10
+    },
+    {
+      "id": "comp_release",
+      "vst3Id": 613089892,
+      "min": 10,
+      "max": 1000,
+      "default": 120
+    },
+    {
+      "id": "comp_knee",
+      "vst3Id": 1105884660,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "comp_makeup",
+      "vst3Id": 1181529432,
+      "min": -12,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "comp_mix",
+      "vst3Id": 1425643967,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sc_hpf",
+      "vst3Id": 1428857998,
+      "min": 20,
+      "max": 500,
+      "default": 20
+    },
+    {
+      "id": "comp_look",
+      "vst3Id": 939553300,
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "id": "comp_auto_gain",
+      "vst3Id": 1074478050,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sc_eq_freq",
+      "vst3Id": 1770397693,
+      "min": 20,
+      "max": 20000,
+      "default": 1000
+    },
+    {
+      "id": "sc_eq_gain",
+      "vst3Id": 1617535764,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "sc_eq_q",
+      "vst3Id": 1148716798,
+      "min": 0.1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "sat_on",
+      "vst3Id": 1273973217,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sat_drive",
+      "vst3Id": 144880592,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "sat_mix",
+      "vst3Id": 1264417406,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "sat_mode",
+      "vst3Id": 222228715,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "sat_oversample",
+      "vst3Id": 909787560,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "chain_order",
+      "vst3Id": 1807846221,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "in",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:fbd51a1518243f9b93c7c0d6179935f40822ae23f70a50da6d71614336a7f150",
+    "meters": "sha256:f20db3afa39083ec4e39d7d509f3ee747b21d95ab6984a18f814cfd0f40b5f9e",
+    "plugin": "sha256:951af1252b0c86b2c03b45c9a36d9cefab897b6cb9fff189ae402b831f743de3",
+    "surface": "sha256:ff2cdef12e6fd7d36526a5b92127a57ba684a7dea705ccddeaae493e3b2d82ae"
+  }
+}

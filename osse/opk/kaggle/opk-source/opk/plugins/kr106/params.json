@@ -1,0 +1,31 @@
+{
+  "plugin": {
+    "id": "kr106",
+    "name": "KR-106",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 611755802
+  },
+  "params": [
+    { "id": "dco_lfo", "name": "DCO LFO", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.1, "smoothMs": 20, "ui": { "control": "knob", "group": "DCO" } },
+    { "id": "dco_pwm", "name": "DCO PWM", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 20, "ui": { "control": "knob", "group": "DCO" } },
+    { "id": "dco_sub", "name": "Sub Osc", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "DCO" } },
+    { "id": "hpf", "name": "HPF", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "DCO" } },
+    { "id": "vcf_freq", "name": "VCF Cutoff", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.55, "smoothMs": 20, "ui": { "control": "knob", "group": "VCF" } },
+    { "id": "vcf_res", "name": "VCF Resonance", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.2, "smoothMs": 20, "ui": { "control": "knob", "group": "VCF" } },
+    { "id": "vcf_env", "name": "VCF Env", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 20, "ui": { "control": "knob", "group": "VCF" } },
+    { "id": "vcf_lfo", "name": "VCF LFO", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "VCF" } },
+    { "id": "vca_level", "name": "VCA Level", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.8, "smoothMs": 20, "ui": { "control": "knob", "group": "VCA" } },
+    { "id": "env_a", "name": "Attack", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Envelope" } },
+    { "id": "env_d", "name": "Decay", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.4, "smoothMs": 20, "ui": { "control": "knob", "group": "Envelope" } },
+    { "id": "env_s", "name": "Sustain", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.7, "smoothMs": 20, "ui": { "control": "knob", "group": "Envelope" } },
+    { "id": "env_r", "name": "Release", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "Envelope" } },
+    { "id": "chorus", "name": "Chorus", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.33, "smoothMs": 30, "ui": { "control": "knob", "group": "Chorus" } },
+    { "id": "lfo_rate", "name": "LFO Rate", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.4, "smoothMs": 20, "ui": { "control": "knob", "group": "Chorus" } },
+    { "id": "master", "name": "Master Volume", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.8, "smoothMs": 20, "ui": { "control": "slider", "group": "Output" } }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

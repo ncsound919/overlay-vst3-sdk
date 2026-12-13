@@ -1,0 +1,19 @@
+{
+  "name": "selfsynth-ui",
+  "private": true,
+  "workspaces": [
+    "apps/plugin-ui",
+    "packages/protocol",
+    "packages/design"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/plugin-ui",
+    "build": "npm run build -w apps/plugin-ui",
+    "typecheck": "tsc -b",
+    "e2e": "playwright test",
+    "e2e:report": "playwright show-report playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "plugin": {
+    "id": "ve-1-vinyl",
+    "name": "VE-1 Vinyl",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 946777338
+  },
+  "params": [
+    {
+      "id": "record_condition",
+      "name": "Record Condition",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 88,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Record" }
+    },
+    {
+      "id": "phono_colour",
+      "name": "Phono Coloration",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 28,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Record" }
+    },
+    {
+      "id": "wow_flutter",
+      "name": "Wow & Flutter",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Motor" }
+    },
+    {
+      "id": "crackle",
+      "name": "Vinyl Crackle",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Noise" }
+    },
+    {
+      "id": "surface_noise",
+      "name": "Surface Noise",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -96,
+      "max": -24,
+      "default": -68,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Noise" }
+    },
+    {
+      "id": "hum",
+      "name": "Mains Hum",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -110,
+      "max": -42,
+      "default": -86,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Noise" }
+    },
+    {
+      "id": "drive",
+      "name": "Headroom Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 22,
+      "smoothMs": 20,
+      "ui": { "control": "slider", "group": "Character" }
+    },
+    {
+      "id": "mix",
+      "name": "Wet / Dry",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": { "control": "slider", "group": "Character" }
+    },
+    {
+      "id": "gain",
+      "name": "Output Trim",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "slider", "group": "Character" }
+    },
+    {
+      "id": "tip_radius",
+      "name": "Stylus Tip Radius",
+      "unit": "um",
+      "kind": "continuous",
+      "min": 2,
+      "max": 25,
+      "default": 7.5,
+      "smoothMs": 50,
+      "ui": { "control": "knob", "group": "Record" }
+    },
+    {
+      "id": "tracing",
+      "name": "Stylus Tracing",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 30,
+      "ui": { "control": "slider", "group": "Character" }
+    }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

@@ -1,0 +1,10 @@
+# OSV-Scanner configuration for OPK.
+# Docs: https://google.github.io/osv-scanner/configuration/
+#
+# Nothing is ignored by default. Add an entry only for a finding that has been
+# reviewed and accepted, with the reason and expiry date kept here.
+#
+# [[IgnoredVulns]]
+# id = "GO-2024-0000"
+# ignoreUntil = 2027-01-01
+# reason = "Dev-only dependency, not shipped in the plugin."

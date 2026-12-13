@@ -1,0 +1,139 @@
+{
+  "id": "kr106",
+  "name": "KR-106",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 611755802,
+  "parameters": [
+    {
+      "id": "dco_lfo",
+      "vst3Id": 2005594869,
+      "min": 0,
+      "max": 1,
+      "default": 0.1
+    },
+    {
+      "id": "dco_pwm",
+      "vst3Id": 2004007894,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "dco_sub",
+      "vst3Id": 295518548,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "hpf",
+      "vst3Id": 1654168249,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "vcf_freq",
+      "vst3Id": 2067357127,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "vcf_res",
+      "vst3Id": 591418953,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "vcf_env",
+      "vst3Id": 166573316,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "vcf_lfo",
+      "vst3Id": 1179475544,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "vca_level",
+      "vst3Id": 1674691012,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "env_a",
+      "vst3Id": 2046478512,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "env_d",
+      "vst3Id": 2130366607,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "env_s",
+      "vst3Id": 1811591846,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "env_r",
+      "vst3Id": 1828369465,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "chorus",
+      "vst3Id": 1487602995,
+      "min": 0,
+      "max": 1,
+      "default": 0.33
+    },
+    {
+      "id": "lfo_rate",
+      "vst3Id": 2124274039,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:384024e50d3990d30518a5240254b0ba14b95628fd6fde6757b2c549d3538c24",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:13c838cc397fbacdbc4bc9b7caa02cedcea7b4e44bf2e1a7ea4d3c5344f1b288",
+    "surface": "sha256:ee5a05eb28d2d9a9c7f48a034d2543f9eaf317b9ade6a7207f70bb3fb0b65026"
+  }
+}

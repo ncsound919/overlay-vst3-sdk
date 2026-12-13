@@ -1,0 +1,60 @@
+{
+  "verdict": "pass",
+  "score": 86,
+  "checks": [
+    {
+      "id": "codegen",
+      "title": "Generated parameter code is current",
+      "status": "pass",
+      "summary": "params.json -> C++/TS/MD up to date",
+      "durationMs": 70
+    },
+    {
+      "id": "build",
+      "title": "Core builds",
+      "status": "skip",
+      "summary": "pass --build to compile the core"
+    },
+    {
+      "id": "tests",
+      "title": "Core tests",
+      "status": "pass",
+      "summary": "ctest: all tests pass",
+      "durationMs": 970
+    },
+    {
+      "id": "static",
+      "title": "Static analysis",
+      "status": "pass",
+      "summary": "cppcheck: 0 findings",
+      "durationMs": 2632
+    },
+    {
+      "id": "ui",
+      "title": "React UI builds",
+      "status": "pass",
+      "summary": "vite single-file build",
+      "durationMs": 3051
+    },
+    {
+      "id": "bundle",
+      "title": "VST3 bundle",
+      "status": "pass",
+      "summary": "Tone Wheel 0.1.0 (Tone Wheel.vst3)"
+    },
+    {
+      "id": "validator",
+      "title": "VST3 SDK validator",
+      "status": "pass",
+      "summary": "47 tests passed",
+      "durationMs": 259
+    },
+    {
+      "id": "pluginval",
+      "title": "pluginval 5/10",
+      "status": "pass",
+      "summary": "5: PASS, 10: PASS",
+      "durationMs": 2748
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Build output
+build/
+out/
+*.user
+.vs/
+
+# Dependencies
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

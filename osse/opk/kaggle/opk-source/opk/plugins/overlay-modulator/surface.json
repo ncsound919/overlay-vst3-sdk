@@ -1,0 +1,673 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Ring",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "ring_on"
+            },
+            {
+              "kind": "knob",
+              "param": "ring_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "ring_mix"
+            }
+          ]
+        },
+        {
+          "title": "Filter",
+          "span": 5,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "fmod_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fmod_cutoff",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "fmod_reso"
+            },
+            {
+              "kind": "knob",
+              "param": "fmod_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fmod_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fmod_mix"
+            }
+          ]
+        },
+        {
+          "title": "LFO",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "wave",
+              "options": [
+                "Sine",
+                "Triangle",
+                "Saw Up",
+                "Saw Down",
+                "Square",
+                "S&H"
+              ]
+            },
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Chorus",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "chorus_on"
+            },
+            {
+              "kind": "knob",
+              "param": "chorus_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "chorus_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "chorus_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "chorus_fb"
+            },
+            {
+              "kind": "knob",
+              "param": "chorus_width"
+            }
+          ]
+        },
+        {
+          "title": "Flanger",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "flanger_on"
+            },
+            {
+              "kind": "knob",
+              "param": "flanger_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "flanger_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "flanger_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "flanger_fb"
+            }
+          ]
+        },
+        {
+          "title": "Phaser",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "phaser_on"
+            },
+            {
+              "kind": "select",
+              "param": "phaser_stages",
+              "options": [
+                "4",
+                "6",
+                "8",
+                "12"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "phaser_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "phaser_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "phaser_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "phaser_fb"
+            }
+          ]
+        },
+        {
+          "title": "Tremolo / Pan",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "trem_on"
+            },
+            {
+              "kind": "select",
+              "param": "trem_shape",
+              "options": [
+                "Sine",
+                "Triangle",
+                "Square"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "trem_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "trem_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "trem_stereo"
+            },
+            {
+              "kind": "toggle",
+              "param": "pan_on"
+            },
+            {
+              "kind": "knob",
+              "param": "pan_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "pan_depth"
+            }
+          ]
+        },
+        {
+          "title": "Rotary",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "rotary_on"
+            },
+            {
+              "kind": "knob",
+              "param": "rotary_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "rotary_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "rotary_mix"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "knob",
+              "param": "output"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 5,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "spectrum"
+            }
+          ]
+        },
+        {
+          "title": "Stereo",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "stereo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shapers",
+      "title": "Shapers",
+      "groups": [
+        {
+          "title": "Shaper Volume",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 0
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_vol_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_vol_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_vol_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_vol_env"
+            }
+          ]
+        },
+        {
+          "title": "Shaper Filter",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 1
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_flt_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_flt_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_flt_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_flt_env"
+            }
+          ]
+        },
+        {
+          "title": "Shaper Pan",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 2
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_pan_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_pan_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_pan_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_pan_env"
+            }
+          ]
+        },
+        {
+          "title": "Shaper Width",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 3
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_wid_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_wid_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_wid_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_wid_env"
+            }
+          ]
+        },
+        {
+          "title": "Shaper Crush",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 4
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_crs_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_crs_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_crs_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_crs_env"
+            }
+          ]
+        },
+        {
+          "title": "Shaper Drive",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "curve",
+              "curve": 5
+            },
+            {
+              "kind": "toggle",
+              "param": "sh_drv_on"
+            },
+            {
+              "kind": "select",
+              "param": "sh_drv_rate",
+              "options": [
+                "8 bars",
+                "4 bars",
+                "2 bars",
+                "1 bar",
+                "1/2D",
+                "1/2",
+                "1/2T",
+                "1/4D",
+                "1/4",
+                "1/4T",
+                "1/8D",
+                "1/8",
+                "1/8T",
+                "1/16D",
+                "1/16",
+                "1/16T",
+                "1/32D",
+                "1/32",
+                "1/32T",
+                "1/64"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sh_drv_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "sh_drv_env"
+            }
+          ]
+        },
+        {
+          "title": "Shape",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "flt_type",
+              "options": [
+                "Low-pass",
+                "High-pass",
+                "Band-pass"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "flt_lo"
+            },
+            {
+              "kind": "knob",
+              "param": "flt_hi"
+            },
+            {
+              "kind": "knob",
+              "param": "flt_reso"
+            },
+            {
+              "kind": "knob",
+              "param": "crs_bits"
+            },
+            {
+              "kind": "knob",
+              "param": "crs_down"
+            },
+            {
+              "kind": "knob",
+              "param": "drv_max"
+            },
+            {
+              "kind": "select",
+              "param": "drv_type",
+              "options": [
+                "Tape",
+                "Tube",
+                "Diode"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Clock",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "trig_mode",
+              "options": [
+                "Host sync",
+                "MIDI",
+                "Audio"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "trig_threshold"
+            },
+            {
+              "kind": "knob",
+              "param": "env_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "env_release"
+            },
+            {
+              "kind": "knob",
+              "param": "env_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "smooth"
+            },
+            {
+              "kind": "knob",
+              "param": "shaper_mix"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

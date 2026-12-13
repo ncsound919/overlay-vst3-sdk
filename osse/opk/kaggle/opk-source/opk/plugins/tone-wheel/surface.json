@@ -1,0 +1,42 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Main",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "gain"
+            },
+            {
+              "kind": "knob",
+              "param": "mix"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

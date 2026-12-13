@@ -1,0 +1,221 @@
+{
+  "version": "opk.ui/2",
+  "theme": "pitch",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "kit",
+      "title": "Kit",
+      "groups": [
+        {
+          "title": "Voices",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "kit.level", "size": "lg" },
+            { "kind": "knob", "param": "kit.tune" },
+            { "kind": "knob", "param": "kit.decay" },
+            { "kind": "knob", "param": "kit.tone" },
+            { "kind": "knob", "param": "kit.punch" },
+            { "kind": "knob", "param": "kit.width" }
+          ]
+        },
+        {
+          "title": "Choke Groups",
+          "span": 3,
+          "widgets": [
+            { "kind": "toggle", "param": "choke.hats" },
+            { "kind": "toggle", "param": "choke.cymbals" }
+          ]
+        },
+        {
+          "title": "Pad Map",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "pads.base_note" },
+            { "kind": "toggle", "param": "pads.wrap" }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 7,
+          "widgets": [
+            { "kind": "keys" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 5,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "meter", "meter": "voices" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groove",
+      "title": "Groove",
+      "groups": [
+        {
+          "title": "Humanize",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "segmented",
+              "param": "groove.velocity_layers",
+              "options": ["1", "2", "3"]
+            },
+            {
+              "kind": "segmented",
+              "param": "groove.round_robin",
+              "options": ["1", "2", "3", "4", "5", "6", "7", "8"]
+            },
+            { "kind": "knob", "param": "groove.micro_timing" }
+          ]
+        },
+        {
+          "title": "Sequencer",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "seq.enabled" },
+            { "kind": "knob", "param": "seq.bars" },
+            { "kind": "meter", "meter": "seq.step" },
+            { "kind": "meter", "meter": "hits" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "player",
+      "title": "Player",
+      "groups": [
+        {
+          "title": "Session Player",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "player.key",
+              "options": [
+                "C major", "C minor", "C# major", "C# minor",
+                "D major", "D minor", "D# major", "D# minor",
+                "E major", "E minor", "F major", "F minor",
+                "F# major", "F# minor", "G major", "G minor",
+                "G# major", "G# minor", "A major", "A minor",
+                "A# major", "A# minor", "B major", "B minor"
+              ]
+            },
+            { "kind": "knob", "param": "player.bars" },
+            {
+              "kind": "segmented",
+              "param": "player.density",
+              "options": ["Light", "Normal", "Heavy"]
+            },
+            { "kind": "knob", "param": "player.seed" }
+          ]
+        },
+        {
+          "title": "Clip",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "clip.bars" },
+            { "kind": "toggle", "param": "clip.loop" }
+          ]
+        },
+        {
+          "title": "Chop",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "segmented",
+              "param": "chop.slices_per_bar",
+              "options": ["2", "4", "8", "16"]
+            },
+            {
+              "kind": "select",
+              "param": "chop.pad",
+              "options": [
+                "808 Kick", "909 Kick", "Acoustic Kick", "Trap Snare",
+                "Acoustic Snare", "Ghost Snare", "Clap", "Rim",
+                "Cowbell", "Hat Closed", "Hat Open", "Hat Pedal",
+                "Hat Variant 1", "Hat Variant 2", "Hat Variant 3", "Hat Variant 4",
+                "Shaker", "Clave", "Ride", "Crash",
+                "Tamb", "Toms Low", "Toms Mid", "Toms High"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pads",
+      "title": "Pads",
+      "groups": [
+        {
+          "title": "Pad Mutes",
+          "span": 12,
+          "widgets": [
+            { "kind": "toggle", "param": "pad.01.mute" },
+            { "kind": "toggle", "param": "pad.02.mute" },
+            { "kind": "toggle", "param": "pad.03.mute" },
+            { "kind": "toggle", "param": "pad.04.mute" },
+            { "kind": "toggle", "param": "pad.05.mute" },
+            { "kind": "toggle", "param": "pad.06.mute" },
+            { "kind": "toggle", "param": "pad.07.mute" },
+            { "kind": "toggle", "param": "pad.08.mute" },
+            { "kind": "toggle", "param": "pad.09.mute" },
+            { "kind": "toggle", "param": "pad.10.mute" },
+            { "kind": "toggle", "param": "pad.11.mute" },
+            { "kind": "toggle", "param": "pad.12.mute" },
+            { "kind": "toggle", "param": "pad.13.mute" },
+            { "kind": "toggle", "param": "pad.14.mute" },
+            { "kind": "toggle", "param": "pad.15.mute" },
+            { "kind": "toggle", "param": "pad.16.mute" },
+            { "kind": "toggle", "param": "pad.17.mute" },
+            { "kind": "toggle", "param": "pad.18.mute" },
+            { "kind": "toggle", "param": "pad.19.mute" },
+            { "kind": "toggle", "param": "pad.20.mute" },
+            { "kind": "toggle", "param": "pad.21.mute" },
+            { "kind": "toggle", "param": "pad.22.mute" },
+            { "kind": "toggle", "param": "pad.23.mute" },
+            { "kind": "toggle", "param": "pad.24.mute" }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 12,
+          "widgets": [
+            { "kind": "keys" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 6,
+          "widgets": [
+            { "kind": "scope" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "meter", "meter": "voices" },
+            { "kind": "meter", "meter": "seq.step" },
+            { "kind": "meter", "meter": "hits" }
+          ]
+        }
+      ]
+    }
+  ]
+}

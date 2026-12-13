@@ -1,0 +1,65 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Supa Level",
+          "span": 9,
+          "widgets": [
+            { "kind": "knob", "param": "recover", "size": "lg" },
+            { "kind": "knob", "param": "tame", "size": "lg" },
+            { "kind": "knob", "param": "bias" },
+            { "kind": "knob", "param": "brighten" },
+            { "kind": "knob", "param": "boost" },
+            { "kind": "knob", "param": "out_gain" },
+            { "kind": "select", "param": "listen", "options": ["Processed", "Bypass", "Delta"] },
+            { "kind": "toggle", "param": "limit" },
+            { "kind": "toggle", "param": "link" },
+            { "kind": "toggle", "param": "min_phase" },
+            { "kind": "toggle", "param": "punch" },
+            { "kind": "toggle", "param": "ear_wt" },
+            { "kind": "toggle", "param": "loud_match" },
+            { "kind": "toggle", "param": "tone_learn" },
+            { "kind": "toggle", "param": "bypass" }
+          ]
+        },
+        {
+          "title": "Meters",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "true_peak" },
+            { "kind": "meter", "meter": "match_db" },
+            { "kind": "meter", "meter": "limit_active" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Applied Gain",
+          "span": 6,
+          "widgets": [{ "kind": "response" }]
+        },
+        {
+          "title": "Waveform",
+          "span": 6,
+          "widgets": [{ "kind": "scope" }]
+        },
+        {
+          "title": "Spectrum",
+          "span": 6,
+          "widgets": [{ "kind": "spectrum" }]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "id": "vocal-prep",
+  "name": "Vocal Prep",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1569079327,
+  "parameters": [
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad",
+      "vst3Id": 1498807978,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "in_auto",
+      "vst3Id": 636405704,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "stage_target",
+      "vst3Id": 1832528423,
+      "min": -30,
+      "max": -6,
+      "default": -18
+    },
+    {
+      "id": "out_trim",
+      "vst3Id": 522221820,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "ride",
+      "vst3Id": 88177039,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "target",
+      "vst3Id": 845187144,
+      "min": -24,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 1,
+      "max": 200,
+      "default": 5
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 50,
+      "max": 2000,
+      "default": 250
+    },
+    {
+      "id": "ride_mode",
+      "vst3Id": 309797955,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "ride_amount",
+      "vst3Id": 1258043052,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "ride_range",
+      "vst3Id": 889676549,
+      "min": 0,
+      "max": 24,
+      "default": 12
+    },
+    {
+      "id": "ride_detector",
+      "vst3Id": 1309072518,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "hpf_on",
+      "vst3Id": 984690187,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "hpf_freq",
+      "vst3Id": 24034756,
+      "min": 20,
+      "max": 1000,
+      "default": 80
+    },
+    {
+      "id": "hpf_slope",
+      "vst3Id": 1995247653,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lpf_on",
+      "vst3Id": 1610847431,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lpf_freq",
+      "vst3Id": 304777776,
+      "min": 2000,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "lpf_slope",
+      "vst3Id": 1372867489,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lo_freq",
+      "vst3Id": 330965211,
+      "min": 30,
+      "max": 150,
+      "default": 80
+    },
+    {
+      "id": "lo_gain",
+      "vst3Id": 653498162,
+      "min": -12,
+      "max": 6,
+      "default": -4
+    },
+    {
+      "id": "lo_q",
+      "vst3Id": 1566967848,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.7
+    },
+    {
+      "id": "mid_freq",
+      "vst3Id": 1368813840,
+      "min": 100,
+      "max": 3000,
+      "default": 400
+    },
+    {
+      "id": "mid_gain",
+      "vst3Id": 1591245473,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mid_q",
+      "vst3Id": 2091518893,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "hi_freq",
+      "vst3Id": 1745261665,
+      "min": 2,
+      "max": 16000,
+      "default": 10000
+    },
+    {
+      "id": "hi_gain",
+      "vst3Id": 735799960,
+      "min": -12,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "hi_q",
+      "vst3Id": 1414763818,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.7
+    },
+    {
+      "id": "nr",
+      "vst3Id": 1194739065,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "amount",
+      "vst3Id": 2005257801,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "floor",
+      "vst3Id": 954666013,
+      "min": 0,
+      "max": 100,
+      "default": 5
+    },
+    {
+      "id": "pre_model",
+      "vst3Id": 217825432,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "pre_trafo",
+      "vst3Id": 1420421339,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_hyst",
+      "vst3Id": 844790711,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "pre_h2",
+      "vst3Id": 14389761,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_h3",
+      "vst3Id": 2145095790,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_out",
+      "vst3Id": 1339030605,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pre_auto",
+      "vst3Id": 1088945280,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pre_pad",
+      "vst3Id": 1988046812,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_phase",
+      "vst3Id": 810077414,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_gain",
+      "vst3Id": 2128408468,
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pre_char",
+      "vst3Id": 482312307,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "pre_low_freq",
+      "vst3Id": 1955173990,
+      "min": 30,
+      "max": 200,
+      "default": 120
+    },
+    {
+      "id": "pre_low_gain",
+      "vst3Id": 1234994543,
+      "min": -6,
+      "max": 6,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "in.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "in.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "ride_gain",
+      "min": -24,
+      "max": 24
+    },
+    {
+      "id": "stage_level",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "noise_floor",
+      "min": -90,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:f7752c2490af6530db225a62ad52242d2610654e66b191e08e6b318b57370fef",
+    "meters": "sha256:0c7eaff41aad404db69b6e9f72ea7e89182ea8b9175cb85ac52a6960f89d2590",
+    "plugin": "sha256:f18ae3a9de461401a403114623f8788432081a724c738a8770e07daefa4eabb6",
+    "surface": "sha256:c15d398d539f50fcf8fb287592a55517a122aa9f22201ba5d6bf27e7bb83d525"
+  }
+}

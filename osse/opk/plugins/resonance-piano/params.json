@@ -1,0 +1,133 @@
+{
+  "plugin": {
+    "id": "resonance-piano",
+    "name": "Resonance Piano",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 258711486
+  },
+  "params": [
+    {
+      "id": "piano.hammer_hardness",
+      "name": "Hammer Hardness",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 58,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Hammer & String" }
+    },
+    {
+      "id": "piano.inharmonicity",
+      "name": "Inharmonicity",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 10,
+      "default": 2.9,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Hammer & String" }
+    },
+    {
+      "id": "piano.unison_detune",
+      "name": "Unison Detune",
+      "unit": "ct",
+      "kind": "continuous",
+      "min": 0,
+      "max": 12,
+      "default": 0.7,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Hammer & String" }
+    },
+    {
+      "id": "piano.soundboard_warmth",
+      "name": "Soundboard",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 72,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Body" }
+    },
+    {
+      "id": "piano.lid_angle",
+      "name": "Lid Angle",
+      "unit": "deg",
+      "kind": "continuous",
+      "min": 0,
+      "max": 60,
+      "default": 48,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Body" }
+    },
+    {
+      "id": "piano.sympathetic_res",
+      "name": "Sympathetic",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 64,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Body" }
+    },
+    {
+      "id": "piano.mic_close_y",
+      "name": "Close Mic",
+      "unit": "m",
+      "kind": "continuous",
+      "min": 0.2,
+      "max": 2.5,
+      "default": 0.85,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Microphones" }
+    },
+    {
+      "id": "piano.mic_room_y",
+      "name": "Room Mic",
+      "unit": "m",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4.5,
+      "default": 2.4,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Microphones" }
+    },
+    {
+      "id": "piano.pedal_una_corda",
+      "name": "Una Corda",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": { "control": "knob", "group": "Performance" }
+    },
+    {
+      "id": "pedal",
+      "name": "Sustain Pedal",
+      "unit": "",
+      "kind": "bool",
+      "default": 0,
+      "ui": { "control": "toggle", "group": "Performance" }
+    },
+    {
+      "id": "level",
+      "name": "Level",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": { "control": "slider", "group": "Output" }
+    }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

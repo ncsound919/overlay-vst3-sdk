@@ -1,0 +1,27 @@
+{
+  "plugin": {
+    "id": "beasty",
+    "name": "Beasty",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 522431907
+  },
+  "params": [
+    { "id": "cutoff", "name": "Cutoff", "unit": "Hz", "kind": "continuous", "min": 40, "max": 18000, "default": 1800, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter" } },
+    { "id": "resonance", "name": "Resonance", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.25, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter" } },
+    { "id": "drive", "name": "Drive", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter" } },
+    { "id": "env_amount", "name": "Env Amount", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter" } },
+    { "id": "filter_attack", "name": "Attack", "unit": "s", "kind": "continuous", "min": 0.001, "max": 10, "default": 0.005, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter Envelope" } },
+    { "id": "filter_decay", "name": "Decay", "unit": "s", "kind": "continuous", "min": 0.01, "max": 10, "default": 0.4, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter Envelope" } },
+    { "id": "filter_sustain", "name": "Sustain", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter Envelope" } },
+    { "id": "filter_release", "name": "Release", "unit": "s", "kind": "continuous", "min": 0.01, "max": 10, "default": 0.3, "smoothMs": 20, "ui": { "control": "knob", "group": "Filter Envelope" } },
+    { "id": "drift", "name": "Analog Drift", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 30, "ui": { "control": "knob", "group": "Character" } },
+    { "id": "unison", "name": "Unison", "unit": "", "kind": "continuous", "min": 1, "max": 8, "default": 1, "smoothMs": 30, "ui": { "control": "knob", "group": "Character" } },
+    { "id": "stereo_spread", "name": "Stereo Spread", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Character" } },
+    { "id": "master", "name": "Master", "unit": "%", "kind": "continuous", "min": 0, "max": 1, "default": 0.7, "smoothMs": 20, "ui": { "control": "slider", "group": "Output" } }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

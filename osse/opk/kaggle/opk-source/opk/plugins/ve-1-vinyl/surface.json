@@ -1,0 +1,65 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Record",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "record_condition", "size": "lg" },
+            { "kind": "knob", "param": "phono_colour" },
+            { "kind": "knob", "param": "tip_radius" }
+          ]
+        },
+        {
+          "title": "Motor",
+          "span": 2,
+          "widgets": [{ "kind": "knob", "param": "wow_flutter" }]
+        },
+        {
+          "title": "Noise",
+          "span": 3,
+          "widgets": [
+            { "kind": "knob", "param": "crackle" },
+            { "kind": "knob", "param": "surface_noise" },
+            { "kind": "knob", "param": "hum" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "readout", "param": "gain" }
+          ]
+        },
+        {
+          "title": "Character",
+          "span": 12,
+          "widgets": [
+            { "kind": "fader", "param": "drive" },
+            { "kind": "fader", "param": "tracing" },
+            { "kind": "fader", "param": "mix" },
+            { "kind": "fader", "param": "gain" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        { "title": "Waveform", "span": 5, "widgets": [{ "kind": "scope" }] },
+        { "title": "Spectrum", "span": 4, "widgets": [{ "kind": "spectrum" }] },
+        { "title": "Stereo", "span": 3, "widgets": [{ "kind": "stereo" }] }
+      ]
+    }
+  ]
+}

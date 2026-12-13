@@ -1,0 +1,49 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "main",
+      "title": "Main",
+      "groups": [
+        {
+          "title": "Filter",
+          "span": 5,
+          "widgets": [
+            { "kind": "knob", "param": "cutoff", "size": "lg" },
+            { "kind": "knob", "param": "resonance", "size": "lg" }
+          ]
+        },
+        {
+          "title": "Character",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "drive" },
+            { "kind": "fader", "param": "level" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "readout", "param": "level" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        { "title": "Waveform", "span": 6, "widgets": [{ "kind": "scope" }] },
+        { "title": "Spectrum", "span": 6, "widgets": [{ "kind": "spectrum" }] },
+        { "title": "Stereo", "span": 4, "widgets": [{ "kind": "stereo" }] },
+        { "title": "Response", "span": 8, "widgets": [{ "kind": "response" }] }
+      ]
+    }
+  ]
+}

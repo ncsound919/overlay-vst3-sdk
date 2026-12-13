@@ -1,0 +1,171 @@
+/*
+ * OPK design tokens.
+ *
+ * Semantic slots follow the Overlay UI protocol (the one Pitch-O uses), so a
+ * component never hard-codes a colour. Three themes ship in v0.1, each derived
+ * from one of the reference instruments:
+ *
+ *   rack  - VE-1: graphite instrument, warm gold accent, IBM Plex feel
+ *   tape  - Custom Studio Tape: warm oxide, cream text, condensed display
+ *   pitch - Pitch-O: near-black, orange accent, cyan modulation
+ *
+ * Switch with [data-theme="rack"|"tape"|"pitch"] on <html>.
+ */
+:root {
+  color-scheme: dark;
+
+  /* type */
+  --opk-font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --opk-font-display: 'Barlow Condensed', 'Inter', 'Segoe UI', sans-serif;
+  --opk-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --opk-fs-micro: 9px;
+  --opk-fs-label: 10px;
+  --opk-fs-value: 12px;
+  --opk-fs-ui: 13px;
+  --opk-fs-title: 20px;
+
+  /* space */
+  --opk-sp-1: 4px;
+  --opk-sp-2: 8px;
+  --opk-sp-3: 12px;
+  --opk-sp-4: 16px;
+  --opk-sp-5: 24px;
+
+  /* radii */
+  --opk-r-1: 4px;
+  --opk-r-2: 8px;
+  --opk-r-3: 12px;
+  --opk-r-4: 18px;
+
+  /* motion */
+  --opk-fast: 110ms;
+  --opk-med: 180ms;
+  --opk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ------------------------------------------------------------------ rack -- */
+/* VE-1: precision instrument, graphite surfaces, warm gold. */
+:root,
+[data-theme='rack'] {
+  --opk-canvas: #101316;
+  --opk-inset: #0b0e10;
+  --opk-shell: #14181b;
+  --opk-panel: #191e22;
+  --opk-raised: #22292e;
+  --opk-control: #2a3238;
+
+  --opk-line: #343c42;
+  --opk-line-soft: rgba(255, 255, 255, 0.05);
+  --opk-line-strong: rgba(255, 255, 255, 0.11);
+  --opk-seam-hi: rgba(255, 255, 255, 0.05);
+  --opk-seam-lo: rgba(0, 0, 0, 0.7);
+
+  --opk-text: #e8e8e1;
+  --opk-text-mid: #b6bdbe;
+  --opk-text-low: #909a9d;
+  --opk-text-dim: #5d6669;
+
+  --opk-accent: #c69a58;
+  --opk-accent-hot: #e8c48a;
+  --opk-accent-dim: rgba(198, 154, 88, 0.14);
+  --opk-accent-line: rgba(198, 154, 88, 0.45);
+  --opk-accent-glow: rgba(198, 154, 88, 0.2);
+
+  --opk-mod: #83a9c4;
+  --opk-ok: #72b99a;
+  --opk-warn: #d68b63;
+  --opk-danger: #d96b5f;
+
+  --opk-knob-face: radial-gradient(circle at 35% 28%, #3a434a, #1b2126 62%, #12171a);
+  --opk-knob-track: #2c343a;
+  --opk-chassis: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%);
+
+  --opk-focus: 0 0 0 1.5px var(--opk-accent-line), 0 0 12px var(--opk-accent-glow);
+}
+
+/* ------------------------------------------------------------------ tape -- */
+/* Custom Studio Tape: warm oxide, cream text, amber heads. */
+[data-theme='tape'] {
+  --opk-canvas: #0e0f11;
+  --opk-inset: #101113;
+  --opk-shell: #141518;
+  --opk-panel: #17181b;
+  --opk-raised: #1f2125;
+  --opk-control: #26282d;
+
+  --opk-line: #2c3038;
+  --opk-line-soft: rgba(255, 255, 255, 0.055);
+  --opk-line-strong: rgba(255, 255, 255, 0.12);
+  --opk-seam-hi: rgba(255, 255, 255, 0.06);
+  --opk-seam-lo: rgba(0, 0, 0, 0.65);
+
+  --opk-text: #e8e4dc;
+  --opk-text-mid: #c3bdb1;
+  --opk-text-low: #8b8a84;
+  --opk-text-dim: #5c5a55;
+
+  --opk-accent: #d9a066;
+  --opk-accent-hot: #f2cfa0;
+  --opk-accent-dim: rgba(217, 160, 102, 0.14);
+  --opk-accent-line: rgba(217, 160, 102, 0.42);
+  --opk-accent-glow: rgba(217, 160, 102, 0.2);
+
+  --opk-mod: #8fa6b8;
+  --opk-ok: #9bbf9a;
+  --opk-warn: #cf8f5e;
+  --opk-danger: #c96a55;
+
+  --opk-knob-face: radial-gradient(circle at 35% 28%, #4a423a, #241f1b 62%, #15120f);
+  --opk-knob-track: #3a332c;
+  --opk-chassis: linear-gradient(180deg, rgba(217, 160, 102, 0.05), transparent 45%);
+
+  --opk-focus: 0 0 0 1.5px var(--opk-accent-line), 0 0 12px var(--opk-accent-glow);
+}
+
+/* ----------------------------------------------------------------- pitch -- */
+/* Pitch-O: near-black, orange accent, cyan modulation. */
+[data-theme='pitch'] {
+  --opk-canvas: #08080a;
+  --opk-inset: #0a0a0c;
+  --opk-shell: #0e0e11;
+  --opk-panel: #141417;
+  --opk-raised: #1a1a1f;
+  --opk-control: #202026;
+
+  --opk-line: #26262c;
+  --opk-line-soft: rgba(255, 255, 255, 0.055);
+  --opk-line-strong: rgba(255, 255, 255, 0.11);
+  --opk-seam-hi: rgba(255, 255, 255, 0.05);
+  --opk-seam-lo: rgba(0, 0, 0, 0.7);
+
+  --opk-text: #f1eee7;
+  --opk-text-mid: #b5b0a6;
+  --opk-text-low: #8b867d;
+  --opk-text-dim: #63605a;
+
+  --opk-accent: #ff8a00;
+  --opk-accent-hot: #ffc98a;
+  --opk-accent-dim: rgba(255, 138, 0, 0.14);
+  --opk-accent-line: rgba(255, 138, 0, 0.34);
+  --opk-accent-glow: rgba(255, 138, 0, 0.22);
+
+  --opk-mod: #35d0d8;
+  --opk-ok: #55d18b;
+  --opk-warn: #e0a856;
+  --opk-danger: #ff5a4a;
+
+  --opk-knob-face: radial-gradient(circle at 35% 28%, #2b2b33, #16161a 62%, #0d0d10);
+  --opk-knob-track: #2a2a31;
+  --opk-chassis: linear-gradient(180deg, rgba(255, 138, 0, 0.04), transparent 45%);
+
+  --opk-focus: 0 0 0 1.5px var(--opk-accent-line), 0 0 12px var(--opk-accent-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
