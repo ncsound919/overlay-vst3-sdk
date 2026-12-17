@@ -1,6 +1,6 @@
 /* DrumO app additions on top of the SuperSynth index.css. */
 
-body {
+html body {
   background-color: #080a0d;
   background-image:
     radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.035), transparent 55%),

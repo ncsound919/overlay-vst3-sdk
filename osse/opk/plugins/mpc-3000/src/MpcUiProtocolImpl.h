@@ -2,6 +2,14 @@
 
 #include <cctype>
 
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <commdlg.h>
+#endif
+
 // Implementations of the MPC3000 React editor protocol handlers declared in
 // Mpc3000Plugin.h. Included at the end of that header so this file can define
 // Mpc3000Plugin members while still keeping the plugin header readable.
@@ -277,6 +285,30 @@ inline void parsePadProgram(const Json& po, mpc3000::PadProgram& pp) {
             if (lo.contains("fineCents")) L.fineCents = jnum(lo, "fineCents", L.fineCents);
         }
     }
+}
+
+inline std::string chooseOpenFile(const wchar_t* filter, const wchar_t* title) {
+#if defined(_WIN32)
+    wchar_t path[4096] = {};
+    OPENFILENAMEW dialog{};
+    dialog.lStructSize = sizeof(dialog);
+    dialog.hwndOwner = GetActiveWindow();
+    dialog.lpstrFilter = filter;
+    dialog.lpstrFile = path;
+    dialog.nMaxFile = 4096;
+    dialog.lpstrTitle = title;
+    dialog.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+    if (GetOpenFileNameW(&dialog) == FALSE) return {};
+    const int bytes = WideCharToMultiByte(CP_UTF8, 0, path, -1, nullptr, 0, nullptr, nullptr);
+    if (bytes <= 1) return {};
+    std::string out(static_cast<std::size_t>(bytes - 1), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, path, -1, out.data(), bytes, nullptr, nullptr);
+    return out;
+#else
+    (void)filter;
+    (void)title;
+    return {};
+#endif
 }
 
 inline int mixerIndexForChannelId(const std::string& channelId) {
@@ -934,9 +966,44 @@ inline void Mpc3000Plugin::handleMpcUiMessage(std::string_view text) {
         return;
     }
 
-    if (type == "SAMPLE_IMPORT" || type == "MPC_IMPORT") {
-        queueMpcError(type == "SAMPLE_IMPORT" ? "SAMPLE_IMPORT_FAILED" : "MPC_IMPORT_FAILED",
-                      "Native file dialog is unavailable in the OPK editor; import through the Browser workspace.");
+    if (type == "SAMPLE_IMPORT") {
+        const std::string path = mpcui::chooseOpenFile(
+            L"Audio files (*.wav;*.snd;*.aif;*.aiff;*.flac)\0*.wav;*.snd;*.aif;*.aiff;*.flac\0All files (*.*)\0*.*\0",
+            L"Import audio");
+        if (path.empty()) return; // cancelled
+        std::string error;
+        bool ok = false;
+        {
+            const MessageGuard guard(engineGate_);
+            auto& engine = engineHost_.engine();
+            ok = engine.loadSample(path, &error);
+            if (ok) engine.commitToPads(engine.project().bank, engine.project().startPad);
+        }
+        if (!ok) queueMpcError("SAMPLE_IMPORT_FAILED", error.empty() ? "could not load audio file" : error);
+        else emitMpcSnapshot();
+        return;
+    }
+
+    if (type == "MPC_IMPORT") {
+        const std::string path = mpcui::chooseOpenFile(
+            L"MPC content (*.wav;*.snd;*.pgm;*.xpm;*.xpj;*.aps;*.all;*.akp;*.zip)\0"
+            L"*.wav;*.snd;*.pgm;*.xpm;*.xpj;*.aps;*.all;*.akp;*.zip\0All files (*.*)\0*.*\0",
+            L"Import MPC project or component");
+        if (path.empty()) return; // cancelled
+        std::string error;
+        bool ok = false;
+        {
+            const MessageGuard guard(engineGate_);
+            ok = engineHost_.engine().importFile(path, &error);
+        }
+        queueMpcEvent(Json{{"type", "MPC_IMPORT_RESULT"},
+                           {"ok", ok},
+                           {"message", ok ? std::string("imported") : error},
+                           {"programs", 0}, {"samples", 0}, {"pads", 0},
+                           {"patterns", 0}, {"notes", 0},
+                           {"warnings", Json::array()}});
+        if (ok) emitMpcSnapshot();
+        else queueMpcError("MPC_IMPORT_FAILED", error.empty() ? "could not import file" : error);
         return;
     }
 

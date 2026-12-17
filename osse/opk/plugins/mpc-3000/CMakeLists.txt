@@ -52,6 +52,9 @@ target_link_libraries(opk_mpc_3000_tests PRIVATE
   opk_app_host
   nlohmann_json::nlohmann_json
   Catch2::Catch2WithMain)
+if(WIN32)
+  target_link_libraries(opk_mpc_3000_tests PRIVATE comdlg32)
+endif()
 target_include_directories(opk_mpc_3000_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
   "${CMAKE_CURRENT_SOURCE_DIR}/generated")

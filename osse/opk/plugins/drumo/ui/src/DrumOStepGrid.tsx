@@ -15,9 +15,10 @@ import './drumo-app.css';
 
 const STEPS = 16;
 const BREAK_STYLES = ['AMEN', 'FUNKY DRUMMER', 'IMPEACH', 'LEVEE', 'BOOM BAP', 'JUNGLE'];
-const CHANNEL_WIDTH = 228;
-const CELL = 19;
-const CELL_GAP = 2;
+const CHANNEL_WIDTH = 200;
+const CELL = 28;
+const CELL_GAP = 3;
+const GROUP_GAP = 6;
 
 // One colour per drum track (kick -> red, snare -> orange, hats -> cyan, ...).
 const TRACK_COLORS = [
@@ -38,6 +39,11 @@ const TRACK_COLORS = [
   '#ffc078',
   '#66d9e8',
 ];
+
+const tint = (hex: string, alpha: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+};
 
 // Compact rotary control for the channel strips: drag up/down, double-click
 // resets to 0. Coloured arc and pointer show the value.
@@ -65,7 +71,7 @@ function MiniKnob({
   const drag = useRef<{ y: number; value: number } | null>(null);
   const norm = Math.max(0, Math.min(1, (value - min) / (max - min || 1)));
   const angle = -135 + norm * 270;
-  const radius = 12.5;
+  const radius = 14;
   const circumference = 2 * Math.PI * radius;
 
   const down = (event: ReactPointerEvent<HTMLButtonElement>) => {
@@ -85,15 +91,15 @@ function MiniKnob({
   };
 
   return (
-    <label className="flex w-[44px] shrink-0 flex-col items-center gap-[1px]" title={`${label}: ${format(value)} · drag up/down, double-click resets`}>
+    <label className="flex w-[46px] shrink-0 flex-col items-center gap-[2px]" title={`${label}: ${format(value)} · drag up/down, double-click resets`}>
       <button
         type="button"
         aria-label={`${label} ${format(value)}`}
-        className="relative h-[32px] w-[32px] shrink-0 cursor-ns-resize touch-none rounded-full border transition-shadow hover:brightness-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
+        className="relative h-[36px] w-[36px] shrink-0 cursor-ns-resize touch-none rounded-full border transition-shadow hover:brightness-125 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
         style={{
-          borderColor: `${color}66`,
-          background: 'radial-gradient(circle at 35% 30%, #2c333b, #0b0e12 72%)',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.09)',
+          borderColor: `${color}77`,
+          background: `radial-gradient(circle at 35% 28%, #343c45, #0c1014 72%), radial-gradient(circle at 50% 50%, transparent 58%, ${color}18 100%)`,
+          boxShadow: '0 2px 4px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -2px 3px rgba(0,0,0,0.5)',
         }}
         onPointerDown={down}
         onPointerMove={move}
@@ -101,33 +107,33 @@ function MiniKnob({
         onPointerCancel={up}
         onDoubleClick={() => onChange(0)}
       >
-        <svg viewBox="0 0 32 32" className="absolute inset-0 h-full w-full">
-          <circle cx="16" cy="16" r={radius} fill="none" stroke="#232b33" strokeWidth="2.6" />
+        <svg viewBox="0 0 36 36" className="absolute inset-0 h-full w-full">
+          <circle cx="18" cy="18" r={radius} fill="none" stroke="#232b33" strokeWidth="3" />
           <circle
-            cx="16"
-            cy="16"
+            cx="18"
+            cy="18"
             r={radius}
             fill="none"
             stroke={color}
-            strokeWidth="2.6"
+            strokeWidth="3"
             strokeLinecap="round"
             strokeDasharray={`${Math.max(0.001, norm) * circumference} ${circumference}`}
-            transform="rotate(135 16 16)"
+            transform="rotate(135 18 18)"
           />
           <line
-            x1="16"
-            y1="16"
-            x2="16"
-            y2="7"
+            x1="18"
+            y1="18"
+            x2="18"
+            y2="8"
             stroke={color}
-            strokeWidth="2.2"
+            strokeWidth="2.4"
             strokeLinecap="round"
-            transform={`rotate(${angle} 16 16)`}
+            transform={`rotate(${angle} 18 18)`}
           />
-          <circle cx="16" cy="16" r="2.5" fill={color} opacity="0.9" />
+          <circle cx="18" cy="18" r="2.8" fill={color} opacity="0.95" />
         </svg>
       </button>
-      <span className="whitespace-nowrap font-tech text-[11px] uppercase tracking-[0.04em]" style={{ color }}>
+      <span className="whitespace-nowrap font-tech text-[11px] uppercase tracking-[0.02em]" style={{ color }}>
         {caption}
       </span>
     </label>
@@ -181,22 +187,13 @@ export function DrumOStepGrid({
 
   // Every 4th step starts a beat: extra spacing there.
   const accentInk = liftInk(accent);
-  const groupGap = (step: number) => (step > 0 && step % 4 === 0 ? 4 : 0);
+  const groupGap = (step: number) => (step > 0 && step % 4 === 0 ? GROUP_GAP : 0);
   const colorOf = (pad: number) => TRACK_COLORS[pad % TRACK_COLORS.length];
 
   return (
     <div className={`drumo-app-grid ${className}`}>
-      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-tech text-[11px] uppercase tracking-[0.22em]" style={{ color: accentInk }}>
-          STEP SEQUENCER
-        </span>
-        <span className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#8b98a3]">
-          16 STEPS · CLICK = ON/OFF · SHIFT-CLICK = GHOST/NORMAL/ACCENT · KNOBS: SWING / NUDGE (MS)
-        </span>
-      </div>
-
       {/* Breakbeat generator toolbar */}
-      <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-[2px] border border-[#232b33] bg-[#05080b] px-2 py-1">
+      <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-[3px] border border-[#232b33] bg-[#05080b]/80 px-2 py-1">
         <span className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#8b98a3]">
           BREAK
         </span>
@@ -230,7 +227,7 @@ export function DrumOStepGrid({
           type="button"
           onClick={generate}
           className="rounded-[2px] border px-1.5 py-[1px] font-tech text-[11px] uppercase tracking-[0.12em] transition-colors hover:brightness-125"
-          style={{ borderColor: `${accent}66`, color: accentInk }}
+          style={{ borderColor: `${accent}88`, color: accentInk, background: `${accent}14` }}
           title="Generate a breakbeat"
         >
           GENERATE
@@ -240,8 +237,9 @@ export function DrumOStepGrid({
           onClick={() => setLocked(!locked)}
           className="rounded-[2px] border px-1.5 py-[1px] font-tech text-[11px] uppercase tracking-[0.12em]"
           style={{
-            borderColor: locked ? `${accent}66` : '#232b33',
-            color: locked ? accent : '#64717b',
+            borderColor: locked ? `${accent}88` : '#2a333c',
+            color: locked ? accentInk : '#8b98a3',
+            background: locked ? `${accent}14` : 'transparent',
           }}
           title="Lock the seed: generate variations of the same break"
         >
@@ -253,9 +251,9 @@ export function DrumOStepGrid({
       </div>
 
       <div className="overflow-x-auto">
-        <div className="min-w-[600px]">
+        <div className="min-w-[720px]">
           {/* Accent / step-number lane */}
-          <div className="mb-1 flex items-center" style={{ paddingLeft: CHANNEL_WIDTH }}>
+          <div className="mb-1.5 flex items-center" style={{ paddingLeft: CHANNEL_WIDTH }}>
             {Array.from({ length: STEPS }, (_, step) => {
               const accented = (accents & (1 << step)) !== 0;
               const current = playhead === step && running;
@@ -265,19 +263,19 @@ export function DrumOStepGrid({
                   type="button"
                   onClick={() => onAccent(step)}
                   title={`Toggle accent on step ${step + 1}`}
-                  className="flex flex-col items-center justify-end rounded-[1px] pt-[1px] font-tech text-[11px] tabular-nums"
+                  className="flex flex-col items-center justify-end gap-[2px] rounded-[2px] pt-[1px] font-tech text-[11px] tabular-nums transition-colors hover:text-white"
                   style={{
                     width: CELL,
                     marginLeft: groupGap(step),
                     marginRight: CELL_GAP,
-                    color: current ? '#ffffff' : accented ? '#ff7a7a' : step % 4 === 0 ? '#9aa7b3' : '#6b7785',
+                    color: current ? '#ffffff' : accented ? '#ff8b8b' : step % 4 === 0 ? '#b5c1cc' : '#7b8795',
                   }}
                 >
                   {step + 1}
                   <span
-                    className="mt-[1px] h-[2px] w-[6px] rounded-full"
+                    className="h-[3px] w-[9px] rounded-full"
                     style={{
-                      background: accented ? '#ef4444' : current ? accent : '#2a333c',
+                      background: accented ? '#f87171' : current ? accentInk : '#2a333c',
                     }}
                   />
                 </button>
@@ -290,26 +288,29 @@ export function DrumOStepGrid({
             return (
               <div
                 key={`${row.label}-${pad}`}
-                className="mb-[2px] flex items-center rounded-[2px] py-[1px] transition-colors hover:bg-white/[0.035]"
+                className="mb-[3px] flex items-center rounded-[3px] py-[2px] pr-1 transition-colors hover:bg-white/[0.04]"
               >
                 {/* Channel strip */}
-                <div className="flex shrink-0 items-center gap-1" style={{ width: CHANNEL_WIDTH }}>
+                <div className="flex shrink-0 items-center gap-[4px]" style={{ width: CHANNEL_WIDTH }}>
                   <span
-                    className="w-[20px] rounded-[2px] py-[1px] text-center font-tech text-[11px] tabular-nums"
-                    style={{ color, background: `${color}1a`, border: `1px solid ${color}40` }}
+                    className="w-[24px] rounded-[3px] py-[2px] text-center font-tech text-[11px] font-bold tabular-nums"
+                    style={{ color, background: tint(color, 0.12), border: `1px solid ${tint(color, 0.32)}` }}
                   >
                     {String(pad + 1).padStart(2, '0')}
                   </span>
                   <button
                     type="button"
                     onClick={() => onTrigger(row.note)}
-                    className="flex w-[62px] items-center gap-1 text-left"
+                    className="flex w-[68px] items-center gap-1.5 text-left"
                     title={`Trigger ${row.label}`}
                   >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color }} />
                     <span
-                      className="truncate font-tech text-[11px] uppercase tracking-[0.03em]"
-                      style={{ color: '#c6d0d8' }}
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: color, boxShadow: `0 0 0 1px rgba(0,0,0,0.4)` }}
+                    />
+                    <span
+                      className="truncate font-tech text-[11px] uppercase tracking-[0.02em]"
+                      style={{ color }}
                     >
                       {row.label}
                     </span>
@@ -353,7 +354,7 @@ export function DrumOStepGrid({
                       onClick={(event) => (event.shiftKey ? onCycle(pad, step) : onToggle(pad, step))}
                       aria-pressed={on}
                       aria-label={`Pad ${pad + 1} step ${step + 1} velocity ${velocity}`}
-                      className="relative shrink-0 overflow-hidden rounded-[2px] border transition-all active:translate-y-[1px]"
+                      className="relative shrink-0 overflow-hidden rounded-[3px] border transition-all duration-75 hover:brightness-125 active:translate-y-[1px]"
                       style={{
                         width: CELL,
                         height: CELL,
@@ -361,29 +362,38 @@ export function DrumOStepGrid({
                         marginRight: CELL_GAP,
                         borderColor: on
                           ? accented
-                            ? '#ef4444'
+                            ? '#f87171'
                             : color
                           : current
-                            ? `${color}aa`
+                            ? tint(color, 0.8)
                             : step % 4 === 0
-                              ? '#2e3943'
-                              : '#1b232b',
-                        background: current ? `${color}26` : '#090d11',
+                              ? '#34414d'
+                              : '#1c252e',
+                        background: on
+                          ? `linear-gradient(180deg, ${tint(color, 0.2)}, #070b0f 72%)`
+                          : current
+                            ? tint(color, 0.24)
+                            : 'linear-gradient(180deg, #10161c, #070a0d)',
                         boxShadow: on
-                          ? 'inset 0 1px 0 rgba(255,255,255,0.28)'
-                          : 'inset 0 1px 2px rgba(0,0,0,0.6)',
-                        opacity: dim ? 0.4 : 1,
+                          ? 'inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.55)'
+                          : 'inset 0 1px 2px rgba(0,0,0,0.7), 0 1px 0 rgba(255,255,255,0.04)',
+                        opacity: dim ? 0.35 : 1,
                       }}
                     >
                       {on ? (
-                        <span
-                          className="absolute inset-x-0 bottom-0"
-                          style={{
-                            height: `${Math.max(12, Math.round(level * 100))}%`,
-                            background: accented ? '#ef4444' : color,
-                            opacity: current ? 1 : 0.85,
-                          }}
-                        />
+                        <>
+                          <span
+                            className="absolute inset-x-0 bottom-0"
+                            style={{
+                              height: `${Math.max(14, Math.round(level * 100))}%`,
+                              background: accented
+                                ? 'linear-gradient(180deg, #ff9a8a, #ef4444 55%, #b91c1c)'
+                                : `linear-gradient(180deg, ${color}, ${tint(color, 0.72)})`,
+                              opacity: current ? 1 : 0.9,
+                            }}
+                          />
+                          <span className="pointer-events-none absolute inset-x-[2px] top-[2px] h-[2px] rounded-full bg-white/25" />
+                        </>
                       ) : null}
                     </button>
                   );

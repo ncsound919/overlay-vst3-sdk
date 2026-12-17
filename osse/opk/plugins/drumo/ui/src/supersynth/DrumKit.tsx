@@ -124,25 +124,31 @@ export const DrumPad: React.FC<{
     fire(vel);
   };
 
-  const height = size === 'lg' ? 'min-h-[92px]' : size === 'sm' ? 'min-h-[58px]' : 'min-h-[74px]';
+  const height = size === 'lg' ? 'min-h-[92px]' : size === 'sm' ? 'min-h-[62px]' : 'min-h-[74px]';
+  const capBg = lit
+    ? pal.activeCap
+    : sample
+      ? 'linear-gradient(180deg,#c9ced2,#92999f 55%,#6b7278)'
+      : pal.cap;
+  const footer = sub ?? (note != null ? `N${note}` : '');
 
   return (
     <button
       type="button"
       onPointerDown={handlePointer}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(0.88); } }}
-      className={`drum-pad-btn group relative flex flex-col justify-between overflow-hidden rounded-[4px] border-2 px-1.5 py-1.5 text-left transition-all duration-75 active:translate-y-[1px] ${height} ${shape === 'wide' ? 'col-span-2' : ''} ${className}`}
+      className={`drum-pad-btn drumo-pad group relative flex flex-col justify-between overflow-hidden rounded-[4px] border-2 px-1.5 py-1.5 text-left transition-all duration-75 active:translate-y-[1px] ${height} ${shape === 'wide' ? 'col-span-2' : ''} ${className}`}
       style={{
+        ['--pad-bg' as string]: capBg,
         borderColor: lit ? accent : pal.edge,
-        background: lit ? pal.activeCap : (sample ? 'linear-gradient(180deg,#c9ced2,#92999f 55%,#6b7278)' : pal.cap),
         color: lit ? pal.activeInk : (sample ? '#20272c' : pal.ink),
         boxShadow: lit
-          ? `inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -3px 5px rgba(0,0,0,0.35)`
-          : '0 3px 7px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 3px rgba(0,0,0,0.22)',
+          ? `inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -3px 6px rgba(0,0,0,0.35), 0 0 0 1px ${accent}55`
+          : '0 4px 9px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 4px rgba(0,0,0,0.28)',
       }}
       title={`${label}${note != null ? ` · NOTE ${note}` : ''}`}
     >
-      <span className="absolute inset-x-1 top-0 h-[1px] bg-white/20" />
+      <span className="pointer-events-none absolute inset-x-1 top-0 h-[1px] bg-white/25" />
       <span className="flex w-full items-start justify-between gap-1">
         <span className="font-tech text-[11px] uppercase tracking-[0.1em]" style={{ color: lit ? pal.activeInk : pal.dim }}>
           {index != null ? `P${String(index).padStart(2, '0')}` : (variant === 'linn' ? 'PAD' : 'VOICE')}
@@ -152,15 +158,16 @@ export const DrumPad: React.FC<{
           style={{
             background: lit ? accent : pal.led,
             opacity: lit ? 1 : 0.55,
+            boxShadow: 'inset 0 -1px 1px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.25)',
           }}
         />
       </span>
       <span className="block w-full truncate font-plate text-[11px] font-black uppercase leading-tight tracking-[0]">
         {label}
       </span>
-      <span className="flex w-full items-end justify-between gap-1">
+      <span className="flex min-h-[13px] w-full items-end justify-between gap-1">
         <span className="truncate font-tech text-[11px] uppercase leading-tight tracking-[0.02em]">
-          {sub ?? (note != null ? String(note) : '')}
+          {footer}
         </span>
         {sample && <span className="font-tech text-[11px] uppercase tracking-[0.06em]">SMP</span>}
       </span>
@@ -245,12 +252,12 @@ export const DrumDisplay: React.FC<{
     <div className={`flex flex-col gap-1 ${className}`}>
       {label && <span className="font-tech text-[11px] uppercase tracking-[0.18em]" style={{ color: '#9aa7b3' }}>{label}</span>}
       <div
-        className="relative overflow-hidden rounded-[3px] border-2 px-2.5 py-1.5"
+        className="drumo-lcd relative overflow-hidden rounded-[3px] border-2 px-2.5 py-1.5"
         style={{
           width,
           borderColor: pal.edge,
-          background: pal.bg,
-          boxShadow: 'inset 0 0 20px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06)',
+          backgroundColor: pal.bg,
+          boxShadow: 'inset 0 0 22px rgba(0,0,0,0.92), inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 0 rgba(255,255,255,0.06)',
         }}
       >
         {lines.map((line, i) => (

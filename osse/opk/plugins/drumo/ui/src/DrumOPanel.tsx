@@ -726,9 +726,6 @@ export function DrumOPanel() {
                 accent={accent}
                 onClick={() => action('tune.toKey', String(keyRoot))}
               />
-              <span className="font-tech text-[11px] uppercase tracking-[0.12em] text-[#9aa7b3]">
-                SNAPS EVERY PITCHED PAD TO THE KEY
-              </span>
             </div>
           </SynthSection>
 
@@ -736,7 +733,6 @@ export function DrumOPanel() {
           <SynthSection
             title="VOICE MIXER"
             accent={accent}
-            kicker="16 DRUM PADS · 8 FX PADS · LEVEL · MUTE"
             className="lg:col-span-2 2xl:col-span-3"
             right={<DrumSoftButton label="UNMUTE ALL" accent={accent} onClick={unmuteAll} />}
           >
@@ -770,9 +766,8 @@ export function DrumOPanel() {
             <>
           {/* Sequencer */}
           <SynthSection
-            title="SEQUENCER / PATTERN"
+            title="SEQUENCER"
             accent={accent}
-            kicker="16 TRACKS · 16 STEPS · HOST SYNC · SWING"
             className="lg:col-span-2 2xl:col-span-3"
           >
             <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[2px] border border-[#232b33] bg-[#05080b] px-2 py-0.5">
@@ -881,9 +876,8 @@ export function DrumOPanel() {
             <>
           {/* Drum bus FX */}
           <SynthSection
-            title="DRUM BUS FX"
+            title="DRUM FX"
             accent={accent}
-            kicker="SATURATE · CRUSH · DOWNSAMPLE · TONE · COMPRESSOR"
             className="lg:col-span-2 2xl:col-span-3"
             right={
               <DrumSoftButton
@@ -922,13 +916,12 @@ export function DrumOPanel() {
           <SynthSection
             title="ANALOG STAGE"
             accent={accent}
-            kicker="MIC PREAMP · SUMMING TRANSFORMER"
             className="lg:col-span-2 2xl:col-span-3"
           >
             <div className="grid gap-2 md:grid-cols-2">
               <div className="rounded-[3px] border border-[#1c2329] bg-black/25 p-2">
                 <div className="mb-1 font-tech text-[11px] uppercase tracking-[0.16em]" style={{ color: accentInk }}>
-                  MIC PREAMP · 10 MODELS
+                  MIC PREAMP
                 </div>
                 <div className="grid grid-cols-4 items-start justify-items-center gap-1">
                   <ParamKnob size="md" params={params} id="pre.drive" label="DRIVE" variant="brass" />
@@ -961,18 +954,11 @@ export function DrumOPanel() {
             </>
           )}
         </div>
-
-        {/* Footer bevel */}
-        <footer className="flex items-center justify-between gap-3 border-t-2 border-black bg-gradient-to-b from-[#262a30] via-[#191c20] to-[#101215] px-4 py-1.5">
-          <div className="flex items-center gap-2">
-            <HardwareScrew />
-            <HardwareScrew />
-          </div>
-          <span className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#a4b0bb]">
-            DRUMO · 16 PAD ROM MACHINE · OVERLAY INSTRUMENTS
-          </span>
-          <div className="flex items-center gap-2">
-            <HardwareVent className="hidden sm:inline-block" />
+      </div>
+    </div>
+  );
+}
+reVent className="hidden sm:inline-block" />
             <HardwareScrew />
             <HardwareScrew />
           </div>
@@ -981,4 +967,9 @@ export function DrumOPanel() {
     </div>
   );
 }
-                                                         
+        </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
