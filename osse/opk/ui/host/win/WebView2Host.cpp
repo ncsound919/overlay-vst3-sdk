@@ -188,15 +188,39 @@ struct WebView2Host::Impl {
         webview->PostWebMessageAsJson(wide.c_str());
     }
 
+    void pumpRawMessages()
+    {
+        if (!host || !webview) return;
+        std::vector<std::string> messages;
+        host->uiPumpRawMessages(messages);
+        for (const auto& message : messages) postToUi(message);
+    }
+
     void onTimer()
     {
         if (!uiReady || !host || !webview) return;
+        if (host->uiCustomProtocol()) {
+            pumpRawMessages();
+            return;
+        }
         postToUi(host->uiTickMessage());
     }
 
     void onWebMessage(const std::wstring& message)
     {
-        const auto parsed = nlohmann::json::parse(narrow(message), nullptr, false);
+        const std::string text = narrow(message);
+        if (host && host->uiCustomProtocol()) {
+            if (!uiReady) {
+                uiReady = true;
+                if (child) SetTimer(child, kMeterTimerId, kMeterIntervalMs, nullptr);
+            }
+            host->uiHandleRawMessage(text);
+            // Answer immediately instead of waiting for the next timer tick:
+            // UI_READY wants its snapshot before the page finishes mounting.
+            pumpRawMessages();
+            return;
+        }
+        const auto parsed = nlohmann::json::parse(text, nullptr, false);
         if (parsed.is_discarded() || !parsed.is_object()) return;
 
         const std::string type = parsed.value("type", std::string());
@@ -248,6 +272,21 @@ struct WebView2Host::Impl {
             &messageToken);
 
         const std::wstring html = widen(opk::ui::bundleHtml());
+        // Serve the bundle with NavigateToString gives the document an opaque
+        // origin, where localStorage throws a SecurityError. The React UI
+        // reads it during mount, so install an in-memory fallback before any
+        // page script runs. Real origins keep their real storage.
+        static constexpr wchar_t kLocalStorageShim[] =
+            L"(function(){try{window.localStorage;return;}catch(e){}"
+            L"var s={};var f={"
+            L"getItem:function(k){return Object.prototype.hasOwnProperty.call(s,k)?s[k]:null;},"
+            L"setItem:function(k,v){s[String(k)]=String(v);},"
+            L"removeItem:function(k){delete s[k];},"
+            L"clear:function(){s={};},"
+            L"key:function(i){var keys=Object.keys(s);return i<keys.length?keys[i]:null;},"
+            L"get length(){return Object.keys(s).length;}};"
+            L"Object.defineProperty(window,'localStorage',{value:f,configurable:true});})();";
+        webview->AddScriptToExecuteOnDocumentCreated(kLocalStorageShim, nullptr);
         webview->NavigateToString(html.c_str());
     }
 

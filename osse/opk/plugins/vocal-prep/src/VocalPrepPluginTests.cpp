@@ -13,17 +13,25 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <complex>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
+#include <memory>
 #include <span>
 #include <vector>
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/benchmark/catch_benchmark.hpp>
 
 #include "VocalPrepPlugin.h"
+#include "dsp/Analyzer.h"
+#include "dsp/BjtStage.h"
 #include "dsp/Biquad.h"
+#include "dsp/MaskingEstimator.h"
 #include "dsp/Preamp.h"
+#include "dsp/ResonanceSuppressor.h"
 #include "dsp/Rider.h"
 #include "dsp/SpectrumTap.h"
 
@@ -62,7 +70,7 @@ float getParam(VocalPrepPlugin& plugin, const char* id) {
 
 float peakOf(const float* x, int n) {
     float p = 0.0f;
-    for (int i = 0; i < n; ++i) p = std::max(p, std::fabsf(x[i]));
+    for (int i = 0; i < n; ++i) p = std::max(p, std::fabs(x[i]));
     return p;
 }
 
@@ -102,17 +110,15 @@ void makeNeutral(VocalPrepPlugin& plugin) {
     setParam(plugin, "in_auto", 0.0f);
     setParam(plugin, "stage_target", -18.0f);
     setParam(plugin, "out_trim", 0.0f);
-    setParam(plugin, "hpf_on", 0.0f);
-    setParam(plugin, "hpf_freq", 80.0f);
-    setParam(plugin, "hpf_slope", 0.0f);
-    setParam(plugin, "lpf_on", 0.0f);
-    setParam(plugin, "lpf_freq", 20000.0f);
-    setParam(plugin, "lpf_slope", 0.0f);
+    for (int band = 1; band <= 8; ++band) {
+        const std::string prefix = "eq" + std::to_string(band) + "_";
+        setParam(plugin, (prefix + "on").c_str(), 0.0f);
+        setParam(plugin, (prefix + "gain").c_str(), 0.0f);
+        setParam(plugin, (prefix + "type").c_str(), 0.0f);
+        setParam(plugin, (prefix + "q").c_str(), 0.707f);
+    }
     setParam(plugin, "ride", 0.0f);
     setParam(plugin, "nr", 0.0f);
-    setParam(plugin, "lo_gain", 0.0f);
-    setParam(plugin, "mid_gain", 0.0f);
-    setParam(plugin, "hi_gain", 0.0f);
     setParam(plugin, "pre_pad", 0.0f);
     setParam(plugin, "pre_phase", 0.0f);
     setParam(plugin, "pre_gain", 0.0f);
@@ -162,7 +168,7 @@ TEST_CASE("Biquad peaking EQ", "[dsp]") {
     bq.process(out.data(), n);
 
     const float expected = 0.3f * std::pow(10.0f, 6.0f / 20.0f);
-    CHECK(std::fabsf(peakOf(out.data(), n) - expected) < 0.03f);
+    CHECK(std::fabs(peakOf(out.data(), n) - expected) < 0.03f);
 }
 
 TEST_CASE("Low shelf reaches its stated gain at DC", "[dsp]") {
@@ -176,10 +182,99 @@ TEST_CASE("Low shelf reaches its stated gain at DC", "[dsp]") {
 
     const float gain = dc[static_cast<std::size_t>(n) - 1];
     const float expected = std::pow(10.0f, 6.0f / 20.0f);
-    CHECK(std::fabsf(gain - expected) < expected * 0.01f);
+    CHECK(std::fabs(gain - expected) < expected * 0.01f);
+}
+
+TEST_CASE("Biquad coefficient changes ramp when armed", "[dsp]") {
+    const int n = 1024;
+    const std::vector<float> dc(static_cast<std::size_t>(n), 0.5f);
+
+    // Armed ramp: after the filter has run, a design change glides from the
+    // applied coefficients instead of stepping the state.
+    Biquad ramped;
+    ramped.setSampleRate(48000.0);
+    ramped.setRampSamples(480);
+    ramped.setIdentity();
+    std::vector<float> buf = dc;
+    ramped.process(buf.data(), n);
+    ramped.setShelfLow(200.0, 0.7, 12.0, 1.0); // DC gain ~4x
+    ramped.process(buf.data(), n);
+    CHECK(buf[0] < 0.55f);   // starts from the applied design
+    CHECK(buf[479] < 1.0f);  // still between the two designs
+    CHECK(buf[n - 1] > 1.9f); // and reaches the new steady state
+
+    // Before anything has run there is no state to protect: the first design
+    // applies immediately, exactly like a filter designed from the start.
+    Biquad first;
+    first.setSampleRate(48000.0);
+    first.setRampSamples(480);
+    first.setShelfLow(200.0, 0.7, 12.0, 1.0);
+
+    Biquad reference;
+    reference.setSampleRate(48000.0);
+    reference.setShelfLow(200.0, 0.7, 12.0, 1.0);
+
+    std::vector<float> a = dc, b = dc;
+    first.process(a.data(), n);
+    reference.process(b.data(), n);
+    bool identical = true;
+    for (int i = 0; i < n; ++i)
+        identical = identical && a[static_cast<std::size_t>(i)] == b[static_cast<std::size_t>(i)];
+    CHECK(identical);
 }
 
 // -------------------------------------------------------------------- Rider
+
+TEST_CASE("BJT common-emitter stage is stable and calibrated", "[dsp]") {
+    BjtStage bjt;
+    bjt.prepare(48000.0);
+
+    CHECK(std::isfinite(bjt.smallSignalGain()));
+    CHECK(bjt.smallSignalGain() > 1.0);
+
+    bjt.reset();
+    const float small = bjt.process(0.001f);
+    CHECK(std::fabs(small - 0.001f) < 0.001f);
+
+    bjt.reset();
+    float peak = 0.0f;
+    bool finite = true;
+    for (int i = 0; i < 48000; ++i) {
+        const float x = 2.0f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / 48000.0));
+        const float y = bjt.process(x);
+        finite = finite && std::isfinite(y);
+        peak = std::max(peak, std::fabs(y));
+    }
+    CHECK(finite);
+    CHECK(peak <= 4.0f); // the stage clamps at its hard bound
+    CHECK(peak > 0.1f);
+}
+
+TEST_CASE("Masking estimator follows level and masks around a tone", "[dsp]") {
+    MaskingEstimator mask;
+    mask.prepare(30.0, 18000.0);
+
+    std::array<float, MaskingEstimator::kNumBands> quiet{};
+    std::array<float, MaskingEstimator::kNumBands> loud{};
+    std::array<float, MaskingEstimator::kNumBands> tone{};
+    for (int band = 0; band < MaskingEstimator::kNumBands; ++band) {
+        quiet[static_cast<std::size_t>(band)] = -80.0f;
+        loud[static_cast<std::size_t>(band)] = -40.0f;
+        tone[static_cast<std::size_t>(band)] = -80.0f;
+    }
+    tone[18] = -10.0f;
+
+    mask.compute(quiet.data());
+    const float quietFloor = mask.noiseFloorDb();
+    mask.compute(loud.data());
+    const float loudFloor = mask.noiseFloorDb();
+    mask.compute(tone.data());
+    const float toneFloor = mask.noiseFloorDb();
+
+    CHECK(loudFloor > quietFloor + 20.0f);
+    CHECK(mask.thresholdDb(18) > mask.thresholdDb(2) + 10.0f);
+    CHECK(toneFloor > quietFloor);
+}
 
 TEST_CASE("Rider holds and reduces", "[dsp]") {
     Rider rider;
@@ -293,7 +388,7 @@ TEST_CASE("Preamp saturation", "[dsp]") {
 
     const float warmPeak = peakOf(warm.data() + n / 2, n / 2);
 
-    CHECK(std::fabsf(peakOf(clean.data(), n) - 0.3f) < 0.02f);
+    CHECK(std::fabs(peakOf(clean.data(), n) - 0.3f) < 0.02f);
     CHECK(warmPeak < 0.28f);
     CHECK(warmPeak > 0.02f);
 }
@@ -343,7 +438,7 @@ TEST_CASE("Preamp models", "[dsp]") {
     CHECK(peakOf(tube.data(), n) > 0.01f);
 
     const auto bypassed = render(PreModel::tube, 0.0, sine);
-    CHECK(std::fabsf(peakOf(bypassed.data(), n) - 0.3f) < 0.02f);
+    CHECK(std::fabs(peakOf(bypassed.data(), n) - 0.3f) < 0.02f);
 
     Preamp lat;
     lat.prepare(48000.0, 512);
@@ -549,9 +644,50 @@ TEST_CASE("Preamp pad attenuates with auto gain on", "[dsp]") {
     CHECK(tailRms < expected * 1.4f);
 }
 
+TEST_CASE("Preamp pad and phase toggles are smoothed", "[dsp]") {
+    const int n = 4096;
+    auto render = [&](bool togglePad, bool togglePhase) {
+        // One continuous tone split in two halves, so the only discontinuity
+        // can come from the parameter toggle between them.
+        std::vector<float> buf(static_cast<std::size_t>(2 * n));
+        for (int i = 0; i < 2 * n; ++i)
+            buf[static_cast<std::size_t>(i)] =
+                0.25f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / kSampleRate));
+
+        Preamp pre;
+        pre.prepare(kSampleRate, kBlockSize);
+        pre.setModel(PreModel::clean);
+        pre.setPreGainDb(0.0);
+        pre.setChar(0.0);
+        pre.setAutoGain(false);
+        pre.setLowShelf(120.0, 0.0);
+        pre.process(buf.data(), n); // settle the filters on the first half
+
+        if (togglePad) pre.setPad(true);
+        if (togglePhase) pre.setPhase(true);
+        pre.process(buf.data() + n, n);
+
+        float maxStep = 0.0f;
+        for (int i = n + 1; i < 2 * n; ++i)
+            maxStep = std::max(maxStep, std::fabs(buf[static_cast<std::size_t>(i)] -
+                                                 buf[static_cast<std::size_t>(i - 1)]));
+        return maxStep;
+    };
+
+    const float steady = render(false, false);
+    const float padded = render(true, false);
+    const float inverted = render(false, true);
+
+    // A hard 20 dB pad step or polarity flip would jump by ~0.2 in one
+    // sample; smoothed moves stay near the tone's own slope.
+    CHECK(steady > 0.01f);
+    CHECK(padded < steady * 2.0f);
+    CHECK(inverted < steady * 2.0f);
+}
+
 // ------------------------------------------------------------ Plugin: EQ
 
-TEST_CASE("HPF and LPF cascades through the plugin", "[plugin]") {
+TEST_CASE("Eight-band EQ cuts and boosts through the plugin", "[plugin]") {
     const int n = 32768;
     std::vector<float> low(static_cast<std::size_t>(n)), lowOut(static_cast<std::size_t>(n));
     std::vector<float> high(static_cast<std::size_t>(n)), highOut(static_cast<std::size_t>(n));
@@ -560,29 +696,570 @@ TEST_CASE("HPF and LPF cascades through the plugin", "[plugin]") {
         high[static_cast<std::size_t>(i)] = 0.5f * static_cast<float>(std::sin(2.0 * kPi * 5000.0 * i / 48000.0));
     }
 
-    VocalPrepPlugin hp;
-    makeNeutral(hp);
-    setParam(hp, "hpf_on", 1.0f);
-    setParam(hp, "hpf_freq", 1000.0f);
-    setParam(hp, "hpf_slope", 1.0f); // 24 dB/oct
+    // One plugin instance is ~200 KB: heap-allocate instead of keeping five
+    // of them alive on the test thread's stack.
+    {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        setParam(*plugin, "eq1_on", 1.0f);
+        setParam(*plugin, "eq1_type", 3.0f); // Low Cut 12
+        setParam(*plugin, "eq1_freq", 1000.0f);
+        setParam(*plugin, "eq1_q", 0.707f);
 
-    runProcessor(hp, low.data(), lowOut.data(), n);
-    runProcessor(hp, high.data(), highOut.data(), n);
+        runProcessor(*plugin, low.data(), lowOut.data(), n);
+        runProcessor(*plugin, high.data(), highOut.data(), n);
 
-    CHECK(rmsOf(lowOut.data(), n) < 0.05f);
-    CHECK(rmsOf(highOut.data(), n) > 0.25f);
+        CHECK(rmsOf(lowOut.data(), n) < 0.08f);
+        CHECK(rmsOf(highOut.data(), n) > 0.25f);
+    }
 
-    VocalPrepPlugin lp;
-    makeNeutral(lp);
-    setParam(lp, "lpf_on", 1.0f);
-    setParam(lp, "lpf_freq", 2000.0f);
-    setParam(lp, "lpf_slope", 1.0f); // 24 dB/oct
+    {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        setParam(*plugin, "eq8_on", 1.0f);
+        setParam(*plugin, "eq8_type", 5.0f); // High Cut 12
+        setParam(*plugin, "eq8_freq", 2000.0f);
+        setParam(*plugin, "eq8_q", 0.707f);
 
-    runProcessor(lp, high.data(), highOut.data(), n);
-    runProcessor(lp, low.data(), lowOut.data(), n);
+        runProcessor(*plugin, high.data(), highOut.data(), n);
+        runProcessor(*plugin, low.data(), lowOut.data(), n);
 
-    CHECK(rmsOf(highOut.data(), n) < 0.05f);
-    CHECK(rmsOf(lowOut.data(), n) > 0.25f);
+        CHECK(rmsOf(highOut.data(), n) < 0.08f);
+        CHECK(rmsOf(lowOut.data(), n) > 0.25f);
+    }
+
+    std::vector<float> tone(static_cast<std::size_t>(n)), toneOut(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i)
+        tone[static_cast<std::size_t>(i)] = 0.25f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / 48000.0));
+
+    {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        setParam(*plugin, "eq3_on", 1.0f);
+        setParam(*plugin, "eq3_type", 0.0f); // Bell
+        setParam(*plugin, "eq3_freq", 1000.0f);
+        setParam(*plugin, "eq3_gain", 12.0f);
+        setParam(*plugin, "eq3_q", 1.0f);
+
+        runProcessor(*plugin, tone.data(), toneOut.data(), n);
+        CHECK(rmsOf(toneOut.data(), n) > 2.5f * rmsOf(tone.data(), n));
+    }
+
+    {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        setParam(*plugin, "eq4_on", 1.0f);
+        setParam(*plugin, "eq4_type", 2.0f); // High Shelf
+        setParam(*plugin, "eq4_freq", 2000.0f);
+        setParam(*plugin, "eq4_gain", 12.0f);
+        runProcessor(*plugin, high.data(), highOut.data(), n);
+        runProcessor(*plugin, low.data(), lowOut.data(), n);
+        CHECK(rmsOf(highOut.data(), n) > 1.5f * rmsOf(high.data(), n));
+        CHECK(std::fabs(rmsOf(lowOut.data(), n) - rmsOf(low.data(), n)) < 0.02f);
+    }
+
+    {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        setParam(*plugin, "eq5_on", 1.0f);
+        setParam(*plugin, "eq5_type", 7.0f); // Notch
+        setParam(*plugin, "eq5_freq", 1000.0f);
+        setParam(*plugin, "eq5_q", 2.0f);
+        runProcessor(*plugin, tone.data(), toneOut.data(), n);
+        CHECK(rmsOf(toneOut.data(), n) < 0.2f * rmsOf(tone.data(), n));
+    }
+}
+
+TEST_CASE("EQ band dynamics pull a hot band toward flat", "[plugin]") {
+    const int n = 32768;
+    std::vector<float> loud(static_cast<std::size_t>(n)), quiet(static_cast<std::size_t>(n));
+    std::vector<float> loudOut(static_cast<std::size_t>(n)), quietOut(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i) {
+        const float phase = 2.0f * static_cast<float>(kPi) * 1000.0f * static_cast<float>(i) / 48000.0f;
+        loud[static_cast<std::size_t>(i)] = 0.7f * std::sin(phase);
+        quiet[static_cast<std::size_t>(i)] = 0.01f * std::sin(phase);
+    }
+
+    const auto render = [&](const std::vector<float>& in, std::vector<float>& out) {
+        VocalPrepPlugin plugin;
+        makeNeutral(plugin);
+        setParam(plugin, "eq3_on", 1.0f);
+        setParam(plugin, "eq3_type", 0.0f); // Bell
+        setParam(plugin, "eq3_freq", 1000.0f);
+        setParam(plugin, "eq3_gain", 12.0f);
+        setParam(plugin, "eq3_q", 1.0f);
+        setParam(plugin, "eq3_dyn_on", 1.0f);
+        setParam(plugin, "eq3_dyn_thresh", -30.0f);
+        setParam(plugin, "eq3_dyn_ratio", 8.0f);
+        setParam(plugin, "eq3_dyn_range", 18.0f);
+        runProcessor(plugin, in.data(), out.data(), n);
+    };
+
+    render(loud, loudOut);
+    render(quiet, quietOut);
+
+    const float loudBoost = rmsOf(loudOut.data(), n) / rmsOf(loud.data(), n);
+    const float quietBoost = rmsOf(quietOut.data(), n) / rmsOf(quiet.data(), n);
+    CHECK(quietBoost > loudBoost * 1.4f);
+}
+
+// ------------------------------------------------------------ DSP: EQ
+
+TEST_CASE("Matched EQ bell and shelf track the analog prototype", "[dsp]") {
+    // RBJ cookbook magnitude of the analog prototype the bands model.
+    const auto prototypeDb = [](EqBandType type, double hz, double f0, double gain,
+                                double q) {
+        const double A = std::pow(10.0, gain / 40.0);
+        const double w0 = 2.0 * kPi * std::min(f0, 48000.0 * 0.49) / 48000.0;
+        const double alpha = std::sin(w0) / (2.0 * q);
+        const double c = std::cos(w0);
+        double b0 = 0, b1 = 0, b2 = 0, a0 = 0, a1 = 0, a2 = 0;
+        if (type == EqBandType::Bell) {
+            b0 = 1 + alpha * A; b1 = -2 * c; b2 = 1 - alpha * A;
+            a0 = 1 + alpha / A; a1 = -2 * c; a2 = 1 - alpha / A;
+        } else if (type == EqBandType::LowShelf) {
+            const double sA = std::sqrt(A);
+            b0 = A * ((A + 1) - (A - 1) * c + 2 * sA * alpha);
+            b1 = 2 * A * ((A - 1) - (A + 1) * c);
+            b2 = A * ((A + 1) - (A - 1) * c - 2 * sA * alpha);
+            a0 = (A + 1) + (A - 1) * c + 2 * sA * alpha;
+            a1 = -2 * ((A - 1) + (A + 1) * c);
+            a2 = (A + 1) + (A - 1) * c - 2 * sA * alpha;
+        } else { // High shelf
+            const double sA = std::sqrt(A);
+            b0 = A * ((A + 1) + (A - 1) * c + 2 * sA * alpha);
+            b1 = -2 * A * ((A - 1) + (A + 1) * c);
+            b2 = A * ((A + 1) + (A - 1) * c - 2 * sA * alpha);
+            a0 = (A + 1) - (A - 1) * c + 2 * sA * alpha;
+            a1 = 2 * ((A - 1) - (A + 1) * c);
+            a2 = (A + 1) - (A - 1) * c - 2 * sA * alpha;
+        }
+        const double w = 2.0 * kPi * std::min(hz, 48000.0 * 0.499) / 48000.0;
+        const std::complex<double> z1 = std::polar(1.0, -w), z2 = z1 * z1;
+        const double mag = std::abs((b0 + b1 * z1 + b2 * z2) / (a0 + a1 * z1 + a2 * z2));
+        return 20.0 * std::log10(std::max(mag, 1e-12));
+    };
+
+    const auto errorOf = [&](EqBandType type, double f0, double gain, double q,
+                             double& rms, double& worst) {
+        EightBandEq eq;
+        eq.prepare(48000.0);
+        EqBandSettings s;
+        s.on = true;
+        s.type = type;
+        s.freq = static_cast<float>(f0);
+        s.gainDb = static_cast<float>(gain);
+        s.q = static_cast<float>(q);
+        eq.setBand(0, s);
+
+        double sum = 0;
+        int count = 0;
+        worst = 0;
+        for (double hz = 100.0; hz <= 16000.0; hz *= 1.05) {
+            const double error = eq.magnitudeDb(hz) - prototypeDb(type, hz, f0, gain, q);
+            sum += error * error;
+            ++count;
+            worst = std::max(worst, std::fabs(error));
+        }
+        rms = std::sqrt(sum / count);
+    };
+
+    double rms = 0, worst = 0;
+    errorOf(EqBandType::Bell, 1000.0, 12.0, 1.0, rms, worst);
+    CHECK(rms < 0.5);
+    CHECK(worst < 1.0);
+
+    // 8 kHz shelf: the region where a bilinear SVF cramps hardest.
+    errorOf(EqBandType::HighShelf, 8000.0, 12.0, 0.707, rms, worst);
+    CHECK(rms < 0.5);
+    CHECK(worst < 1.0);
+
+    errorOf(EqBandType::LowShelf, 200.0, -9.0, 1.2, rms, worst);
+    CHECK(rms < 0.5);
+    CHECK(worst < 1.0);
+}
+
+TEST_CASE("Matched EQ stays bounded under fast modulation", "[dsp]") {
+    EightBandEq eq;
+    eq.prepare(48000.0);
+
+    std::vector<float> buf(256);
+    uint32_t rng = 0x12345678u;
+    float peak = 0.0f;
+    bool finite = true;
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+
+    for (int block = 0; block < 400; ++block) {
+        s.freq = 100.0f + 15000.0f * static_cast<float>((block * 37) % 100) / 100.0f;
+        s.gainDb = static_cast<float>((block * 53) % 37) - 18.0f;
+        s.q = 0.2f + 20.0f * static_cast<float>((block * 17) % 100) / 100.0f;
+        eq.setBand(0, s);
+
+        for (auto& v : buf) {
+            rng = rng * 1664525u + 1013904223u;
+            v = static_cast<float>(rng >> 9) * (1.0f / 4194304.0f) - 1.0f;
+        }
+        eq.process(buf.data(), static_cast<int>(buf.size()));
+        for (const float v : buf) {
+            finite = finite && std::isfinite(v);
+            peak = std::max(peak, std::fabs(v));
+        }
+    }
+    CHECK(finite);
+    CHECK(peak < 32.0f);
+}
+
+TEST_CASE("Zero-gain EQ bands are exact identities", "[dsp]") {
+    EightBandEq eq;
+    eq.prepare(48000.0);
+
+    std::vector<float> in(512);
+    for (int i = 0; i < 512; ++i)
+        in[static_cast<std::size_t>(i)] =
+            0.5f * static_cast<float>(std::sin(2.0 * kPi * 997.0 * i / 48000.0));
+
+    EqBandSettings s;
+    s.on = true;
+    s.freq = 1000.0f;
+    s.gainDb = 0.0f;
+    s.q = 2.0f;
+    for (EqBandType type : {EqBandType::Bell, EqBandType::LowShelf, EqBandType::HighShelf}) {
+        s.type = type;
+        eq.setBand(0, s);
+        std::vector<float> out = in;
+        eq.process(out.data(), static_cast<int>(out.size()));
+        bool identical = true;
+        for (std::size_t i = 0; i < in.size(); ++i) identical = identical && out[i] == in[i];
+        CHECK(identical);
+    }
+}
+
+TEST_CASE("EQ coefficient cache does not re-arm an in-flight ramp", "[dsp]") {
+    EightBandEq cached, reference;
+    cached.prepare(48000.0);
+    reference.prepare(48000.0);
+
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+    s.freq = 1000.0f;
+    s.gainDb = 12.0f;
+    s.q = 1.0f;
+    cached.setBand(0, s);
+    reference.setBand(0, s);
+
+    std::vector<float> a(64), b(64);
+    for (int i = 0; i < 64; ++i)
+        a[static_cast<std::size_t>(i)] = b[static_cast<std::size_t>(i)] =
+            0.25f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / 48000.0));
+    cached.process(a.data(), 64);
+    reference.process(b.data(), 64);
+
+    // Mid-ramp redundant update: with the cache it is a no-op.
+    cached.setBand(0, s);
+
+    std::vector<float> a2(512), b2(512);
+    for (int i = 0; i < 512; ++i)
+        a2[static_cast<std::size_t>(i)] = b2[static_cast<std::size_t>(i)] =
+            0.25f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / 48000.0));
+    cached.process(a2.data(), 512);
+    reference.process(b2.data(), 512);
+
+    bool identical = true;
+    for (int i = 0; i < 512; ++i) identical = identical && a2[static_cast<std::size_t>(i)] == b2[static_cast<std::size_t>(i)];
+    CHECK(identical);
+}
+
+TEST_CASE("EQ band bypass fades instead of stepping", "[dsp]") {
+    EightBandEq eq;
+    eq.prepare(kSampleRate);
+
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+    s.freq = 1000.0f;
+    s.gainDb = 12.0f;
+    s.q = 1.0f;
+    eq.setBand(0, s);
+
+    const int n = 2048;
+    std::vector<float> buf(static_cast<std::size_t>(2 * n));
+    for (int i = 0; i < 2 * n; ++i)
+        buf[static_cast<std::size_t>(i)] =
+            0.25f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / kSampleRate));
+
+    eq.process(buf.data(), n); // settle the band and its fade-in
+    s.on = false;
+    eq.setBand(0, s);
+    eq.process(buf.data() + n, n);
+
+    float maxStep = 0.0f;
+    for (int i = n + 1; i < 2 * n; ++i)
+        maxStep = std::max(maxStep, std::fabs(buf[static_cast<std::size_t>(i)] -
+                                             buf[static_cast<std::size_t>(i - 1)]));
+    // 12 dB of boost on the tone: a hard bypass would step by ~0.6.
+    CHECK(maxStep < 0.2f);
+
+    // The band really is bypassed (dry) by the end of the block.
+    const float tail = peakOf(buf.data() + 2 * n - 256, 256);
+    CHECK(tail < 0.25f * 1.1f);
+}
+
+TEST_CASE("Hardware EQ modes apply their detents and laws", "[dsp]") {
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+    s.freq = 1234.0f;
+    s.gainDb = 7.3f;
+    s.q = 0.707f;
+
+    // Modern is the untouched parametric behaviour.
+    const EqBandSettings modern = applyHardware(s, EqHwMode::Modern);
+    CHECK(modern.freq == s.freq);
+    CHECK(modern.gainDb == s.gainDb);
+    CHECK(modern.q == s.q);
+
+    // API 550A: switched points, 2/4/6/9/12 dB detents, proportional Q.
+    const EqBandSettings api = applyHardware(s, EqHwMode::Api550);
+    CHECK(api.freq == 1500.0f);
+    CHECK(api.gainDb == 6.0f);
+    CHECK(api.q > 0.35f);
+    CHECK(api.q < 0.42f);
+
+    s.gainDb = 40.0f;
+    CHECK(applyHardware(s, EqHwMode::Api550).gainDb == 12.0f);
+    s.gainDb = -5.0f;
+    CHECK(applyHardware(s, EqHwMode::Api550).gainDb == -4.0f);
+
+    // Neve 1073: switched frequencies, fixed mid Q, 16 dB shelf ceiling.
+    s.freq = 1000.0f;
+    s.gainDb = 12.0f;
+    s.q = 3.0f;
+    EqBandSettings neve = applyHardware(s, EqHwMode::Neve1073);
+    CHECK(neve.freq == 700.0f);
+    CHECK(neve.q == Catch::Approx(1.25f));
+
+    s.type = EqBandType::HighShelf;
+    s.freq = 9000.0f;
+    s.gainDb = 20.0f;
+    neve = applyHardware(s, EqHwMode::Neve1073);
+    CHECK(neve.freq == 12000.0f);
+    CHECK(neve.gainDb == 16.0f);
+
+    // Pultec EQP-1A: low shelf shares the 20/30/60/100 Hz step and the
+    // low-boost range tops out at 13.5 dB.
+    s.type = EqBandType::LowShelf;
+    s.freq = 80.0f;
+    s.gainDb = 18.0f;
+    const EqBandSettings pultec = applyHardware(s, EqHwMode::Pultec);
+    CHECK(pultec.freq == 100.0f);
+    CHECK(pultec.gainDb == 13.5f);
+    CHECK(pultec.q == Catch::Approx(0.55f));
+
+    // The low-cut network turns over half an octave above the boost network.
+    s.gainDb = -6.0f;
+    CHECK(applyHardware(s, EqHwMode::Pultec).freq == Catch::Approx(100.0f * 1.41421356f));
+
+    // Pultec bandwidth trades shape for gain: broad tops out ~9 dB lower.
+    s.type = EqBandType::Bell;
+    s.freq = 5000.0f;
+    s.gainDb = 18.0f;
+    s.q = 0.4f;
+    CHECK(applyHardware(s, EqHwMode::Pultec).gainDb == Catch::Approx(9.0f));
+    s.q = 3.0f;
+    CHECK(applyHardware(s, EqHwMode::Pultec).gainDb == Catch::Approx(18.0f));
+
+    // SSL 4000 E: continuous pots, but Q tightens with gain and each band
+    // stays inside its console range.
+    s.type = EqBandType::Bell;
+    s.freq = 1234.0f;
+    s.gainDb = 10.0f;
+    s.q = 0.707f;
+    const EqBandSettings ssl = applyHardware(s, EqHwMode::Ssl4000);
+    CHECK(ssl.freq == 1234.0f);
+    CHECK(ssl.q > 2.0f);
+
+    s.freq = 100.0f;
+    CHECK(applyHardware(s, EqHwMode::Ssl4000).freq == 200.0f);
+    s.type = EqBandType::LowCut12;
+    s.freq = 1000.0f;
+    CHECK(applyHardware(s, EqHwMode::Ssl4000).freq == 350.0f);
+    s.type = EqBandType::HighShelf;
+    s.freq = 1000.0f;
+    CHECK(applyHardware(s, EqHwMode::Ssl4000).freq == 1500.0f);
+}
+
+TEST_CASE("Hardware EQ mode re-applies stored bands", "[dsp]") {
+    EightBandEq eq;
+    eq.prepare(48000.0);
+
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+    s.freq = 1000.0f;
+    s.gainDb = 6.0f;
+    s.q = 0.707f;
+    eq.setBand(0, s);
+
+    const double modernDb = eq.magnitudeDb(1000.0);
+    eq.setHwMode(EqHwMode::Api550);
+    const double apiDb = eq.magnitudeDb(1000.0);
+    CHECK(std::fabs(apiDb - modernDb) > 0.05);
+
+    eq.setHwMode(EqHwMode::Modern);
+    CHECK(eq.magnitudeDb(1000.0) == Catch::Approx(modernDb));
+}
+
+TEST_CASE("Automation sweep stays finite", "[.][nanprobe]") {
+    const auto sweep = [](bool mic, bool eq) {
+        auto plugin = std::make_unique<VocalPrepPlugin>();
+        makeNeutral(*plugin);
+        preparePlugin(*plugin, 1024, 44100.0);
+        plugin->reset();
+
+        std::vector<float> left(1024), right(1024);
+        bool finite = true;
+        float peak = 0.0f;
+        for (int block = 0; block < 240 && finite; ++block) {
+            for (int i = 0; i < 1024; ++i)
+                left[i] = right[i] = 0.1f * static_cast<float>(std::sin(2.0 * kPi * 440.0 * i / 44100.0));
+            if (mic) {
+                setParam(*plugin, "mic_on", 1.0f);
+                setParam(*plugin, "mic_profile", static_cast<float>(block % MicModel::numProfiles()));
+                setParam(*plugin, "mic_pattern", -1.0f + 2.0f * static_cast<float>((block * 7) % 10) / 9.0f);
+                setParam(*plugin, "mic_dist", 1.0f + 99.0f * static_cast<float>((block * 13) % 10) / 9.0f);
+            } else {
+                setParam(*plugin, "mic_on", 0.0f);
+            }
+            if (eq) {
+                setParam(*plugin, "eq_hw_mode", static_cast<float>(block % 5));
+                for (int band = 1; band <= 8; ++band) {
+                    const std::string p = "eq" + std::to_string(band) + "_";
+                    setParam(*plugin, (p + "on").c_str(), 1.0f);
+                    setParam(*plugin, (p + "type").c_str(), static_cast<float>((block + band) % 8));
+                    setParam(*plugin, (p + "freq").c_str(),
+                             20.0f * std::pow(1000.0f, static_cast<float>((block * 3 + band * 11) % 100) / 100.0f));
+                    setParam(*plugin, (p + "gain").c_str(),
+                             -24.0f + 48.0f * static_cast<float>((block * 5 + band * 17) % 100) / 100.0f);
+                    setParam(*plugin, (p + "q").c_str(),
+                             0.1f + 17.9f * static_cast<float>((block * 19 + band * 23) % 100) / 100.0f);
+                }
+            }
+            float* channels[2] = {left.data(), right.data()};
+            plugin->process(makeContext(44100.0, 1024), opk::AudioBlock{channels, 2, 1024}, {});
+            for (int i = 0; i < 1024; ++i) {
+                finite = finite && std::isfinite(left[i]) && std::isfinite(right[i]);
+                peak = std::max(peak, std::fabs(left[i]));
+            }
+        }
+        return std::pair<bool, float>{finite, peak};
+    };
+
+    const auto mic = sweep(true, false);
+    INFO("mic peak " << mic.second);
+    CHECK(mic.first);
+    const auto eq = sweep(false, true);
+    INFO("eq peak " << eq.second);
+    CHECK(eq.first);
+}
+
+TEST_CASE("Dual compressor reduces level and reports gain reduction", "[comp]") {
+    const int n = 32768;
+    std::vector<float> in(static_cast<std::size_t>(n)), out(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i)
+        in[static_cast<std::size_t>(i)] = 0.5f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / 48000.0));
+
+    VocalPrepPlugin plugin;
+    makeNeutral(plugin);
+    setParam(plugin, "comp1_on", 1.0f);
+    setParam(plugin, "comp1_model", 0.0f); // 1176
+    setParam(plugin, "comp1_threshold", -30.0f);
+    setParam(plugin, "comp1_ratio", 8.0f);
+    setParam(plugin, "comp1_attack", 1.0f);
+    setParam(plugin, "comp1_release", 80.0f);
+
+    runProcessor(plugin, in.data(), out.data(), n);
+    CHECK(rmsOf(out.data(), n) < 0.9f * rmsOf(in.data(), n));
+
+    const opk::MeterIndex grIndex = plugin.meters().find("comp1_gr");
+    REQUIRE(grIndex != opk::kInvalidMeter);
+    CHECK(plugin.meters().value(grIndex) > 0.1f);
+}
+
+TEST_CASE("Compressor stage bypass fades instead of stepping", "[comp]") {
+    constexpr int kBlock = 256;
+    constexpr int kSettle = 20;
+    constexpr int kFadeBlocks = 60;
+
+    DualCompressor comp;
+    comp.prepare(kSampleRate, kBlock);
+
+    CompStageSettings st;
+    st.on = true;
+    st.model = 0; // 1176
+    st.thresholdDb = -40.0f;
+    st.ratio = 8.0f;
+    st.attackMs = 1.0f;
+    st.releaseMs = 80.0f;
+    comp.setStage(0, st);
+
+    std::vector<float> left(kBlock), right(kBlock);
+    auto renderBlock = [&](int index) {
+        for (int i = 0; i < kBlock; ++i) {
+            const int t = index * kBlock + i;
+            left[static_cast<std::size_t>(i)] = right[static_cast<std::size_t>(i)] =
+                0.5f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * t / kSampleRate));
+        }
+        comp.process(left.data(), right.data(), 2, kBlock);
+    };
+
+    for (int b = 0; b < kSettle; ++b) renderBlock(b);
+
+    // The stage is really compressing before the bypass.
+    CHECK(comp.gainReductionDb(0) > 3.0f);
+
+    st.on = false;
+    comp.setStage(0, st);
+
+    float maxStep = 0.0f;
+    float prev = left[static_cast<std::size_t>(kBlock) - 1];
+    for (int b = kSettle; b < kSettle + kFadeBlocks; ++b) {
+        renderBlock(b);
+        for (int i = 0; i < kBlock; ++i) {
+            maxStep = std::max(maxStep, std::fabs(left[static_cast<std::size_t>(i)] - prev));
+            prev = left[static_cast<std::size_t>(i)];
+        }
+    }
+
+    // Heavy reduction on a 1 kHz tone: a hard stage bypass would step by
+    // several tenths. The tone's own slope is ~0.065.
+    CHECK(maxStep < 0.1f);
+    CHECK(comp.gainReductionDb(0) == 0.0f);
+}
+
+TEST_CASE("De-esser reduces the sibilance band only", "[plugin]") {
+    const int n = 32768;
+    std::vector<float> hiss(static_cast<std::size_t>(n)), tone(static_cast<std::size_t>(n));
+    std::vector<float> out(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i) {
+        const double phase = 2.0 * kPi * static_cast<double>(i) / 48000.0;
+        hiss[static_cast<std::size_t>(i)] = 0.3f * static_cast<float>(std::sin(phase * 7000.0));
+        tone[static_cast<std::size_t>(i)] = 0.3f * static_cast<float>(std::sin(phase * 1000.0));
+    }
+
+    VocalPrepPlugin plugin;
+    makeNeutral(plugin);
+    setParam(plugin, "mic_deess_freq", 7000.0f);
+    setParam(plugin, "mic_deess_amt", 100.0f);
+    setParam(plugin, "mic_deess_q", 1.2f);
+
+    runProcessor(plugin, hiss.data(), out.data(), n);
+    CHECK(rmsOf(out.data(), n) < 0.8f * rmsOf(hiss.data(), n));
+
+    runProcessor(plugin, tone.data(), out.data(), n);
+    CHECK(rmsOf(out.data(), n) > 0.9f * rmsOf(tone.data(), n));
 }
 
 // ------------------------------------------------------------ Plugin: chain
@@ -614,7 +1291,7 @@ TEST_CASE("Neutral chain preserves RMS", "[plugin]") {
     runProcessor(plugin, in.data(), out.data(), n);
 
     const float r = rmsOf(out.data(), n);
-    CHECK(std::fabsf(r - 0.3536f) < 0.03f);
+    CHECK(std::fabs(r - 0.3536f) < 0.03f);
     CHECK(peakOf(out.data(), n) < 1.0f);
 }
 
@@ -757,7 +1434,7 @@ TEST_CASE("Rider onset is caught by the lookahead", "[plugin]") {
     float steadyPeak = 0.0f;
     float settlePeak = 0.0f;
     for (int i = 0; i < n; ++i) {
-        const float a = std::fabsf(out[static_cast<std::size_t>(i)]);
+        const float a = std::fabs(out[static_cast<std::size_t>(i)]);
         if (i >= steady)
             steadyPeak = std::max(steadyPeak, a);
         else
@@ -795,7 +1472,7 @@ TEST_CASE("Meter decay does not depend on the host block size", "[plugin]") {
 
     const float small = meterAfter(64);
     const float large = meterAfter(512);
-    CHECK(std::fabsf(small - large) < 0.002f);
+    CHECK(std::fabs(small - large) < 0.002f);
 }
 
 // ---------------------------------------------------------------- Presets
@@ -813,7 +1490,7 @@ TEST_CASE("Init preset covers every parameter", "[presets]") {
         plugin.paramChanged(i, std::clamp(away, info.min, info.max));
     }
 
-    plugin.setProgram(0); // Init Unity
+    plugin.setProgram(0); // Init
 
     bool allDefaults = true;
     for (int i = 0; i < VocalPrepPlugin::kNumParams; ++i) {
@@ -822,9 +1499,9 @@ TEST_CASE("Init preset covers every parameter", "[presets]") {
     CHECK(allDefaults);
 }
 
-TEST_CASE("Twenty factory presets are well formed", "[presets]") {
+TEST_CASE("Twenty-three factory presets are well formed", "[presets]") {
     VocalPrepPlugin plugin;
-    CHECK(plugin.numPrograms() == 20);
+    CHECK(plugin.numPrograms() == 23);
 
     bool namesOk = true;
     for (int i = 0; i < plugin.numPrograms(); ++i) {
@@ -880,19 +1557,19 @@ TEST_CASE("Twenty factory presets are well formed", "[presets]") {
     }
 
     plugin.setProgram(popLead);
-    CHECK(std::fabsf(getParam(plugin, "lo_gain") - (-5.0f)) < 0.01f);
-    CHECK(std::fabsf(getParam(plugin, "hpf_freq") - 100.0f) < 0.01f);
-    CHECK(std::fabsf(getParam(plugin, "pre_model") - 1.0f) < 0.01f);
+    CHECK(std::fabs(getParam(plugin, "eq2_gain") - (-5.0f)) < 0.01f);
+    CHECK(std::fabs(getParam(plugin, "eq1_freq") - 100.0f) < 0.01f);
+    CHECK(std::fabs(getParam(plugin, "pre_model") - 1.0f) < 0.01f);
 
     plugin.setProgram(0);
-    CHECK(std::fabsf(getParam(plugin, "lo_gain") - (-4.0f)) < 0.01f);
+    CHECK(std::fabs(getParam(plugin, "eq2_gain") - (-4.0f)) < 0.01f);
 }
 
 // ------------------------------------------------------------ OPK additions
 
 TEST_CASE("Parameter surface is complete and consistent", "[opk]") {
     VocalPrepPlugin plugin;
-    CHECK(plugin.params().size() == 44);
+    CHECK(plugin.params().size() == static_cast<int>(opk::generated::kVocalPrepParams.size()));
     CHECK(plugin.params().size() == VocalPrepPlugin::kNumParams);
 
     bool idsUnique = true;
@@ -911,6 +1588,8 @@ TEST_CASE("Parameter surface is complete and consistent", "[opk]") {
     CHECK(opk::generated::kVocalPrepParams.size() == static_cast<std::size_t>(VocalPrepPlugin::kNumParams));
     CHECK(plugin.meters().find("out.l") != opk::kInvalidMeter);
     CHECK(plugin.meters().find("noise_floor") != opk::kInvalidMeter);
+    CHECK(plugin.meters().find("res_f1") != opk::kInvalidMeter);
+    CHECK(plugin.meters().find("res_c12") != opk::kInvalidMeter);
 }
 
 TEST_CASE("Rendering is deterministic", "[opk]") {
@@ -967,7 +1646,7 @@ TEST_CASE("Extreme parameter values stay finite", "[opk]") {
         for (int i = 0; i < n; ++i) {
             finite = finite && std::isfinite(left[static_cast<std::size_t>(i)]) &&
                      std::isfinite(right[static_cast<std::size_t>(i)]);
-            peak = std::max(peak, std::fabsf(left[static_cast<std::size_t>(i)]));
+            peak = std::max(peak, std::fabs(left[static_cast<std::size_t>(i)]));
         }
         CHECK(finite);
         CHECK(peak < 1.0e6f);
@@ -1042,12 +1721,639 @@ TEST_CASE("State round-trips through the OPK chunk", "[opk]") {
     REQUIRE(reader.ok());
     REQUIRE(b.loadState(reader));
 
-    CHECK(std::fabsf(getParam(b, "gain") - 3.0f) < 0.001f);
-    CHECK(std::fabsf(getParam(b, "target") - (-18.0f)) < 0.001f);
+    CHECK(std::fabs(getParam(b, "gain") - 3.0f) < 0.001f);
+    CHECK(std::fabs(getParam(b, "target") - (-18.0f)) < 0.001f);
     CHECK(b.currentProgram() == 2);
 
     // Truncated payloads are rejected rather than half-applied.
     opk::StateReader shortReader(std::span<const std::byte>(storage.data(), writer.bytesWritten() - 2));
     VocalPrepPlugin c;
     CHECK_FALSE(c.loadState(shortReader));
+}
+
+TEST_CASE("Held resonance bands survive the state load", "[opk]") {
+    // Regression: loadState used to pass the parameter count to
+    // setHeldBands(), so every load published 12 bands (most of them read
+    // from uninitialised stack) instead of the saved ones. A state with three
+    // held bands must load and re-save as exactly those three bands.
+    VocalPrepPlugin plugin;
+
+    const opk::ParamIndex gain = plugin.params().find("gain");
+    REQUIRE(gain != opk::kInvalidParam);
+
+    std::array<std::byte, 8192> storage{};
+    opk::StateWriter writer(storage);
+    REQUIRE(writer.ok());
+    // A real save carries every parameter, then the held-band tail.
+    const int numParams = plugin.params().size();
+    writer.writeU32(static_cast<std::uint32_t>(numParams));
+    for (int i = 0; i < numParams; ++i) {
+        writer.writeU64(plugin.params().stableId(i));
+        writer.writeF32(plugin.params().normalise(i, plugin.paramValue(i)));
+    }
+    writer.writeU32(0); // program
+    writer.writeU32(3); // held bands
+    writer.writeF32(1000.0f);
+    writer.writeF32(0.5f);
+    writer.writeF32(2500.0f);
+    writer.writeF32(0.25f);
+    writer.writeF32(7000.0f);
+    writer.writeF32(0.75f);
+    writer.writeU32(0); // resonance auto
+    REQUIRE(writer.finalize());
+    REQUIRE(writer.ok());
+
+    opk::StateReader reader(std::span<const std::byte>(storage.data(), writer.bytesWritten()));
+    REQUIRE(reader.ok());
+    REQUIRE(plugin.loadState(reader));
+
+    // Re-save and inspect the tail: exactly the three bands, unchanged.
+    std::array<std::byte, 8192> storage2{};
+    opk::StateWriter writer2(storage2);
+    plugin.saveState(writer2);
+    REQUIRE(writer2.finalize());
+
+    opk::StateReader tail(std::span<const std::byte>(storage2.data(), writer2.bytesWritten()));
+    std::uint32_t count = 0;
+    REQUIRE(tail.readU32(count));
+    for (std::uint32_t i = 0; i < count; ++i) {
+        std::uint64_t id = 0;
+        float value = 0.0f;
+        REQUIRE(tail.readU64(id));
+        REQUIRE(tail.readF32(value));
+    }
+    std::uint32_t program = 0;
+    REQUIRE(tail.readU32(program));
+    std::uint32_t numHeld = 0;
+    REQUIRE(tail.readU32(numHeld));
+    CHECK(numHeld == 3);
+    const float expected[3][2] = {{1000.0f, 0.5f}, {2500.0f, 0.25f}, {7000.0f, 0.75f}};
+    for (std::uint32_t i = 0; i < numHeld && i < 3; ++i) {
+        float freq = 0.0f;
+        float strength = 0.0f;
+        REQUIRE(tail.readF32(freq));
+        REQUIRE(tail.readF32(strength));
+        CHECK(freq == Catch::Approx(expected[i][0]).margin(0.01f));
+        CHECK(strength == Catch::Approx(expected[i][1]).margin(0.001f));
+    }
+}
+
+TEST_CASE("A program export matches the applied program without touching it", "[opk]") {
+    VocalPrepPlugin plugin;
+    const int before = plugin.currentProgram();
+
+    std::array<std::byte, 8192> storage{};
+    opk::StateWriter writer(storage);
+    REQUIRE(plugin.saveProgramState(2, writer));
+    REQUIRE(writer.finalize());
+
+    // The export is not applied to the live instance.
+    CHECK(plugin.currentProgram() == before);
+
+    // Loading the export gives the same values as switching to program 2.
+    VocalPrepPlugin applied;
+    applied.setProgram(2);
+    VocalPrepPlugin loaded;
+    opk::StateReader reader(std::span<const std::byte>(storage.data(), writer.bytesWritten()));
+    REQUIRE(reader.ok());
+    REQUIRE(loaded.loadState(reader));
+
+    bool same = true;
+    for (int i = 0; i < loaded.params().size(); ++i) {
+        // The chunk stores normalised values: the round trip is exact there,
+        // while the plain frequency values differ by float rounding.
+        const float loadedNorm = loaded.params().normalise(i, loaded.paramValue(i));
+        const float appliedNorm = applied.params().normalise(i, applied.paramValue(i));
+        const bool equal = std::fabs(loadedNorm - appliedNorm) < 1.0e-6f;
+        if (!equal) {
+            INFO("param " << i << " (" << loaded.params().info(i).id << "): loaded "
+                          << loaded.paramValue(i) << " applied " << applied.paramValue(i));
+            CHECK(equal);
+        }
+        same = same && equal;
+    }
+    CHECK(same);
+}
+
+TEST_CASE("Analyzer reports levels and detects a resonance", "[analyzer]")
+{
+    vocalprep::Analyzer analyzer;
+    analyzer.prepare(48000.0);
+    analyzer.setResonanceSettings(6.0f, 200.0f, 12000.0f);
+
+    std::vector<float> block(512);
+    int written = 0;
+    for (int b = 0; b < 100; ++b)
+    {
+        for (int i = 0; i < 512; ++i)
+            block[(size_t)i] = 0.3f * (float)std::sin(2.0 * kPi * 1000.0 * (written + i) / 48000.0);
+        analyzer.analyze(block.data(), block.data(), 512);
+        written += 512;
+    }
+
+    const auto snapshot = analyzer.snapshot();
+    CHECK(snapshot.rmsDb > -30.0f);
+    CHECK(snapshot.numResonances > 0);
+}
+
+TEST_CASE("Resonance suppressor cuts the targeted band", "[resonance]")
+{
+    const int n = 48000;
+    std::vector<float> input((size_t)n), output((size_t)n);
+    for (int i = 0; i < n; ++i)
+        input[(size_t)i] = 0.3f * (float)std::sin(2.0 * kPi * 1000.0 * i / 48000.0);
+    output = input;
+
+    vocalprep::ResonanceSuppressor suppressor;
+    suppressor.prepare(48000.0);
+    const vocalprep::ResonanceBand band { 1000.0f, 12.0f, true };
+
+    for (int pos = 0; pos < n; pos += 512)
+    {
+        // 48000 is not a multiple of 512: the last block is partial. Passing a
+        // full 512 there would write past the end of the buffer.
+        const int block = std::min(512, n - pos);
+        suppressor.setBands(&band, 1, 12.0f, 6.0f, 6.0f, 50.0f, 100.0f);
+        suppressor.process(output.data() + pos, output.data() + pos, block);
+    }
+
+    auto rmsTail = [](const std::vector<float>& x)
+    {
+        double sum = 0.0;
+        int count = 0;
+        for (size_t i = x.size() / 2; i < x.size(); ++i) { sum += (double)x[i] * x[i]; ++count; }
+        return (float)std::sqrt(sum / count);
+    };
+
+    CHECK(suppressor.bandReductionDb(0) > 3.0f);
+    CHECK(rmsTail(output) < rmsTail(input) * 0.8f);
+}
+
+TEST_CASE("Mic model colors the chain without changing latency", "[mic]") {
+    const int n = 24000;
+    std::vector<float> input(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i)
+        input[static_cast<std::size_t>(i)] =
+            0.25f * static_cast<float>(std::sin(2.0 * kPi * 4000.0 * i / kSampleRate));
+
+    auto render = [&](bool on, int profile) {
+        VocalPrepPlugin plugin;
+        makeNeutral(plugin);
+        setParam(plugin, "mic_on", on ? 1.0f : 0.0f);
+        setParam(plugin, "mic_profile", static_cast<float>(profile));
+        preparePlugin(plugin);
+        plugin.reset();
+        std::vector<float> left = input, right = input;
+        processInBlocks(plugin, left, right);
+        return left;
+    };
+
+    const auto off = render(false, 0);
+    const auto on = render(true, 10); // Shure SM58
+
+    float maxRel = 0.0f;
+    for (double f : {500.0, 1000.0, 2000.0, 4000.0, 8000.0})
+    {
+        const float mOff = magnitudeAt(off, f);
+        const float mOn = magnitudeAt(on, f);
+        maxRel = std::max(maxRel, std::abs(mOn - mOff) / std::max(mOff, 1.0e-9f));
+    }
+    // ~13% max deviation for the SM58 once the shelf coefficients are read
+    // in their intended order; 10% still proves the measured profile is applied.
+    CHECK(maxRel > 0.10f);
+
+    // Latency stays constant across the mic toggle.
+    VocalPrepPlugin a, b;
+    preparePlugin(a);
+    setParam(b, "mic_on", 1.0f);
+    preparePlugin(b);
+    CHECK(a.latencySamples() == b.latencySamples());
+}
+
+TEST_CASE("Mic capsule reproduces its measured on-axis response", "[mic]") {
+    for (const double sr : {44100.0, 48000.0, 96000.0, 192000.0})
+    {
+        INFO("sample rate " << sr);
+        vocalprep::MicModel m;
+        m.prepare(sr);
+        m.setProfile(10); // Shure SM58
+        m.setPattern(0.0f);
+        m.setDistanceCm(50.0f);
+        m.reset();
+
+        const int n = static_cast<int>(sr / 2);
+        std::vector<float> x(static_cast<std::size_t>(n));
+        for (int i = 0; i < n; ++i)
+            x[static_cast<std::size_t>(i)] =
+                0.25f * static_cast<float>(std::sin(2.0 * kPi * 4000.0 * i / sr));
+
+        m.process(x.data(), n);
+        const float mag = magnitudeAt(x, 4000.0, sr);
+        // Measured SM58 on-axis V at 4 kHz is +0.9 dB (1.10), so about 0.276.
+        CHECK(mag > 0.25f * 0.9f);
+        CHECK(mag < 0.25f * 1.4f);
+    }
+}
+
+TEST_CASE("Mic capsule clamps pattern to the real capsule topology", "[mic]") {
+    // A single-pattern capsule must sound identical whatever the pattern
+    // control requests: the runtime clamps to the measured anchor.
+    auto render = [](int profile, float pattern) {
+        vocalprep::MicModel m;
+        m.prepare(kSampleRate);
+        m.setProfile(profile);
+        m.setPattern(pattern);
+        m.setDistanceCm(50.0f);
+        m.reset();
+        const int n = 12000;
+        std::vector<float> x(static_cast<std::size_t>(n));
+        for (int i = 0; i < n; ++i)
+            x[static_cast<std::size_t>(i)] =
+                0.2f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / kSampleRate));
+        m.process(x.data(), n);
+        return x;
+    };
+
+    const auto card = render(10, 0.0f);   // Shure SM58
+    const auto fig8 = render(10, -1.0f);
+    const auto omni = render(10, 1.0f);
+    double maxDiff = 0.0;
+    double peak = 0.0;
+    for (std::size_t i = 0; i < card.size(); ++i)
+    {
+        maxDiff = std::max ({maxDiff,
+                             std::abs (static_cast<double> (card[i]) - fig8[i]),
+                             std::abs (static_cast<double> (card[i]) - omni[i])});
+        peak = std::max (peak, std::abs (static_cast<double> (card[i])));
+    }
+    CHECK(maxDiff <= 1.0e-6 * std::max (peak, 1.0e-6));
+}
+
+TEST_CASE("AKG C414 hypercardioid is a real measured anchor", "[mic]") {
+    auto impulse = [](float pattern) {
+        vocalprep::MicModel m;
+        m.prepare(kSampleRate);
+        m.setProfile(1); // AKG C414 B-XLS: anchors at -1, -0.5, 0, +1
+        m.setPattern(pattern);
+        m.setDistanceCm(50.0f);
+        m.reset();
+        std::vector<float> x(4096, 0.0f);
+        x[0] = 1.0f;
+        m.process(x.data(), 4096);
+        return x;
+    };
+
+    const auto card = impulse(0.0f);
+    const auto hyper = impulse(-0.5f);
+    double diffEnergy = 0.0;
+    double refEnergy = 0.0;
+    for (std::size_t i = 0; i < card.size(); ++i)
+    {
+        const double d = static_cast<double>(hyper[i]) - static_cast<double>(card[i]);
+        diffEnergy += d * d;
+        refEnergy += static_cast<double>(card[i]) * static_cast<double>(card[i]);
+    }
+    const double rel = std::sqrt(diffEnergy / std::max(refEnergy, 1.0e-30));
+    INFO("C414 hyper vs cardioid relative IR difference " << rel);
+    // The measured hyper anchor is a separate voicing (aMag 0.765 at 1 kHz);
+    // if the profile silently clamped, this would be exactly 0.
+    CHECK(rel > 0.10);
+}
+
+TEST_CASE("Mic capsule CPU", "[.bench]") {
+    vocalprep::MicModel m;
+    m.prepare(kSampleRate);
+    m.setProfile(10); // Shure SM58
+    m.setPattern(0.0f);
+    m.setDistanceCm(15.0f);
+    m.reset();
+    std::vector<float> buf(512, 0.05f);
+    BENCHMARK("MicModel 512-sample block")
+    {
+        m.process(buf.data(), 512);
+        return buf[0];
+    };
+}
+
+TEST_CASE("Chain CPU by stage", "[.bench]") {
+    // Cost attribution for the full vocal chain: the same block rendered with
+    // one stage disabled at a time. Absolute numbers are machine-specific; the
+    // deltas against "full chain" show where the time goes.
+    VocalPrepPlugin plugin;
+    preparePlugin(plugin, 512, kSampleRate);
+    plugin.reset();
+
+    std::vector<float> left(512), right(512);
+    for (int i = 0; i < 512; ++i) {
+        left[static_cast<std::size_t>(i)] = right[static_cast<std::size_t>(i)] =
+            0.1f * static_cast<float>(std::sin(2.0 * kPi * 440.0 * i / kSampleRate));
+    }
+    auto render = [&] {
+        float* channels[2] = {left.data(), right.data()};
+        plugin.process(makeContext(kSampleRate, 512), opk::AudioBlock{channels, 2, 512}, {});
+        return left[0];
+    };
+    // Sets a parameter and returns its previous value, so each measurement
+    // isolates one stage without changing the next one.
+    auto set = [&](const char* id, float value) {
+        const opk::ParamIndex index = plugin.params().find(id);
+        const float previous = plugin.paramValue(index);
+        plugin.paramChanged(index, value);
+        return previous;
+    };
+
+    BENCHMARK("full chain (defaults)") { return render(); };
+
+    float saved = set("nr", 0.0f);
+    BENCHMARK("NR off") { return render(); };
+    set("nr", saved);
+
+    saved = set("ride", 0.0f);
+    BENCHMARK("rider off") { return render(); };
+    set("ride", saved);
+
+    const float comp1 = set("comp1_on", 0.0f);
+    const float comp2 = set("comp2_on", 0.0f);
+    BENCHMARK("compressors off") { return render(); };
+    set("comp1_on", comp1);
+    set("comp2_on", comp2);
+
+    saved = set("res_on", 1.0f);
+    BENCHMARK("resonance on") { return render(); };
+    set("res_on", saved);
+
+    saved = set("mic_on", 1.0f);
+    BENCHMARK("mic model on") { return render(); };
+    set("mic_on", saved);
+
+    saved = set("pre_char", 0.0f);
+    BENCHMARK("preamp clean") { return render(); };
+    set("pre_char", saved);
+
+    // EQ is the other always-on cost: turn all eight bands off.
+    std::array<float, 8> eqOn{};
+    for (int band = 0; band < 8; ++band) {
+        const std::string id = "eq" + std::to_string(band + 1) + "_on";
+        eqOn[static_cast<std::size_t>(band)] = set(id.c_str(), 0.0f);
+    }
+    BENCHMARK("EQ bands off") { return render(); };
+    for (int band = 0; band < 8; ++band) {
+        const std::string id = "eq" + std::to_string(band + 1) + "_on";
+        set(id.c_str(), eqOn[static_cast<std::size_t>(band)]);
+    }
+}
+
+TEST_CASE("Analysis CPU", "[.bench]") {
+    vocalprep::SpectrumTap tap;
+    tap.prepare(kSampleRate);
+    std::vector<float> buf(512);
+    for (int i = 0; i < 512; ++i) {
+        buf[static_cast<std::size_t>(i)] =
+            0.1f * static_cast<float>(std::sin(2.0 * kPi * 440.0 * i / kSampleRate));
+    }
+    BENCHMARK("SpectrumTap 512-sample block") {
+        tap.process(buf.data(), 512);
+        return tap.bandDb(0);
+    };
+
+    vocalprep::MaskingEstimator masking;
+    masking.prepare(30.0, 18000.0);
+    std::array<float, vocalprep::MaskingEstimator::kNumBands> levels{};
+    for (int i = 0; i < vocalprep::MaskingEstimator::kNumBands; ++i) {
+        levels[static_cast<std::size_t>(i)] = -60.0f + static_cast<float>(i);
+    }
+    BENCHMARK("MaskingEstimator compute") {
+        masking.compute(levels.data());
+        return masking.noiseFloorDb();
+    };
+}
+
+TEST_CASE("Resonance stage suppresses a tone in the chain", "[resonance]") {
+    const int n = 96000; // 2 s
+    std::vector<float> input(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i)
+        input[static_cast<std::size_t>(i)] =
+            0.3f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / kSampleRate));
+
+    auto render = [&](bool on) {
+        VocalPrepPlugin plugin;
+        makeNeutral(plugin);
+        setParam(plugin, "res_on", on ? 1.0f : 0.0f);
+        setParam(plugin, "res_mode", 0.0f);
+        setParam(plugin, "res_depth", 12.0f);
+        setParam(plugin, "res_sens", 6.0f);
+        setParam(plugin, "res_sharp", 6.0f);
+        setParam(plugin, "res_speed", 50.0f);
+        setParam(plugin, "res_mix", 100.0f);
+        setParam(plugin, "res_lo", 200.0f);
+        setParam(plugin, "res_hi", 12000.0f);
+        preparePlugin(plugin);
+        plugin.reset();
+        std::vector<float> left = input, right = input;
+        processInBlocks(plugin, left, right);
+        return left;
+    };
+
+    const auto off = render(false);
+    const auto on = render(true);
+
+    auto tailRms = [](const std::vector<float>& x) {
+        double sum = 0.0;
+        int count = 0;
+        for (std::size_t i = x.size() / 2; i < x.size(); ++i) {
+            sum += static_cast<double>(x[i]) * x[i];
+            ++count;
+        }
+        return static_cast<float>(std::sqrt(sum / count));
+    };
+
+    CHECK(tailRms(on) < tailRms(off) * 0.9f);
+
+    // Zero-latency stage: PDC does not move with the toggle.
+    VocalPrepPlugin a, b;
+    preparePlugin(a);
+    setParam(b, "res_on", 1.0f);
+    preparePlugin(b);
+    CHECK(a.latencySamples() == b.latencySamples());
+}
+
+TEST_CASE("Smart arms the autos, releases on writes and stops when off", "[smart]") {
+    VocalPrepPlugin plugin;
+    preparePlugin(plugin);
+    makeNeutral(plugin);
+
+    auto runBlock = [&]() {
+        std::vector<float> left(512, 0.1f), right(512, 0.1f);
+        processInBlocks(plugin, left, right);
+    };
+
+    setParam(plugin, "smart", 1.0f);
+    runBlock();
+    CHECK(getParam(plugin, "in_auto") == 1.0f);
+    CHECK(getParam(plugin, "nr_auto") == 1.0f);
+    CHECK(getParam(plugin, "ride_auto") == 1.0f);
+    CHECK(getParam(plugin, "res_on") == 1.0f);
+
+    // A user write to an owned parameter releases its auto; the value sticks.
+    setParam(plugin, "amount", 33.0f);
+    runBlock();
+    CHECK(getParam(plugin, "nr_auto") == 0.0f);
+    CHECK(std::fabs(getParam(plugin, "amount") - 33.0f) < 0.001f);
+
+    // Smart off stops the remaining autos but keeps the decided values.
+    setParam(plugin, "smart", 0.0f);
+    runBlock();
+    CHECK(getParam(plugin, "in_auto") == 0.0f);
+    CHECK(getParam(plugin, "ride_auto") == 0.0f);
+}
+
+TEST_CASE("Preamp output trim applies on the OPK parameter surface", "[plugin]") {
+    auto render = [](float outputDb) {
+        VocalPrepPlugin plugin;
+        preparePlugin(plugin);
+        makeNeutral(plugin);
+        setParam(plugin, "pre_out", outputDb);
+        setParam(plugin, "pre_auto", 0.0f);
+        setParam(plugin, "ride", 0.0f);
+        plugin.reset();
+
+        const int n = 9600;
+        std::vector<float> left(static_cast<std::size_t>(n)), right(static_cast<std::size_t>(n));
+        for (int i = 0; i < n; ++i) {
+            left[static_cast<std::size_t>(i)] =
+                0.2f * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / kSampleRate));
+        }
+        right = left;
+        processInBlocks(plugin, left, right);
+        return peakOf(left.data(), n);
+    };
+
+    const float base = render(0.0f);
+    const float boosted = render(12.0f);
+    REQUIRE(base > 1.0e-4f);
+    const float ratio = boosted / base;
+    CHECK(ratio > 3.0f);
+    CHECK(ratio < 5.0f);
+}
+
+TEST_CASE("Preamp bank runs all ten models with constant latency", "[dsp]") {
+    const int n = 9600;
+    std::vector<float> input(static_cast<std::size_t>(n));
+    for (int i = 0; i < n; ++i)
+        input[static_cast<std::size_t>(i)] =
+            0.2f * static_cast<float>(std::sin(2.0 * kPi * 440.0 * i / kSampleRate));
+
+    int latency = -1;
+    for (int model = 0; model <= 9; ++model) {
+        Preamp pre;
+        pre.prepare(kSampleRate, kBlockSize);
+        pre.setModel(static_cast<PreModel>(model));
+        pre.setChar(0.5);
+        pre.setPreGainDb(6.0);
+        pre.setLowShelf(120.0, 0.0);
+
+        std::vector<float> out = input;
+        for (int pos = 0; pos < n; pos += kBlockSize) {
+            const int block = std::min(kBlockSize, n - pos);
+            pre.process(out.data() + pos, block);
+        }
+
+        const float peak = peakOf(out.data(), n);
+        CHECK(std::isfinite(peak));
+        CHECK(peak > 0.005f);
+        CHECK(peak < 4.0f);
+
+        if (latency < 0) latency = pre.latencyInSamples();
+        CHECK(pre.latencyInSamples() == latency);
+    }
+}
+
+// Diagnostic only: prints the preamp transfer and harmonic mix per model.
+// Run with: opk_vocal_prep_tests.exe "[probe]" -s
+TEST_CASE("Preamp behaviour probe", "[.][probe]") {
+    constexpr double sr = 48000.0;
+    constexpr int n = 48000;
+    const char* names[] = {"Clean", "Warm", "Iron", "Tube", "Tube2", "Tape",
+                          "Transformer", "Console", "610", "1073"};
+    std::vector<float> in(static_cast<std::size_t>(n));
+
+    std::printf("model        in_dB   gain_dB    THD%%     H2%%     H3%%\n");
+    for (int model = 0; model < 10; ++model) {
+        for (int db = -60; db <= 0; db += 6) {
+            const float amp = std::pow(10.0f, static_cast<float>(db) / 20.0f) * 0.5f;
+            for (int i = 0; i < n; ++i)
+                in[static_cast<std::size_t>(i)] =
+                    amp * static_cast<float>(std::sin(2.0 * kPi * 1000.0 * i / sr));
+
+            Preamp pre;
+            pre.prepare(sr, 512);
+            pre.setPreGainDb(12.0);
+            pre.setChar(50.0);
+            pre.setModel(static_cast<PreModel>(model));
+            pre.setTransformer(0.0);
+            pre.setHysteresis(50.0);
+            pre.setOutputDb(0.0);
+            pre.setAutoGain(false);
+            pre.setLowShelf(120.0, 0.0);
+
+            std::vector<float> out = in;
+            pre.process(out.data(), n);
+            const std::vector<float> tail(out.begin() + n / 2, out.end());
+            const float h1 = magnitudeAt(tail, 1000.0, sr);
+            const float h2 = magnitudeAt(tail, 2000.0, sr);
+            const float h3 = magnitudeAt(tail, 3000.0, sr);
+            const float h4 = magnitudeAt(tail, 4000.0, sr);
+            const float h5 = magnitudeAt(tail, 5000.0, sr);
+            const float h1s = std::max(h1, 1.0e-9f);
+            const float thd =
+                std::sqrt(h2 * h2 + h3 * h3 + h4 * h4 + h5 * h5) / h1s * 100.0f;
+            const float gain = 20.0f * std::log10(h1s / std::max(amp, 1.0e-9f));
+            std::printf("%-11s %6d  %+7.2f  %6.2f  %6.2f  %6.2f\n", names[model], db, gain,
+                        thd, h2 / h1s * 100.0f, h3 / h1s * 100.0f);
+        }
+    }
+    CHECK(true);
+}
+
+// Diagnostic only: isolated EQ error against the analog bell prototype.
+TEST_CASE("EQ prototype error probe", "[.][eqprobe]") {
+    auto ideal = [](double hz, double f0, double gain, double q) {
+        const double pi = 3.141592653589793;
+        const double A = std::pow(10.0, gain / 40.0);
+        const double w0 = 2.0 * pi * std::min(f0, 48000.0 * 0.49) / 48000.0;
+        const double alpha = std::sin(w0) / (2.0 * q);
+        const double c = std::cos(w0);
+        const double b0 = 1 + alpha * A, b1 = -2 * c, b2 = 1 - alpha * A;
+        const double a0 = 1 + alpha / A, a1 = -2 * c, a2 = 1 - alpha / A;
+        const double w = 2.0 * pi * std::min(hz, 48000.0 * 0.499) / 48000.0;
+        const std::complex<double> z1 = std::polar(1.0, -w), z2 = z1 * z1;
+        return 20 * std::log10(std::max(std::abs((b0 + b1 * z1 + b2 * z2) / (a0 + a1 * z1 + a2 * z2)), 1e-12));
+    };
+
+    EightBandEq eq;
+    eq.prepare(48000.0);
+    EqBandSettings s;
+    s.on = true;
+    s.type = EqBandType::Bell;
+    s.freq = 1000.0f;
+    s.gainDb = 12.0f;
+    s.q = 1.0f;
+    eq.setBand(0, s);
+
+    double sum = 0;
+    int count = 0;
+    double worst = 0;
+    for (double hz = 100.0; hz <= 16000.0; hz *= 1.05) {
+        const double error = eq.magnitudeDb(hz) - ideal(hz, 1000.0, 12.0, 1.0);
+        sum += error * error;
+        ++count;
+        worst = std::max(worst, std::fabs(error));
+    }
+    std::printf("EQPROBE rms %.3f dB worst %.3f dB\n", std::sqrt(sum / count), worst);
+    CHECK(true);
+}
+
+TEST_CASE("Plugin size probe", "[.][sizeprobe]") {
+    std::printf("SIZEPROBE plugin %zu bytes, preamp %zu, analyzer %zu\n", sizeof(VocalPrepPlugin), sizeof(Preamp), sizeof(Analyzer));
+    CHECK(true);
 }

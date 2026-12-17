@@ -8,62 +8,283 @@
   },
   "params": [
     {
-      "id": "cutoff",
-      "name": "Cutoff",
-      "unit": "Hz",
-      "kind": "continuous",
-      "min": 20,
-      "max": 20000,
-      "default": 1800,
-      "smoothMs": 20,
-      "ui": {
-        "control": "knob",
-        "group": "Filter"
-      }
+      "id": "a_wave",
+      "name": "Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Voice" }
     },
     {
-      "id": "resonance",
-      "name": "Resonance",
-      "unit": "%",
+      "id": "a_pitch_atk",
+      "name": "Pitch Attack",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Pitch" }
+    },
+    {
+      "id": "a_pitch_dec",
+      "name": "Pitch Decay",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Pitch" }
+    },
+    {
+      "id": "a_pitch_curve",
+      "name": "Pitch Curve",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Pitch" }
+    },
+    {
+      "id": "a_pitch_time",
+      "name": "Pitch Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 5,
+      "max": 4000,
+      "default": 350,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Pitch" }
+    },
+    {
+      "id": "a_decay",
+      "name": "Amp Decay",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 8000,
+      "default": 1200,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Amp" }
+    },
+    {
+      "id": "a_sustain",
+      "name": "Sustain",
+      "unit": "",
       "kind": "continuous",
       "min": 0,
       "max": 1,
-      "default": 0.2,
-      "smoothMs": 20,
-      "ui": {
-        "control": "knob",
-        "group": "Filter"
-      }
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Amp" }
     },
     {
-      "id": "level",
+      "id": "a_level",
       "name": "Level",
       "unit": "dB",
       "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Amp" }
+    },
+    {
+      "id": "c_level",
+      "name": "Sub Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Sub" }
+    },
+    {
+      "id": "c_damping",
+      "name": "Sub Damping",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Sub" }
+    },
+    {
+      "id": "c_tilt",
+      "name": "Sub Tilt",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Sub" }
+    },
+    {
+      "id": "g_glide_time",
+      "name": "Glide Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2000,
+      "default": 80,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Glide" }
+    },
+    {
+      "id": "g_glide_mode",
+      "name": "Glide Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Glide" }
+    },
+    {
+      "id": "g_voices",
+      "name": "Voices",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 8,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Glide" }
+    },
+    {
+      "id": "m_lock_on",
+      "name": "Mono Lock",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Mono" }
+    },
+    {
+      "id": "m_xover",
+      "name": "Mono Crossover",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 40,
+      "max": 300,
+      "default": 120,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Mono" }
+    },
+    {
+      "id": "out_sub_filter",
+      "name": "Subsonic",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 80,
+      "default": 30,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "out_clip",
+      "name": "Clipper",
+      "unit": "dBTP",
+      "kind": "continuous",
+      "min": -6,
+      "max": 0,
+      "default": -1,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "out_level",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
       "min": -24,
-      "max": 6,
-      "default": -6,
-      "smoothMs": 20,
-      "ui": {
-        "control": "knob",
-        "group": "Output"
-      }
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "pc_on",
+      "name": "Character",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Character" }
+    },
+    {
+      "id": "pc_circuit",
+      "name": "Circuit",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Character" }
+    },
+    {
+      "id": "pc_drive",
+      "name": "Char Drive",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "pc_iron",
+      "name": "Char Iron",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "pc_tone",
+      "name": "Char Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
+    },
+    {
+      "id": "pc_out",
+      "name": "Char Out",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Character" }
     }
   ],
   "meters": [
-    {
-      "id": "out.l",
-      "name": "Output L",
-      "unit": "dB",
-      "min": -60,
-      "max": 6
-    },
-    {
-      "id": "out.r",
-      "name": "Output R",
-      "unit": "dB",
-      "min": -60,
-      "max": 6
-    }
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
   ]
 }

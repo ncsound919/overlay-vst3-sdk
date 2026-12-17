@@ -37,6 +37,10 @@
 #include "dsp/EchoEngine.h"
 #include "dsp/Lfo.h"
 #include "dsp/VstUnified.h"
+
+// Temporal-Delay's tape engine (vendored). Its JUCE surface is satisfied by
+// src/dsp/Csdsp.h.
+#include "dsp/TemporalDelayEngine.h"
 #include "opk_params.generated.h"
 #include "sync/ChordSync.h"
 
@@ -89,6 +93,7 @@ class OverlayDelayPlugin final : public Plugin {
 
         stageA.prepare(sr, blockSize);
         stageB.prepare(sr, blockSize);
+        temporalEngine_.prepare(sr, blockSize);
         rng.seed(0x0ec4b0e5u);
 
         wowL.prepare(sr);
@@ -150,6 +155,7 @@ class OverlayDelayPlugin final : public Plugin {
         }
         stageA.reset();
         stageB.reset();
+        temporalEngine_.reset();
         duckEnv = 0.0f;
         scope_.clear();
     }
@@ -297,7 +303,15 @@ class OverlayDelayPlugin final : public Plugin {
 
         float peakL = 0.0f, peakR = 0.0f, peakIn = 0.0f, duckGain = 1.0f;
 
-        for (int i = 0; i < nWet; ++i) {
+        // Engine 0 is Overlay's two-stage echo loop; engine 1 hands the block to
+        // Temporal-Delay's tape engine (shared time/tone/mix params are mapped
+        // in processTemporal).
+        const bool temporalEngine = static_cast<int>(p(kEngine)) == 1;
+        if (temporalEngine)
+            processTemporal(l, r, numCh, nWet, bpm, peakL, peakR);
+
+        const int loopSamples = temporalEngine ? 0 : nWet;
+        for (int i = 0; i < loopSamples; ++i) {
             float xL = std::isfinite(l[i]) ? l[i] : 0.0f;
             float xR = std::isfinite(r[i]) ? r[i] : 0.0f;
 
@@ -644,6 +658,44 @@ class OverlayDelayPlugin final : public Plugin {
             st.diffDelays[k] = std::max(1.0f, diffTimes[k] * sizeScale * static_cast<float>(sr));
     }
 
+    // Temporal-Delay engine path. Shared Overlay controls map onto the
+    // Temporal settings: time (sync/free) -> timeMs, feedback, diffusion,
+    // low/high cut, drive (dB 0..24 -> 0..1), width, duck + duck release, mix
+    // and output. Wow/flutter and the continuous ping-pong are Temporal-only
+    // params added by the fusion.
+    void processTemporal(float* left, float* right, int numCh, int numSamples, double bpm,
+                         float& peakL, float& peakR) noexcept {
+        temporal::Settings s;
+        s.timeMs = static_cast<float>(baseDelayMs(bpm));
+        s.feedback = p(kFeedback);
+        s.diffusion = p(kDiffusion);
+        s.pingPong = p(kTemporalPingPong);
+        s.lowCut = p(kLowCut);
+        s.highCut = p(kHighCut);
+        s.drive = std::clamp(p(kDrive) / 24.0f, 0.0f, 1.0f);
+        s.wow = p(kWow);
+        s.flutter = p(kFlutter);
+        s.width = p(kWidth);
+        s.ducking = p(kDuck);
+        s.duckSpeed = p(kDuckRelease);
+        s.mix = p(kMix);
+        s.outputDb = p(kOutput);
+        s.bpm = bpm;
+        s.synced = false; // baseDelayMs() already resolved host sync.
+
+        float* channels[2] = {left, right != nullptr ? right : left};
+        juce::AudioBuffer<float> buffer(channels, std::min(numCh, 2), numSamples);
+        temporalEngine_.process(buffer, s);
+
+        for (int i = 0; i < numSamples; ++i) {
+            const float l = left[i];
+            const float r = right != nullptr ? right[i] : l;
+            peakL = std::max(peakL, std::abs(l));
+            peakR = std::max(peakR, std::abs(r));
+            scope_.write(l, r);
+        }
+    }
+
     static constexpr float kRatioValues[9] = {2.0f, 1.5f, 4.0f / 3.0f, 1.25f, 1.0f,
                                               0.8f, 0.75f, 2.0f / 3.0f, 0.5f};
 
@@ -812,6 +864,7 @@ class OverlayDelayPlugin final : public Plugin {
     ddsp::SmoothTap tapE[2], tapA[2], tapB[2];
     ddsp::SmoothTap rhythmTap[8][2], rhythmReturn[2];
     ddsp::EchoStage stageA, stageB;
+    temporal::Engine temporalEngine_;
     ddsp::Rng rng;
 
     fx::Lfo wowL, wowR, flutterL, flutterR, modLfoL, modLfoR;

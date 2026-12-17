@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.24)
 project(opk VERSION 0.1.0 LANGUAGES CXX)
 
+# include/opk/version.h is what plugin entry points report to hosts. Keep it in
+# lockstep with the CMake project version instead of letting the two drift.
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/include/opk/version.h" _opk_version_header)
+if(NOT _opk_version_header MATCHES "OPK_VERSION_STRING \"${PROJECT_VERSION}\"")
+  message(FATAL_ERROR
+    "OPK: include/opk/version.h does not match the project version ${PROJECT_VERSION}. "
+    "Update OPK_VERSION_MAJOR/MINOR/PATCH and OPK_VERSION_STRING.")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -171,6 +180,7 @@ endfunction()
 
 add_library(opk_core STATIC
   src/meters.cpp
+  src/modulation.cpp
   src/params.cpp
   src/response.cpp
   src/scope.cpp
@@ -181,6 +191,31 @@ target_include_directories(opk_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include"
 target_link_libraries(opk_core PUBLIC synth_foundation opk_profile)
 target_compile_features(opk_core PUBLIC cxx_std_20)
 opk_apply_warnings(opk_core)
+
+# ---------------------------------------------------------------------------
+# opk_app_host: platform layer for standalone applications (audio device, MIDI
+# input, app window, plugin hosting). Kept out of opk_core so the core stays
+# platform-neutral.
+# ---------------------------------------------------------------------------
+add_library(opk_app_host STATIC
+  src/app/NullAppBackends.cpp
+)
+if(WIN32)
+  target_sources(opk_app_host PRIVATE
+    src/app/win/AudioDeviceWasapi.cpp
+    src/app/win/MidiInputWinmm.cpp
+  )
+  target_link_libraries(opk_app_host PRIVATE ole32 uuid winmm avrt propsys)
+endif()
+if(WIN32 AND MSVC)
+  # Native app window over the shared WebView2 UI host (opk_webview2 is defined
+  # further down in ui/host/win; CMake resolves the target by name at generate).
+  target_sources(opk_app_host PRIVATE src/app/win/AppWindowWin.cpp)
+  target_link_libraries(opk_app_host PRIVATE opk_webview2)
+endif()
+target_link_libraries(opk_app_host PUBLIC opk_core)
+target_compile_features(opk_app_host PUBLIC cxx_std_20)
+opk_apply_warnings(opk_app_host)
 
 # Analog character layer from the workspace (header-only, JUCE-free).
 add_library(opk_analog INTERFACE)

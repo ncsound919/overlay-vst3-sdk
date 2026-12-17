@@ -1,0 +1,804 @@
+{
+  "id": "chord-studio-rompler",
+  "name": "Chord Studio Rompler",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 2067962943,
+  "parameters": [
+    {
+      "id": "volume",
+      "vst3Id": 786459023,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 0,
+      "max": 2,
+      "default": 0.005
+    },
+    {
+      "id": "decay",
+      "vst3Id": 1393943901,
+      "min": 0,
+      "max": 2,
+      "default": 0.2
+    },
+    {
+      "id": "sustain",
+      "vst3Id": 1103988874,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 0,
+      "max": 5,
+      "default": 0.4
+    },
+    {
+      "id": "loopstart",
+      "vst3Id": 692817481,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "loopend",
+      "vst3Id": 1844335000,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "crossfade",
+      "vst3Id": 384240293,
+      "min": 0,
+      "max": 0.5,
+      "default": 0.02
+    },
+    {
+      "id": "grainsize",
+      "vst3Id": 462936549,
+      "min": 5,
+      "max": 500,
+      "default": 80
+    },
+    {
+      "id": "density",
+      "vst3Id": 1924728219,
+      "min": 1,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "spray",
+      "vst3Id": 999704682,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "spread",
+      "vst3Id": 1229586638,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "graindrift",
+      "vst3Id": 391686055,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "grainwindow",
+      "vst3Id": 1345662544,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "crossfadecurve",
+      "vst3Id": 1273535348,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "loopenabled",
+      "vst3Id": 449212080,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "filtertype",
+      "vst3Id": 1279034543,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "filtercutoff",
+      "vst3Id": 341829874,
+      "min": 20,
+      "max": 20000,
+      "default": 18000
+    },
+    {
+      "id": "filterreso",
+      "vst3Id": 1928048952,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "filterdrive",
+      "vst3Id": 1703006717,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "filterenvamount",
+      "vst3Id": 98260726,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "filterkeytrack",
+      "vst3Id": 141439581,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "filterattack",
+      "vst3Id": 1101159519,
+      "min": 0,
+      "max": 2,
+      "default": 0.005
+    },
+    {
+      "id": "filterdecay",
+      "vst3Id": 620585999,
+      "min": 0,
+      "max": 2,
+      "default": 0.2
+    },
+    {
+      "id": "filtersustain",
+      "vst3Id": 1602327652,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "filterrelease",
+      "vst3Id": 1706204716,
+      "min": 0,
+      "max": 5,
+      "default": 0.4
+    },
+    {
+      "id": "lfo1rate",
+      "vst3Id": 1579720033,
+      "min": 0.01,
+      "max": 30,
+      "default": 2
+    },
+    {
+      "id": "lfo1shape",
+      "vst3Id": 1597482948,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lfo1depth",
+      "vst3Id": 800228004,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lfo2rate",
+      "vst3Id": 1636416236,
+      "min": 0.01,
+      "max": 30,
+      "default": 0.5
+    },
+    {
+      "id": "lfo2shape",
+      "vst3Id": 1780530763,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lfo2depth",
+      "vst3Id": 155012071,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod1source",
+      "vst3Id": 1998252699,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "mod1dest",
+      "vst3Id": 392001038,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mod1amount",
+      "vst3Id": 2065694090,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod2source",
+      "vst3Id": 625002262,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "mod2dest",
+      "vst3Id": 1931026215,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mod2amount",
+      "vst3Id": 315704551,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod3source",
+      "vst3Id": 232449973,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "mod3dest",
+      "vst3Id": 608925700,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mod3amount",
+      "vst3Id": 763379532,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod4source",
+      "vst3Id": 2120733832,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "mod4dest",
+      "vst3Id": 702752293,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mod4amount",
+      "vst3Id": 1908191129,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sustainmode",
+      "vst3Id": 107638097,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "pitchmode",
+      "vst3Id": 472343118,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "genmode",
+      "vst3Id": 1595472994,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "genprobability",
+      "vst3Id": 2102745516,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "chordenabled",
+      "vst3Id": 1482990350,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chordmode",
+      "vst3Id": 1536574626,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "chordinputmode",
+      "vst3Id": 1052434740,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "chordlength",
+      "vst3Id": 61538117,
+      "min": 1,
+      "max": 8,
+      "default": 8
+    },
+    {
+      "id": "chordrate",
+      "vst3Id": 2004148791,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "chordlatch",
+      "vst3Id": 1333847053,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chordkeyroot",
+      "vst3Id": 124656012,
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    {
+      "id": "chordkeyscale",
+      "vst3Id": 941139798,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chordstyle",
+      "vst3Id": 275992230,
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "chordseed",
+      "vst3Id": 342906588,
+      "min": 0,
+      "max": 9999,
+      "default": 1
+    },
+    {
+      "id": "chordremapvelocity",
+      "vst3Id": 476438949,
+      "min": 0,
+      "max": 127,
+      "default": 0
+    },
+    {
+      "id": "chordgate",
+      "vst3Id": 1469390402,
+      "min": 0.1,
+      "max": 1.5,
+      "default": 0.92
+    },
+    {
+      "id": "chordstrumms",
+      "vst3Id": 1793001318,
+      "min": 0,
+      "max": 120,
+      "default": 0
+    },
+    {
+      "id": "chordhumanize",
+      "vst3Id": 920291572,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "chordplaymode",
+      "vst3Id": 594601020,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordbasssplit",
+      "vst3Id": 1385719610,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chordswing",
+      "vst3Id": 853825721,
+      "min": 0,
+      "max": 0.6,
+      "default": 0
+    },
+    {
+      "id": "chordvelcurve",
+      "vst3Id": 627114419,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordtiminghumanize",
+      "vst3Id": 594736398,
+      "min": 0,
+      "max": 30,
+      "default": 6
+    },
+    {
+      "id": "bandslot",
+      "vst3Id": 2049359394,
+      "min": 0,
+      "max": 15,
+      "default": 0
+    },
+    {
+      "id": "bandrole",
+      "vst3Id": 1622866222,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "bandfollow",
+      "vst3Id": 1165576467,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "bandleader",
+      "vst3Id": 575363419,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chordstep1root",
+      "vst3Id": 1798158046,
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    {
+      "id": "chordstep1quality",
+      "vst3Id": 690926743,
+      "min": 0,
+      "max": 17,
+      "default": 0
+    },
+    {
+      "id": "chordstep1octave",
+      "vst3Id": 1213235438,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep1inversion",
+      "vst3Id": 164335271,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep1enabled",
+      "vst3Id": 1931498951,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep2root",
+      "vst3Id": 1328933787,
+      "min": 0,
+      "max": 11,
+      "default": 9
+    },
+    {
+      "id": "chordstep2quality",
+      "vst3Id": 2059735036,
+      "min": 0,
+      "max": 17,
+      "default": 1
+    },
+    {
+      "id": "chordstep2octave",
+      "vst3Id": 1500341043,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep2inversion",
+      "vst3Id": 719401584,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep2enabled",
+      "vst3Id": 892795404,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep3root",
+      "vst3Id": 946707316,
+      "min": 0,
+      "max": 11,
+      "default": 5
+    },
+    {
+      "id": "chordstep3quality",
+      "vst3Id": 1436422373,
+      "min": 0,
+      "max": 17,
+      "default": 0
+    },
+    {
+      "id": "chordstep3octave",
+      "vst3Id": 1693251140,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep3inversion",
+      "vst3Id": 1533766421,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep3enabled",
+      "vst3Id": 632023013,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep4root",
+      "vst3Id": 374496217,
+      "min": 0,
+      "max": 11,
+      "default": 7
+    },
+    {
+      "id": "chordstep4quality",
+      "vst3Id": 296679010,
+      "min": 0,
+      "max": 17,
+      "default": 0
+    },
+    {
+      "id": "chordstep4octave",
+      "vst3Id": 675328505,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep4inversion",
+      "vst3Id": 75491646,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep4enabled",
+      "vst3Id": 86793434,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep5root",
+      "vst3Id": 2078852650,
+      "min": 0,
+      "max": 11,
+      "default": 0
+    },
+    {
+      "id": "chordstep5quality",
+      "vst3Id": 4632443,
+      "min": 0,
+      "max": 17,
+      "default": 0
+    },
+    {
+      "id": "chordstep5octave",
+      "vst3Id": 678661906,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep5inversion",
+      "vst3Id": 1840753451,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep5enabled",
+      "vst3Id": 2046340155,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep6root",
+      "vst3Id": 1604405511,
+      "min": 0,
+      "max": 11,
+      "default": 9
+    },
+    {
+      "id": "chordstep6quality",
+      "vst3Id": 1657055488,
+      "min": 0,
+      "max": 17,
+      "default": 1
+    },
+    {
+      "id": "chordstep6octave",
+      "vst3Id": 891524679,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep6inversion",
+      "vst3Id": 1230023364,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep6enabled",
+      "vst3Id": 461719088,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep7root",
+      "vst3Id": 1018290480,
+      "min": 0,
+      "max": 11,
+      "default": 5
+    },
+    {
+      "id": "chordstep7quality",
+      "vst3Id": 1739584713,
+      "min": 0,
+      "max": 17,
+      "default": 0
+    },
+    {
+      "id": "chordstep7octave",
+      "vst3Id": 248793800,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep7inversion",
+      "vst3Id": 1255084921,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep7enabled",
+      "vst3Id": 512362249,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chordstep8root",
+      "vst3Id": 225510469,
+      "min": 0,
+      "max": 11,
+      "default": 7
+    },
+    {
+      "id": "chordstep8quality",
+      "vst3Id": 2043699750,
+      "min": 0,
+      "max": 17,
+      "default": 2
+    },
+    {
+      "id": "chordstep8octave",
+      "vst3Id": 235785533,
+      "min": 1,
+      "max": 6,
+      "default": 3
+    },
+    {
+      "id": "chordstep8inversion",
+      "vst3Id": 1020843586,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chordstep8enabled",
+      "vst3Id": 1643038110,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:1ceecee195654ec6d02c03420169cbcae8008f6b47aa342d338b8098ba985473",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:41b9db69698b1189cbb5f5494a809237ad7cd8e96c5ac8bdce5c86b39f465019",
+    "surface": "sha256:4b16516170c15433e7b7fed3c356e47f655e13203231febc9493166c11163979"
+  }
+}

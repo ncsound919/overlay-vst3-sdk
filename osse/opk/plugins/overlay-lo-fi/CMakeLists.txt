@@ -33,6 +33,18 @@ set(_lofi_codec_sources
   "${CMAKE_CURRENT_SOURCE_DIR}/src/codec/Mp3Codec.cpp"
   ${_lofi_shine_sources})
 
+# Mic preamp copied from Vocal Prep under src/preamp. Self-contained: its
+# quoted includes ("Biquad.h", "mpm/Types.h", "gearbase/AnalogCore.hpp") resolve
+# inside src/preamp first, so src/preamp is on the include path as well as src.
+file(GLOB_RECURSE _lofi_preamp_sources CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/preamp/*.cpp")
+add_library(overlay_lofi_preamp STATIC ${_lofi_preamp_sources})
+target_include_directories(overlay_lofi_preamp PUBLIC
+  "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/preamp")
+target_compile_features(overlay_lofi_preamp PUBLIC cxx_std_20)
+opk_apply_warnings(overlay_lofi_preamp)
+
 opk_add_vst3_plugin(opk_overlay-lo-fi
   NAME "Overlay Lo-Fi"
   ENTRY "${CMAKE_CURRENT_SOURCE_DIR}/vst3/OverlayLoFiVst3.cpp"
@@ -41,6 +53,7 @@ opk_add_vst3_plugin(opk_overlay-lo-fi
     "${CMAKE_CURRENT_SOURCE_DIR}/src/codec"
     "${CMAKE_CURRENT_SOURCE_DIR}/generated")
 target_sources(opk_overlay-lo-fi PRIVATE ${_lofi_codec_sources})
+target_link_libraries(opk_overlay-lo-fi PRIVATE overlay_lofi_preamp)
 
 # Host-free tests (Catch2 is fetched by the top-level CMakeLists).
 add_executable(opk_overlay_lo_fi_tests
@@ -48,6 +61,7 @@ add_executable(opk_overlay_lo_fi_tests
   ${_lofi_codec_sources})
 target_link_libraries(opk_overlay_lo_fi_tests PRIVATE
   opk_core
+  overlay_lofi_preamp
   Catch2::Catch2WithMain)
 target_include_directories(opk_overlay_lo_fi_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/src"

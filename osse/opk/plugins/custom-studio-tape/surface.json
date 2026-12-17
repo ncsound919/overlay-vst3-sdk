@@ -265,6 +265,48 @@
           ]
         },
         {
+          "title": "Summing / Master",
+          "span": 12,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "role",
+              "options": ["Insert", "Channel", "Master"]
+            },
+            {
+              "kind": "select",
+              "param": "performance",
+              "options": ["Eco", "Balanced", "High"]
+            },
+            {
+              "kind": "knob",
+              "param": "sum_tracks"
+            },
+            {
+              "kind": "knob",
+              "param": "glue"
+            },
+            {
+              "kind": "knob",
+              "param": "thd"
+            },
+            {
+              "kind": "select",
+              "param": "thd_flavor",
+              "options": ["Tape", "Triode", "Transformer"]
+            },
+            {
+              "kind": "knob",
+              "param": "analog"
+            },
+            {
+              "kind": "knob",
+              "param": "sum_trim_db"
+            }
+          ]
+        },
+        {
           "title": "Output",
           "span": 4,
           "tone": "inset",

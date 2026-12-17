@@ -38,6 +38,7 @@
 #include "dsp/ModDelay.h"
 #include "dsp/Reverb.h"
 #include "opk_params.generated.h"
+#include "preamp/Preamp.h"
 
 namespace odsp = ::overlay::retrocolor::dsp;
 
@@ -69,6 +70,11 @@ class OverlayLoFiPlugin final : public Plugin {
     ParamRegistry& params() noexcept override { return params_; }
     MeterRegistry& meters() noexcept override { return meters_; }
     Scope* scope() noexcept override { return &scope_; }
+
+    // The preamp's 4x oversampler is always in the signal path (either as the
+    // active stage or as the latency-compensated bypass), so the reported
+    // latency is constant for the life of the instance.
+    int latencySamples() const override { return preamp_[0].latencyInSamples(); }
 
     void prepare(const PrepareContext& context) override {
         sr = context.sampleRate > 0.0 ? context.sampleRate : kDefaultSampleRate;
@@ -191,6 +197,20 @@ class OverlayLoFiPlugin final : public Plugin {
 
         keyDrift.reset(rng);
         keyDrift.prepare(sr);
+
+        // Mic preamp stage (stereo: one instance per channel). The bypass ring
+        // is sized to the stage latency so the dry path stays PDC-aligned even
+        // when the preamp is switched off.
+        for (auto& pre : preamp_) {
+            pre.prepare(sr, maxBlock_);
+            pre.reset();
+        }
+        for (auto& scratch : preampScratch_)
+            scratch.assign(static_cast<std::size_t>(maxBlock_), 0.0f);
+        const int preLatency = std::max(1, preamp_[0].latencyInSamples());
+        for (auto& ring : preampBypass_)
+            ring.assign(static_cast<std::size_t>(preLatency), 0.0f);
+        preampBypassPos_.fill(0);
 
         inGainSm.setSampleRate(sr);
         inGainSm.setSmoothTimeMs(20.0f);
@@ -385,6 +405,39 @@ class OverlayLoFiPlugin final : public Plugin {
         const auto satGainAmt = p(kSatGain);
         const auto satMixAmt = std::clamp(p(kSatMix) * magnitudeAmt, 0.0f, 1.0f);
 
+        // Preamp stage, mapped exactly as VocalPrepPlugin does.
+        const bool preOn = b(kPreOn);
+        if (preOn && !preWasOn_) {
+            // Clear stale state from the last time the stage was off.
+            for (auto& pre : preamp_) pre.reset();
+        }
+        preWasOn_ = preOn;
+        const int preModelIdx = std::clamp(static_cast<int>(std::lround(p(kPreModel))), 0, 9);
+        const int preToneLoF =
+            std::clamp(static_cast<int>(std::lround(p(kPreToneLoF))), 0, 2);
+        const int preToneHiF =
+            std::clamp(static_cast<int>(std::lround(p(kPreToneHiF))), 0, 2);
+        const int preEqMidF =
+            std::clamp(static_cast<int>(std::lround(p(kPreEqMidF))), 0, 5);
+        for (auto& pre : preamp_) {
+            pre.setModel(static_cast<vocalprep::PreModel>(preModelIdx));
+            pre.setHarmonics(p(kPreH2), p(kPreH3));
+            pre.setTransformer(p(kPreTrafo));
+            pre.setHysteresis(p(kPreHyst));
+            pre.setOutputDb(p(kPreOut));
+            pre.setAutoGain(b(kPreAuto));
+            pre.setPad(b(kPrePad));
+            pre.setPhase(b(kPrePhase));
+            pre.setPreGainDb(p(kPreGain));
+            // VocalPrep passes the 0..100 percent straight into setChar(),
+            // which clamps to 0..1: preserved for fidelity.
+            pre.setChar(p(kPreChar));
+            pre.setLowShelf(p(kPreLowFreq), p(kPreLowGain));
+            pre.setTone610(k610LowHz[preToneLoF], p(kPreToneLoG), k610HighHz[preToneHiF],
+                           p(kPreToneHiG));
+            pre.setEq1073(k1073MidHz[preEqMidF], p(kPreEqLoG), p(kPreEqMidG), p(kPreEqHiG));
+        }
+
         wowL.setRate(wobbleRateAmt);
         wowR.setRate(wobbleRateAmt);
         flutterL.setRate(wobbleFlutterRateAmt);
@@ -547,10 +600,43 @@ class OverlayLoFiPlugin final : public Plugin {
         float blockPeakR = 0.0f;
         float blockInPeak = 0.0f;
 
+        // Input gain feeds the preamp stage first. The bypass ring runs every
+        // block so switching pre_on never changes host PDC or replays stale
+        // audio; when the preamp is on its output replaces the dry tap.
+        float* preStageL = preampScratch_[0].data();
+        float* preStageR = preampScratch_[1].data();
+        const int preLatency = preamp_[0].latencyInSamples();
+        const int ringLen = static_cast<int>(preampBypass_[0].size());
+        int posL = preampBypassPos_[0];
+        int posR = preampBypassPos_[1];
         for (int i = 0; i < n; ++i) {
             const auto gIn = inGainSm.next();
-            float xl = l[i] * gIn;
-            float xr = r[i] * gIn;
+            const float inL = l[i] * gIn;
+            const float inR = r[i] * gIn;
+            float dryL = inL;
+            float dryR = inR;
+            if (preLatency > 0) {
+                dryL = preampBypass_[0][static_cast<std::size_t>(posL)];
+                dryR = preampBypass_[1][static_cast<std::size_t>(posR)];
+                preampBypass_[0][static_cast<std::size_t>(posL)] = inL;
+                preampBypass_[1][static_cast<std::size_t>(posR)] = inR;
+                posL = posL + 1 == ringLen ? 0 : posL + 1;
+                posR = posR + 1 == ringLen ? 0 : posR + 1;
+            }
+            preStageL[i] = preOn ? inL : dryL;
+            preStageR[i] = preOn ? inR : dryR;
+        }
+        preampBypassPos_[0] = posL;
+        preampBypassPos_[1] = posR;
+        if (preOn) {
+            preamp_[0].process(preStageL, n);
+            preamp_[1].copyDynamicsFrom(preamp_[0]);
+            preamp_[1].process(preStageR, n);
+        }
+
+        for (int i = 0; i < n; ++i) {
+            float xl = preStageL[i];
+            float xr = preStageR[i];
             if (std::abs(widthInAmt - 1.0f) > 1.0e-4f) {
                 const auto m = (xl + xr) * 0.5f;
                 const auto s = (xl - xr) * 0.5f * widthInAmt;
@@ -1394,6 +1480,11 @@ class OverlayLoFiPlugin final : public Plugin {
 
     static float gainFromDb(float db) noexcept { return std::pow(10.0f, db * 0.05f); }
 
+    // Preamp tone/EQ frequency tables (same choices as the params).
+    static constexpr double k610LowHz[3] = {70.0, 100.0, 200.0};
+    static constexpr double k610HighHz[3] = {4500.0, 7000.0, 10000.0};
+    static constexpr double k1073MidHz[6] = {360.0, 700.0, 1600.0, 3200.0, 4800.0, 7200.0};
+
     fx::Reverb::Parameters reverbParams() const noexcept {
         fx::Reverb::Parameters rp;
         const auto decay = std::clamp(p(kSpaceDecay), 0.0f, 1.0f);
@@ -1533,6 +1624,14 @@ class OverlayLoFiPlugin final : public Plugin {
     MeterIndex meterL_ = kInvalidMeter;
     MeterIndex meterR_ = kInvalidMeter;
     Scope scope_;
+
+    // Mic preamp (one instance per channel, auto-gain linked) and the dry ring
+    // buffer that compensates its latency while the stage is bypassed.
+    std::array<vocalprep::Preamp, 2> preamp_;
+    bool preWasOn_ = false;
+    std::array<std::vector<float>, 2> preampBypass_;
+    std::array<int, 2> preampBypassPos_{0, 0};
+    std::array<std::vector<float>, 2> preampScratch_;
 
     std::array<std::atomic<float>, kNumParams> targets_{};
     float v_[kNumParams] {};

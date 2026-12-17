@@ -58,6 +58,62 @@ namespace mixology
         push (std::move (c));
     }
 
+    void ChordStudioBridge::requestChainState()
+    {
+        HostCommand c;
+        c.method = "getChainState";
+        push (std::move (c));
+    }
+
+    void ChordStudioBridge::addInsert (int trackIndex, const std::string& pluginId)
+    {
+        HostCommand c;
+        c.method = "addInsertFromCatalog";
+        c.params["trackIndex"] = std::to_string (trackIndex);
+        c.params["pluginID"] = pluginId;
+        push (std::move (c));
+    }
+
+    void ChordStudioBridge::addMasterInsert (const std::string& pluginId)
+    {
+        HostCommand c;
+        c.method = "addMasterInsertFromCatalog";
+        c.params["pluginID"] = pluginId;
+        push (std::move (c));
+    }
+
+    void ChordStudioBridge::setTrackMix (int trackIndex, double gainDb, double pan)
+    {
+        HostCommand c;
+        c.method = "setTrackMix";
+        c.params["trackIndex"] = std::to_string (trackIndex);
+        c.params["gain"] = std::to_string (gainDb);
+        c.params["pan"] = std::to_string (pan);
+        push (std::move (c));
+    }
+
+    void ChordStudioBridge::setSlotBypass (const std::string& scope, int trackIndex, int index, bool bypass)
+    {
+        HostCommand c;
+        c.method = "setSlotBypass";
+        c.params["scope"] = scope;
+        c.params["trackIndex"] = std::to_string (trackIndex);
+        c.params["index"] = std::to_string (index);
+        c.params["bypass"] = bypass ? "1" : "0";
+        push (std::move (c));
+    }
+
+    void ChordStudioBridge::setChannelRouting (int trackIndex, int sourceChannel, int sourceBus, int outputBus)
+    {
+        HostCommand c;
+        c.method = "setChannelRouting";
+        c.params["trackIndex"] = std::to_string (trackIndex);
+        c.params["sourceChannel"] = std::to_string (sourceChannel);
+        c.params["sourceBus"] = std::to_string (sourceBus);
+        c.params["outputBus"] = std::to_string (outputBus);
+        push (std::move (c));
+    }
+
     void ChordStudioBridge::regenerate (double tempo, int styleId, long long seed)
     {
         HostCommand c;

@@ -47,10 +47,16 @@ cmake --build --preset windows-msvc-debug --target opk_temporal-delay opk_tempor
 
 The VST3 bundle lands in `build/msvc-debug/VST3/Debug/Temporal Delay.vst3`.
 
+## Validation
+
+- VST3 SDK validator: **47/47 passed** (recorded).
+- Catch2: 6 cases / 1044 assertions, all passed
+  (`opk_temporal_delay_tests.exe`, run 2026-12-12): determinism, echo tail,
+  dry pass-through at mix 0, delay-time response, extreme values, state
+  round-trip.
+- pluginval strictness 5 (Debug, in-process): SUCCESS.
+
 ## Status
 
-- VST3 SDK validator: **47/47 passed**.
-- Catch2 tests: 6 cases - determinism, echo tail, dry pass-through at mix 0,
-  delay-time response, extreme values, state round-trip.
 - Not yet: shared UI bundle rebuild (blocked by a TSX error in `opk-ui`),
-  pluginval, AAX build, tempo-synced delay divisions.
+  AAX build, tempo-synced delay divisions.

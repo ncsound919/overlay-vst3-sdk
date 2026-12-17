@@ -22,6 +22,9 @@ struct Event {
     std::int32_t param = -1;            // ParamValue
     float value = 0.0f;                 // ParamValue: normalised; NoteOn: velocity 0..1
     std::int16_t note = -1;             // NoteOn / NoteOff
+    // NoteOn / NoteOff: 0-based MIDI channel (0 = channel 1). Midi events carry
+    // the channel in midi[0] instead.
+    std::uint8_t channel = 0;
     std::array<std::uint8_t, 3> midi{}; // Midi: status, data1, data2
 };
 
@@ -32,13 +35,21 @@ class EventList {
     static constexpr int kMaxEvents = 1024;
 
     bool add(const Event& event) noexcept {
-        if (count_ >= kMaxEvents) return false;
+        if (count_ >= kMaxEvents) {
+            ++dropped_;
+            return false;
+        }
         events_[count_++] = event;
         return true;
     }
 
-    void clear() noexcept { count_ = 0; }
+    void clear() noexcept {
+        count_ = 0;
+        dropped_ = 0;
+    }
     int size() const noexcept { return count_; }
+    // Events rejected because the list was full since the last clear().
+    int dropped() const noexcept { return dropped_; }
 
     // Stable, allocation-free ordering by sample offset. Adapters call this
     // after collecting events from per-parameter queues.
@@ -62,6 +73,7 @@ class EventList {
   private:
     Event events_[kMaxEvents]{};
     int count_ = 0;
+    int dropped_ = 0;
 };
 
 } // namespace opk

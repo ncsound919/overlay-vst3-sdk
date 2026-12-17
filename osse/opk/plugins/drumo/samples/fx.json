@@ -1,0 +1,14 @@
+{
+  "comment": "DrumO FX bank: eight performance pads loaded from the Beat Butcha Filth Vol.7 pack. tools/prepare-samples.mjs copies them into samples/fx/ and records them in manifest.json.",
+  "sourceRoot": "E:/Soundbanks/drums/Boom Bap/beat butcha/Beat Butcha - Filth Vol.7/16 Bit/FX",
+  "pads": [
+    { "label": "RISER 1", "role": "fx", "file": "Riser 3 110bpm.wav" },
+    { "label": "RISER 2", "role": "fx", "file": "Riser 6 110bpm.wav" },
+    { "label": "DOWN",    "role": "fx", "file": "Downfx 1.wav" },
+    { "label": "LASER",   "role": "fx", "file": "Laser Beams.wav" },
+    { "label": "SYNTH",   "role": "fx", "file": "Synth FX 6.wav" },
+    { "label": "VINYL",   "role": "fx", "file": "Record Statuc.wav" },
+    { "label": "SPACE",   "role": "fx", "file": "Space Pregnancy.wav" },
+    { "label": "WHALE",   "role": "fx", "file": "Whale Noises.wav" }
+  ]
+}

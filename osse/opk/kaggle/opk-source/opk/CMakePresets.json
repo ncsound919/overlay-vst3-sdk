@@ -34,6 +34,16 @@
       }
     },
     {
+      "name": "windows-msvc-release",
+      "displayName": "Windows Release (Ninja + MSVC, run from vcvars64)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/msvc-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
       "name": "windows-release-bench",
       "displayName": "Windows Release + Google Benchmark (Ninja + MinGW g++)",
       "generator": "Ninja",
@@ -42,7 +52,9 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_CXX_COMPILER": "g++",
         "CMAKE_C_COMPILER": "gcc",
-        "OPK_BUILD_BENCHMARKS": "ON"
+        "OPK_BUILD_BENCHMARKS": "ON",
+        "OPK_BUILD_VST3": "OFF",
+        "OPK_BUILD_CLAP": "OFF"
       }
     },
     {
@@ -117,6 +129,11 @@
     { "name": "windows-debug", "configurePreset": "windows-debug" },
     { "name": "windows-release", "configurePreset": "windows-release" },
     { "name": "windows-msvc-debug", "configurePreset": "windows-msvc-debug" },
+    {
+      "name": "windows-msvc-release",
+      "configurePreset": "windows-msvc-release",
+      "jobs": 2
+    },
     { "name": "windows-release-bench", "configurePreset": "windows-release-bench" },
     { "name": "windows-debug-tracy", "configurePreset": "windows-debug-tracy" },
     { "name": "windows-clang-asan", "configurePreset": "windows-clang-asan" },
@@ -138,6 +155,11 @@
     {
       "name": "windows-msvc-debug",
       "configurePreset": "windows-msvc-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-msvc-release",
+      "configurePreset": "windows-msvc-release",
       "output": { "outputOnFailure": true }
     },
     {

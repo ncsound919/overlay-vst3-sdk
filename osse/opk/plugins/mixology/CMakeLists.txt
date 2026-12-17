@@ -7,7 +7,7 @@ target_include_directories(mixology_dsp PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
   "${CMAKE_CURRENT_SOURCE_DIR}/src/mixology"
   "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-target_link_libraries(mixology_dsp PUBLIC opk_core)
+target_link_libraries(mixology_dsp PUBLIC opk_core opk_app_host)
 target_compile_features(mixology_dsp PUBLIC cxx_std_20)
 opk_apply_warnings(mixology_dsp)
 

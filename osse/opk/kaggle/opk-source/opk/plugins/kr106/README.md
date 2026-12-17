@@ -57,10 +57,15 @@ cmake --build --preset windows-msvc-debug --target opk_kr106 opk_kr106_tests
 
 The VST3 bundle lands in `build/msvc-debug/VST3/Debug/KR-106.vst3`.
 
+## Validation
+
+- VST3 SDK validator: **47/47 passed** (recorded).
+- Catch2: 6 cases / 71 assertions, all passed (`opk_kr106_tests.exe`, run
+  2026-12-12): determinism, audible note, release after note off, VCF
+  response, extreme values, state round-trip.
+- pluginval strictness 5 (Debug, in-process): SUCCESS.
+
 ## Status
 
-- VST3 SDK validator: **47/47 passed**.
-- Catch2 tests: 6 cases - determinism, audible note, release after note off,
-  VCF response, extreme values, state round-trip.
 - Not yet: shared UI bundle rebuild (blocked by a TSX error in `opk-ui`),
-  pluginval, AAX build, arpeggiator/MIDI clock, SysEx patch import.
+  AAX build, arpeggiator/MIDI clock, SysEx patch import.

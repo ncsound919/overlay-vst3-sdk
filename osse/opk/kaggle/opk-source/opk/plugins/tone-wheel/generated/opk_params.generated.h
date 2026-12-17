@@ -16,15 +16,58 @@ inline constexpr std::string_view kPluginVendor = "Overlay";
 inline constexpr std::string_view kPluginVersion = "0.1.0";
 inline constexpr std::uint32_t kPluginUniqueId = 77825950u;
 
-inline constexpr std::array<ParamInfo, 2> kToneWheelParams = {{
+inline constexpr std::array<ParamInfo, 6> kToneWheelParams = {{
     ParamInfo{
-        .id = "gain",
-        .name = "Gain",
+        .id = "bass",
+        .name = "16' Bass",
         .unit = "dB",
+        .choices = "",
         .kind = synth_foundation::ParamKind::Continuous,
-        .min = -24.0f,
-        .max = 24.0f,
+        .min = -18.0f,
+        .max = 18.0f,
         .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "mid",
+        .name = "8' Body",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -18.0f,
+        .max = 18.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "treble",
+        .name = "1' Brilliance",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -18.0f,
+        .max = 18.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "drive",
+        .name = "Drive",
+        .unit = "%",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = 0.0f,
+        .max = 1.0f,
+        .defaultValue = 0.2f,
         .skew = 1.0f,
         .smoothMs = 20.0f,
         .automatable = true,
@@ -34,6 +77,7 @@ inline constexpr std::array<ParamInfo, 2> kToneWheelParams = {{
         .id = "mix",
         .name = "Mix",
         .unit = "%",
+        .choices = "",
         .kind = synth_foundation::ParamKind::Continuous,
         .min = 0.0f,
         .max = 1.0f,
@@ -43,10 +87,24 @@ inline constexpr std::array<ParamInfo, 2> kToneWheelParams = {{
         .automatable = true,
         .modulatable = true,
     },
+    ParamInfo{
+        .id = "output",
+        .name = "Output",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 6.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 30.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
 }};
 
-inline constexpr std::array<std::uint32_t, 2> kToneWheelVst3Ids = {{
-    0x1b5426feu, 0x578f5b61u,
+inline constexpr std::array<std::uint32_t, 6> kToneWheelVst3Ids = {{
+    0x53dcb77au, 0x438f3be5u, 0x396f1a43u, 0x1faee677u, 0x578f5b61u, 0x79a94f04u,
 }};
 
 inline void registerToneWheelParams(ParamRegistry& registry) noexcept {

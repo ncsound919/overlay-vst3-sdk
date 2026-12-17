@@ -1,0 +1,91 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "amp",
+      "title": "Amp",
+      "groups": [
+        {
+          "title": "Amplifier",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "model",
+              "options": [
+                "B15 Bass",
+                "SVT Bass",
+                "Tweed 5F6",
+                "Plexi 1959",
+                "JCM 800",
+                "Twin Reverb",
+                "AC30",
+                "Mark IIC+",
+                "Dual Rectifier"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "cab",
+              "options": ["B15 1x15", "SVT 8x10", "Tweed 4x10", "1960 4x12", "Twin 2x12", "Bypass"]
+            }
+          ]
+        },
+        {
+          "title": "Tone Stack",
+          "span": 8,
+          "widgets": [
+            { "kind": "knob", "param": "gain", "size": "lg" },
+            { "kind": "knob", "param": "bass" },
+            { "kind": "knob", "param": "mid" },
+            { "kind": "knob", "param": "treble" },
+            { "kind": "knob", "param": "presence" },
+            { "kind": "knob", "param": "sag" }
+          ]
+        },
+        {
+          "title": "Screwdriver",
+          "span": 4,
+          "widgets": [
+            { "kind": "toggle", "param": "ts_enable" },
+            { "kind": "knob", "param": "ts_drive" },
+            { "kind": "knob", "param": "ts_tone" },
+            { "kind": "knob", "param": "ts_level" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 8,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "knob", "param": "master" },
+            { "kind": "knob", "param": "mix" },
+            { "kind": "toggle", "param": "bypass" },
+            { "kind": "meter", "meter": "in.l" },
+            { "kind": "meter", "meter": "in.r" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 6,
+          "widgets": [{ "kind": "scope" }]
+        },
+        {
+          "title": "Tone Response",
+          "span": 6,
+          "widgets": [{ "kind": "response" }]
+        }
+      ]
+    }
+  ]
+}

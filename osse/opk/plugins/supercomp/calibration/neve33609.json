@@ -1,0 +1,69 @@
+{
+  "profileVersion": 1,
+  "modelId": "neve33609",
+  "revision": "neve33609.default",
+  "confidence": "high",
+  "provenance": {
+    "method": "reference-capture",
+    "measured": true,
+    "date": "2026-12-02",
+    "sources": [
+      "research/circuitry-deep-modeling.md",
+      "research/circuit-system-lock.md",
+      "tests/dsp/golden/model_calibrated_references.golden.json"
+    ],
+    "revision_notes": "Deterministic reference-capture characterization (DSP render). Diode-bridge gain element baseline. A1/A2 recovery times and bridge bias placeholders.",
+    "captures": [
+      {
+        "id": "model_calibrated_references.golden",
+        "kind": "transfer+ballistics+thd+spectrum",
+        "path": "tests/dsp/golden/model_calibrated_references.golden.json",
+        "sha256": "d0148ed4a87c29ad60e772f21977d90cd065ccbca7510ee41c755ebcea46710f",
+        "notes": "Per-model calibrated transfer, ballistics, THD, and alias/reference spectrum capture."
+      },
+      {
+        "id": "model_mode_references.golden",
+        "kind": "program-dependency+mode",
+        "path": "tests/dsp/golden/model_mode_references.golden.json",
+        "sha256": "821207e8240cc356cda56ab5f00eb2dae0793b6756c6a0f7367b36536afee21a",
+        "notes": "A1/A2 recovery and mode reference capture."
+      }
+    ]
+  },
+  "hiddenTrims": {
+    "diodeBalance": 0.0,
+    "bridgeBiasMa": 1.2,
+    "outputTrimDb": 0.0
+  },
+  "detector": {
+    "attackScale": 1.0,
+    "releaseScale": 1.0,
+    "recoveryA1FastMs": 100.0,
+    "recoveryA1SlowMs": 2000.0,
+    "recoveryA2FastMs": 50.0,
+    "recoveryA2SlowMs": 5000.0,
+    "neveLimThreshOffDb": 12.0
+  },
+  "gainElement": {
+    "type": "diode-bridge",
+    "drive": 1.0,
+    "diode.rd0": 26.0,
+    "diode.nVt": 0.026,
+    "diode.rSeries": 1000.0,
+    "diode.iMin": 1e-05,
+    "diode.nl": 0.02,
+    "diode.balance": 0.0
+  },
+  "color": {
+    "inputTransformerDrive": 0.2,
+    "outputTransformerDrive": 0.25,
+    "xfmr.drive": 1.0,
+    "xfmr.even": 0.06,
+    "xfmr.odd": 0.08,
+    "xfmr.lfMemory": 0.03,
+    "xfmr.hfTiltDbPerOct": 0.0,
+    "xfmr.outputTrim": 1.0
+  },
+  "recommendedOversampling": "4x",
+  "notes": "Reference-capture calibrated profile (deterministic DSP characterization). Diode-bridge transfer/ballistics/THD/alias and A1/A2 program-dependency captures are hash-provenanced; hardware 33609 unit captures can supersede."
+}

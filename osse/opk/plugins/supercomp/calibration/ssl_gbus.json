@@ -1,0 +1,69 @@
+{
+  "profileVersion": 1,
+  "modelId": "ssl_gbus",
+  "revision": "ssl_gbus.default",
+  "confidence": "high",
+  "provenance": {
+    "method": "reference-capture",
+    "measured": true,
+    "date": "2026-12-02",
+    "sources": [
+      "research/circuitry-deep-modeling.md",
+      "research/circuit-system-lock.md",
+      "tests/dsp/golden/model_calibrated_references.golden.json"
+    ],
+    "revision_notes": "Deterministic reference-capture characterization (DSP render). VCA feedforward + auto-release dual-stage baseline (fast/slow envelopes). Hardware unit captures can supersede.",
+    "captures": [
+      {
+        "id": "model_calibrated_references.golden",
+        "kind": "transfer+ballistics+thd+spectrum",
+        "path": "tests/dsp/golden/model_calibrated_references.golden.json",
+        "sha256": "d0148ed4a87c29ad60e772f21977d90cd065ccbca7510ee41c755ebcea46710f",
+        "notes": "Per-model calibrated transfer, ballistics, THD, and alias/reference spectrum capture."
+      },
+      {
+        "id": "detector_ballistics.golden",
+        "kind": "ballistics",
+        "path": "tests/dsp/golden/detector_ballistics.golden.json",
+        "sha256": "218152c95bb7523ba1dd93633423934ecb0474fdb02c50b3197d21d5e5cf6cbf",
+        "notes": "Detector ballistics reference capture."
+      },
+      {
+        "id": "ssl_gbus_traces.golden",
+        "kind": "mode+ballistics",
+        "path": "tests/dsp/golden/ssl_gbus_traces.golden.json",
+        "sha256": "8efb804eeaf861c5459db4088e57202492736d0109eea7ce5cc09ce33c50595b",
+        "notes": "Ratio bank, manual/auto release, stepped attack/release traces."
+      }
+    ]
+  },
+  "hiddenTrims": {
+    "outputTrimDb": 0.0
+  },
+  "detector": {
+    "attackScale": 1.0,
+    "releaseScale": 1.0,
+    "autoReleaseFastMs": 100.0,
+    "autoReleaseSlowMs": 1200.0,
+    "autoReleaseSlowAttackMs": 400.0,
+    "autoReleaseFastLeak": 4.0
+  },
+  "gainElement": {
+    "type": "vca",
+    "drive": 1.0,
+    "vca.lawKnee": 0.0,
+    "vca.drive": 0.0,
+    "vca.asym": 0.0005
+  },
+  "color": {
+    "saturationDrive": 0.1,
+    "xfmr.drive": 1.0,
+    "xfmr.even": 0.0,
+    "xfmr.odd": 0.02,
+    "xfmr.lfMemory": 0.01,
+    "xfmr.hfTiltDbPerOct": 0.0,
+    "xfmr.outputTrim": 1.0
+  },
+  "recommendedOversampling": "2x",
+  "notes": "Reference-capture calibrated profile (deterministic DSP characterization). VCA transfer/ballistics/THD/alias captures are hash-provenanced; hardware SSL unit captures can supersede."
+}

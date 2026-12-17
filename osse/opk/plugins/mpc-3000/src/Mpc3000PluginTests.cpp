@@ -12,7 +12,9 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <memory>
 #include <set>
 #include <span>
@@ -22,6 +24,7 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <nlohmann/json.hpp>
 
 #include <opk/events.h>
 #include <opk/process.h>
@@ -180,6 +183,59 @@ bool allFinite(const Harness& harness, int frames) {
         }
     }
     return true;
+}
+
+// ---- MPC3000 React editor protocol helpers (ui/src/types/protocol.ts) ----
+using Json = nlohmann::json;
+
+void sendUi(Mpc3000Plugin& plugin, const Json& message) {
+    const std::string text = message.dump();
+    REQUIRE(plugin.uiHandleRawMessage(text));
+}
+
+std::vector<Json> pumpUi(Mpc3000Plugin& plugin) {
+    std::vector<std::string> raw;
+    plugin.uiPumpRawMessages(raw);
+    std::vector<Json> events;
+    for (const auto& text : raw) {
+        Json parsed = Json::parse(text, nullptr, false);
+        if (!parsed.is_discarded() && parsed.is_object()) events.push_back(std::move(parsed));
+    }
+    return events;
+}
+
+const Json* findEvent(const std::vector<Json>& events, const std::string& type) {
+    const Json* found = nullptr;
+    for (const auto& event : events) {
+        if (event.contains("type") && event["type"].is_string() &&
+            event["type"].get<std::string>() == type) {
+            found = &event;
+        }
+    }
+    return found;
+}
+
+std::string decodePeakMagic(const std::string& base64) {
+    auto value = [&base64](char c) -> int {
+        if (c >= 'A' && c <= 'Z') return c - 'A';
+        if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+        if (c >= '0' && c <= '9') return c - '0' + 52;
+        if (c == '+') return 62;
+        if (c == '/') return 63;
+        return -1;
+    };
+    if (base64.size() < 6) return {};
+    const int a = value(base64[0]);
+    const int b = value(base64[1]);
+    const int c = value(base64[2]);
+    const int d = value(base64[3]);
+    if (a < 0 || b < 0 || c < 0 || d < 0) return {};
+    const unsigned char out[3] = {
+        static_cast<unsigned char>((a << 2) | (b >> 4)),
+        static_cast<unsigned char>(((b & 15) << 4) | (c >> 2)),
+        static_cast<unsigned char>(((c & 3) << 6) | d),
+    };
+    return std::string(reinterpret_cast<const char*>(out), 3);
 }
 
 } // namespace
@@ -497,4 +553,478 @@ TEST_CASE("file import action reports state instead of failing", "[mpc3000][ui]"
     const std::string idle = harness.plugin.uiStateJson();
     CHECK(idle.find("\"activeSynth\"") != std::string::npos);
     CHECK(idle.find("\"slots\"") != std::string::npos);
+    CHECK(idle.find("\"automation\"") != std::string::npos);
+    CHECK(idle.find("\"learning\"") != std::string::npos);
+}
+
+TEST_CASE("MIDI learn binds the next CC and drives the parameter", "[mpc3000][midi][learn]") {
+    Harness harness;
+    auto& plugin = harness.plugin;
+
+    // The AutomationPanel contract: arm a parameter, the next CC binds to it.
+    const std::string armed = plugin.uiAction("automation.learn", "master.gain");
+    CHECK(armed.find("\"learning\":\"master.gain\"") != std::string::npos);
+
+    // A CC on any channel teaches the armed mapping and does not apply yet.
+    const opk::Event cc74 = midi(0xB2, 74, 0);
+    harness.render(64, std::span<const opk::Event>(&cc74, 1));
+
+    const std::string afterLearn = plugin.uiStateJson();
+    CHECK(afterLearn.find("\"learning\":null") != std::string::npos);
+    CHECK(afterLearn.find("\"master.gain\":{\"cc\":74") != std::string::npos);
+
+    // Now the same CC moves the mapped parameter and reports it to the host.
+    const float before = plugin.paramValue(Mpc3000Plugin::kMasterGain);
+    const opk::Event ccFull = midi(0xB2, 74, 127);
+    harness.render(64, std::span<const opk::Event>(&ccFull, 1));
+    CHECK(plugin.paramValue(Mpc3000Plugin::kMasterGain) > before);
+
+    opk::ParamChange change;
+    bool reported = false;
+    while (plugin.paramChanges()->pop(change)) {
+        if (change.index == Mpc3000Plugin::kMasterGain) {
+            reported = true;
+            CHECK(change.normalised == Approx(1.0f));
+        }
+    }
+    CHECK(reported);
+    CHECK(plugin.engine().params().getReal("master.gain") ==
+          Approx(plugin.paramValue(Mpc3000Plugin::kMasterGain)));
+
+    // The CC reaches the engine on the same block (dirty applied before render).
+    harness.render(64);
+    CHECK(plugin.engine().params().getReal("master.gain") ==
+          Approx(plugin.paramValue(Mpc3000Plugin::kMasterGain)));
+}
+
+TEST_CASE("automation.set and clear edit the CC map", "[mpc3000][midi][learn]") {
+    Harness harness;
+    auto& plugin = harness.plugin;
+
+    const std::string set = plugin.uiAction(
+        "automation.set", "id=fx.delay.mix;cc=10;min=0.25;max=0.75;slew=0");
+    CHECK(set.find("\"fx.delay.mix\":{\"cc\":10") != std::string::npos);
+    CHECK(set.find("\"min\":0.25") != std::string::npos);
+    CHECK(set.find("\"max\":0.75") != std::string::npos);
+
+    // CC value 0 lands on min, 127 on max.
+    const opk::Event ccZero = midi(0xB0, 10, 0);
+    harness.render(64, std::span<const opk::Event>(&ccZero, 1));
+    const float normalisedLo = plugin.params().normalise(
+        Mpc3000Plugin::kDelayMix, plugin.paramValue(Mpc3000Plugin::kDelayMix));
+    CHECK(normalisedLo == Approx(0.25f).margin(1.0e-3f));
+
+    const opk::Event ccFull = midi(0xB0, 10, 127);
+    harness.render(64, std::span<const opk::Event>(&ccFull, 1));
+    const float normalisedHi = plugin.params().normalise(
+        Mpc3000Plugin::kDelayMix, plugin.paramValue(Mpc3000Plugin::kDelayMix));
+    CHECK(normalisedHi == Approx(0.75f).margin(1.0e-3f));
+
+    // Unrelated CC does nothing.
+    const float held = plugin.paramValue(Mpc3000Plugin::kDelayMix);
+    const opk::Event other = midi(0xB0, 11, 64);
+    harness.render(64, std::span<const opk::Event>(&other, 1));
+    CHECK(plugin.paramValue(Mpc3000Plugin::kDelayMix) == Approx(held));
+
+    const std::string cleared = plugin.uiAction("automation.clear", "fx.delay.mix");
+    CHECK(cleared.find("fx.delay.mix") == std::string::npos);
+    const opk::Event ccBack = midi(0xB0, 10, 0);
+    harness.render(64, std::span<const opk::Event>(&ccBack, 1));
+    CHECK(plugin.paramValue(Mpc3000Plugin::kDelayMix) == Approx(held));
+}
+
+TEST_CASE("automation slew ramps toward the target", "[mpc3000][midi][learn]") {
+    Harness harness;
+    auto& plugin = harness.plugin;
+    plugin.uiAction("automation.set", "id=mix.ch-1.gain;cc=20;min=0;max=1;slew=500");
+
+    // Start from a known position: 0 dB sits at normalised ~0.83 on -60..12 dB.
+    const float startNorm = plugin.params().normalise(
+        Mpc3000Plugin::kMixCh1Gain, plugin.paramValue(Mpc3000Plugin::kMixCh1Gain));
+
+    const opk::Event ccFull = midi(0xB0, 20, 127);
+    harness.render(64, std::span<const opk::Event>(&ccFull, 1));
+    const float afterOneBlock = plugin.params().normalise(
+        Mpc3000Plugin::kMixCh1Gain, plugin.paramValue(Mpc3000Plugin::kMixCh1Gain));
+
+    // 64 frames at 48 kHz is ~1.3 ms of a 500 ms ramp: it has started, not arrived.
+    CHECK(afterOneBlock > startNorm);
+    CHECK(afterOneBlock < startNorm + 0.05f);
+
+    // Run the ramp out (500 ms > 0.6 s of blocks); it must reach the target.
+    for (int block = 0; block < 40; ++block) harness.render(512);
+    const float settled = plugin.params().normalise(
+        Mpc3000Plugin::kMixCh1Gain, plugin.paramValue(Mpc3000Plugin::kMixCh1Gain));
+    CHECK(settled == Approx(1.0f).margin(1.0e-3f));
+}
+
+TEST_CASE("MIDI learn bindings round-trip through state", "[mpc3000][state][learn]") {
+    std::vector<std::byte> buffer(1u << 20);
+    std::size_t written = 0;
+    {
+        Harness source;
+        source.plugin.uiAction("automation.set", "id=fx.reverb.mix;cc=91;min=0;max=1;slew=0");
+        source.plugin.uiAction("automation.set", "id=mix.master.pan;cc=12;min=0.1;max=0.9;slew=20");
+        opk::StateWriter writer{std::span<std::byte>(buffer.data(), buffer.size())};
+        source.plugin.saveState(writer);
+        REQUIRE(writer.finalize());
+        written = writer.bytesWritten();
+    }
+
+    Harness restored;
+    opk::StateReader reader{std::span<const std::byte>(buffer.data(), written)};
+    REQUIRE(reader.ok());
+    REQUIRE(restored.plugin.loadState(reader));
+    const std::string state = restored.plugin.uiStateJson();
+    CHECK(state.find("\"fx.reverb.mix\":{\"cc\":91") != std::string::npos);
+    CHECK(state.find("\"mix.master.pan\":{\"cc\":12") != std::string::npos);
+    CHECK(state.find("\"slew\":20") != std::string::npos);
+
+    // The restored binding is live.
+    const opk::Event cc = midi(0xB0, 91, 127);
+    restored.render(64, std::span<const opk::Event>(&cc, 1));
+    const float norm = restored.plugin.params().normalise(
+        Mpc3000Plugin::kReverbMix, restored.plugin.paramValue(Mpc3000Plugin::kReverbMix));
+    CHECK(norm == Approx(1.0f).margin(1.0e-3f));
+}
+
+TEST_CASE("hosted VST3 section is present and reports errors", "[mpc3000][host]") {
+    Harness harness;
+    auto& plugin = harness.plugin;
+
+    const std::string idle = plugin.uiStateJson();
+    CHECK(idle.find("\"host\":{") != std::string::npos);
+    CHECK(idle.find("\"availableHost\":true") != std::string::npos);
+    CHECK(idle.find("\"effects\":[]") != std::string::npos);
+    CHECK(idle.find("\"instrument\":null") != std::string::npos);
+
+    // Loading from an empty scan list is refused and reported, not a crash.
+    plugin.uiAction("host.loadEffect", "0");
+    const std::string afterLoad = plugin.uiStateJson();
+    CHECK(afterLoad.find("\"error\":\"") != std::string::npos);
+    CHECK(afterLoad.find("\"effects\":[]") != std::string::npos);
+
+    // Loading, unloading and bypassing on an empty chain are harmless.
+    plugin.uiAction("host.unloadEffect", "0");
+    plugin.uiAction("host.unloadInstrument", "");
+    plugin.uiAction("host.bypassEffect", "0;1");
+    plugin.uiAction("host.bypassInstrument", "1");
+    CHECK(plugin.latencySamples() == harness.plugin.engine().getLatencySamples());
+
+    // Scanning an empty directory succeeds and finds nothing.
+    const auto emptyDir = std::filesystem::temp_directory_path() / "mpc3000-opk-host-empty";
+    std::filesystem::create_directories(emptyDir);
+    plugin.uiAction("host.scan", emptyDir.string());
+    CHECK(plugin.uiStateJson().find("\"available\":[]") != std::string::npos);
+    std::filesystem::remove_all(emptyDir);
+}
+
+TEST_CASE("hosted VST3 chain state round-trips when empty", "[mpc3000][state][host]") {
+    std::vector<std::byte> buffer(1u << 20);
+    std::size_t written = 0;
+    {
+        Harness source;
+        opk::StateWriter writer{std::span<std::byte>(buffer.data(), buffer.size())};
+        source.plugin.saveState(writer);
+        REQUIRE(writer.finalize());
+        written = writer.bytesWritten();
+    }
+    Harness restored;
+    opk::StateReader reader{std::span<const std::byte>(buffer.data(), written)};
+    REQUIRE(reader.ok());
+    REQUIRE(restored.plugin.loadState(reader));
+    CHECK(restored.plugin.uiStateJson().find("\"instrument\":null") != std::string::npos);
+    CHECK(restored.plugin.uiStateJson().find("\"effects\":[]") != std::string::npos);
+}
+
+// Real-plugin integration: set MPC3000_HOST_TEST_DIR to a folder with one or
+// more VST3 bundles (for example the OPK build's VST3 folder). Skipped when
+// unset so the suite stays host-independent.
+TEST_CASE("hosted VST3 effects chain loads, processes and round-trips state",
+          "[mpc3000][host][integration]") {
+    const char* dir = std::getenv("MPC3000_HOST_TEST_DIR");
+    if (dir == nullptr || *dir == '\0') {
+        WARN("MPC3000_HOST_TEST_DIR not set; hosted VST3 integration test skipped");
+        return;
+    }
+
+    Harness harness;
+    auto& plugin = harness.plugin;
+    plugin.uiAction("host.scan", dir);
+    const std::string scannedState = plugin.uiStateJson();
+    INFO(scannedState);
+    REQUIRE(scannedState.find("\"available\":[") != std::string::npos);
+    // Pick the first available plugin whose name this suite can host (any
+    // non-instrument effect reported by the scan).
+    int effectIndex = -1;
+    {
+        const std::size_t pos = scannedState.find("\"available\":[");
+        std::size_t cursor = pos;
+        while (true) {
+            const std::size_t indexAt = scannedState.find("\"index\":", cursor);
+            if (indexAt == std::string::npos) break;
+            const std::size_t instrumentAt = scannedState.find("\"instrument\":", indexAt);
+            if (instrumentAt == std::string::npos) break;
+            const bool isInstrument =
+                scannedState.compare(instrumentAt + 13, 4, "true") == 0;
+            // Only the first entry list (before "effects") belongs to the scan.
+            const std::size_t effectsAt = scannedState.find("\"effects\":", indexAt);
+            if (indexAt > effectsAt) break;
+            if (!isInstrument) {
+                effectIndex = std::atoi(scannedState.substr(indexAt + 8).c_str());
+                break;
+            }
+            cursor = instrumentAt + 13;
+        }
+    }
+    if (effectIndex < 0) {
+        WARN("no non-instrument VST3 found in MPC3000_HOST_TEST_DIR; skipped");
+        return;
+    }
+
+    plugin.uiAction("host.loadEffect", std::to_string(effectIndex));
+    const std::string loadedState = plugin.uiStateJson();
+    INFO(loadedState);
+    CHECK(loadedState.find("\"effects\":[{\"index\":0") != std::string::npos);
+
+    // Prepare again so the newly loaded slot gets the audio lifecycle, then
+    // render notes through the engine -> hosted chain.
+    harness.plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    CHECK(plugin.latencySamples() >= plugin.engine().getLatencySamples());
+
+    const opk::Event on = noteOn(30, 0.9f);
+    harness.render(256, std::span<const opk::Event>(&on, 1));
+    bool finite = true;
+    for (const float v : harness.left) finite = finite && std::isfinite(v);
+    for (const float v : harness.right) finite = finite && std::isfinite(v);
+    CHECK(finite);
+
+    // Bypass toggles through the action contract.
+    plugin.uiAction("host.bypassEffect", "0;1");
+    CHECK(plugin.uiStateJson().find("\"bypassed\":true") != std::string::npos);
+
+    // Save with the hosted effect, restore into a fresh instance.
+    std::vector<std::byte> buffer(2u << 20);
+    std::size_t written = 0;
+    {
+        opk::StateWriter writer{std::span<std::byte>(buffer.data(), buffer.size())};
+        plugin.saveState(writer);
+        REQUIRE(writer.finalize());
+        written = writer.bytesWritten();
+    }
+    {
+        Harness restored;
+        opk::StateReader reader{std::span<const std::byte>(buffer.data(), written)};
+        REQUIRE(reader.ok());
+        REQUIRE(restored.plugin.loadState(reader));
+        const std::string restoredState = restored.plugin.uiStateJson();
+        INFO(restoredState);
+        CHECK(restoredState.find("\"effects\":[{\"index\":0") != std::string::npos);
+        CHECK(restoredState.find("\"bypassed\":true") != std::string::npos);
+        restored.plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+        const opk::Event on2 = noteOn(30, 0.9f);
+        restored.render(256, std::span<const opk::Event>(&on2, 1));
+        CHECK(std::isfinite(restored.left[0]));
+    }
+
+    plugin.uiAction("host.unloadEffect", "0");
+    CHECK(plugin.uiStateJson().find("\"effects\":[]") != std::string::npos);
+}
+
+TEST_CASE("MPC 3000 editor protocol: UI_READY returns a complete snapshot", "[mpc3000][ui]") {
+    Mpc3000Plugin plugin;
+    CHECK(plugin.uiUsesCustomProtocol());
+
+    sendUi(plugin, Json{{"type", "UI_READY"}});
+    const std::vector<Json> events = pumpUi(plugin);
+    const Json* snapshot = findEvent(events, "SNAPSHOT");
+    REQUIRE(snapshot != nullptr);
+    CHECK((*snapshot)["protocolVersion"] == "1.1.0");
+    CHECK((*snapshot)["params"].is_object());
+    CHECK((*snapshot)["params"].size() > 1000);
+    CHECK((*snapshot)["params"].contains("fx.delay.mix"));
+    CHECK((*snapshot)["params"].contains("pad.0.level"));
+    CHECK((*snapshot)["params"].contains("mix.ch-1.gain"));
+    CHECK((*snapshot)["params"].contains("mix.master.gain"));
+    CHECK((*snapshot)["params"].contains("outstage.reconFc"));
+    CHECK((*snapshot)["transport"]["playMode"] == "pattern");
+    CHECK((*snapshot)["performance"]["noteRepeatRate"] == "1/16");
+    CHECK((*snapshot)["project"]["programMode"] == "drum");
+    CHECK((*snapshot)["sample"].is_null());
+    CHECK((*snapshot)["slices"].is_array());
+    CHECK((*snapshot)["pads"].size() == 128);
+    CHECK((*snapshot)["memory"]["slotsCap"] == 128);
+    CHECK((*snapshot)["sequencer"]["patterns"].is_array());
+    CHECK((*snapshot)["sequencer"]["trackCount"] == 8);
+    CHECK((*snapshot)["mixer"]["channels"].size() == 8);
+    CHECK((*snapshot)["mixer"]["buses"].size() == 2);
+    CHECK((*snapshot)["mixer"]["selectedChannelId"] == "ch-1");
+    CHECK((*snapshot)["fx"]["master"].is_array());
+    REQUIRE((*snapshot)["synths"]["synths"].size() == 1);
+    CHECK((*snapshot)["synths"]["synths"][0]["id"] == "chipstring");
+    CHECK((*snapshot)["synths"]["synths"][0]["params"].size() > 30);
+    CHECK((*snapshot)["pluginHost"]["scanned"] == false);
+    CHECK((*snapshot)["midi"]["learning"] == false);
+}
+
+TEST_CASE("MPC 3000 editor protocol: parameter, mixer, fx and transport commands", "[mpc3000][ui]") {
+    Harness harness;
+    sendUi(harness.plugin, Json{{"type", "UI_READY"}});
+    (void)pumpUi(harness.plugin);
+
+    // PARAM_SET flows through EngineHost and comes back as PARAM_CHANGED.
+    sendUi(harness.plugin, Json{{"type", "PARAM_SET"}, {"id", "fx.delay.mix"}, {"value", 0.42}});
+    harness.render(64);
+    std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* changed = findEvent(events, "PARAM_CHANGED");
+        REQUIRE(changed != nullptr);
+        CHECK((*changed)["id"] == "fx.delay.mix");
+        CHECK((*changed)["value"].get<double>() == Approx(0.42).margin(1.0e-4));
+        CHECK(harness.plugin.engine().params().getNormalized("fx.delay.mix") ==
+              Approx(0.42).margin(1.0e-4));
+    }
+
+    // A curated host parameter stays mirrored for host automation/state.
+    sendUi(harness.plugin, Json{{"type", "PARAM_SET"}, {"id", "master.gain"}, {"value", 0.75}});
+    harness.render(64);
+    CHECK(harness.plugin.params().normalise(0, harness.plugin.paramValue(0)) ==
+          Approx(0.75).margin(1.0e-3));
+
+    // Mixer patch updates the engine and replies with a snapshot.
+    sendUi(harness.plugin, Json{{"type", "MIXER_SET_CHANNEL"},
+                                {"channelId", "ch-2"},
+                                {"patch", Json{{"gainDb", -6.5}, {"pan", 25.0}, {"mute", true}}}});
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* snapshot = findEvent(events, "SNAPSHOT");
+        REQUIRE(snapshot != nullptr);
+        const Json& channel = (*snapshot)["mixer"]["channels"][1];
+        CHECK(channel["gainDb"].get<double>() == Approx(-6.5).margin(1.0e-4));
+        CHECK(channel["pan"].get<double>() == Approx(25.0).margin(1.0e-3));
+        CHECK(channel["mute"] == true);
+    }
+
+    // FX chain set and verify in the snapshot.
+    sendUi(harness.plugin, Json{{"type", "FX_CHAIN_SET"},
+                                {"bus", "master"},
+                                {"slots", Json::array({Json{{"type", "comp"}, {"bypass", false}}})}});
+    {
+        const auto chain = harness.plugin.engine().fxChainForBus(0);
+        REQUIRE(chain.size() == 1);
+        CHECK(chain[0].type == "comp");
+    }
+
+    // Transport play drains on the audio thread, then the tick reports it.
+    sendUi(harness.plugin, Json{{"type", "TRANSPORT"}, {"command", "play"}});
+    harness.render(64);
+    std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* transport = findEvent(events, "TRANSPORT_STATE");
+        REQUIRE(transport != nullptr);
+        CHECK((*transport)["state"]["playing"] == true);
+        CHECK(harness.plugin.engine().transport().playing == true);
+    }
+
+    // Sequencer loop edit replies with a snapshot of the new state.
+    sendUi(harness.plugin, Json{{"type", "SEQUENCER_SET_LOOP"},
+                                {"enabled", true},
+                                {"startBeat", 4.0},
+                                {"endBeat", 12.0}});
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* snapshot = findEvent(events, "SNAPSHOT");
+        REQUIRE(snapshot != nullptr);
+        CHECK((*snapshot)["transport"]["loopEnabled"] == true);
+        CHECK((*snapshot)["transport"]["loopStartBeat"].get<double>() == Approx(4.0));
+        CHECK((*snapshot)["transport"]["loopEndBeat"].get<double>() == Approx(12.0));
+    }
+
+    // Project save emits a usable payload; load echoes PROJECT_LOADED + SNAPSHOT.
+    sendUi(harness.plugin, Json{{"type", "PROJECT_SAVE"}});
+    std::string projectPayload;
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* saved = findEvent(events, "PROJECT_SNAPSHOT");
+        REQUIRE(saved != nullptr);
+        projectPayload = (*saved)["payload"].get<std::string>();
+        REQUIRE_FALSE(projectPayload.empty());
+    }
+    sendUi(harness.plugin, Json{{"type", "PROJECT_LOAD"}, {"payload", projectPayload}});
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* loaded = findEvent(events, "PROJECT_LOADED");
+        REQUIRE(loaded != nullptr);
+        CHECK((*loaded)["ok"] == true);
+        CHECK(findEvent(events, "SNAPSHOT") != nullptr);
+    }
+}
+
+TEST_CASE("MPC 3000 editor protocol: pad triggers, peaks and errors", "[mpc3000][ui]") {
+    Harness harness;
+    loadPadSample(harness.plugin, 0);
+
+    sendUi(harness.plugin, Json{{"type", "UI_READY"}});
+    std::string sampleId;
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* snapshot = findEvent(events, "SNAPSHOT");
+        REQUIRE(snapshot != nullptr);
+        REQUIRE_FALSE((*snapshot)["sample"].is_null());
+        sampleId = (*snapshot)["sample"]["id"].get<std::string>();
+        CHECK((*snapshot)["pads"][0]["sliceIndex"].is_number());
+    }
+
+    // PAD_TRIGGER goes through the EngineHost command queue.
+    sendUi(harness.plugin, Json{{"type", "PAD_TRIGGER"}, {"pad", 0}, {"velocity", 127}});
+    harness.render(64);
+    CHECK(harness.plugin.engine().padState(0).active);
+    std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    {
+        const auto events = pumpUi(harness.plugin);
+        bool padActive = false;
+        for (const auto& event : events) {
+            if (event.value("type", "") == "PAD_STATE" && event.value("pad", -1) == 0 &&
+                event.value("active", false)) {
+                padActive = true;
+            }
+        }
+        CHECK(padActive);
+    }
+    sendUi(harness.plugin, Json{{"type", "PAD_RELEASE"}, {"pad", 0}});
+    harness.render(64);
+
+    // Peaks request returns the MPKP binary payload, base64 encoded.
+    sendUi(harness.plugin, Json{{"type", "PEAKS_REQUEST"},
+                                {"sampleId", sampleId},
+                                {"level", 0},
+                                {"buckets", 64}});
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* peaks = findEvent(events, "PEAKS_DATA");
+        REQUIRE(peaks != nullptr);
+        const std::string data = (*peaks)["data"].get<std::string>();
+        REQUIRE_FALSE(data.empty());
+        CHECK(decodePeakMagic(data) == "MPK");
+    }
+
+    // Unknown parameters are ignored; malformed/invalid messages do not throw.
+    sendUi(harness.plugin, Json{{"type", "PARAM_SET"}, {"id", "no.such.param"}, {"value", 1.0}});
+    REQUIRE(harness.plugin.uiHandleRawMessage("{not json"));
+    const auto ignored = pumpUi(harness.plugin);
+    CHECK(findEvent(ignored, "ERROR") == nullptr);
+
+    // Preview range / stop and zero-crossing round-trip.
+    sendUi(harness.plugin, Json{{"type", "PREVIEW_RANGE"}, {"startFrame", 0}, {"endFrame", 1000}});
+    sendUi(harness.plugin, Json{{"type", "PREVIEW_STOP"}});
+    sendUi(harness.plugin, Json{{"type", "FIND_ZERO_CROSSING"}, {"frame", 1000}, {"radius", 64}, {"target", "start"}});
+    {
+        const auto events = pumpUi(harness.plugin);
+        const Json* crossing = findEvent(events, "ZERO_CROSSING_RESULT");
+        REQUIRE(crossing != nullptr);
+        CHECK((*crossing)["target"] == "start");
+        CHECK((*crossing)["snappedFrame"].is_number());
+    }
 }

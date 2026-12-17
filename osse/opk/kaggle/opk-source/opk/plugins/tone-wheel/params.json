@@ -8,17 +8,59 @@
   },
   "params": [
     {
-      "id": "gain",
-      "name": "Gain",
+      "id": "bass",
+      "name": "16' Bass",
       "unit": "dB",
       "kind": "continuous",
-      "min": -24,
-      "max": 24,
+      "min": -18,
+      "max": 18,
       "default": 0,
       "smoothMs": 20,
       "ui": {
         "control": "knob",
-        "group": "Main"
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "mid",
+      "name": "8' Body",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "treble",
+      "name": "1' Brilliance",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drawbars"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
       }
     },
     {
@@ -32,7 +74,21 @@
       "smoothMs": 20,
       "ui": {
         "control": "knob",
-        "group": "Main"
+        "group": "Character"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
       }
     }
   ],

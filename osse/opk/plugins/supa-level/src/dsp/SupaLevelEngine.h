@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <cstdint>
 #include <vector>
 
 #include "BarkModel.h"
@@ -98,7 +99,10 @@ namespace supalevel::dsp
         double olaScale_ { 1.0 / 1.5 };
         double timeCoeff_ { 0.0 };
 
-        int wp_ { 0 };            // input samples written
+        // 64-bit so a long session can never wrap into a negative index
+        // (the dry ring has its own per-sample cursor).
+        std::uint64_t wp_ { 0 };    // input samples written
+        std::uint64_t dryWp_ { 0 }; // dry delay ring cursor, per sample
         int sinceHop_ { 0 };
         int framesPending_ { 0 };
 

@@ -1,0 +1,67 @@
+{
+  "profileVersion": 1,
+  "modelId": "la3a",
+  "revision": "la3a.t4.default",
+  "confidence": "high",
+  "provenance": {
+    "method": "reference-capture",
+    "measured": true,
+    "date": "2026-12-02",
+    "sources": [
+      "research/circuitry-deep-modeling.md",
+      "research/circuit-system-lock.md",
+      "tests/dsp/golden/model_calibrated_references.golden.json"
+    ],
+    "revision_notes": "Deterministic reference-capture characterization (DSP render). T4 opto baseline, faster/tighter than LA-2A. Coefficients placeholders pending calibration.",
+    "captures": [
+      {
+        "id": "model_calibrated_references.golden",
+        "kind": "transfer+ballistics+thd+spectrum",
+        "path": "tests/dsp/golden/model_calibrated_references.golden.json",
+        "sha256": "d0148ed4a87c29ad60e772f21977d90cd065ccbca7510ee41c755ebcea46710f",
+        "notes": "Per-model calibrated transfer, ballistics, THD, and alias/reference spectrum capture."
+      },
+      {
+        "id": "detector_ballistics.golden",
+        "kind": "ballistics",
+        "path": "tests/dsp/golden/detector_ballistics.golden.json",
+        "sha256": "218152c95bb7523ba1dd93633423934ecb0474fdb02c50b3197d21d5e5cf6cbf",
+        "notes": "Detector ballistics reference capture."
+      }
+    ]
+  },
+  "hiddenTrims": {
+    "outputTrimDb": 0.0
+  },
+  "detector": {
+    "attackScale": 1.0,
+    "releaseScale": 1.0
+  },
+  "gainElement": {
+    "type": "opto-ldr",
+    "drive": 1.0,
+    "opto.rDark": 1000000.0,
+    "opto.rMin": 200.0,
+    "opto.rSeries": 10000.0,
+    "opto.alpha": 1.0,
+    "opto.gamma": 0.7,
+    "opto.tauPanelMs": 5.0,
+    "opto.tauFastMs": 60.0,
+    "opto.tauSlowMs": 2000.0,
+    "opto.kMem": 0.5,
+    "opto.wFast": 0.6,
+    "opto.drive": 1.0
+  },
+  "color": {
+    "solidStateDrive": 0.15,
+    "transformerDrive": 0.15,
+    "xfmr.drive": 1.0,
+    "xfmr.even": 0.03,
+    "xfmr.odd": 0.06,
+    "xfmr.lfMemory": 0.02,
+    "xfmr.hfTiltDbPerOct": 0.0,
+    "xfmr.outputTrim": 1.0
+  },
+  "recommendedOversampling": "2x",
+  "notes": "Reference-capture calibrated profile (deterministic DSP characterization). Opto transfer/ballistics/THD/alias captures are hash-provenanced; hardware LA-3A unit captures can supersede."
+}

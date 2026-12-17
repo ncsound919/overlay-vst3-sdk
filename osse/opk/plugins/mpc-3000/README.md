@@ -78,6 +78,23 @@ missing from an older payload keep their current values. The project snapshot is
 the engine's own JSON state (pads, mappings, programs, sequencer, parameter
 store), so an MPC project restored this way keeps its pad programs.
 
+## Standalone (Windows)
+
+`opk_mpc-3000-standalone` is a native OPK app shell around the same plugin:
+WASAPI output, WinMM MIDI input, the shared React UI in a WebView2 window, and
+the MPC 3000 engine. Space toggles the sequencer transport (120 BPM).
+
+```powershell
+cmake --build build --target opk_mpc-3000-standalone
+.\build\plugins\mpc-3000\opk_mpc-3000-standalone.exe
+```
+
+The UI host injects an in-memory `localStorage` fallback: WebView2 documents
+served with `NavigateToString` have an opaque origin where `localStorage`
+throws, and the React UI reads it during mount (symptom: black window, no
+`ui.ready`). Evidence: `standalone/evidence/bridge.log` records the audio
+device, UI `init` and meter ticks from a real run.
+
 ## Build and test
 
 ```powershell
@@ -97,11 +114,12 @@ that much memory free.
 ## Validation
 
 - Catch2: 18 cases / 2164 assertions, all passed (`opk_mpc_3000_tests.exe`,
-  run 2026-12-12) - parameter surface against the engine catalogue, defaults,
-  application, choices, silence, melodic and pad playback, note release, MIDI,
-  extremes, determinism, state round-trip and rejection, mono downmix,
-  oversized blocks, meters, latency and the import action.
-- pluginval strictness 5: **SUCCESS** (recorded).
+  first run 2026-12-12; re-run 2026-12-16 after syncing the engine's latest
+  channel-strip and output-stage fixes) - parameter surface against the engine
+  catalogue, defaults, application, choices, silence, melodic and pad playback,
+  note release, MIDI, extremes, determinism, state round-trip and rejection,
+  mono downmix, oversized blocks, meters, latency and the import action.
+- pluginval strictness 5: **SUCCESS** (re-run 2026-12-16 on the rebuilt VST3).
 
 ## Status
 

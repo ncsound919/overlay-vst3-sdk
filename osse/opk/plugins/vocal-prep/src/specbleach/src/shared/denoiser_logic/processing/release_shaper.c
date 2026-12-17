@@ -151,8 +151,10 @@ bool release_shaper_compute(ReleaseShaper* self, const float* magnitude,
     float weight = 1.0F;
     if (self->band_envelope[j] > SPECTRAL_EPSILON) {
       const float current_energy = fmaxf(band_energy, SPECTRAL_EPSILON);
+      // 10*log10(x) == 10*log10(2)*log2(x).
       const float gap_db =
-          10.0F * log10f(self->band_envelope[j] / current_energy);
+          3.010299956639812F *
+          log2f(self->band_envelope[j] / current_energy);
       const float normalized_gap = (gap_db - RELEASE_SHAPING_GAP_ONSET_DB) /
                                    RELEASE_SHAPING_GAP_RANGE_DB;
       weight = 1.0F - fmaxf(0.0F, fminf(1.0F, normalized_gap));

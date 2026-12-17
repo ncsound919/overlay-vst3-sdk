@@ -1,0 +1,411 @@
+{
+  "plugin": {
+    "id": "smokinmelody",
+    "name": "SmokinMelody",
+    "vendor": "Overlay",
+    "version": "1.0.0",
+    "uniqueId": 769081041
+  },
+  "params": [
+    {
+      "id": "seed",
+      "name": "Seed",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 999999,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "slider", "group": "Generate" }
+    },
+    {
+      "id": "bars",
+      "name": "Bars",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Generate" }
+    },
+    {
+      "id": "root",
+      "name": "Key",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 11,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Harmony" }
+    },
+    {
+      "id": "mode",
+      "name": "Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Harmony" }
+    },
+    {
+      "id": "strain_a",
+      "name": "Strain A",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Blend" }
+    },
+    {
+      "id": "strain_b",
+      "name": "Strain B",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Blend" }
+    },
+    {
+      "id": "blend",
+      "name": "Blend",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend" }
+    },
+    {
+      "id": "audition",
+      "name": "Audition",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Output" }
+    },
+    {
+      "id": "swing",
+      "name": "Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.18,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Groove" }
+    },
+    {
+      "id": "complexity",
+      "name": "Complexity",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Harmony" }
+    },
+    {
+      "id": "register_low",
+      "name": "Register Low",
+      "unit": "MIDI",
+      "kind": "int",
+      "min": 0,
+      "max": 127,
+      "default": 48,
+      "smoothMs": 0,
+      "ui": { "control": "slider", "group": "Engine" }
+    },
+    {
+      "id": "register_high",
+      "name": "Register High",
+      "unit": "MIDI",
+      "kind": "int",
+      "min": 0,
+      "max": 127,
+      "default": 84,
+      "smoothMs": 0,
+      "ui": { "control": "slider", "group": "Engine" }
+    },
+    {
+      "id": "register_span",
+      "name": "Max Span",
+      "unit": "st",
+      "kind": "int",
+      "min": 1,
+      "max": 60,
+      "default": 18,
+      "smoothMs": 0,
+      "ui": { "control": "slider", "group": "Engine" }
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "unit": "BPM",
+      "kind": "continuous",
+      "min": 20,
+      "max": 300,
+      "default": 120,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Groove" }
+    },
+    {
+      "id": "bass_behavior",
+      "name": "Bass Behavior",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Bass & Accents" }
+    },
+    {
+      "id": "accent_behavior",
+      "name": "Accent Behavior",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Bass & Accents" }
+    },
+    {
+      "id": "drum_bank",
+      "name": "Drum Bank",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Bass & Accents" }
+    },
+    {
+      "id": "track_progression_mute",
+      "name": "Progression Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_bass_mute",
+      "name": "Bass Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_accents_mute",
+      "name": "Accents Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_rhythm_mute",
+      "name": "Rhythm Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_progression_solo",
+      "name": "Progression Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_bass_solo",
+      "name": "Bass Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_accents_solo",
+      "name": "Accents Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "track_rhythm_solo",
+      "name": "Rhythm Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Tracks" }
+    },
+    {
+      "id": "player_enabled",
+      "name": "Player",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Player" }
+    },
+    {
+      "id": "blend_mode",
+      "name": "Blend Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Blend" }
+    },
+    {
+      "id": "weight_trap",
+      "name": "Trap Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_drill",
+      "name": "Drill Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_house",
+      "name": "House Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_pop",
+      "name": "Pop Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_jazz",
+      "name": "Jazz Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_gospel",
+      "name": "Gospel Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_hip_hop",
+      "name": "Hip Hop Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_rnb",
+      "name": "R&B Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    },
+    {
+      "id": "weight_neo_soul",
+      "name": "Neo Soul Weight",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Blend Lab" }
+    }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

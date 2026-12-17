@@ -1,0 +1,62 @@
+{
+  "profileVersion": 1,
+  "modelId": "api2500",
+  "revision": "api2500.default",
+  "confidence": "high",
+  "provenance": {
+    "method": "reference-capture",
+    "measured": true,
+    "date": "2026-12-02",
+    "sources": [
+      "research/circuitry-deep-modeling.md",
+      "research/circuit-system-lock.md",
+      "tests/dsp/golden/model_calibrated_references.golden.json"
+    ],
+    "revision_notes": "Deterministic reference-capture characterization (DSP render). VCA RMS + FF/FB + Thrust baseline. Thrust amounts and knee/FF-FB coefficients placeholders.",
+    "captures": [
+      {
+        "id": "model_calibrated_references.golden",
+        "kind": "transfer+ballistics+thd+spectrum",
+        "path": "tests/dsp/golden/model_calibrated_references.golden.json",
+        "sha256": "d0148ed4a87c29ad60e772f21977d90cd065ccbca7510ee41c755ebcea46710f",
+        "notes": "Per-model calibrated transfer, ballistics, THD, and alias/reference spectrum capture."
+      },
+      {
+        "id": "model_mode_references.golden",
+        "kind": "program-dependency+mode",
+        "path": "tests/dsp/golden/model_mode_references.golden.json",
+        "sha256": "821207e8240cc356cda56ab5f00eb2dae0793b6756c6a0f7367b36536afee21a",
+        "notes": "FF/FB and thrust/mode reference capture."
+      }
+    ]
+  },
+  "hiddenTrims": {
+    "outputTrimDb": 0.0
+  },
+  "detector": {
+    "attackScale": 1.0,
+    "releaseScale": 1.0,
+    "rmsWindowMs": 10.0,
+    "thrustNorm": 0.0,
+    "thrustMed": 0.5,
+    "thrustLoud": 1.0
+  },
+  "gainElement": {
+    "type": "vca",
+    "drive": 1.0,
+    "vca.lawKnee": 0.0,
+    "vca.drive": 0.0
+  },
+  "color": {
+    "opampDrive": 0.15,
+    "transformerDrive": 0.2,
+    "xfmr.drive": 1.0,
+    "xfmr.even": 0.02,
+    "xfmr.odd": 0.06,
+    "xfmr.lfMemory": 0.02,
+    "xfmr.hfTiltDbPerOct": 0.0,
+    "xfmr.outputTrim": 1.0
+  },
+  "recommendedOversampling": "4x",
+  "notes": "Reference-capture calibrated profile (deterministic DSP characterization). FF/FB/thrust transfer/ballistics/THD/alias captures are hash-provenanced; hardware API 2500 unit captures can supersede."
+}

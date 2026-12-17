@@ -823,6 +823,62 @@
         "control": "toggle",
         "group": "Unified"
       }
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Temporal"
+      }
+    },
+    {
+      "id": "wow",
+      "name": "Wow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.12,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Temporal"
+      }
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Temporal"
+      }
+    },
+    {
+      "id": "temporal_ping_pong",
+      "name": "Temporal Ping Pong",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Temporal"
+      }
     }
   ],
   "meters": [

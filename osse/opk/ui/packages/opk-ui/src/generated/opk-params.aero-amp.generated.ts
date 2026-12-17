@@ -14,6 +14,7 @@ export interface ParamDescriptor {
   skew: number;
   smoothMs: number;
   vst3Id: number;
+  options: readonly string[];
   ui: { control: ParamControl; group: string };
 }
 
@@ -37,6 +38,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1b5426fe,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -50,6 +52,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x53dcb77a,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -63,6 +66,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x438f3be5,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -76,6 +80,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x396f1a43,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -89,6 +94,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0xcd34f84,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -102,6 +108,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4a8dbf33,
+    options: [],
     ui: { control: "knob", group: "Output" },
   },
   {
@@ -115,6 +122,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x671cad9a,
+    options: [],
     ui: { control: "knob", group: "Tone Stack" },
   },
   {
@@ -128,6 +136,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x308b665a,
+    options: ["B15 Bass","SVT Bass","Tweed 5F6","Plexi 1959","JCM 800","Twin Reverb","AC30","Mark IIC+","Dual Rectifier"],
     ui: { control: "choice", group: "Amplifier" },
   },
   {
@@ -141,6 +150,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x74743fb1,
+    options: ["B15 1x15","SVT 8x10","Tweed 4x10","1960 4x12","Twin 2x12","Bypass"],
     ui: { control: "choice", group: "Amplifier" },
   },
   {
@@ -154,6 +164,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x6e8cf426,
+    options: [],
     ui: { control: "toggle", group: "Screwdriver" },
   },
   {
@@ -167,6 +178,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x30a813af,
+    options: [],
     ui: { control: "knob", group: "Screwdriver" },
   },
   {
@@ -180,6 +192,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0xc726d99,
+    options: [],
     ui: { control: "knob", group: "Screwdriver" },
   },
   {
@@ -193,6 +206,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x2ab10285,
+    options: [],
     ui: { control: "knob", group: "Screwdriver" },
   },
   {
@@ -206,6 +220,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x578f5b61,
+    options: [],
     ui: { control: "knob", group: "Output" },
   },
   {
@@ -219,6 +234,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x5dcb1cad,
+    options: [],
     ui: { control: "toggle", group: "Output" },
   },
 ] as const;

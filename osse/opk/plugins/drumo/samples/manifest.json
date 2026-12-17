@@ -1,0 +1,2354 @@
+{
+  "generatedBy": "tools/prepare-samples.mjs",
+  "sourceRoot": "C:/Users/Asus/Downloads/drums",
+  "kits": [
+    {
+      "id": "tr-808",
+      "name": "TR-808",
+      "label": "Roland TR-808",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Roland TR-808/TR-808Kick06.wav",
+          "local": "tr-808/01_TR-808Kick06.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Roland TR-808/TR-808Snare05.wav",
+          "local": "tr-808/02_TR-808Snare05.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Roland TR-808/TR-808Rim01.wav",
+          "local": "tr-808/03_TR-808Rim01.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Roland TR-808/TR-808Clap01.wav",
+          "local": "tr-808/04_TR-808Clap01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Roland TR-808/TR-808Hat_C02.wav",
+          "local": "tr-808/05_TR-808Hat_C02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Roland TR-808/TR-808Hat_O02.wav",
+          "local": "tr-808/06_TR-808Hat_O02.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Roland TR-808/TR-808Tom01.wav",
+          "local": "tr-808/07_TR-808Tom01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Roland TR-808/TR-808Tom03.wav",
+          "local": "tr-808/08_TR-808Tom03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Roland TR-808/TR-808Tom05.wav",
+          "local": "tr-808/09_TR-808Tom05.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Roland TR-808/TR-808Conga02.wav",
+          "local": "tr-808/10_TR-808Conga02.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Roland TR-808/TR-808Cow.wav",
+          "local": "tr-808/11_TR-808Cow.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAKER",
+          "file": "Roland TR-808/TR-808Shaker02.wav",
+          "local": "tr-808/12_TR-808Shaker02.wav"
+        },
+        {
+          "role": "perc",
+          "label": "CLAVE",
+          "file": "Roland TR-808/TR-808Clave.wav",
+          "local": "tr-808/13_TR-808Clave.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Roland TR-808/TR-808Ride01.wav",
+          "local": "tr-808/14_TR-808Ride01.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Roland TR-808/TR-808Ride03.wav",
+          "local": "tr-808/15_TR-808Ride03.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "TAMB",
+          "file": "Roland TR-808/TR-808Shaker01.wav",
+          "local": "tr-808/16_TR-808Shaker01.wav"
+        }
+      ]
+    },
+    {
+      "id": "linndrum",
+      "name": "LINNDRUM",
+      "label": "Linn LinnDrum",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Linn LinnDrum/Bassdrums/Bassdrum.wav",
+          "local": "linndrum/01_Bassdrum.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Linn LinnDrum/LinnSnare04.wav",
+          "local": "linndrum/02_LinnSnare04.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Linn LinnDrum/LinnRimshot.wav",
+          "local": "linndrum/03_LinnRimshot.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Linn LinnDrum/LinnClap.wav",
+          "local": "linndrum/04_LinnClap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Linn LinnDrum/LinnHat_C.wav",
+          "local": "linndrum/05_LinnHat_C.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Linn LinnDrum/LinnHat_O.wav",
+          "local": "linndrum/06_LinnHat_O.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT PD",
+          "file": "Linn LinnDrum/LinnHat_P.wav",
+          "local": "linndrum/07_LinnHat_P.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Linn LinnDrum/LinnTom01.wav",
+          "local": "linndrum/08_LinnTom01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Linn LinnDrum/LinnTom02.wav",
+          "local": "linndrum/09_LinnTom02.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 3",
+          "file": "Linn LinnDrum/Percussion/Tom H-01.wav",
+          "local": "linndrum/10_Tom H-01.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Linn LinnDrum/Percussion/Conga M-01.wav",
+          "local": "linndrum/11_Conga M-01.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Linn LinnDrum/LinnCowbell.wav",
+          "local": "linndrum/12_LinnCowbell.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Linn LinnDrum/LinnTamborine.wav",
+          "local": "linndrum/13_LinnTamborine.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAKER",
+          "file": "Linn LinnDrum/LinnShaker.wav",
+          "local": "linndrum/14_LinnShaker.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Linn LinnDrum/LinnCrash.wav",
+          "local": "linndrum/15_LinnCrash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Linn LinnDrum/LinnRide.wav",
+          "local": "linndrum/16_LinnRide.wav"
+        }
+      ]
+    },
+    {
+      "id": "dmx",
+      "name": "DMX",
+      "label": "Oberheim DMX",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Oberheim DMX/DMXKick01.wav",
+          "local": "dmx/01_DMXKick01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 1",
+          "file": "Oberheim DMX/DMXSnare02.wav",
+          "local": "dmx/02_DMXSnare02.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Oberheim DMX/DMXSnare03.wav",
+          "local": "dmx/03_DMXSnare03.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Oberheim DMX/DMXRim.wav",
+          "local": "dmx/04_DMXRim.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Oberheim DMX/DMXClap.wav",
+          "local": "dmx/05_DMXClap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Oberheim DMX/DMXHat_C.wav",
+          "local": "dmx/06_DMXHat_C.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Oberheim DMX/DMXHat_O.wav",
+          "local": "dmx/07_DMXHat_O.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Oberheim DMX/DMXTomLo.wav",
+          "local": "dmx/08_DMXTomLo.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Oberheim DMX/DMXTomMid.wav",
+          "local": "dmx/09_DMXTomMid.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Oberheim DMX/DMXTomHi.wav",
+          "local": "dmx/10_DMXTomHi.wav"
+        },
+        {
+          "role": "perc",
+          "label": "TIMB HI",
+          "file": "Oberheim DMX/DMXTimbaleHi.wav",
+          "local": "dmx/11_DMXTimbaleHi.wav"
+        },
+        {
+          "role": "perc",
+          "label": "TIMB LO",
+          "file": "Oberheim DMX/DMXTimbaleLo.wav",
+          "local": "dmx/12_DMXTimbaleLo.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Oberheim DMX/DMXTamborine.wav",
+          "local": "dmx/13_DMXTamborine.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "CABASA",
+          "file": "Oberheim DMX/DMXCabasa.wav",
+          "local": "dmx/14_DMXCabasa.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Oberheim DMX/DMXCrash.wav",
+          "local": "dmx/15_DMXCrash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Oberheim DMX/DMXRide.wav",
+          "local": "dmx/16_DMXRide.wav"
+        }
+      ]
+    },
+    {
+      "id": "cr-78",
+      "name": "CR-78",
+      "label": "Roland CR-78",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "CR-78-drumkit/CR78Kick.aif",
+          "local": "cr-78/01_CR78Kick.aif"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "CR-78-drumkit/CR78Kick2.aif",
+          "local": "cr-78/02_CR78Kick2.aif"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "CR-78-drumkit/CR78Snare.aif",
+          "local": "cr-78/03_CR78Snare.aif"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "CR-78-drumkit/CR78Snare2.aif",
+          "local": "cr-78/04_CR78Snare2.aif"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "CR-78-drumkit/CR78Side.aif",
+          "local": "cr-78/05_CR78Side.aif"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "CR-78-drumkit/CR78Clappy.aif",
+          "local": "cr-78/06_CR78Clappy.aif"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP 2",
+          "file": "CR-78-drumkit/CR78Clappy-2.aif",
+          "local": "cr-78/07_CR78Clappy-2.aif"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "CR-78-drumkit/CR78ClHH.aif",
+          "local": "cr-78/08_CR78ClHH.aif"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "CR-78-drumkit/CR78 OHH.aif",
+          "local": "cr-78/09_CR78 OHH.aif"
+        },
+        {
+          "role": "hat",
+          "label": "HAT 2",
+          "file": "CR-78-drumkit/CR78HH.aif",
+          "local": "cr-78/10_CR78HH.aif"
+        },
+        {
+          "role": "perc",
+          "label": "GUIRO",
+          "file": "CR-78-drumkit/CR78Guiro.aif",
+          "local": "cr-78/11_CR78Guiro.aif"
+        },
+        {
+          "role": "perc",
+          "label": "GUIRO 2",
+          "file": "CR-78-drumkit/CR78Guiro2.aif",
+          "local": "cr-78/12_CR78Guiro2.aif"
+        },
+        {
+          "role": "wood",
+          "label": "WOODBLK",
+          "file": "CR-78-drumkit/CR78Woodblock.aif",
+          "local": "cr-78/13_CR78Woodblock.aif"
+        },
+        {
+          "role": "perc",
+          "label": "C2",
+          "file": "CR-78-drumkit/CR78 C2.aif",
+          "local": "cr-78/14_CR78 C2.aif"
+        },
+        {
+          "role": "perc",
+          "label": "A1",
+          "file": "CR-78-drumkit/CR78A1.aif",
+          "local": "cr-78/15_CR78A1.aif"
+        },
+        {
+          "role": "perc",
+          "label": "F1",
+          "file": "CR-78-drumkit/CR78F1.aif",
+          "local": "cr-78/16_CR78F1.aif"
+        }
+      ]
+    },
+    {
+      "id": "drumulator",
+      "name": "DRUMULATR",
+      "label": "E-mu Drumulator",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Emu Drumulator/Bassdrum.wav",
+          "local": "drumulator/01_Bassdrum.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Emu Drumulator/DrumulatorKick02.wav",
+          "local": "drumulator/02_DrumulatorKick02.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Emu Drumulator/Snaredrum.wav",
+          "local": "drumulator/03_Snaredrum.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Emu Drumulator/DrumulatorSnare02.wav",
+          "local": "drumulator/04_DrumulatorSnare02.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Emu Drumulator/Rim Shot.wav",
+          "local": "drumulator/05_Rim Shot.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Emu Drumulator/Clap.wav",
+          "local": "drumulator/06_Clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Emu Drumulator/DrumulatorHat_C.wav",
+          "local": "drumulator/07_DrumulatorHat_C.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Emu Drumulator/DrumulatorHat_O.wav",
+          "local": "drumulator/08_DrumulatorHat_O.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT PD",
+          "file": "Emu Drumulator/DrumulatorHat_P.wav",
+          "local": "drumulator/09_DrumulatorHat_P.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Emu Drumulator/Tom L.wav",
+          "local": "drumulator/10_Tom L.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Emu Drumulator/Tom M.wav",
+          "local": "drumulator/11_Tom M.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Emu Drumulator/Tom H.wav",
+          "local": "drumulator/12_Tom H.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Emu Drumulator/DrumulatorConga01.wav",
+          "local": "drumulator/13_DrumulatorConga01.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Emu Drumulator/Cowbell.wav",
+          "local": "drumulator/14_Cowbell.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Emu Drumulator/DrumulatorTamborine.wav",
+          "local": "drumulator/15_DrumulatorTamborine.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Emu Drumulator/DrumulatorCrash.wav",
+          "local": "drumulator/16_DrumulatorCrash.wav"
+        }
+      ]
+    },
+    {
+      "id": "lm-1",
+      "name": "LM-1",
+      "label": "Linn Drum LM1",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Linn Drum LM1/bass1.wav",
+          "local": "lm-1/01_bass1.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Linn Drum LM1/bass6.wav",
+          "local": "lm-1/02_bass6.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Linn Drum LM1/snare.wav",
+          "local": "lm-1/03_snare.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Linn Drum LM1/snar23.wav",
+          "local": "lm-1/04_snar23.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Linn Drum LM1/sstk1.wav",
+          "local": "lm-1/05_sstk1.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Linn Drum LM1/clap.wav",
+          "local": "lm-1/06_clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT",
+          "file": "Linn Drum LM1/hihat1.wav",
+          "local": "lm-1/07_hihat1.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Linn Drum LM1/crsh1.wav",
+          "local": "lm-1/08_crsh1.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Linn Drum LM1/ride1.wav",
+          "local": "lm-1/09_ride1.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Linn Drum LM1/cga2.wav",
+          "local": "lm-1/10_cga2.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Linn Drum LM1/cowbel.wav",
+          "local": "lm-1/11_cowbel.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Linn Drum LM1/tamb.wav",
+          "local": "lm-1/12_tamb.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAKER",
+          "file": "Linn Drum LM1/shake.wav",
+          "local": "lm-1/13_shake.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SNAP",
+          "file": "Linn Drum LM1/snap101.wav",
+          "local": "lm-1/14_snap101.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Linn Drum LM1/tom1.wav",
+          "local": "lm-1/15_tom1.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Linn Drum LM1/tom7.wav",
+          "local": "lm-1/16_tom7.wav"
+        }
+      ]
+    },
+    {
+      "id": "lm-2",
+      "name": "LM-2",
+      "label": "Linn Drum LM2",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK H",
+          "file": "Linn Drum LM2/Linn kick hard.wav",
+          "local": "lm-2/01_Linn kick hard.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK S",
+          "file": "Linn Drum LM2/Linn kick soft.wav",
+          "local": "lm-2/02_Linn kick soft.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE H",
+          "file": "Linn Drum LM2/Linn Snare hard.wav",
+          "local": "lm-2/03_Linn Snare hard.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE M",
+          "file": "Linn Drum LM2/Linn Snare mid.wav",
+          "local": "lm-2/04_Linn Snare mid.wav"
+        },
+        {
+          "role": "rim",
+          "label": "SIDE ST",
+          "file": "Linn Drum LM2/Linn Sidestick.wav",
+          "local": "lm-2/05_Linn Sidestick.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Linn Drum LM2/Linn clap.wav",
+          "local": "lm-2/06_Linn clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Linn Drum LM2/Linn cl hat.wav",
+          "local": "lm-2/07_Linn cl hat.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Linn Drum LM2/Linn open hat.wav",
+          "local": "lm-2/08_Linn open hat.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Linn Drum LM2/Linn High tom.wav",
+          "local": "lm-2/09_Linn High tom.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Linn Drum LM2/Linn mid tom.wav",
+          "local": "lm-2/10_Linn mid tom.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Linn Drum LM2/Linn lo tom.wav",
+          "local": "lm-2/11_Linn lo tom.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA H",
+          "file": "Linn Drum LM2/Linn hi conga.wav",
+          "local": "lm-2/12_Linn hi conga.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA L",
+          "file": "Linn Drum LM2/Linn low conga.wav",
+          "local": "lm-2/13_Linn low conga.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Linn Drum LM2/Linn cowbell.wav",
+          "local": "lm-2/14_Linn cowbell.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Linn Drum LM2/Linn Crash.wav",
+          "local": "lm-2/15_Linn Crash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE H",
+          "file": "Linn Drum LM2/Linn ride hard.wav",
+          "local": "lm-2/16_Linn ride hard.wav"
+        }
+      ]
+    },
+    {
+      "id": "korg-m1",
+      "name": "KORG M1",
+      "label": "Korg M1",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Korg M1/Bassdrums/Bassdrum-01.wav",
+          "local": "korg-m1/01_Bassdrum-01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Korg M1/Snaredrums/Snaredrum-01.wav",
+          "local": "korg-m1/02_Snaredrum-01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Korg M1/Snaredrums/Snaredrum-02.wav",
+          "local": "korg-m1/03_Snaredrum-02.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Korg M1/Snaredrums/Sideststick.wav",
+          "local": "korg-m1/04_Sideststick.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Korg M1/Percussion/Clap.wav",
+          "local": "korg-m1/05_Clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Korg M1/Cymbals/Hat Closed-01.wav",
+          "local": "korg-m1/06_Hat Closed-01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Korg M1/Cymbals/Hat Open-01.wav",
+          "local": "korg-m1/07_Hat Open-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Korg M1/Percussion/Tom-01.wav",
+          "local": "korg-m1/08_Tom-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Korg M1/Percussion/Tom-02.wav",
+          "local": "korg-m1/09_Tom-02.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Korg M1/Percussion/Tom-03.wav",
+          "local": "korg-m1/10_Tom-03.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Korg M1/Percussion/Conga-01.wav",
+          "local": "korg-m1/11_Conga-01.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Korg M1/Percussion/Cowbel.wav",
+          "local": "korg-m1/12_Cowbel.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Korg M1/Percussion/Tambourine.wav",
+          "local": "korg-m1/13_Tambourine.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAKER",
+          "file": "Korg M1/Percussion/Shakers.wav",
+          "local": "korg-m1/14_Shakers.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Korg M1/Cymbals/Crash.wav",
+          "local": "korg-m1/15_Crash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Korg M1/Cymbals/Ride.wav",
+          "local": "korg-m1/16_Ride.wav"
+        }
+      ]
+    },
+    {
+      "id": "minipops",
+      "name": "MINIPOPS",
+      "label": "Korg Minipops",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Korg Minipops/BASSDRUM/Bassdrum-01.wav",
+          "local": "minipops/01_Bassdrum-01.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Korg Minipops/BASSDRUM/Bassdrum-07.wav",
+          "local": "minipops/02_Bassdrum-07.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 3",
+          "file": "Korg Minipops/BASSDRUM/Bassdrum-04.wav",
+          "local": "minipops/03_Bassdrum-04.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Korg Minipops/SNARES/Snaredrum-01.wav",
+          "local": "minipops/04_Snaredrum-01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Korg Minipops/SNARES/Snaredrum-05.wav",
+          "local": "minipops/05_Snaredrum-05.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 3",
+          "file": "Korg Minipops/SNARES/Snaredrum-09.wav",
+          "local": "minipops/06_Snaredrum-09.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 4",
+          "file": "Korg Minipops/SNARES/Snaredrum-13.wav",
+          "local": "minipops/07_Snaredrum-13.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Korg Minipops/CYMBALS/Hat Closed-01.wav",
+          "local": "minipops/08_Hat Closed-01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL 2",
+          "file": "Korg Minipops/CYMBALS/Hat Closed-03.wav",
+          "local": "minipops/09_Hat Closed-03.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Korg Minipops/CYMBALS/Hat Open-01.wav",
+          "local": "minipops/10_Hat Open-01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP 2",
+          "file": "Korg Minipops/CYMBALS/Hat Open-03.wav",
+          "local": "minipops/11_Hat Open-03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM",
+          "file": "Korg Minipops/MISC/Tom-01.wav",
+          "local": "minipops/12_Tom-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 2",
+          "file": "Korg Minipops/MISC/Tom-02.wav",
+          "local": "minipops/13_Tom-02.wav"
+        },
+        {
+          "role": "wood",
+          "label": "WOODBLK",
+          "file": "Korg Minipops/MISC/Woodblock-01.wav",
+          "local": "minipops/14_Woodblock-01.wav"
+        },
+        {
+          "role": "wood",
+          "label": "WOOD 2",
+          "file": "Korg Minipops/MISC/Woodblock-02.wav",
+          "local": "minipops/15_Woodblock-02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL 3",
+          "file": "Korg Minipops/CYMBALS/Hat Closed-02.wav",
+          "local": "minipops/16_Hat Closed-02.wav"
+        }
+      ]
+    },
+    {
+      "id": "dr-550",
+      "name": "DR-550",
+      "label": "Boss DR-550",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Boss DR-550/DR550Kick01.wav",
+          "local": "dr-550/01_DR550Kick01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Boss DR-550/DR550Snare01.wav",
+          "local": "dr-550/02_DR550Snare01.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Boss DR-550/DR550Rim.wav",
+          "local": "dr-550/03_DR550Rim.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Boss DR-550/DR550Clap01.wav",
+          "local": "dr-550/04_DR550Clap01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Boss DR-550/DR550Hat01_C.wav",
+          "local": "dr-550/05_DR550Hat01_C.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Boss DR-550/DR550Hat01_O.wav",
+          "local": "dr-550/06_DR550Hat01_O.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Boss DR-550/DR550Tom01_Lo.wav",
+          "local": "dr-550/07_DR550Tom01_Lo.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Boss DR-550/DR550Tom01_M.wav",
+          "local": "dr-550/08_DR550Tom01_M.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Boss DR-550/DR550Tom01_Hi.wav",
+          "local": "dr-550/09_DR550Tom01_Hi.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Boss DR-550/DR550Conga_Hi.wav",
+          "local": "dr-550/10_DR550Conga_Hi.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Boss DR-550/DR550Cowbell.wav",
+          "local": "dr-550/11_DR550Cowbell.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Boss DR-550/DR550Tamborine.wav",
+          "local": "dr-550/12_DR550Tamborine.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "MARACAS",
+          "file": "Boss DR-550/DR550Maracas.wav",
+          "local": "dr-550/13_DR550Maracas.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Boss DR-550/DR550Crash01.wav",
+          "local": "dr-550/14_DR550Crash01.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Boss DR-550/DR550Ride01.wav",
+          "local": "dr-550/15_DR550Ride01.wav"
+        },
+        {
+          "role": "agogo",
+          "label": "AGOGO",
+          "file": "Boss DR-550/DR550AgogoHi.wav",
+          "local": "dr-550/16_DR550AgogoHi.wav"
+        }
+      ]
+    },
+    {
+      "id": "sd-5",
+      "name": "SIM SD-5",
+      "label": "Simmons SD-5",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK 1",
+          "file": "SIMMONS SD-5/MaxV - SDS5 kick 1.wav",
+          "local": "sd-5/01_MaxV - SDS5 kick 1.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "SIMMONS SD-5/MaxV - SDS5 kick 2.wav",
+          "local": "sd-5/02_MaxV - SDS5 kick 2.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE HI",
+          "file": "SIMMONS SD-5/MaxV - SDS5 Snare hi 1.wav",
+          "local": "sd-5/03_MaxV - SDS5 Snare hi 1.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE MD",
+          "file": "SIMMONS SD-5/MaxV - SDS5 snare mid.wav",
+          "local": "sd-5/04_MaxV - SDS5 snare mid.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 1",
+          "file": "SIMMONS SD-5/MaxV - SDS5 tom 1.wav",
+          "local": "sd-5/05_MaxV - SDS5 tom 1.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 2",
+          "file": "SIMMONS SD-5/MaxV - SDS5 tom 2.wav",
+          "local": "sd-5/06_MaxV - SDS5 tom 2.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 3",
+          "file": "SIMMONS SD-5/MaxV - SDS5 tom 3.wav",
+          "local": "sd-5/07_MaxV - SDS5 tom 3.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 4",
+          "file": "SIMMONS SD-5/MaxV - SDS5 tom 4.wav",
+          "local": "sd-5/08_MaxV - SDS5 tom 4.wav"
+        },
+        {
+          "role": "perc",
+          "label": "CRACK",
+          "file": "SIMMONS SD-5/MaxV - SDS5 Crack.wav",
+          "local": "sd-5/09_MaxV - SDS5 Crack.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 01",
+          "file": "SIMMONS SD-5/MaxV - SDS5 01.wav",
+          "local": "sd-5/10_MaxV - SDS5 01.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 03",
+          "file": "SIMMONS SD-5/MaxV - SDS5 03.wav",
+          "local": "sd-5/11_MaxV - SDS5 03.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 05",
+          "file": "SIMMONS SD-5/MaxV - SDS5 05.wav",
+          "local": "sd-5/12_MaxV - SDS5 05.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 08",
+          "file": "SIMMONS SD-5/MaxV - SDS5 08.wav",
+          "local": "sd-5/13_MaxV - SDS5 08.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 12",
+          "file": "SIMMONS SD-5/MaxV - SDS5 12.wav",
+          "local": "sd-5/14_MaxV - SDS5 12.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 17",
+          "file": "SIMMONS SD-5/MaxV - SDS5 17.wav",
+          "local": "sd-5/15_MaxV - SDS5 17.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SD5 22",
+          "file": "SIMMONS SD-5/MaxV - SDS5 22.wav",
+          "local": "sd-5/16_MaxV - SDS5 22.wav"
+        }
+      ]
+    },
+    {
+      "id": "drm-1",
+      "name": "DRM-1",
+      "label": "Vermona DRM1",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Kick.wav",
+          "local": "drm-1/01_Vermona DRM - Kick.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Vermona DRM1/DRM Kit 02/Vermona Drum - Kick.wav",
+          "local": "drm-1/02_Vermona Drum - Kick.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 1",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Snare 01.wav",
+          "local": "drm-1/03_Vermona DRM - Snare 01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Snare 02.wav",
+          "local": "drm-1/04_Vermona DRM - Snare 02.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Handclap.wav",
+          "local": "drm-1/05_Vermona DRM - Handclap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - HHC.wav",
+          "local": "drm-1/06_Vermona DRM - HHC.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - HHO.wav",
+          "local": "drm-1/07_Vermona DRM - HHO.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Tom High.wav",
+          "local": "drm-1/08_Vermona DRM - Tom High.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Tom Medium.wav",
+          "local": "drm-1/09_Vermona DRM - Tom Medium.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Tom Low.wav",
+          "local": "drm-1/10_Vermona DRM - Tom Low.wav"
+        },
+        {
+          "role": "perc",
+          "label": "CLAVE",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Clave.wav",
+          "local": "drm-1/11_Vermona DRM - Clave.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Cowbell.wav",
+          "local": "drm-1/12_Vermona DRM - Cowbell.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CYMBAL",
+          "file": "Vermona DRM1/DRM Kit 03/Vermona DRM - Cymbal.wav",
+          "local": "drm-1/13_Vermona DRM - Cymbal.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAK L",
+          "file": "Vermona DRM1/DRM Kit 02/Vermona Drum - Shaker Long.wav",
+          "local": "drm-1/14_Vermona Drum - Shaker Long.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "SHAK S",
+          "file": "Vermona DRM1/DRM Kit 02/Vermona Drum - Shaker Short.wav",
+          "local": "drm-1/15_Vermona Drum - Shaker Short.wav"
+        },
+        {
+          "role": "perc",
+          "label": "CLAVE 2",
+          "file": "Vermona DRM1/DRM Kit 02/Vermona Drum - Clave.wav",
+          "local": "drm-1/16_Vermona Drum - Clave.wav"
+        }
+      ]
+    },
+    {
+      "id": "vox-drum-box",
+      "name": "VOX DRUM",
+      "label": "VOX DrumBox",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "VOX DRUMBOX/voxbd01.wav",
+          "local": "vox-drum-box/01_voxbd01.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "VOX DRUMBOX/voxbd03.wav",
+          "local": "vox-drum-box/02_voxbd03.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "VOX DRUMBOX/voxsd01.wav",
+          "local": "vox-drum-box/03_voxsd01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "VOX DRUMBOX/voxsd03.wav",
+          "local": "vox-drum-box/04_voxsd03.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT",
+          "file": "VOX DRUMBOX/voxhh01.wav",
+          "local": "vox-drum-box/05_voxhh01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT 2",
+          "file": "VOX DRUMBOX/voxhh03.wav",
+          "local": "vox-drum-box/06_voxhh03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM A1",
+          "file": "VOX DRUMBOX/voxtoma1.wav",
+          "local": "vox-drum-box/07_voxtoma1.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM A2",
+          "file": "VOX DRUMBOX/voxtoma2.wav",
+          "local": "vox-drum-box/08_voxtoma2.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM B1",
+          "file": "VOX DRUMBOX/voxtomb1.wav",
+          "local": "vox-drum-box/09_voxtomb1.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM B2",
+          "file": "VOX DRUMBOX/voxtomb2.wav",
+          "local": "vox-drum-box/10_voxtomb2.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CYMBAL",
+          "file": "VOX DRUMBOX/voxcym1.wav",
+          "local": "vox-drum-box/11_voxcym1.wav"
+        },
+        {
+          "role": "ride",
+          "label": "CYMBAL 2",
+          "file": "VOX DRUMBOX/voxcym2.wav",
+          "local": "vox-drum-box/12_voxcym2.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "VOX DRUMBOX/voxrim1.wav",
+          "local": "vox-drum-box/13_voxrim1.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM 2",
+          "file": "VOX DRUMBOX/voxrimb1.wav",
+          "local": "vox-drum-box/14_voxrimb1.wav"
+        },
+        {
+          "role": "wood",
+          "label": "WOOD 1",
+          "file": "VOX DRUMBOX/voxwood1.wav",
+          "local": "vox-drum-box/15_voxwood1.wav"
+        },
+        {
+          "role": "wood",
+          "label": "WOOD 2",
+          "file": "VOX DRUMBOX/voxwood2.wav",
+          "local": "vox-drum-box/16_voxwood2.wav"
+        }
+      ]
+    },
+    {
+      "id": "tr-909",
+      "name": "TR-909",
+      "label": "Roland TR-909",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Roland TR-909/TR-909Kick 01.wav",
+          "local": "tr-909/01_TR-909Kick 01.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Roland TR-909/TR-909Kick 04.wav",
+          "local": "tr-909/02_TR-909Kick 04.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Roland TR-909/TR-909Snare 01.wav",
+          "local": "tr-909/03_TR-909Snare 01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Roland TR-909/TR-909Snare 05.wav",
+          "local": "tr-909/04_TR-909Snare 05.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 3",
+          "file": "Roland TR-909/TR-909Snare 10.wav",
+          "local": "tr-909/05_TR-909Snare 10.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Roland TR-909/TR-909Rim.wav",
+          "local": "tr-909/06_TR-909Rim.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Roland TR-909/TR-909Clap.wav",
+          "local": "tr-909/07_TR-909Clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Roland TR-909/TR-909Hat C 01.wav",
+          "local": "tr-909/08_TR-909Hat C 01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL 2",
+          "file": "Roland TR-909/TR-909Hat C 02.wav",
+          "local": "tr-909/09_TR-909Hat C 02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Roland TR-909/TR-909Hat O 02.wav",
+          "local": "tr-909/10_TR-909Hat O 02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP 2",
+          "file": "Roland TR-909/TR-909Hat O 03.wav",
+          "local": "tr-909/11_TR-909Hat O 03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Roland TR-909/TR-909Tom Low 01.wav",
+          "local": "tr-909/12_TR-909Tom Low 01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Roland TR-909/TR-909Tom Mid 01.wav",
+          "local": "tr-909/13_TR-909Tom Mid 01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Roland TR-909/TR-909Tom Hi 01.wav",
+          "local": "tr-909/14_TR-909Tom Hi 01.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Roland TR-909/TR-909Crash.wav",
+          "local": "tr-909/15_TR-909Crash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Roland TR-909/TR-909Ride.wav",
+          "local": "tr-909/16_TR-909Ride.wav"
+        }
+      ]
+    },
+    {
+      "id": "mpc-60",
+      "name": "MPC-60",
+      "label": "Akai MPC-60",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Akai MPC-60/Bassdrum.wav",
+          "local": "mpc-60/01_Bassdrum.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK GT",
+          "file": "Akai MPC-60/Bassdrum Gated.wav",
+          "local": "mpc-60/02_Bassdrum Gated.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 1",
+          "file": "Akai MPC-60/Snare 1.wav",
+          "local": "mpc-60/03_Snare 1.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Akai MPC-60/Snare 2.wav",
+          "local": "mpc-60/04_Snare 2.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 3",
+          "file": "Akai MPC-60/Snare 3.wav",
+          "local": "mpc-60/05_Snare 3.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM GT",
+          "file": "Akai MPC-60/Rim Gated.wav",
+          "local": "mpc-60/06_Rim Gated.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Akai MPC-60/Clap.wav",
+          "local": "mpc-60/07_Clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Akai MPC-60/Closed Hat.wav",
+          "local": "mpc-60/08_Closed Hat.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Akai MPC-60/Open Hat.wav",
+          "local": "mpc-60/09_Open Hat.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Akai MPC-60/Tom L.wav",
+          "local": "mpc-60/10_Tom L.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Akai MPC-60/Tom M.wav",
+          "local": "mpc-60/11_Tom M.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Akai MPC-60/Tom H.wav",
+          "local": "mpc-60/12_Tom H.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA H",
+          "file": "Akai MPC-60/Conga H.wav",
+          "local": "mpc-60/13_Conga H.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA L",
+          "file": "Akai MPC-60/Conga L.wav",
+          "local": "mpc-60/14_Conga L.wav"
+        },
+        {
+          "role": "perc",
+          "label": "BONGO",
+          "file": "Akai MPC-60/Bongo.wav",
+          "local": "mpc-60/15_Bongo.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Akai MPC-60/Crash.wav",
+          "local": "mpc-60/16_Crash.wav"
+        }
+      ]
+    },
+    {
+      "id": "sp12",
+      "name": "SP-12",
+      "label": "E-mu SP-12",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Emu SP12/BASSDRUM/Bassdrum-01.wav",
+          "local": "sp12/01_Bassdrum-01.wav"
+        },
+        {
+          "role": "kick",
+          "label": "KICK 2",
+          "file": "Emu SP12/BASSDRUM/Bassdrum-03.wav",
+          "local": "sp12/02_Bassdrum-03.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Emu SP12/SNARES/Snaredrum-01.wav",
+          "local": "sp12/03_Snaredrum-01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Emu SP12/SNARES/Snaredrum-05.wav",
+          "local": "sp12/04_Snaredrum-05.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Emu SP12/SNARES/Rim Shot-01.wav",
+          "local": "sp12/05_Rim Shot-01.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Emu SP12/SNARES/CLAP1.WAV",
+          "local": "sp12/06_CLAP1.WAV"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Emu SP12/Cymbals/Hat Closed-02.wav",
+          "local": "sp12/07_Hat Closed-02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Emu SP12/Cymbals/Hhopen1.wav",
+          "local": "sp12/08_Hhopen1.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Emu SP12/Cymbals/Crash.wav",
+          "local": "sp12/09_Crash.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Emu SP12/Cymbals/Ride.wav",
+          "local": "sp12/10_Ride.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Emu SP12/Toms/Tom L-01.wav",
+          "local": "sp12/11_Tom L-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Emu SP12/Toms/Tom M-01.wav",
+          "local": "sp12/12_Tom M-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Emu SP12/Toms/Tom H-01.wav",
+          "local": "sp12/13_Tom H-01.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Emu SP12/Percussion/Cowbell.wav",
+          "local": "sp12/14_Cowbell.wav"
+        },
+        {
+          "role": "perc",
+          "label": "METAL",
+          "file": "Emu SP12/Misc/Metal-01.wav",
+          "local": "sp12/15_Metal-01.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SCRATCH",
+          "file": "Emu SP12/Misc/Scratch.wav",
+          "local": "sp12/16_Scratch.wav"
+        }
+      ]
+    },
+    {
+      "id": "ace-tone",
+      "name": "RHYTHM ACE",
+      "label": "Ace Tone Rhythm Ace",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Kick.wav",
+          "local": "ace-tone/01_RA Kick.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Snare.wav",
+          "local": "ace-tone/02_RA Snare.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Rim.wav",
+          "local": "ace-tone/03_RA Rim.wav"
+        },
+        {
+          "role": "perc",
+          "label": "CLAVE",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Clave.wav",
+          "local": "ace-tone/04_RA Clave.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Cl Hat.wav",
+          "local": "ace-tone/05_RA Cl Hat.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Ace Tone Rhythm Ace/HHOP.WAV",
+          "local": "ace-tone/06_HHOP.WAV"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Cowbell.wav",
+          "local": "ace-tone/07_RA Cowbell.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CYMBAL",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Cymbal.wav",
+          "local": "ace-tone/08_RA Cymbal.wav"
+        },
+        {
+          "role": "perc",
+          "label": "GUIRO",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Guiro.wav",
+          "local": "ace-tone/09_RA Guiro.wav"
+        },
+        {
+          "role": "conga",
+          "label": "BONGO H",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Hi Bongo.wav",
+          "local": "ace-tone/10_RA Hi Bongo.wav"
+        },
+        {
+          "role": "conga",
+          "label": "BONGO L",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Lo Bongo.wav",
+          "local": "ace-tone/11_RA Lo Bongo.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Lo Conga.wav",
+          "local": "ace-tone/12_RA Lo Conga.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "MARACAS",
+          "file": "Ace Tone Rhythm Ace/Acetone Rhythm Ace/RA Maracas.wav",
+          "local": "ace-tone/13_RA Maracas.wav"
+        },
+        {
+          "role": "perc",
+          "label": "PERC 1",
+          "file": "Ace Tone Rhythm Ace/PERC1.WAV",
+          "local": "ace-tone/14_PERC1.WAV"
+        },
+        {
+          "role": "perc",
+          "label": "PERC 2",
+          "file": "Ace Tone Rhythm Ace/PERC2.WAV",
+          "local": "ace-tone/15_PERC2.WAV"
+        },
+        {
+          "role": "perc",
+          "label": "PERC 3",
+          "file": "Ace Tone Rhythm Ace/PERC3.WAV",
+          "local": "ace-tone/16_PERC3.WAV"
+        }
+      ]
+    },
+    {
+      "id": "casio-mt100",
+      "name": "MT-100",
+      "label": "Casio MT-100",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "BD",
+          "file": "Casio MT-100/00.wav",
+          "local": "casio-mt100/01_00.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Casio MT-100/01.wav",
+          "local": "casio-mt100/02_01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Casio MT-100/02.wav",
+          "local": "casio-mt100/03_02.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Casio MT-100/03.wav",
+          "local": "casio-mt100/04_03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Casio MT-100/04.wav",
+          "local": "casio-mt100/05_04.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Casio MT-100/05.wav",
+          "local": "casio-mt100/06_05.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 1",
+          "file": "Casio MT-100/06.wav",
+          "local": "casio-mt100/07_06.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 2",
+          "file": "Casio MT-100/07.wav",
+          "local": "casio-mt100/08_07.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 3",
+          "file": "Casio MT-100/08.wav",
+          "local": "casio-mt100/09_08.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 4",
+          "file": "Casio MT-100/09.wav",
+          "local": "casio-mt100/10_09.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 5",
+          "file": "Casio MT-100/10.wav",
+          "local": "casio-mt100/11_10.wav"
+        }
+      ]
+    },
+    {
+      "id": "ddm220",
+      "name": "DDM-220",
+      "label": "Korg DDM-220",
+      "pads": [
+        {
+          "role": "agogo",
+          "label": "AGOGO H",
+          "file": "Korg DDM220/DDM220Agogo_Hi.wav",
+          "local": "ddm220/01_DDM220Agogo_Hi.wav"
+        },
+        {
+          "role": "agogo",
+          "label": "AGOGO L",
+          "file": "Korg DDM220/DDM220Agogo_Lo.wav",
+          "local": "ddm220/02_DDM220Agogo_Lo.wav"
+        },
+        {
+          "role": "wood",
+          "label": "BLOCK",
+          "file": "Korg DDM220/DDM220Block.wav",
+          "local": "ddm220/03_DDM220Block.wav"
+        },
+        {
+          "role": "shaker",
+          "label": "CABASA",
+          "file": "Korg DDM220/DDM220Cabasa.wav",
+          "local": "ddm220/04_DDM220Cabasa.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA H",
+          "file": "Korg DDM220/DDM220Conga_Hi.wav",
+          "local": "ddm220/05_DDM220Conga_Hi.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA L",
+          "file": "Korg DDM220/DDM220Conga_Lo.wav",
+          "local": "ddm220/06_DDM220Conga_Lo.wav"
+        },
+        {
+          "role": "tamb",
+          "label": "TAMB",
+          "file": "Korg DDM220/DDM220Tamborine.wav",
+          "local": "ddm220/07_DDM220Tamborine.wav"
+        },
+        {
+          "role": "perc",
+          "label": "TIMBALE",
+          "file": "Korg DDM220/DDM220Timbale.wav",
+          "local": "ddm220/08_DDM220Timbale.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Korg DDM220/DM220Cow.wav",
+          "local": "ddm220/09_DM220Cow.wav"
+        }
+      ]
+    },
+    {
+      "id": "sds-400",
+      "name": "SDS-400",
+      "label": "Simmons SDS-400",
+      "pads": [
+        {
+          "role": "tom",
+          "label": "TOM 1",
+          "file": "SIMMONS SDS-400/Tom-01.wav",
+          "local": "sds-400/01_Tom-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 2",
+          "file": "SIMMONS SDS-400/Tom-02.wav",
+          "local": "sds-400/02_Tom-02.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 3",
+          "file": "SIMMONS SDS-400/Tom-03.wav",
+          "local": "sds-400/03_Tom-03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 4",
+          "file": "SIMMONS SDS-400/Tom-04.wav",
+          "local": "sds-400/04_Tom-04.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 5",
+          "file": "SIMMONS SDS-400/Tom-05.wav",
+          "local": "sds-400/05_Tom-05.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 6",
+          "file": "SIMMONS SDS-400/Tom-06.wav",
+          "local": "sds-400/06_Tom-06.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 7",
+          "file": "SIMMONS SDS-400/Tom-07.wav",
+          "local": "sds-400/07_Tom-07.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 8",
+          "file": "SIMMONS SDS-400/Tom-08.wav",
+          "local": "sds-400/08_Tom-08.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 9",
+          "file": "SIMMONS SDS-400/Tom-09.wav",
+          "local": "sds-400/09_Tom-09.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 10",
+          "file": "SIMMONS SDS-400/Tom-10.wav",
+          "local": "sds-400/10_Tom-10.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 11",
+          "file": "SIMMONS SDS-400/Tom-11.wav",
+          "local": "sds-400/11_Tom-11.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 12",
+          "file": "SIMMONS SDS-400/Tom-12.wav",
+          "local": "sds-400/12_Tom-12.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 13",
+          "file": "SIMMONS SDS-400/Tom-13.wav",
+          "local": "sds-400/13_Tom-13.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM 14",
+          "file": "SIMMONS SDS-400/Tom-14.wav",
+          "local": "sds-400/14_Tom-14.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SLAP 1",
+          "file": "SIMMONS SDS-400/Slap-1.wav",
+          "local": "sds-400/15_Slap-1.wav"
+        },
+        {
+          "role": "perc",
+          "label": "SLAP 2",
+          "file": "SIMMONS SDS-400/Slap-2.wav",
+          "local": "sds-400/16_Slap-2.wav"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-ex7",
+      "name": "EX7",
+      "label": "Yamaha EX7 Drums",
+      "pads": [
+        {
+          "role": "perc",
+          "label": "EX7 01",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd01.wav",
+          "local": "yamaha-ex7/01_MaxV - Glexd01.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 02",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd02.wav",
+          "local": "yamaha-ex7/02_MaxV - Glexd02.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 04",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd04.wav",
+          "local": "yamaha-ex7/03_MaxV - Glexd04.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 05",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd05.wav",
+          "local": "yamaha-ex7/04_MaxV - Glexd05.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 07",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd07.wav",
+          "local": "yamaha-ex7/05_MaxV - Glexd07.wav"
+        },
+        {
+          "role": "tom",
+          "label": "EX7 10",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd10.wav",
+          "local": "yamaha-ex7/06_MaxV - Glexd10.wav"
+        },
+        {
+          "role": "crash",
+          "label": "EX7 11",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd11.wav",
+          "local": "yamaha-ex7/07_MaxV - Glexd11.wav"
+        },
+        {
+          "role": "crash",
+          "label": "EX7 12",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd12.wav",
+          "local": "yamaha-ex7/08_MaxV - Glexd12.wav"
+        },
+        {
+          "role": "tom",
+          "label": "EX7 13",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd13.wav",
+          "local": "yamaha-ex7/09_MaxV - Glexd13.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 16",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd16.wav",
+          "local": "yamaha-ex7/10_MaxV - Glexd16.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 18",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd18.wav",
+          "local": "yamaha-ex7/11_MaxV - Glexd18.wav"
+        },
+        {
+          "role": "perc",
+          "label": "EX7 20",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd20.wav",
+          "local": "yamaha-ex7/12_MaxV - Glexd20.wav"
+        },
+        {
+          "role": "tom",
+          "label": "EX7 24",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd24.wav",
+          "local": "yamaha-ex7/13_MaxV - Glexd24.wav"
+        },
+        {
+          "role": "tom",
+          "label": "EX7 26",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd26.wav",
+          "local": "yamaha-ex7/14_MaxV - Glexd26.wav"
+        },
+        {
+          "role": "ride",
+          "label": "EX7 33",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd33.wav",
+          "local": "yamaha-ex7/15_MaxV - Glexd33.wav"
+        },
+        {
+          "role": "ride",
+          "label": "EX7 47",
+          "file": "Yamaha EX7 Drums/MaxV - Glexd47.wav",
+          "local": "yamaha-ex7/16_MaxV - Glexd47.wav"
+        }
+      ]
+    },
+    {
+      "id": "ry-30",
+      "name": "RY-30",
+      "label": "Yamaha RY-30",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "KICK",
+          "file": "Yamaha RY-30/BASSDRUM/Bassdrum-01.wav",
+          "local": "ry-30/01_Bassdrum-01.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Yamaha RY-30/SNARES/Snare1.wav",
+          "local": "ry-30/02_Snare1.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE 2",
+          "file": "Yamaha RY-30/SNARES/Snare3.wav",
+          "local": "ry-30/03_Snare3.wav"
+        },
+        {
+          "role": "rim",
+          "label": "RIM",
+          "file": "Yamaha RY-30/SNARES/Rimshot1.wav",
+          "local": "ry-30/04_Rimshot1.wav"
+        },
+        {
+          "role": "clap",
+          "label": "CLAP",
+          "file": "Yamaha RY-30/Percussion/Clap.wav",
+          "local": "ry-30/05_Clap.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Yamaha RY-30/CYMBALS/Hat Closed-01.wav",
+          "local": "ry-30/06_Hat Closed-01.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Yamaha RY-30/CYMBALS/Hat Open-02.wav",
+          "local": "ry-30/07_Hat Open-02.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT PD",
+          "file": "Yamaha RY-30/CYMBALS/Hat Pedal-01.wav",
+          "local": "ry-30/08_Hat Pedal-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM LO",
+          "file": "Yamaha RY-30/Toms/Tom L-01.wav",
+          "local": "ry-30/09_Tom L-01.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM MD",
+          "file": "Yamaha RY-30/Toms/Tom M-03.wav",
+          "local": "ry-30/10_Tom M-03.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM HI",
+          "file": "Yamaha RY-30/Toms/Tom H-01.wav",
+          "local": "ry-30/11_Tom H-01.wav"
+        },
+        {
+          "role": "conga",
+          "label": "CONGA",
+          "file": "Yamaha RY-30/Percussion/Conga-01.wav",
+          "local": "ry-30/12_Conga-01.wav"
+        },
+        {
+          "role": "conga",
+          "label": "BONGO",
+          "file": "Yamaha RY-30/Percussion/Bongo-01.wav",
+          "local": "ry-30/13_Bongo-01.wav"
+        },
+        {
+          "role": "cowbell",
+          "label": "COWBELL",
+          "file": "Yamaha RY-30/Percussion/Cowbell-01.wav",
+          "local": "ry-30/14_Cowbell-01.wav"
+        },
+        {
+          "role": "crash",
+          "label": "CRASH",
+          "file": "Yamaha RY-30/CYMBALS/Crash1.wav",
+          "local": "ry-30/15_Crash1.wav"
+        },
+        {
+          "role": "ride",
+          "label": "RIDE",
+          "file": "Yamaha RY-30/CYMBALS/Ride-01.wav",
+          "local": "ry-30/16_Ride-01.wav"
+        }
+      ]
+    },
+    {
+      "id": "ms-404",
+      "name": "MS-404",
+      "label": "Doepfer MS-404",
+      "pads": [
+        {
+          "role": "kick",
+          "label": "BD",
+          "file": "Doepfer MS-404/Bassdrum.wav",
+          "local": "ms-404/01_Bassdrum.wav"
+        },
+        {
+          "role": "kick",
+          "label": "BD REV",
+          "file": "Doepfer MS-404/Bassdrum Reverse.wav",
+          "local": "ms-404/02_Bassdrum Reverse.wav"
+        },
+        {
+          "role": "snare",
+          "label": "SNARE",
+          "file": "Doepfer MS-404/Snaredrum.wav",
+          "local": "ms-404/03_Snaredrum.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT CL",
+          "file": "Doepfer MS-404/Hat Closed.wav",
+          "local": "ms-404/04_Hat Closed.wav"
+        },
+        {
+          "role": "hat",
+          "label": "HAT OP",
+          "file": "Doepfer MS-404/Hat Open.wav",
+          "local": "ms-404/05_Hat Open.wav"
+        },
+        {
+          "role": "tom",
+          "label": "TOM",
+          "file": "Doepfer MS-404/Tom.wav",
+          "local": "ms-404/06_Tom.wav"
+        }
+      ]
+    },
+    {
+      "id": "rm-20",
+      "name": "RM-20",
+      "label": "Whippany Rhythm Master RM-20",
+      "pads": [
+        {
+          "role": "perc",
+          "label": "LOOP 1",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop1.wav",
+          "local": "rm-20/01_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop1.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 2",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop2.wav",
+          "local": "rm-20/02_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop2.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 3",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop3.wav",
+          "local": "rm-20/03_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop3.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 4",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop4.wav",
+          "local": "rm-20/04_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop4.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 5",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop5.wav",
+          "local": "rm-20/05_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop5.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 6",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop6.wav",
+          "local": "rm-20/06_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop6.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 7",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop7.wav",
+          "local": "rm-20/07_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop7.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 8",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop8.wav",
+          "local": "rm-20/08_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop8.wav"
+        },
+        {
+          "role": "perc",
+          "label": "LOOP 9",
+          "file": "Whippany Electronics Rhythm Master RM-20 Sample Pack/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Audio Files/Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop9.wav",
+          "local": "rm-20/09_Reverb Whippany Electronics Rhythm Master RM-20 Sample Pack_Loop9.wav"
+        }
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "label": "RISER 1",
+      "role": "fx",
+      "file": "Riser 3 110bpm.wav",
+      "local": "fx/01_Riser 3 110bpm.wav"
+    },
+    {
+      "label": "RISER 2",
+      "role": "fx",
+      "file": "Riser 6 110bpm.wav",
+      "local": "fx/02_Riser 6 110bpm.wav"
+    },
+    {
+      "label": "DOWN",
+      "role": "fx",
+      "file": "Downfx 1.wav",
+      "local": "fx/03_Downfx 1.wav"
+    },
+    {
+      "label": "LASER",
+      "role": "fx",
+      "file": "Laser Beams.wav",
+      "local": "fx/04_Laser Beams.wav"
+    },
+    {
+      "label": "SYNTH",
+      "role": "fx",
+      "file": "Synth FX 6.wav",
+      "local": "fx/05_Synth FX 6.wav"
+    },
+    {
+      "label": "VINYL",
+      "role": "fx",
+      "file": "Record Statuc.wav",
+      "local": "fx/06_Record Statuc.wav"
+    },
+    {
+      "label": "SPACE",
+      "role": "fx",
+      "file": "Space Pregnancy.wav",
+      "local": "fx/07_Space Pregnancy.wav"
+    },
+    {
+      "label": "WHALE",
+      "role": "fx",
+      "file": "Whale Noises.wav",
+      "local": "fx/08_Whale Noises.wav"
+    }
+  ]
+}

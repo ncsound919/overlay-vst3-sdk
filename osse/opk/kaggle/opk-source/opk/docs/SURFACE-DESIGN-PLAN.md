@@ -286,8 +286,9 @@ Phase 1:
       ring in the audio thread, 256-frame snapshots at 30 Hz, JS FFT
 - [x] Editable value entry (click the readout, type, Enter/blur commit, Escape
       cancels, clamped to range)
-- [x] Design mode: group/widget spans and sizes, add/remove/reorder, live
-      binding validation, JSON copy/download
+- [x] Design mode: group/widget spans and sizes, add/remove/reorder (including
+      across groups), page-title editing, live binding validation, a live
+      preview of the draft surface, JSON copy/download
 - [x] Playwright interaction tests against the mock bridge (8/8): surface
       population, keyboard, drag, typed entry, Escape, theme tokens, lab design
       export, XY pad

@@ -32,6 +32,7 @@
 #include "dsp/Loudness.h"
 #include "dsp/MasterLimiter.h"
 #include "opk_params.generated.h"
+#include "supalevel/SupaLevelEngine.h"
 
 namespace dsp = ::overlay::master::dsp;
 
@@ -48,6 +49,9 @@ class OverlayMasterPlugin final : public Plugin {
         meterOutR_ = meters_.find("out.r");
         meterMaxGr_ = meters_.find("max.gr");
         meterCorr_ = meters_.find("corr");
+        meterSlTruePeak_ = meters_.find("sl_true_peak");
+        meterSlMatch_ = meters_.find("sl_match");
+        meterSlLimit_ = meters_.find("sl_limit_active");
 
         for (int i = 0; i < kNumParams; ++i)
             targets_[static_cast<std::size_t>(i)].store(params_.info(i).defaultValue,
@@ -105,13 +109,17 @@ class OverlayMasterPlugin final : public Plugin {
         dyn.prepare(sr);
         exc.prepare(sr, maxBlock);
         img.prepare(sr);
+        supa_.prepare(sr, maxBlock);
         lim.prepare(sr);
         dither.reset();
         inMeter.prepare(sr, 2);
         outMeter.prepare(sr, 2);
 
-        dryDelayL.assign(16384, 0.0f);
-        dryDelayR.assign(16384, 0.0f);
+        // Compare's dry tap must cover the full worst-case latency at the
+        // highest supported rate (linear-phase EQ + dynamics lookahead +
+        // maximizer oversampling/lookahead + Supa Level STFT).
+        dryDelayL.assign(65536, 0.0f);
+        dryDelayR.assign(65536, 0.0f);
         dryWrite = 0;
         workL.assign(static_cast<std::size_t>(maxBlock), 0.0f);
         workR.assign(static_cast<std::size_t>(maxBlock), 0.0f);
@@ -139,6 +147,8 @@ class OverlayMasterPlugin final : public Plugin {
         dyn.reset();
         exc.reset();
         img.reset();
+        supa_.reset();
+        supaWasOn_ = false;
         lim.reset();
         dither.reset();
         inMeter.resetIntegrated();
@@ -245,6 +255,9 @@ class OverlayMasterPlugin final : public Plugin {
             if (b(kDynOn)) dyn.process(l, r, n);
             if (b(kExcOn)) exc.process(l, r, n);
             if (b(kImgOn)) img.process(l, r, n);
+
+            // ---- Supa Level spectral balancer.
+            processSupa(l, r, n);
 
             // ---- Output trim (pre-maximizer drive) then maximizer.
             const float trim = gainFromDb(p(kOutputTrim));
@@ -405,6 +418,7 @@ class OverlayMasterPlugin final : public Plugin {
             case kDynLook:
             case kExcOn:
             case kMaxOn:
+            case kSlOn:
                 if (prepared_) updateLatency();
                 break;
             default:
@@ -538,6 +552,38 @@ class OverlayMasterPlugin final : public Plugin {
         dither.setAutoBlank(b(kDitherAutoBlank));
     }
 
+    void processSupa(float* l, float* r, int n) noexcept {
+        const bool supaOn = b(kSlOn);
+        if (supaOn && !supaWasOn_) supa_.reset();
+        supaWasOn_ = supaOn;
+        if (!supaOn) {
+            meters_.setValue(meterSlTruePeak_, -140.0f);
+            meters_.setValue(meterSlMatch_, 0.0f);
+            meters_.setValue(meterSlLimit_, 0.0f);
+            return;
+        }
+        supalevel::dsp::SupaLevelEngine::Params sp;
+        sp.recover = p(kSlRecover);
+        sp.tame = p(kSlTame);
+        sp.bias = p(kSlBias);
+        sp.brighten = p(kSlBrighten);
+        sp.boost = p(kSlBoost);
+        sp.listen = static_cast<int>(p(kSlListen) + 0.5f);
+        sp.limit = b(kSlLimit);
+        sp.outGainDb = p(kSlOutGain);
+        sp.link = b(kSlLink);
+        sp.minPhase = b(kSlMinPhase);
+        sp.punch = b(kSlPunch);
+        sp.earWeighting = b(kSlEarWt);
+        sp.loudMatch = b(kSlLoudMatch);
+        sp.toneLearn = b(kSlToneLearn);
+        supa_.setParams(sp);
+        supa_.process(l, r, n);
+        meters_.setValue(meterSlTruePeak_, static_cast<float>(supa_.truePeakDb()));
+        meters_.setValue(meterSlMatch_, static_cast<float>(supa_.matchDb()));
+        meters_.setValue(meterSlLimit_, supa_.limitActive() ? 1.0f : 0.0f);
+    }
+
     void updateLatency() noexcept {
         const int dynLook = b(kDynOn)
                                 ? static_cast<int>(std::lround(
@@ -548,7 +594,8 @@ class OverlayMasterPlugin final : public Plugin {
                               ? dsp::LinearPhaseFir::latency
                               : 0;
         const int want = (b(kExcOn) ? exc.latencySamples() : 0) +
-                         (b(kMaxOn) ? lim.latencySamples() : 0) + dynLook + eqLat;
+                         (b(kMaxOn) ? lim.latencySamples() : 0) + dynLook + eqLat +
+                         (b(kSlOn) ? supa_.latencySamples() : 0);
         latency_.store(want, std::memory_order_relaxed);
     }
 
@@ -559,6 +606,9 @@ class OverlayMasterPlugin final : public Plugin {
     MeterIndex meterOutR_ = kInvalidMeter;
     MeterIndex meterMaxGr_ = kInvalidMeter;
     MeterIndex meterCorr_ = kInvalidMeter;
+    MeterIndex meterSlTruePeak_ = kInvalidMeter;
+    MeterIndex meterSlMatch_ = kInvalidMeter;
+    MeterIndex meterSlLimit_ = kInvalidMeter;
     Scope scope_;
 
     std::array<std::atomic<float>, kNumParams> targets_ {};
@@ -576,6 +626,8 @@ class OverlayMasterPlugin final : public Plugin {
     dsp::ImagerModule img;
     fx::LookaheadLimiter lim;
     fx::Dither dither;
+    supalevel::dsp::SupaLevelEngine supa_;
+    bool supaWasOn_ = false;
 
     fx::LoudnessMeter inMeter, outMeter;
     std::array<std::atomic<float>, 2> inPeak {};

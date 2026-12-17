@@ -20,6 +20,7 @@ set(OPK_CUSTOM_STUDIO_TAPE_SOURCES
   src/dsp/TapeFormulaComponent.cpp
   src/dsp/MeterBridgeComponent.cpp
   src/dsp/KnobSetComponent.cpp
+  src/dsp/SummingMaster.cpp
   src/dsp/NeuralCapture.cpp)
 
 # nlohmann/json is already fetched by the WebView2 host (a dependency of the

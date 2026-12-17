@@ -29,13 +29,13 @@
       "markdown": "docs/generated/ve-1-vinyl-params.md"
     },
     {
-      "schema": "plugins/overlay-reverb/params.json",
-      "surface": "plugins/overlay-reverb/surface.json",
-      "header": "plugins/overlay-reverb/generated/opk_params.generated.h",
-      "typescript": "ui/packages/opk-ui/src/generated/opk-params.overlay-reverb.generated.ts",
-      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.overlay-reverb.generated.ts",
-      "manifest": "plugins/overlay-reverb/generated/opk-plugin.generated.json",
-      "markdown": "docs/generated/overlay-reverb-params.md"
+      "schema": "plugins/overlay-space/params.json",
+      "surface": "plugins/overlay-space/surface.json",
+      "header": "plugins/overlay-space/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.overlay-space.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.overlay-space.generated.ts",
+      "manifest": "plugins/overlay-space/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/overlay-space-params.md"
     },
     {
       "schema": "plugins/overlay-modulator/params.json",
@@ -92,15 +92,6 @@
       "markdown": "docs/generated/beasty-params.md"
     },
     {
-      "schema": "plugins/temporal-delay/params.json",
-      "surface": "plugins/temporal-delay/surface.json",
-      "header": "plugins/temporal-delay/generated/opk_params.generated.h",
-      "typescript": "ui/packages/opk-ui/src/generated/opk-params.temporal-delay.generated.ts",
-      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.temporal-delay.generated.ts",
-      "manifest": "plugins/temporal-delay/generated/opk-plugin.generated.json",
-      "markdown": "docs/generated/temporal-delay-params.md"
-    },
-    {
       "schema": "plugins/modi/params.json",
       "surface": "plugins/modi/surface.json",
       "header": "plugins/modi/generated/opk_params.generated.h",
@@ -146,15 +137,6 @@
       "markdown": "docs/generated/self-synth-params.md"
     },
     {
-      "schema": "plugins/overlay-delay/params.json",
-      "surface": "plugins/overlay-delay/surface.json",
-      "header": "plugins/overlay-delay/generated/opk_params.generated.h",
-      "typescript": "ui/packages/opk-ui/src/generated/opk-params.overlay-delay.generated.ts",
-      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.overlay-delay.generated.ts",
-      "manifest": "plugins/overlay-delay/generated/opk-plugin.generated.json",
-      "markdown": "docs/generated/overlay-delay-params.md"
-    },
-    {
       "schema": "plugins/beat-house/params.json",
       "surface": "plugins/beat-house/surface.json",
       "header": "plugins/beat-house/generated/opk_params.generated.h",
@@ -180,24 +162,6 @@
       "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.chop-station.generated.ts",
       "manifest": "plugins/chop-station/generated/opk-plugin.generated.json",
       "markdown": "docs/generated/chop-station-params.md"
-    },
-    {
-      "schema": "plugins/nexus-reverb/params.json",
-      "surface": "plugins/nexus-reverb/surface.json",
-      "header": "plugins/nexus-reverb/generated/opk_params.generated.h",
-      "typescript": "ui/packages/opk-ui/src/generated/opk-params.nexus-reverb.generated.ts",
-      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.nexus-reverb.generated.ts",
-      "manifest": "plugins/nexus-reverb/generated/opk-plugin.generated.json",
-      "markdown": "docs/generated/nexus-reverb-params.md"
-    },
-    {
-      "schema": "plugins/supa-level/params.json",
-      "surface": "plugins/supa-level/surface.json",
-      "header": "plugins/supa-level/generated/opk_params.generated.h",
-      "typescript": "ui/packages/opk-ui/src/generated/opk-params.supa-level.generated.ts",
-      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.supa-level.generated.ts",
-      "manifest": "plugins/supa-level/generated/opk-plugin.generated.json",
-      "markdown": "docs/generated/supa-level-params.md"
     },
     {
       "schema": "plugins/vocal-prep/params.json",
@@ -297,6 +261,78 @@
       "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.mellotron.generated.ts",
       "manifest": "plugins/mellotron/generated/opk-plugin.generated.json",
       "markdown": "docs/generated/mellotron-params.md"
+    },
+    {
+      "schema": "plugins/drumcore/params.json",
+      "surface": "plugins/drumcore/surface.json",
+      "header": "plugins/drumcore/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.drumcore.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.drumcore.generated.ts",
+      "manifest": "plugins/drumcore/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/drumcore-params.md"
+    },
+    {
+      "schema": "plugins/smokinmelody/params.json",
+      "surface": "plugins/smokinmelody/surface.json",
+      "header": "plugins/smokinmelody/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.smokinmelody.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.smokinmelody.generated.ts",
+      "manifest": "plugins/smokinmelody/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/smokinmelody-params.md"
+    },
+    {
+      "schema": "plugins/nc-sound-hub/params.json",
+      "surface": "plugins/nc-sound-hub/surface.json",
+      "header": "plugins/nc-sound-hub/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.nc-sound-hub.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.nc-sound-hub.generated.ts",
+      "manifest": "plugins/nc-sound-hub/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/nc-sound-hub-params.md"
+    },
+    {
+      "schema": "plugins/perry-synth/params.json",
+      "surface": "plugins/perry-synth/surface.json",
+      "header": "plugins/perry-synth/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.perry-synth.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.perry-synth.generated.ts",
+      "manifest": "plugins/perry-synth/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/perry-synth-params.md"
+    },
+    {
+      "schema": "plugins/supercomp/params.json",
+      "surface": "plugins/supercomp/surface.json",
+      "header": "plugins/supercomp/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.supercomp.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.supercomp.generated.ts",
+      "manifest": "plugins/supercomp/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/supercomp-params.md"
+    },
+    {
+      "schema": "plugins/overlay-80/params.json",
+      "surface": "plugins/overlay-80/surface.json",
+      "header": "plugins/overlay-80/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.overlay-80.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.overlay-80.generated.ts",
+      "manifest": "plugins/overlay-80/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/overlay-80-params.md"
+    },
+    {
+      "schema": "plugins/pitcho/params.json",
+      "surface": "plugins/pitcho/surface.json",
+      "header": "plugins/pitcho/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.pitcho.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.pitcho.generated.ts",
+      "manifest": "plugins/pitcho/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/pitcho-params.md"
+    },
+    {
+      "schema": "plugins/drumo/params.json",
+      "surface": "plugins/drumo/surface.json",
+      "header": "plugins/drumo/generated/opk_params.generated.h",
+      "typescript": "ui/packages/opk-ui/src/generated/opk-params.drumo.generated.ts",
+      "surfaceTypescript": "ui/packages/opk-ui/src/generated/opk-surface.drumo.generated.ts",
+      "manifest": "plugins/drumo/generated/opk-plugin.generated.json",
+      "markdown": "docs/generated/drumo-params.md"
     }
   ]
 }

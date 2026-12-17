@@ -2,14 +2,8 @@
 set(_delay_extra_sources
   "${CMAKE_CURRENT_SOURCE_DIR}/src/sync/ChordSync.cpp")
 
-opk_add_vst3_plugin(opk_overlay-delay
-  NAME "Overlay Delay"
-  ENTRY "${CMAKE_CURRENT_SOURCE_DIR}/vst3/OverlayDelayVst3.cpp"
-  INCLUDES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-target_sources(opk_overlay-delay PRIVATE ${_delay_extra_sources})
+# Retired as a standalone plugin: the delay engine ships inside Overlay Space
+# (plugins/overlay-space). Only the engine sources and host-free tests remain.
 
 # Host-free tests (Catch2 is fetched by the top-level CMakeLists).
 add_executable(opk_overlay_delay_tests

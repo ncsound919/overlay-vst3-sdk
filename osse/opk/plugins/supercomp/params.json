@@ -1,0 +1,54 @@
+{
+  "plugin": {
+    "id": "supercomp",
+    "name": "SuperComp",
+    "vendor": "SuperComp",
+    "version": "0.1.0",
+    "uniqueId": 2051837473
+  },
+  "params": [
+    { "id": "model", "name": "Model", "unit": "", "kind": "choice", "min": 0, "max": 9, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Model" } },
+
+    { "id": "input_db", "name": "Input", "unit": "dB", "kind": "continuous", "min": -24, "max": 24, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "threshold_db", "name": "Threshold", "unit": "dB", "kind": "continuous", "min": -60, "max": 0, "default": -18, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "ratio", "name": "Ratio", "unit": ":1", "kind": "continuous", "min": 1, "max": 20, "default": 4, "skew": 0.5, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "attack_ms", "name": "Attack", "unit": "ms", "kind": "continuous", "min": 0.02, "max": 200, "default": 10, "skew": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "release_ms", "name": "Release", "unit": "ms", "kind": "continuous", "min": 10, "max": 2500, "default": 100, "skew": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "knee_db", "name": "Knee", "unit": "dB", "kind": "continuous", "min": 0, "max": 24, "default": 6, "smoothMs": 20, "ui": { "control": "knob", "group": "Compressor" } },
+    { "id": "mode", "name": "Mode", "unit": "", "kind": "choice", "min": 0, "max": 5, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Compressor" } },
+    { "id": "secondary", "name": "Secondary", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Compressor" } },
+
+    { "id": "output_db", "name": "Output", "unit": "dB", "kind": "continuous", "min": -24, "max": 24, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Output" } },
+    { "id": "mix", "name": "Mix", "unit": "%", "kind": "continuous", "min": 0, "max": 100, "default": 100, "smoothMs": 20, "ui": { "control": "knob", "group": "Output" } },
+    { "id": "autogain", "name": "Auto Gain", "unit": "", "kind": "bool", "min": 0, "max": 1, "default": 1, "smoothMs": 0, "ui": { "control": "toggle", "group": "Output" } },
+    { "id": "bypass", "name": "Bypass", "unit": "", "kind": "bool", "min": 0, "max": 1, "default": 0, "smoothMs": 0, "ui": { "control": "toggle", "group": "Output" } },
+
+    { "id": "sat_pct", "name": "Saturation", "unit": "%", "kind": "continuous", "min": 0, "max": 100, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Character" } },
+    { "id": "sat_mode", "name": "Sat Mode", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Character" } },
+    { "id": "sat_bias", "name": "Sat Bias", "unit": "%", "kind": "continuous", "min": 0, "max": 100, "default": 50, "smoothMs": 20, "ui": { "control": "knob", "group": "Character" } },
+    { "id": "sat_on", "name": "Sat On", "unit": "", "kind": "bool", "min": 0, "max": 1, "default": 1, "smoothMs": 0, "ui": { "control": "toggle", "group": "Character" } },
+    { "id": "oversampling", "name": "Oversampling", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 2, "smoothMs": 0, "ui": { "control": "choice", "group": "Character" } },
+    { "id": "quality", "name": "Quality", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Character" } },
+
+    { "id": "sc_on", "name": "SC On", "unit": "", "kind": "bool", "min": 0, "max": 1, "default": 1, "smoothMs": 0, "ui": { "control": "toggle", "group": "Sidechain" } },
+    { "id": "sc_listen", "name": "SC Listen", "unit": "", "kind": "bool", "min": 0, "max": 1, "default": 0, "smoothMs": 0, "ui": { "control": "toggle", "group": "Sidechain" } },
+    { "id": "sc_source", "name": "SC Source", "unit": "", "kind": "choice", "min": 0, "max": 1, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Sidechain" } },
+    { "id": "sc_detector", "name": "SC Detector", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Sidechain" } },
+    { "id": "sc_hpf", "name": "SC HPF", "unit": "Hz", "kind": "continuous", "min": 20, "max": 500, "default": 80, "skew": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_hpf_slope", "name": "SC HPF Slope", "unit": "dB", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Sidechain" } },
+    { "id": "sc_lpf", "name": "SC LPF", "unit": "Hz", "kind": "continuous", "min": 1500, "max": 20000, "default": 18000, "skew": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_bell_hz", "name": "SC Bell Freq", "unit": "Hz", "kind": "continuous", "min": 100, "max": 8000, "default": 2500, "skew": 0.35, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_bell_db", "name": "SC Bell Gain", "unit": "dB", "kind": "continuous", "min": -12, "max": 12, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_bell_q", "name": "SC Bell Q", "unit": "", "kind": "continuous", "min": 0.5, "max": 6, "default": 1.4, "skew": 0.4, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_link", "name": "SC Stereo Link", "unit": "%", "kind": "continuous", "min": 0, "max": 100, "default": 100, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_ms", "name": "SC M/S Balance", "unit": "%", "kind": "continuous", "min": -100, "max": 100, "default": 0, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } },
+    { "id": "sc_lookahead_ms", "name": "SC Lookahead", "unit": "ms", "kind": "continuous", "min": 0, "max": 10, "default": 0.5, "smoothMs": 20, "ui": { "control": "knob", "group": "Sidechain" } }
+  ],
+  "meters": [
+    { "id": "gr", "name": "Gain Reduction", "unit": "dB", "min": 0, "max": 30 },
+    { "id": "in", "name": "Input", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "sc", "name": "Sidechain", "unit": "dB", "min": -60, "max": 0 }
+  ]
+}

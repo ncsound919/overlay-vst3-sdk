@@ -181,7 +181,12 @@ void OutputStage::prepare(double sampleRate, int maxBlockFrames) {
   m_maxBlock = std::max(1, maxBlockFrames);
   const int autoOs = (m_sampleRate <= 48000.0) ? 8 : 4;
   m_os = (m_cfg.osFactor == 4 || m_cfg.osFactor == 8) ? m_cfg.osFactor : autoOs;
-  m_osBuf.assign(size_t(m_maxBlock) * size_t(m_os) * 2u, 0.0f);
+  // Reserve for the highest oversampling factor: osFactor is automatable and
+  // setConfig() re-prepares on change, which must not allocate on the audio
+  // thread. process() only writes frames * m_os * 2 samples, so extra
+  // capacity is harmless.
+  const size_t osCapacity = size_t(m_maxBlock) * 8u * 2u;
+  if (m_osBuf.size() < osCapacity) m_osBuf.resize(osCapacity, 0.0f);
 
   m_up1.configure(kS1, sizeof(kS1) / sizeof(kS1[0]));
   m_up2.configure(kS2, sizeof(kS2) / sizeof(kS2[0]));

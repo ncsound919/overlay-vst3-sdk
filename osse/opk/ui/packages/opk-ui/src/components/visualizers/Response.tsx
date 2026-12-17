@@ -18,17 +18,18 @@ function yFor(db: number): number {
   return HEIGHT - t * HEIGHT;
 }
 
-export function Response() {
+export function Response({ detailed = false }: { detailed?: boolean }) {
   const points = useResponse();
 
   const path = points
     .map(([hz, db], index) => `${index === 0 ? 'M' : 'L'}${xFor(hz).toFixed(1)},${yFor(db).toFixed(1)}`)
     .join(' ');
   const zeroY = yFor(0);
+  const fillPath = path ? `${path} L${WIDTH},${zeroY} L0,${zeroY} Z` : '';
 
   return (
     <svg
-      className="viz viz-response"
+      className={`viz viz-response${detailed ? ' is-detailed' : ''}`}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="none"
       role="img"
@@ -44,10 +45,11 @@ export function Response() {
           y2={HEIGHT * fraction}
         />
       ))}
-      {[100, 1000, 10000].map((hz) => (
+      {(detailed ? [50, 100, 200, 500, 1000, 2000, 5000, 10000] : [100, 1000, 10000]).map((hz) => (
         <line key={hz} className="viz-axis" x1={xFor(hz)} y1="0" x2={xFor(hz)} y2={HEIGHT} />
       ))}
       <line className="viz-axis viz-zero" x1="0" y1={zeroY} x2={WIDTH} y2={zeroY} />
+      {detailed && fillPath && <path className="viz-fill" d={fillPath} />}
       <path className="viz-line" d={path || `M0,${zeroY} L${WIDTH},${zeroY}`} />
     </svg>
   );

@@ -29,6 +29,7 @@ struct SpectralWhitening {
   uint32_t fft_size;
   uint32_t real_spectrum_size;
   float* smoothed_profile;
+  float* db_profile;
 };
 
 SpectralWhitening* spectral_whitening_initialize(const uint32_t fft_size) {
@@ -46,8 +47,9 @@ SpectralWhitening* spectral_whitening_initialize(const uint32_t fft_size) {
 
   self->smoothed_profile =
       (float*)calloc(self->real_spectrum_size, sizeof(float));
+  self->db_profile = (float*)calloc(self->real_spectrum_size, sizeof(float));
 
-  if (!self->smoothed_profile) {
+  if (!self->smoothed_profile || !self->db_profile) {
     spectral_whitening_free(self);
     return NULL;
   }
@@ -62,6 +64,9 @@ void spectral_whitening_free(SpectralWhitening* self) {
   if (self->smoothed_profile) {
     free(self->smoothed_profile);
   }
+  if (self->db_profile) {
+    free(self->db_profile);
+  }
   free(self);
 }
 
@@ -73,8 +78,10 @@ void spectral_whitening_get_ideal_reduction_db(SpectralWhitening* self,
     return;
   }
 
-  // Calculate broadband reduction in dB
-  float r_db = -20.0f * log10f(reduction_amount + 1e-12f);
+  // Calculate broadband reduction in dB. 20*log10(x) = 20*log10(2)*log2(x);
+  // log2f avoids the slower log10f compatibility path.
+  const float log2_to_db20 = 6.643856189774724f;
+  float r_db = -log2_to_db20 * log2f(reduction_amount + 1e-12f);
   if (r_db < 0.0f) {
     r_db = 0.0f;
   }
@@ -84,10 +91,14 @@ void spectral_whitening_get_ideal_reduction_db(SpectralWhitening* self,
          self->real_spectrum_size * sizeof(float));
   smooth_spectrum(self->smoothed_profile, self->real_spectrum_size, 0.5f);
 
-  // 2. Compute Peak and Reference in the Logarithmic (dB) Domain
+  // 2. Compute Peak and Reference in the Logarithmic (dB) Domain. Cache the
+  // per-bin dB values so the profile is only converted once per frame.
+  float* db_profile = self->db_profile;
   float pmax_db = -200.0f;
   for (uint32_t k = 0U; k < self->real_spectrum_size; k++) {
-    float db = 10.0f * log10f(self->smoothed_profile[k] + SPECTRAL_EPSILON);
+    float db = 3.321928094887362f *
+               log2f(self->smoothed_profile[k] + SPECTRAL_EPSILON);
+    db_profile[k] = db;
     if (db > pmax_db) {
       pmax_db = db;
     }
@@ -99,7 +110,7 @@ void spectral_whitening_get_ideal_reduction_db(SpectralWhitening* self,
   uint32_t count = 0U;
   float threshold_db = pmax_db - 60.0f;
   for (uint32_t k = 0U; k < self->real_spectrum_size; k++) {
-    float db = 10.0f * log10f(self->smoothed_profile[k] + SPECTRAL_EPSILON);
+    float db = db_profile[k];
     if (db > threshold_db) {
       sum_db += db;
       count++;
@@ -116,7 +127,7 @@ void spectral_whitening_get_ideal_reduction_db(SpectralWhitening* self,
 
   // 3. Compute Ideal Reduction in dB for 100% Whitening
   for (uint32_t k = 0U; k < self->real_spectrum_size; k++) {
-    float db = 10.0f * log10f(self->smoothed_profile[k] + SPECTRAL_EPSILON);
+    float db = db_profile[k];
     float delta = (db > pref_db) ? (db - pref_db) : 0.0f;
 
     // The ideal reduction perfectly flattens the noise profile and shifts it

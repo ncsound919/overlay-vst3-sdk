@@ -107,10 +107,24 @@ interface PageSpec {
   groups: GroupSpec[];
 }
 
+interface EngineStateSpec {
+  label: string;
+  accent?: string;
+  accentHot?: string;
+  mod?: string;
+  glow?: string;
+}
+
+interface EngineSwitchSpec {
+  param: string;
+  states: EngineStateSpec[];
+}
+
 interface SurfaceSpec {
   version: string;
   theme: string;
   columns?: number;
+  engineSwitch?: EngineSwitchSpec;
   pages: PageSpec[];
 }
 
@@ -129,9 +143,11 @@ interface Config {
   targets: Target[];
 }
 
-interface NormalizedParam extends Required<Omit<ParamSpec, 'ui'>> {
+interface NormalizedParam extends Required<Omit<ParamSpec, 'ui' | 'options'>> {
   ui: Required<UiMeta>;
   vst3Id: number;
+  /** Choice labels for host display, resolved from params.json or surface.json. */
+  choices: string[];
 }
 
 interface NormalizedMeter extends Required<MeterSpec> {}
@@ -207,6 +223,17 @@ function normalise(raw: Schema): NormalizedSchema {
     const smoothMs = p.smoothMs ?? 20;
     if (smoothMs < 0) errors.push(`${where}.smoothMs must be >= 0`);
 
+    const options = p.options ?? [];
+    if (options.some((o) => String(o).includes('|'))) {
+      errors.push(`${where}.options entries must not contain '|' (the choice separator)`);
+    }
+    if (options.length && kind !== 'choice') {
+      errors.push(`${where}.options is only valid for kind "choice"`);
+    }
+    if (options.length && options.length !== Math.round(max - min) + 1) {
+      errors.push(`${where}.options needs ${Math.round(max - min) + 1} entries for [${min}, ${max}], got ${options.length}`);
+    }
+
     const control: ParamControl = p.ui?.control ?? (kind === 'bool' ? 'toggle' : 'knob');
     if (!['knob', 'slider', 'toggle', 'choice'].includes(control)) {
       errors.push(`${where}.ui.control "${control}" is invalid`);
@@ -231,6 +258,7 @@ function normalise(raw: Schema): NormalizedSchema {
       modulatable: p.modulatable ?? true,
       ui: { control, group: p.ui?.group ?? 'Main' },
       vst3Id,
+      choices: options.map(String),
     });
   }
 
@@ -303,6 +331,18 @@ export function validateSurface(
   if (!surface.pages?.length) errors.push('surface needs at least one page');
 
   const paramIds = new Set(params.map((p) => p.id));
+  if (surface.engineSwitch) {
+    const { param, states } = surface.engineSwitch;
+    if (!param || !paramIds.has(param)) {
+      errors.push(`engineSwitch.param "${param}" is not a parameter`);
+    }
+    if (!states || states.length < 2) {
+      errors.push('engineSwitch needs at least two states');
+    }
+    for (const [index, state] of (states ?? []).entries()) {
+      if (!state.label) errors.push(`engineSwitch.states[${index}].label is required`);
+    }
+  }
   const meterIds = new Set(meters.map((m) => m.id));
   const pageIds = new Set<string>();
 
@@ -383,6 +423,25 @@ export function validateSurface(
   return errors;
 }
 
+/** Choice labels declared by select/segmented widgets in a surface, by param id. */
+export function surfaceChoices(surface: SurfaceSpec): Map<string, string[]> {
+  const map = new Map<string, string[]>();
+  for (const page of surface.pages ?? []) {
+    for (const group of page.groups ?? []) {
+      for (const widget of group.widgets ?? []) {
+        if (
+          (widget.kind === 'select' || widget.kind === 'segmented') &&
+          widget.param &&
+          widget.options?.length
+        ) {
+          map.set(widget.param, widget.options.map(String));
+        }
+      }
+    }
+  }
+  return map;
+}
+
 // --------------------------------------------------------------- formatting --
 
 function pascal(text: string): string {
@@ -440,6 +499,7 @@ function emitHeader(schema: NormalizedSchema, source: string): string {
       `        .id = ${cppString(p.id)},`,
       `        .name = ${cppString(p.name)},`,
       `        .unit = ${cppString(p.unit)},`,
+      `        .choices = ${cppString(p.choices.join('|'))},`,
       `        .kind = ${cppKind(p.kind)},`,
       `        .min = ${cppFloat(p.min)},`,
       `        .max = ${cppFloat(p.max)},`,
@@ -510,6 +570,7 @@ function emitTypescript(schema: NormalizedSchema, source: string): string {
     '  skew: number;',
     '  smoothMs: number;',
     '  vst3Id: number;',
+    '  options: readonly string[];',
     '  ui: { control: ParamControl; group: string };',
     '}',
     '',
@@ -540,6 +601,7 @@ function emitTypescript(schema: NormalizedSchema, source: string): string {
       `    skew: ${p.skew},`,
       `    smoothMs: ${p.smoothMs},`,
       `    vst3Id: 0x${p.vst3Id.toString(16)},`,
+      `    options: ${JSON.stringify(p.choices)},`,
       `    ui: { control: ${JSON.stringify(p.ui.control)}, group: ${JSON.stringify(p.ui.group)} },`,
       '  },',
     );
@@ -600,12 +662,18 @@ function emitMarkdown(schema: NormalizedSchema, source: string): string {
     `- Version: ${schema.plugin.version}`,
     `- Parameters: ${schema.params.length}`,
     '',
-    '| ID | Name | Unit | Range | Default | VST3 ID | UI |',
-    '|---|---|---|---|---|---|---|',
   ];
+  const hasChoices = schema.params.some((p) => p.choices.length > 0);
+  lines.push(
+    hasChoices
+      ? '| ID | Name | Unit | Range | Default | VST3 ID | UI | Choices |'
+      : '| ID | Name | Unit | Range | Default | VST3 ID | UI |',
+    hasChoices ? '|---|---|---|---|---|---|---|---|' : '|---|---|---|---|---|---|---|',
+  );
   for (const p of schema.params) {
+    const choices = hasChoices ? ` ${p.choices.join(', ') || '-'} |` : '';
     lines.push(
-      `| \`${p.id}\` | ${p.name} | ${p.unit || '-'} | ${p.min}..${p.max} | ${p.default} | \`0x${p.vst3Id.toString(16)}\` | ${p.ui.control} (${p.ui.group}) |`,
+      `| \`${p.id}\` | ${p.name} | ${p.unit || '-'} | ${p.min}..${p.max} | ${p.default} | \`0x${p.vst3Id.toString(16)}\` | ${p.ui.control} (${p.ui.group}) |${choices}`,
     );
   }
   lines.push(
@@ -807,26 +875,38 @@ function generate(config: Config, root: string, check: boolean): void {
     const schema = normalise(readJson<Schema>(schemaPath));
     const source = target.schema.replace(/\\/g, '/');
 
+    let surfaceHash: string | null = null;
+    let surface: SurfaceSpec | null = null;
+    if (target.surface) {
+      surface = readJson<SurfaceSpec>(resolve(root, target.surface));
+      const errors = validateSurface(surface, schema.params, schema.meters);
+      if (errors.length) {
+        throw new Error(`OPK surface errors (${target.surface}):\n  - ${errors.join('\n  - ')}`);
+      }
+      // Many choice parameters declare their labels only on the surface
+      // widget. Fill them in when the value range maps 1:1 to the labels.
+      const fromSurface = surfaceChoices(surface);
+      for (const p of schema.params) {
+        if (p.kind !== 'choice' || p.choices.length) continue;
+        const options = fromSurface.get(p.id);
+        if (!options) continue;
+        if (options.length !== Math.round(p.max - p.min) + 1) continue;
+        p.choices = options;
+      }
+      surfaceHash = sha256(canonicalJson(surface));
+    }
+
     const outputs: [string | undefined, string][] = [
       [target.header, emitHeader(schema, source)],
       [target.typescript, emitTypescript(schema, source)],
       [target.markdown, emitMarkdown(schema, source)],
     ];
 
-    let surfaceHash: string | null = null;
-    if (target.surface) {
-      const surface = readJson<SurfaceSpec>(resolve(root, target.surface));
-      const errors = validateSurface(surface, schema.params, schema.meters);
-      if (errors.length) {
-        throw new Error(`OPK surface errors (${target.surface}):\n  - ${errors.join('\n  - ')}`);
-      }
-      surfaceHash = sha256(canonicalJson(surface));
-      if (target.surfaceTypescript) {
-        outputs.push([
-          target.surfaceTypescript,
-          emitSurface(surface, surfaceHash, target.surface.replace(/\\/g, '/')),
-        ]);
-      }
+    if (surface && target.surfaceTypescript) {
+      outputs.push([
+        target.surfaceTypescript,
+        emitSurface(surface, surfaceHash as string, target.surface.replace(/\\/g, '/')),
+      ]);
     }
     if (target.manifest) {
       outputs.push([target.manifest, emitManifest(schema, surfaceHash)]);

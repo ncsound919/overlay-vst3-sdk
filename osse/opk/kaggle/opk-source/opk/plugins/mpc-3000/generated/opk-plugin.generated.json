@@ -1,0 +1,410 @@
+{
+  "id": "mpc-3000",
+  "name": "MPC 3000",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1908355750,
+  "parameters": [
+    {
+      "id": "master.gain",
+      "vst3Id": 1164563712,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "master.mix",
+      "vst3Id": 620313783,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "master.character",
+      "vst3Id": 1059518830,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "filter.mode",
+      "vst3Id": 237403204,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "program.transpose",
+      "vst3Id": 63904370,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "program.tune",
+      "vst3Id": 1348646073,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "seq.swing",
+      "vst3Id": 1852474992,
+      "min": 50,
+      "max": 75,
+      "default": 50
+    },
+    {
+      "id": "seq.strength",
+      "vst3Id": 1118793215,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "fx.comp.threshold",
+      "vst3Id": 1933948553,
+      "min": -40,
+      "max": 0,
+      "default": -12
+    },
+    {
+      "id": "fx.comp.ratio",
+      "vst3Id": 221085061,
+      "min": 1,
+      "max": 20,
+      "default": 4
+    },
+    {
+      "id": "fx.comp.attack",
+      "vst3Id": 238583514,
+      "min": 0.1,
+      "max": 100,
+      "default": 10
+    },
+    {
+      "id": "fx.comp.release",
+      "vst3Id": 378342311,
+      "min": 10,
+      "max": 1000,
+      "default": 150
+    },
+    {
+      "id": "fx.sat.drive",
+      "vst3Id": 1362552695,
+      "min": 0,
+      "max": 100,
+      "default": 20
+    },
+    {
+      "id": "fx.sat.tone",
+      "vst3Id": 370010497,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "fx.sat.mix",
+      "vst3Id": 1183659105,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "fx.eq.low",
+      "vst3Id": 1937756749,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fx.eq.mid",
+      "vst3Id": 162395657,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fx.eq.high",
+      "vst3Id": 2009142977,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fx.delay.time",
+      "vst3Id": 1626068449,
+      "min": 0,
+      "max": 1000,
+      "default": 250
+    },
+    {
+      "id": "fx.delay.feedback",
+      "vst3Id": 609010479,
+      "min": 0,
+      "max": 95,
+      "default": 30
+    },
+    {
+      "id": "fx.delay.mix",
+      "vst3Id": 17569870,
+      "min": 0,
+      "max": 100,
+      "default": 15
+    },
+    {
+      "id": "fx.delay.width",
+      "vst3Id": 1762446596,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "fx.limiter.ceiling",
+      "vst3Id": 1929614948,
+      "min": -12,
+      "max": 0,
+      "default": -0.3
+    },
+    {
+      "id": "fx.limiter.release",
+      "vst3Id": 1805198658,
+      "min": 10,
+      "max": 500,
+      "default": 100
+    },
+    {
+      "id": "fx.chorus.rate",
+      "vst3Id": 1853454475,
+      "min": 0.05,
+      "max": 5,
+      "default": 0.8
+    },
+    {
+      "id": "fx.chorus.depth",
+      "vst3Id": 616108958,
+      "min": 0,
+      "max": 100,
+      "default": 45
+    },
+    {
+      "id": "fx.chorus.mix",
+      "vst3Id": 1219746997,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "fx.phaser.rate",
+      "vst3Id": 1548612680,
+      "min": 0.05,
+      "max": 5,
+      "default": 0.5
+    },
+    {
+      "id": "fx.phaser.depth",
+      "vst3Id": 1374569939,
+      "min": 0,
+      "max": 100,
+      "default": 60
+    },
+    {
+      "id": "fx.phaser.feedback",
+      "vst3Id": 2052332193,
+      "min": 0,
+      "max": 95,
+      "default": 40
+    },
+    {
+      "id": "fx.reverb.size",
+      "vst3Id": 922309594,
+      "min": 0,
+      "max": 100,
+      "default": 55
+    },
+    {
+      "id": "fx.reverb.decay",
+      "vst3Id": 1754766555,
+      "min": 0.2,
+      "max": 10,
+      "default": 2.5
+    },
+    {
+      "id": "fx.reverb.mix",
+      "vst3Id": 809104139,
+      "min": 0,
+      "max": 100,
+      "default": 25
+    },
+    {
+      "id": "fx.filter.cutoff",
+      "vst3Id": 946125832,
+      "min": 20,
+      "max": 18000,
+      "default": 2000
+    },
+    {
+      "id": "fx.filter.reso",
+      "vst3Id": 889557802,
+      "min": 0,
+      "max": 100,
+      "default": 20
+    },
+    {
+      "id": "fx.crush.bits",
+      "vst3Id": 1308680816,
+      "min": 4,
+      "max": 16,
+      "default": 16
+    },
+    {
+      "id": "fx.crush.rate",
+      "vst3Id": 1159255674,
+      "min": 1,
+      "max": 32,
+      "default": 1
+    },
+    {
+      "id": "fx.crush.mix",
+      "vst3Id": 130656926,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "outstage.drive",
+      "vst3Id": 786139077,
+      "min": 0,
+      "max": 100,
+      "default": 20
+    },
+    {
+      "id": "outstage.reconfc",
+      "vst3Id": 1686156165,
+      "min": 10000,
+      "max": 40000,
+      "default": 26000
+    },
+    {
+      "id": "outstage.deemphasis",
+      "vst3Id": 502792618,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "outstage.noise",
+      "vst3Id": 1944824235,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "outstage.crosstalk",
+      "vst3Id": 1946156871,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "outstage.osfactor",
+      "vst3Id": 1119474498,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mix.master.gain",
+      "vst3Id": 1443455176,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.master.pan",
+      "vst3Id": 532256062,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-1.gain",
+      "vst3Id": 709055453,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-2.gain",
+      "vst3Id": 2006284830,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-3.gain",
+      "vst3Id": 2032977227,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-4.gain",
+      "vst3Id": 1176813644,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-5.gain",
+      "vst3Id": 1817977193,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-6.gain",
+      "vst3Id": 1579161962,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-7.gain",
+      "vst3Id": 922238855,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mix.ch-8.gain",
+      "vst3Id": 1342706824,
+      "min": -60,
+      "max": 12,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 32
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:0bb5e5ed418c032ad3a9c32a3dd7265cb97040880eb1b4fae83f6417767c1402",
+    "meters": "sha256:980d0f75aea62b68ae3021258473b82ffb30bb6b0382cc9aaa32ca77b2483467",
+    "plugin": "sha256:ece73ffdf8709e5b3c8c2cd3315c8b84bd0181ac1ea80992d1a543c6dd4523cd",
+    "surface": "sha256:0deed7b55b18e1a2d8a5a815289b960f71f89840412288ca9d30ec2c34710850"
+  }
+}

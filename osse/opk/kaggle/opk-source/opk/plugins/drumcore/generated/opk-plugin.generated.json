@@ -1,0 +1,88 @@
+{
+  "id": "drumcore",
+  "name": "DrumCore",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1995171335,
+  "parameters": [
+    {
+      "id": "preset",
+      "vst3Id": 1963993374,
+      "min": 0,
+      "max": 18,
+      "default": 16
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_kick",
+      "vst3Id": 19967120,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_snare",
+      "vst3Id": 420989163,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_clap",
+      "vst3Id": 1261986776,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_hat",
+      "vst3Id": 1833479711,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_hat_open",
+      "vst3Id": 496459560,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "level_tom",
+      "vst3Id": 1025828386,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 48
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:b77d4fb165cfa78a3f837cfe91a1d232e678247586ebb60e25b3f39239ba4517",
+    "meters": "sha256:0965ebbd60434e9fa929b562d263003877e4e26e7bc38316d2d6506916f16b9d",
+    "plugin": "sha256:5445fa306a07a10914729185ee9f07286b4d08bc900fde06251fa829894e1e30",
+    "surface": "sha256:953eba85c20cf53779cc4fed54139653286ee1b5453c2ca92cb5f6302f22844d"
+  }
+}

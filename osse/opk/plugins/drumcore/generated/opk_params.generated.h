@@ -16,41 +16,114 @@ inline constexpr std::string_view kPluginVendor = "Overlay";
 inline constexpr std::string_view kPluginVersion = "0.1.0";
 inline constexpr std::uint32_t kPluginUniqueId = 1995171335u;
 
-inline constexpr std::array<ParamInfo, 3> kDrumcoreParams = {{
+inline constexpr std::array<ParamInfo, 8> kDrumcoreParams = {{
     ParamInfo{
-        .id = "cutoff",
-        .name = "Cutoff",
-        .unit = "Hz",
-        .kind = synth_foundation::ParamKind::Continuous,
-        .min = 20.0f,
-        .max = 20000.0f,
-        .defaultValue = 1800.0f,
-        .skew = 1.0f,
-        .smoothMs = 20.0f,
-        .automatable = true,
-        .modulatable = true,
-    },
-    ParamInfo{
-        .id = "resonance",
-        .name = "Resonance",
-        .unit = "%",
-        .kind = synth_foundation::ParamKind::Continuous,
+        .id = "preset",
+        .name = "Preset",
+        .unit = "",
+        .choices = "EDM Kick|Trap Sub|Boom Bap Kick|Techno Kick|EDM Snare|Boom Bap Snare|Trap Snare|EDM Clap|Boom Bap Clap|Trap Clap|Closed Hat|Open Hat|Trap Hat|FM Hat|Floor Tom|Rack Tom|EDM Kit|Boom Bap Kit|Trap Kit",
+        .kind = synth_foundation::ParamKind::Choice,
         .min = 0.0f,
-        .max = 1.0f,
-        .defaultValue = 0.2f,
+        .max = 18.0f,
+        .defaultValue = 16.0f,
         .skew = 1.0f,
-        .smoothMs = 20.0f,
+        .smoothMs = 0.0f,
         .automatable = true,
         .modulatable = true,
     },
     ParamInfo{
-        .id = "level",
-        .name = "Level",
+        .id = "master",
+        .name = "Master",
         .unit = "dB",
+        .choices = "",
         .kind = synth_foundation::ParamKind::Continuous,
         .min = -24.0f,
-        .max = 6.0f,
-        .defaultValue = -6.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_kick",
+        .name = "Kick Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_snare",
+        .name = "Snare Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_clap",
+        .name = "Clap Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_hat",
+        .name = "Hat Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_hat_open",
+        .name = "Open Hat Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
+        .skew = 1.0f,
+        .smoothMs = 20.0f,
+        .automatable = true,
+        .modulatable = true,
+    },
+    ParamInfo{
+        .id = "level_tom",
+        .name = "Tom Level",
+        .unit = "dB",
+        .choices = "",
+        .kind = synth_foundation::ParamKind::Continuous,
+        .min = -24.0f,
+        .max = 12.0f,
+        .defaultValue = 0.0f,
         .skew = 1.0f,
         .smoothMs = 20.0f,
         .automatable = true,
@@ -58,8 +131,8 @@ inline constexpr std::array<ParamInfo, 3> kDrumcoreParams = {{
     },
 }};
 
-inline constexpr std::array<std::uint32_t, 3> kDrumcoreVst3Ids = {{
-    0x6b62f120u, 0x3925029fu, 0x1b99e7ddu,
+inline constexpr std::array<std::uint32_t, 8> kDrumcoreVst3Ids = {{
+    0x7510291eu, 0x4a8dbf33u, 0x130ac90u, 0x1917c8ebu, 0x4b3863d8u, 0x6d48ae1fu, 0x1d975f28u, 0x3d24e622u,
 }};
 
 inline void registerDrumcoreParams(ParamRegistry& registry) noexcept {
@@ -68,7 +141,7 @@ inline void registerDrumcoreParams(ParamRegistry& registry) noexcept {
     }
 }
 
-inline constexpr std::array<MeterInfo, 2> kDrumcoreMeters = {{
+inline constexpr std::array<MeterInfo, 3> kDrumcoreMeters = {{
     MeterInfo{
         .id = "out.l",
         .name = "Output L",
@@ -82,6 +155,13 @@ inline constexpr std::array<MeterInfo, 2> kDrumcoreMeters = {{
         .unit = "dB",
         .min = -60.0f,
         .max = 6.0f,
+    },
+    MeterInfo{
+        .id = "voices",
+        .name = "Active Voices",
+        .unit = "",
+        .min = 0.0f,
+        .max = 48.0f,
     },
 }};
 

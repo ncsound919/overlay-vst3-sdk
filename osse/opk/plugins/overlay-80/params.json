@@ -1,0 +1,5494 @@
+{
+  "plugin": {
+    "id": "overlay-80",
+    "name": "Overlay 80",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 248892810
+  },
+  "params": [
+    {
+      "id": "master.volume",
+      "name": "Master Volume",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 78,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "master.transpose",
+      "name": "Master Transpose",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "master.pitch",
+      "name": "Master Pitch",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "master.voicemode",
+      "name": "Voice Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Master"
+      },
+      "options": [
+        "POLY",
+        "MONO",
+        "UNISON"
+      ]
+    },
+    {
+      "id": "morph.x",
+      "name": "Morph X",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Morph"
+      }
+    },
+    {
+      "id": "morph.y",
+      "name": "Morph Y",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Morph"
+      }
+    },
+    {
+      "id": "macro.macro1",
+      "name": "MACRO1 Value",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro.macro2",
+      "name": "MACRO2 Value",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro.macro3",
+      "name": "MACRO3 Value",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro.macro4",
+      "name": "MACRO4 Value",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "mod.lfo1.shape",
+      "name": "LFO1 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      },
+      "options": [
+        "Sine",
+        "Tri",
+        "Saw",
+        "Square",
+        "S&H"
+      ]
+    },
+    {
+      "id": "mod.lfo1.rate",
+      "name": "LFO1 Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo1.sync",
+      "name": "LFO1 Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo1.phase",
+      "name": "LFO1 Phase",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo2.shape",
+      "name": "LFO2 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Modulation"
+      },
+      "options": [
+        "Sine",
+        "Tri",
+        "Saw",
+        "Square",
+        "S&H"
+      ]
+    },
+    {
+      "id": "mod.lfo2.rate",
+      "name": "LFO2 Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo2.sync",
+      "name": "LFO2 Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "mod.lfo2.phase",
+      "name": "LFO2 Phase",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Modulation"
+      }
+    },
+    {
+      "id": "synth.a.enabled",
+      "name": "Layer A Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.solo",
+      "name": "Layer A Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.mute",
+      "name": "Layer A Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.waveform",
+      "name": "Layer A Waveform",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer A"
+      },
+      "options": [
+        "Saw",
+        "Pulse",
+        "Triangle",
+        "Sine",
+        "Wavetable",
+        "String",
+        "Grain"
+      ]
+    },
+    {
+      "id": "synth.a.octave",
+      "name": "Layer A Octave",
+      "unit": "",
+      "kind": "continuous",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.detune",
+      "name": "Layer A Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.suborindex",
+      "name": "Layer A Sub/Index",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.shapeorfold",
+      "name": "Layer A Shape/Fold",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.filtertype",
+      "name": "Layer A Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer A"
+      },
+      "options": [
+        "LP24",
+        "LP12",
+        "BP12",
+        "HP12"
+      ]
+    },
+    {
+      "id": "synth.a.cutoff",
+      "name": "Layer A Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.resonance",
+      "name": "Layer A Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.envamount",
+      "name": "Layer A Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.drive",
+      "name": "Layer A Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.attack",
+      "name": "Layer A Attack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.decay",
+      "name": "Layer A Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.sustain",
+      "name": "Layer A Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.release",
+      "name": "Layer A Release",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.level",
+      "name": "Layer A Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.pan",
+      "name": "Layer A Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.fxsend",
+      "name": "Layer A FX Send",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.keylow",
+      "name": "Layer A Key Low",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 24,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.keyhigh",
+      "name": "Layer A Key High",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 108,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.glide",
+      "name": "Layer A Glide",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.arp.enabled",
+      "name": "Layer A Arp Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer A Arp"
+      }
+    },
+    {
+      "id": "synth.a.arp.mode",
+      "name": "Layer A Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer A Arp"
+      },
+      "options": [
+        "UP",
+        "DOWN",
+        "UP/DN",
+        "RANDOM",
+        "CHORD",
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "synth.a.arp.ratediv",
+      "name": "Layer A Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer A Arp"
+      },
+      "options": [
+        "1/4",
+        "1/8",
+        "1/8T",
+        "1/16",
+        "1/32"
+      ]
+    },
+    {
+      "id": "synth.a.arp.octaves",
+      "name": "Layer A Arp Octaves",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A Arp"
+      }
+    },
+    {
+      "id": "synth.a.arp.gate",
+      "name": "Layer A Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A Arp"
+      }
+    },
+    {
+      "id": "synth.a.arp.swing",
+      "name": "Layer A Arp Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A Arp"
+      }
+    },
+    {
+      "id": "synth.a.arp.stepcount",
+      "name": "Layer A Arp Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 4,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A Arp"
+      }
+    },
+    {
+      "id": "synth.b.enabled",
+      "name": "Layer B Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.solo",
+      "name": "Layer B Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.mute",
+      "name": "Layer B Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.waveform",
+      "name": "Layer B Waveform",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer B"
+      },
+      "options": [
+        "Saw",
+        "Pulse",
+        "Triangle",
+        "Sine",
+        "Wavetable",
+        "String",
+        "Grain"
+      ]
+    },
+    {
+      "id": "synth.b.octave",
+      "name": "Layer B Octave",
+      "unit": "",
+      "kind": "continuous",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.detune",
+      "name": "Layer B Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.suborindex",
+      "name": "Layer B Sub/Index",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.shapeorfold",
+      "name": "Layer B Shape/Fold",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.filtertype",
+      "name": "Layer B Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer B"
+      },
+      "options": [
+        "LP24",
+        "LP12",
+        "BP12",
+        "HP12"
+      ]
+    },
+    {
+      "id": "synth.b.cutoff",
+      "name": "Layer B Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.resonance",
+      "name": "Layer B Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.envamount",
+      "name": "Layer B Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.drive",
+      "name": "Layer B Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.attack",
+      "name": "Layer B Attack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.decay",
+      "name": "Layer B Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.sustain",
+      "name": "Layer B Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.release",
+      "name": "Layer B Release",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.level",
+      "name": "Layer B Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.pan",
+      "name": "Layer B Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.fxsend",
+      "name": "Layer B FX Send",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.keylow",
+      "name": "Layer B Key Low",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 24,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.keyhigh",
+      "name": "Layer B Key High",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 108,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.glide",
+      "name": "Layer B Glide",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.arp.enabled",
+      "name": "Layer B Arp Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer B Arp"
+      }
+    },
+    {
+      "id": "synth.b.arp.mode",
+      "name": "Layer B Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer B Arp"
+      },
+      "options": [
+        "UP",
+        "DOWN",
+        "UP/DN",
+        "RANDOM",
+        "CHORD",
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "synth.b.arp.ratediv",
+      "name": "Layer B Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer B Arp"
+      },
+      "options": [
+        "1/4",
+        "1/8",
+        "1/8T",
+        "1/16",
+        "1/32"
+      ]
+    },
+    {
+      "id": "synth.b.arp.octaves",
+      "name": "Layer B Arp Octaves",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B Arp"
+      }
+    },
+    {
+      "id": "synth.b.arp.gate",
+      "name": "Layer B Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B Arp"
+      }
+    },
+    {
+      "id": "synth.b.arp.swing",
+      "name": "Layer B Arp Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B Arp"
+      }
+    },
+    {
+      "id": "synth.b.arp.stepcount",
+      "name": "Layer B Arp Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 4,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B Arp"
+      }
+    },
+    {
+      "id": "synth.c.enabled",
+      "name": "Layer C Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.solo",
+      "name": "Layer C Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.mute",
+      "name": "Layer C Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.waveform",
+      "name": "Layer C Waveform",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer C"
+      },
+      "options": [
+        "Saw",
+        "Pulse",
+        "Triangle",
+        "Sine",
+        "Wavetable",
+        "String",
+        "Grain"
+      ]
+    },
+    {
+      "id": "synth.c.octave",
+      "name": "Layer C Octave",
+      "unit": "",
+      "kind": "continuous",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.detune",
+      "name": "Layer C Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.suborindex",
+      "name": "Layer C Sub/Index",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.shapeorfold",
+      "name": "Layer C Shape/Fold",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.filtertype",
+      "name": "Layer C Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer C"
+      },
+      "options": [
+        "LP24",
+        "LP12",
+        "BP12",
+        "HP12"
+      ]
+    },
+    {
+      "id": "synth.c.cutoff",
+      "name": "Layer C Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.resonance",
+      "name": "Layer C Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.envamount",
+      "name": "Layer C Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.drive",
+      "name": "Layer C Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.attack",
+      "name": "Layer C Attack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.decay",
+      "name": "Layer C Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.sustain",
+      "name": "Layer C Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.release",
+      "name": "Layer C Release",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.level",
+      "name": "Layer C Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.pan",
+      "name": "Layer C Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.fxsend",
+      "name": "Layer C FX Send",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.keylow",
+      "name": "Layer C Key Low",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 24,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.keyhigh",
+      "name": "Layer C Key High",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 108,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.glide",
+      "name": "Layer C Glide",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C"
+      }
+    },
+    {
+      "id": "synth.c.arp.enabled",
+      "name": "Layer C Arp Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer C Arp"
+      }
+    },
+    {
+      "id": "synth.c.arp.mode",
+      "name": "Layer C Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer C Arp"
+      },
+      "options": [
+        "UP",
+        "DOWN",
+        "UP/DN",
+        "RANDOM",
+        "CHORD",
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "synth.c.arp.ratediv",
+      "name": "Layer C Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer C Arp"
+      },
+      "options": [
+        "1/4",
+        "1/8",
+        "1/8T",
+        "1/16",
+        "1/32"
+      ]
+    },
+    {
+      "id": "synth.c.arp.octaves",
+      "name": "Layer C Arp Octaves",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C Arp"
+      }
+    },
+    {
+      "id": "synth.c.arp.gate",
+      "name": "Layer C Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C Arp"
+      }
+    },
+    {
+      "id": "synth.c.arp.swing",
+      "name": "Layer C Arp Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C Arp"
+      }
+    },
+    {
+      "id": "synth.c.arp.stepcount",
+      "name": "Layer C Arp Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 4,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer C Arp"
+      }
+    },
+    {
+      "id": "synth.d.enabled",
+      "name": "Layer D Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.solo",
+      "name": "Layer D Solo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.mute",
+      "name": "Layer D Mute",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.waveform",
+      "name": "Layer D Waveform",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer D"
+      },
+      "options": [
+        "Saw",
+        "Pulse",
+        "Triangle",
+        "Sine",
+        "Wavetable",
+        "String",
+        "Grain"
+      ]
+    },
+    {
+      "id": "synth.d.octave",
+      "name": "Layer D Octave",
+      "unit": "",
+      "kind": "continuous",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.detune",
+      "name": "Layer D Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.suborindex",
+      "name": "Layer D Sub/Index",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.shapeorfold",
+      "name": "Layer D Shape/Fold",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.filtertype",
+      "name": "Layer D Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer D"
+      },
+      "options": [
+        "LP24",
+        "LP12",
+        "BP12",
+        "HP12"
+      ]
+    },
+    {
+      "id": "synth.d.cutoff",
+      "name": "Layer D Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.resonance",
+      "name": "Layer D Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.envamount",
+      "name": "Layer D Env Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.drive",
+      "name": "Layer D Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.attack",
+      "name": "Layer D Attack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.decay",
+      "name": "Layer D Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.sustain",
+      "name": "Layer D Sustain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.release",
+      "name": "Layer D Release",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.level",
+      "name": "Layer D Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.pan",
+      "name": "Layer D Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.fxsend",
+      "name": "Layer D FX Send",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.keylow",
+      "name": "Layer D Key Low",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 24,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.keyhigh",
+      "name": "Layer D Key High",
+      "unit": "",
+      "kind": "continuous",
+      "min": 24,
+      "max": 108,
+      "default": 108,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.glide",
+      "name": "Layer D Glide",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.arp.enabled",
+      "name": "Layer D Arp Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer D Arp"
+      }
+    },
+    {
+      "id": "synth.d.arp.mode",
+      "name": "Layer D Arp Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer D Arp"
+      },
+      "options": [
+        "UP",
+        "DOWN",
+        "UP/DN",
+        "RANDOM",
+        "CHORD",
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "synth.d.arp.ratediv",
+      "name": "Layer D Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer D Arp"
+      },
+      "options": [
+        "1/4",
+        "1/8",
+        "1/8T",
+        "1/16",
+        "1/32"
+      ]
+    },
+    {
+      "id": "synth.d.arp.octaves",
+      "name": "Layer D Arp Octaves",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 4,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D Arp"
+      }
+    },
+    {
+      "id": "synth.d.arp.gate",
+      "name": "Layer D Arp Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D Arp"
+      }
+    },
+    {
+      "id": "synth.d.arp.swing",
+      "name": "Layer D Arp Swing",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D Arp"
+      }
+    },
+    {
+      "id": "synth.d.arp.stepcount",
+      "name": "Layer D Arp Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 4,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D Arp"
+      }
+    },
+    {
+      "id": "synth.b.wtbank",
+      "name": "Layer B Wavetable Bank",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer B"
+      },
+      "options": [
+        "ANLG",
+        "FORM",
+        "GLAS",
+        "DIGI"
+      ]
+    },
+    {
+      "id": "synth.a.pwmrate",
+      "name": "CS-80 PWM Speed",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.pwmdepth",
+      "name": "CS-80 PWM Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.ringmod",
+      "name": "CS-80 Ring Mod",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.ringmodfreq",
+      "name": "CS-80 Ring Mod Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.ringmoddecay",
+      "name": "CS-80 Ring Mod Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.keytrack",
+      "name": "CS-80 Key Track",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.a.pitchenv",
+      "name": "CS-80 Pitch Env",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer A"
+      }
+    },
+    {
+      "id": "synth.b.keytrack",
+      "name": "ATHENA Key Track",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.b.veltocutoff",
+      "name": "ATHENA Velocity>Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer B"
+      }
+    },
+    {
+      "id": "synth.d.grainsize",
+      "name": "NYX Grain Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.spray",
+      "name": "NYX Grain Spray",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.reverse",
+      "name": "NYX Grain Reverse",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.grainwindow",
+      "name": "NYX Grain Window",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Layer D"
+      },
+      "options": [
+        "Hann",
+        "Tukey",
+        "Triangle",
+        "Expo",
+        "Rect"
+      ]
+    },
+    {
+      "id": "synth.d.pitchjitter",
+      "name": "NYX Pitch Jitter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.width",
+      "name": "NYX Grain Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.scan",
+      "name": "NYX Position Scan",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.probability",
+      "name": "NYX Grain Probability",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "synth.d.freeze",
+      "name": "NYX Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Layer D"
+      }
+    },
+    {
+      "id": "fx.chorus.enabled",
+      "name": "Harmonia Chorus Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.routeto.a",
+      "name": "Harmonia Chorus Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.routeto.b",
+      "name": "Harmonia Chorus Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.routeto.c",
+      "name": "Harmonia Chorus Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.routeto.d",
+      "name": "Harmonia Chorus Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.mode",
+      "name": "Chorus Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Harmonia Chorus"
+      },
+      "options": [
+        "I",
+        "II",
+        "I+II",
+        "JUNO"
+      ]
+    },
+    {
+      "id": "fx.chorus.rate",
+      "name": "Chorus Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.depth",
+      "name": "Chorus Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.spread",
+      "name": "Chorus Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.mix",
+      "name": "Chorus Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.feedback",
+      "name": "Chorus Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.chorus.width",
+      "name": "Chorus Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Harmonia Chorus"
+      }
+    },
+    {
+      "id": "fx.phaser.enabled",
+      "name": "Iris Phaser Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.routeto.a",
+      "name": "Iris Phaser Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.routeto.b",
+      "name": "Iris Phaser Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.routeto.c",
+      "name": "Iris Phaser Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.routeto.d",
+      "name": "Iris Phaser Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.stages",
+      "name": "Phaser Stages",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Iris Phaser"
+      },
+      "options": [
+        "4",
+        "8",
+        "12"
+      ]
+    },
+    {
+      "id": "fx.phaser.rate",
+      "name": "Phaser Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.depth",
+      "name": "Phaser Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.feedback",
+      "name": "Phaser Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.center",
+      "name": "Phaser Center",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.phaser.mix",
+      "name": "Phaser Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Iris Phaser"
+      }
+    },
+    {
+      "id": "fx.flanger.enabled",
+      "name": "Aura Flanger Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.routeto.a",
+      "name": "Aura Flanger Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.routeto.b",
+      "name": "Aura Flanger Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.routeto.c",
+      "name": "Aura Flanger Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.routeto.d",
+      "name": "Aura Flanger Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.polarity",
+      "name": "Flanger Polarity",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Aura Flanger"
+      },
+      "options": [
+        "POS",
+        "TZF",
+        "NEG"
+      ]
+    },
+    {
+      "id": "fx.flanger.rate",
+      "name": "Flanger Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.depth",
+      "name": "Flanger Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.manual",
+      "name": "Flanger Manual",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.resonance",
+      "name": "Flanger Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.flanger.mix",
+      "name": "Flanger Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Aura Flanger"
+      }
+    },
+    {
+      "id": "fx.tape.enabled",
+      "name": "Hestia Tape Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.routeto.a",
+      "name": "Hestia Tape Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.routeto.b",
+      "name": "Hestia Tape Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.routeto.c",
+      "name": "Hestia Tape Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.routeto.d",
+      "name": "Hestia Tape Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.drive",
+      "name": "Tape Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.bias",
+      "name": "Tape Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.tone",
+      "name": "Tape Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.flutter",
+      "name": "Tape Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.output",
+      "name": "Tape Output",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.h2",
+      "name": "Tape 2nd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.h3",
+      "name": "Tape 3rd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.wow",
+      "name": "Tape Wow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.wowrate",
+      "name": "Tape Wow Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.flutterrate",
+      "name": "Tape Flutter Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.wear",
+      "name": "Tape Wear",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.noise",
+      "name": "Tape Noise",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.width",
+      "name": "Tape Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.speed",
+      "name": "Tape Speed",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.stop",
+      "name": "Tape Stop",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Hestia Tape"
+      }
+    },
+    {
+      "id": "fx.tape.emphasis",
+      "name": "Tape Emphasis",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Hestia Tape"
+      },
+      "options": [
+        "OFF",
+        "NAB",
+        "IEC"
+      ]
+    },
+    {
+      "id": "fx.drift.enabled",
+      "name": "Clio Drift Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.routeto.a",
+      "name": "Clio Drift Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.routeto.b",
+      "name": "Clio Drift Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.routeto.c",
+      "name": "Clio Drift Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.routeto.d",
+      "name": "Clio Drift Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.rate",
+      "name": "Drift Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.wobble",
+      "name": "Drift Wobble",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.stereo",
+      "name": "Drift Stereo",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.age",
+      "name": "Drift Age",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 10,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.drift.mix",
+      "name": "Drift Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Clio Drift"
+      }
+    },
+    {
+      "id": "fx.delay.enabled",
+      "name": "Echo Delay Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.routeto.a",
+      "name": "Echo Delay Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.routeto.b",
+      "name": "Echo Delay Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.routeto.c",
+      "name": "Echo Delay Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.routeto.d",
+      "name": "Echo Delay Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.sync",
+      "name": "Delay Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.time",
+      "name": "Delay Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.feedback",
+      "name": "Delay Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.hicut",
+      "name": "Delay Hi Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.width",
+      "name": "Delay Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 80,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.mix",
+      "name": "Delay Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.duck",
+      "name": "Delay Ducking",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.pingpong",
+      "name": "Delay Ping Pong",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.fblow",
+      "name": "Delay Feedback Low Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.fbhigh",
+      "name": "Delay Feedback High Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.modrate",
+      "name": "Delay Mod Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.moddepth",
+      "name": "Delay Mod Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.delay.output",
+      "name": "Delay Output",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo Delay"
+      }
+    },
+    {
+      "id": "fx.reverse.enabled",
+      "name": "Nyx Reverse Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.routeto.a",
+      "name": "Nyx Reverse Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.routeto.b",
+      "name": "Nyx Reverse Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.routeto.c",
+      "name": "Nyx Reverse Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.routeto.d",
+      "name": "Nyx Reverse Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.windowsize",
+      "name": "Reverse Window",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Nyx Reverse"
+      },
+      "options": [
+        "1/4",
+        "1/2",
+        "1 BAR"
+      ]
+    },
+    {
+      "id": "fx.reverse.window",
+      "name": "Reverse Position",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.smooth",
+      "name": "Reverse Smooth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.pitch",
+      "name": "Reverse Pitch",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.feedback",
+      "name": "Reverse Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.reverse.mix",
+      "name": "Reverse Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Nyx Reverse"
+      }
+    },
+    {
+      "id": "fx.glitch.enabled",
+      "name": "Eris Glitch Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.routeto.a",
+      "name": "Eris Glitch Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.routeto.b",
+      "name": "Eris Glitch Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.routeto.c",
+      "name": "Eris Glitch Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.routeto.d",
+      "name": "Eris Glitch Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.mode",
+      "name": "Glitch Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Eris Glitch"
+      },
+      "options": [
+        "RPT",
+        "SLICE",
+        "BIT"
+      ]
+    },
+    {
+      "id": "fx.glitch.prob",
+      "name": "Glitch Probability",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.division",
+      "name": "Glitch Division",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.crush",
+      "name": "Glitch Crush",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.stutter",
+      "name": "Glitch Stutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.glitch.mix",
+      "name": "Glitch Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Eris Glitch"
+      }
+    },
+    {
+      "id": "fx.reverb.enabled",
+      "name": "Selene Reverb Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.routeto.a",
+      "name": "Selene Reverb Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.routeto.b",
+      "name": "Selene Reverb Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.routeto.c",
+      "name": "Selene Reverb Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.routeto.d",
+      "name": "Selene Reverb Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.mode",
+      "name": "Reverb Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Selene Reverb"
+      },
+      "options": [
+        "PLATE",
+        "HALL",
+        "SHIMMER"
+      ]
+    },
+    {
+      "id": "fx.reverb.platemodel",
+      "name": "Plate Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Selene Reverb"
+      },
+      "options": [
+        "Punchy",
+        "Classic EMT",
+        "Modern"
+      ]
+    },
+    {
+      "id": "fx.reverb.predelay",
+      "name": "Reverb Pre Delay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.decay",
+      "name": "Reverb Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.size",
+      "name": "Reverb Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.damping",
+      "name": "Reverb Damping",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.mix",
+      "name": "Reverb Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.drive",
+      "name": "Reverb Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.lowcut",
+      "name": "Reverb Low Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.highcut",
+      "name": "Reverb High Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.tilt",
+      "name": "Reverb Tilt",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.width",
+      "name": "Reverb Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.modrate",
+      "name": "Reverb Mod Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.moddepth",
+      "name": "Reverb Mod Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.output",
+      "name": "Reverb Output",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.modpost",
+      "name": "Reverb Mod Post",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.eqon",
+      "name": "Reverb EQ On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.eqlowfreq",
+      "name": "Reverb EQ Low Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.eqhighfreq",
+      "name": "Reverb EQ High Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 72,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.eqlowgain",
+      "name": "Reverb EQ Low Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.reverb.eqhighgain",
+      "name": "Reverb EQ High Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Selene Reverb"
+      }
+    },
+    {
+      "id": "fx.filter.enabled",
+      "name": "Demeter Filter Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.routeto.a",
+      "name": "Demeter Filter Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.routeto.b",
+      "name": "Demeter Filter Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.routeto.c",
+      "name": "Demeter Filter Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.routeto.d",
+      "name": "Demeter Filter Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.type",
+      "name": "FX Filter Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Demeter Filter"
+      },
+      "options": [
+        "LP24",
+        "LP12",
+        "BP12",
+        "HP24",
+        "NOTCH",
+        "FORMANT",
+        "MOOG",
+        "M12"
+      ]
+    },
+    {
+      "id": "fx.filter.cutoff",
+      "name": "FX Filter Cutoff",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.resonance",
+      "name": "FX Filter Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.drive",
+      "name": "FX Filter Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.envfollow",
+      "name": "FX Filter Env Follow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.mix",
+      "name": "FX Filter Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.h2",
+      "name": "FX Filter 2nd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.h3",
+      "name": "FX Filter 3rd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.lfoshape",
+      "name": "Filter LFO Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Demeter Filter"
+      },
+      "options": [
+        "SINE",
+        "TRI",
+        "SAW",
+        "SQUARE",
+        "S&H"
+      ]
+    },
+    {
+      "id": "fx.filter.lforate",
+      "name": "Filter LFO Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.lfocutoff",
+      "name": "Filter LFO Cutoff Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.lforeso",
+      "name": "Filter LFO Resonance Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqsteps",
+      "name": "Filter Seq Steps",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 16,
+      "default": 16,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqrate",
+      "name": "Filter Seq Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqsmooth",
+      "name": "Filter Seq Smooth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqcutoff",
+      "name": "Filter Seq Cutoff Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep1",
+      "name": "Filter Seq Step 1",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep2",
+      "name": "Filter Seq Step 2",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep3",
+      "name": "Filter Seq Step 3",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep4",
+      "name": "Filter Seq Step 4",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep5",
+      "name": "Filter Seq Step 5",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep6",
+      "name": "Filter Seq Step 6",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep7",
+      "name": "Filter Seq Step 7",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep8",
+      "name": "Filter Seq Step 8",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep9",
+      "name": "Filter Seq Step 9",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep10",
+      "name": "Filter Seq Step 10",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep11",
+      "name": "Filter Seq Step 11",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep12",
+      "name": "Filter Seq Step 12",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep13",
+      "name": "Filter Seq Step 13",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep14",
+      "name": "Filter Seq Step 14",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep15",
+      "name": "Filter Seq Step 15",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.filter.seqstep16",
+      "name": "Filter Seq Step 16",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Demeter Filter"
+      }
+    },
+    {
+      "id": "fx.eq.enabled",
+      "name": "Rhea EQ Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.routeto.a",
+      "name": "Rhea EQ Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.routeto.b",
+      "name": "Rhea EQ Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.routeto.c",
+      "name": "Rhea EQ Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.routeto.d",
+      "name": "Rhea EQ Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.character",
+      "name": "EQ Character",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhea EQ"
+      },
+      "options": [
+        "CONSOLE",
+        "TUBE",
+        "SURGICAL"
+      ]
+    },
+    {
+      "id": "fx.eq.lowgain",
+      "name": "EQ Low Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowmidgain",
+      "name": "EQ Low Mid Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highmidfreq",
+      "name": "EQ High Mid Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highmidgain",
+      "name": "EQ High Mid Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highgain",
+      "name": "EQ High Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.output",
+      "name": "EQ Output",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.h2",
+      "name": "EQ 2nd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.h3",
+      "name": "EQ 3rd Harmonic",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowfreq",
+      "name": "EQ Low Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowmidfreq",
+      "name": "EQ Low Mid Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highfreq",
+      "name": "EQ High Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowq",
+      "name": "EQ Low Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowmidq",
+      "name": "EQ Low Mid Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highmidq",
+      "name": "EQ High Mid Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.highq",
+      "name": "EQ High Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.hpfon",
+      "name": "EQ HPF On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.hpffreq",
+      "name": "EQ HPF Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lpfon",
+      "name": "EQ LPF On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lpffreq",
+      "name": "EQ LPF Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 80,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.msmode",
+      "name": "EQ Mid/Side",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.lowshape",
+      "name": "EQ Low Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhea EQ"
+      },
+      "options": [
+        "PEAK",
+        "SHELF"
+      ]
+    },
+    {
+      "id": "fx.eq.lowmidshape",
+      "name": "EQ Low Mid Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhea EQ"
+      },
+      "options": [
+        "PEAK",
+        "SHELF"
+      ]
+    },
+    {
+      "id": "fx.eq.highmidshape",
+      "name": "EQ High Mid Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhea EQ"
+      },
+      "options": [
+        "PEAK",
+        "SHELF"
+      ]
+    },
+    {
+      "id": "fx.eq.highshape",
+      "name": "EQ High Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Rhea EQ"
+      },
+      "options": [
+        "PEAK",
+        "SHELF"
+      ]
+    },
+    {
+      "id": "fx.eq.band5freq",
+      "name": "EQ Band 5 Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.band5gain",
+      "name": "EQ Band 5 Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.band5q",
+      "name": "EQ Band 5 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.band6freq",
+      "name": "EQ Band 6 Freq",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.band6gain",
+      "name": "EQ Band 6 Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.eq.band6q",
+      "name": "EQ Band 6 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Rhea EQ"
+      }
+    },
+    {
+      "id": "fx.compressor.enabled",
+      "name": "Ares Compressor Enabled",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.routeto.a",
+      "name": "Ares Compressor Route A",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.routeto.b",
+      "name": "Ares Compressor Route B",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.routeto.c",
+      "name": "Ares Compressor Route C",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.routeto.d",
+      "name": "Ares Compressor Route D",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.threshold",
+      "name": "Comp Threshold",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.ratio",
+      "name": "Comp Ratio",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 30,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.attack",
+      "name": "Comp Attack",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 20,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.release",
+      "name": "Comp Release",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.makeup",
+      "name": "Comp Makeup",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.schpf",
+      "name": "Comp Sidechain HPF",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.mix",
+      "name": "Comp Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    },
+    {
+      "id": "fx.compressor.knee",
+      "name": "Comp Knee",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Ares Compressor"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

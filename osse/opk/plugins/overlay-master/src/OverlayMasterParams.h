@@ -191,6 +191,22 @@ enum Param : int {
     kDitherBits,
     kDitherShaped,
     kDitherAutoBlank,
+    // Supa Level (absorbed from the standalone plugin).
+    kSlRecover,
+    kSlTame,
+    kSlBias,
+    kSlBrighten,
+    kSlBoost,
+    kSlListen,
+    kSlLimit,
+    kSlOutGain,
+    kSlLink,
+    kSlMinPhase,
+    kSlPunch,
+    kSlEarWt,
+    kSlLoudMatch,
+    kSlToneLearn,
+    kSlOn,
     kNumParams,
 };
 

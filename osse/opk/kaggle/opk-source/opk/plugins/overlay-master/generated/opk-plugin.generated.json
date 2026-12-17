@@ -1,0 +1,1332 @@
+{
+  "id": "overlay-master",
+  "name": "Overlay Master",
+  "vendor": "Overlay",
+  "version": "0.2.0",
+  "uniqueId": 1282365554,
+  "parameters": [
+    {
+      "id": "output_trim",
+      "vst3Id": 113163109,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "compare",
+      "vst3Id": 1042146228,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mon_mono",
+      "vst3Id": 1381428669,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mon_dim",
+      "vst3Id": 1797610828,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mon_phase_l",
+      "vst3Id": 1202430306,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mon_phase_r",
+      "vst3Id": 967543640,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mon_balance",
+      "vst3Id": 1970350446,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "mon_width",
+      "vst3Id": 287199878,
+      "min": 0,
+      "max": 200,
+      "default": 100
+    },
+    {
+      "id": "eq_on",
+      "vst3Id": 35009245,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq_mode",
+      "vst3Id": 1920686679,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "eq1_on",
+      "vst3Id": 1392712102,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "eq1_type",
+      "vst3Id": 2075198995,
+      "min": 0,
+      "max": 5,
+      "default": 3
+    },
+    {
+      "id": "eq1_freq",
+      "vst3Id": 388951757,
+      "min": 20,
+      "max": 20000,
+      "default": 30
+    },
+    {
+      "id": "eq1_gain",
+      "vst3Id": 1394135844,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq1_q",
+      "vst3Id": 718848654,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq1_slope",
+      "vst3Id": 1391069034,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq1_ch",
+      "vst3Id": 1829621744,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq2_on",
+      "vst3Id": 1130213053,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq2_type",
+      "vst3Id": 861278044,
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    {
+      "id": "eq2_freq",
+      "vst3Id": 230020462,
+      "min": 20,
+      "max": 20000,
+      "default": 90
+    },
+    {
+      "id": "eq2_gain",
+      "vst3Id": 891015799,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq2_q",
+      "vst3Id": 844029279,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq2_slope",
+      "vst3Id": 1123267235,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq2_ch",
+      "vst3Id": 1699960551,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq3_on",
+      "vst3Id": 426847304,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq3_type",
+      "vst3Id": 249394677,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "eq3_freq",
+      "vst3Id": 2109707471,
+      "min": 20,
+      "max": 20000,
+      "default": 250
+    },
+    {
+      "id": "eq3_gain",
+      "vst3Id": 1456494870,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq3_q",
+      "vst3Id": 1428743812,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq3_slope",
+      "vst3Id": 876693360,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq3_ch",
+      "vst3Id": 395263542,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq4_on",
+      "vst3Id": 1359057047,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq4_type",
+      "vst3Id": 1171697150,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "eq4_freq",
+      "vst3Id": 168517120,
+      "min": 20,
+      "max": 20000,
+      "default": 700
+    },
+    {
+      "id": "eq4_gain",
+      "vst3Id": 772756113,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq4_q",
+      "vst3Id": 1398711261,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq4_slope",
+      "vst3Id": 1469868113,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq4_ch",
+      "vst3Id": 1461591069,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq5_on",
+      "vst3Id": 1597359106,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq5_type",
+      "vst3Id": 638926847,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "eq5_freq",
+      "vst3Id": 1123237801,
+      "min": 20,
+      "max": 20000,
+      "default": 2000
+    },
+    {
+      "id": "eq5_gain",
+      "vst3Id": 384777856,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq5_q",
+      "vst3Id": 1456884578,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq5_slope",
+      "vst3Id": 1604365126,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq5_ch",
+      "vst3Id": 1093442156,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq6_on",
+      "vst3Id": 1786340473,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq6_type",
+      "vst3Id": 904596312,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "eq6_freq",
+      "vst3Id": 1058660666,
+      "min": 20,
+      "max": 20000,
+      "default": 5000
+    },
+    {
+      "id": "eq6_gain",
+      "vst3Id": 2078388819,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq6_q",
+      "vst3Id": 1592510963,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq6_slope",
+      "vst3Id": 159338543,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq6_ch",
+      "vst3Id": 1683703283,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq7_on",
+      "vst3Id": 504617380,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "eq7_type",
+      "vst3Id": 1697865969,
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    {
+      "id": "eq7_freq",
+      "vst3Id": 964561547,
+      "min": 20,
+      "max": 20000,
+      "default": 10000
+    },
+    {
+      "id": "eq7_gain",
+      "vst3Id": 170625186,
+      "min": -18,
+      "max": 18,
+      "default": 1
+    },
+    {
+      "id": "eq7_q",
+      "vst3Id": 29638680,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq7_slope",
+      "vst3Id": 1406353628,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq7_ch",
+      "vst3Id": 605871474,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "eq8_on",
+      "vst3Id": 814488339,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "eq8_type",
+      "vst3Id": 776084634,
+      "min": 0,
+      "max": 5,
+      "default": 4
+    },
+    {
+      "id": "eq8_freq",
+      "vst3Id": 1943565964,
+      "min": 20,
+      "max": 20000,
+      "default": 19000
+    },
+    {
+      "id": "eq8_gain",
+      "vst3Id": 1537749469,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "eq8_q",
+      "vst3Id": 10051889,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.7
+    },
+    {
+      "id": "eq8_slope",
+      "vst3Id": 1801558205,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "eq8_ch",
+      "vst3Id": 1318508457,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq_on",
+      "vst3Id": 1615027387,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "deq1_on",
+      "vst3Id": 2016828352,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "deq1_type",
+      "vst3Id": 533602781,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq1_freq",
+      "vst3Id": 2078163175,
+      "min": 20,
+      "max": 20000,
+      "default": 150
+    },
+    {
+      "id": "deq1_q",
+      "vst3Id": 1279814284,
+      "min": 0.3,
+      "max": 6,
+      "default": 1
+    },
+    {
+      "id": "deq1_thresh",
+      "vst3Id": 1464888935,
+      "min": -60,
+      "max": 0,
+      "default": -24
+    },
+    {
+      "id": "deq1_range",
+      "vst3Id": 1026750018,
+      "min": -12,
+      "max": 12,
+      "default": -4
+    },
+    {
+      "id": "deq1_atk",
+      "vst3Id": 2065375945,
+      "min": 0.5,
+      "max": 200,
+      "default": 10
+    },
+    {
+      "id": "deq1_rel",
+      "vst3Id": 1407864804,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "deq1_ch",
+      "vst3Id": 1982581566,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq2_on",
+      "vst3Id": 257750195,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "deq2_type",
+      "vst3Id": 1321011514,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq2_freq",
+      "vst3Id": 341009196,
+      "min": 20,
+      "max": 20000,
+      "default": 600
+    },
+    {
+      "id": "deq2_q",
+      "vst3Id": 542876753,
+      "min": 0.3,
+      "max": 6,
+      "default": 1
+    },
+    {
+      "id": "deq2_thresh",
+      "vst3Id": 791886224,
+      "min": -60,
+      "max": 0,
+      "default": -24
+    },
+    {
+      "id": "deq2_range",
+      "vst3Id": 439435111,
+      "min": -12,
+      "max": 12,
+      "default": -4
+    },
+    {
+      "id": "deq2_atk",
+      "vst3Id": 2098318476,
+      "min": 0.5,
+      "max": 200,
+      "default": 10
+    },
+    {
+      "id": "deq2_rel",
+      "vst3Id": 1724712113,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "deq2_ch",
+      "vst3Id": 761667145,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq3_on",
+      "vst3Id": 1372093310,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "deq3_type",
+      "vst3Id": 1280468187,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq3_freq",
+      "vst3Id": 2009584005,
+      "min": 20,
+      "max": 20000,
+      "default": 3000
+    },
+    {
+      "id": "deq3_q",
+      "vst3Id": 569919126,
+      "min": 0.3,
+      "max": 6,
+      "default": 1
+    },
+    {
+      "id": "deq3_thresh",
+      "vst3Id": 1662541933,
+      "min": -60,
+      "max": 0,
+      "default": -24
+    },
+    {
+      "id": "deq3_range",
+      "vst3Id": 461499896,
+      "min": -12,
+      "max": 12,
+      "default": -4
+    },
+    {
+      "id": "deq3_atk",
+      "vst3Id": 292088071,
+      "min": 0.5,
+      "max": 200,
+      "default": 10
+    },
+    {
+      "id": "deq3_rel",
+      "vst3Id": 1907604698,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "deq3_ch",
+      "vst3Id": 1269456120,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq4_on",
+      "vst3Id": 1760498801,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "deq4_type",
+      "vst3Id": 1180678464,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "deq4_freq",
+      "vst3Id": 490232562,
+      "min": 20,
+      "max": 20000,
+      "default": 8000
+    },
+    {
+      "id": "deq4_q",
+      "vst3Id": 1980465243,
+      "min": 0.3,
+      "max": 6,
+      "default": 1
+    },
+    {
+      "id": "deq4_thresh",
+      "vst3Id": 1225837678,
+      "min": -60,
+      "max": 0,
+      "default": -24
+    },
+    {
+      "id": "deq4_range",
+      "vst3Id": 1991543901,
+      "min": -12,
+      "max": 12,
+      "default": -4
+    },
+    {
+      "id": "deq4_atk",
+      "vst3Id": 196032530,
+      "min": 0.5,
+      "max": 200,
+      "default": 10
+    },
+    {
+      "id": "deq4_rel",
+      "vst3Id": 1619673223,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "deq4_ch",
+      "vst3Id": 49821627,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "dyn_on",
+      "vst3Id": 843303336,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "dyn_bands",
+      "vst3Id": 1463610055,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "dyn_x1",
+      "vst3Id": 1898174762,
+      "min": 40,
+      "max": 600,
+      "default": 120
+    },
+    {
+      "id": "dyn_x2",
+      "vst3Id": 1881397143,
+      "min": 300,
+      "max": 5000,
+      "default": 1000
+    },
+    {
+      "id": "dyn_x3",
+      "vst3Id": 1864619524,
+      "min": 2000,
+      "max": 16000,
+      "default": 6000
+    },
+    {
+      "id": "dyn_knee",
+      "vst3Id": 303226754,
+      "min": 0,
+      "max": 18,
+      "default": 6
+    },
+    {
+      "id": "dyn_detect",
+      "vst3Id": 2056394922,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn_mix",
+      "vst3Id": 496595289,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn_look",
+      "vst3Id": 1243396654,
+      "min": 0,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "id": "dyn_hold",
+      "vst3Id": 1244755648,
+      "min": 0,
+      "max": 500,
+      "default": 0
+    },
+    {
+      "id": "dyn_range",
+      "vst3Id": 1240626186,
+      "min": 0,
+      "max": 60,
+      "default": 60
+    },
+    {
+      "id": "dyn_auto_rel",
+      "vst3Id": 1928201802,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "dyn_auto_gain",
+      "vst3Id": 1114529804,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "dyn_amount",
+      "vst3Id": 1439113329,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "dyn_sc_hpf",
+      "vst3Id": 1913019174,
+      "min": 0,
+      "max": 400,
+      "default": 1
+    },
+    {
+      "id": "dyn_solo",
+      "vst3Id": 2105886706,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "dyn1_on",
+      "vst3Id": 1873921709,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn1_thresh",
+      "vst3Id": 175325642,
+      "min": -48,
+      "max": 0,
+      "default": 0
+    },
+    {
+      "id": "dyn1_ratio",
+      "vst3Id": 1228851663,
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "id": "dyn1_atk",
+      "vst3Id": 622824750,
+      "min": 0.1,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "dyn1_rel",
+      "vst3Id": 1145935627,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "dyn1_gain",
+      "vst3Id": 764811367,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "dyn2_on",
+      "vst3Id": 946273558,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn2_thresh",
+      "vst3Id": 840336421,
+      "min": -48,
+      "max": 0,
+      "default": 0
+    },
+    {
+      "id": "dyn2_ratio",
+      "vst3Id": 1039565486,
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "id": "dyn2_atk",
+      "vst3Id": 884950687,
+      "min": 0.1,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "dyn2_rel",
+      "vst3Id": 1964656914,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "dyn2_gain",
+      "vst3Id": 60843924,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "dyn3_on",
+      "vst3Id": 702748619,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn3_thresh",
+      "vst3Id": 2044712936,
+      "min": -48,
+      "max": 0,
+      "default": 0
+    },
+    {
+      "id": "dyn3_ratio",
+      "vst3Id": 1012003985,
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "id": "dyn3_atk",
+      "vst3Id": 1449884036,
+      "min": 0.1,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "dyn3_rel",
+      "vst3Id": 1602715721,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "dyn3_gain",
+      "vst3Id": 1657884309,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "dyn4_on",
+      "vst3Id": 89309780,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dyn4_thresh",
+      "vst3Id": 891732587,
+      "min": -48,
+      "max": 0,
+      "default": 0
+    },
+    {
+      "id": "dyn4_ratio",
+      "vst3Id": 81664160,
+      "min": 1,
+      "max": 10,
+      "default": 2
+    },
+    {
+      "id": "dyn4_atk",
+      "vst3Id": 1497370749,
+      "min": 0.1,
+      "max": 200,
+      "default": 20
+    },
+    {
+      "id": "dyn4_rel",
+      "vst3Id": 1736756160,
+      "min": 10,
+      "max": 2000,
+      "default": 150
+    },
+    {
+      "id": "dyn4_gain",
+      "vst3Id": 1445973650,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "exc_on",
+      "vst3Id": 1681358819,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "exc_bands",
+      "vst3Id": 388188902,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "exc_x1",
+      "vst3Id": 290935013,
+      "min": 40,
+      "max": 600,
+      "default": 150
+    },
+    {
+      "id": "exc_x2",
+      "vst3Id": 240602156,
+      "min": 300,
+      "max": 5000,
+      "default": 1500
+    },
+    {
+      "id": "exc_x3",
+      "vst3Id": 257379775,
+      "min": 2000,
+      "max": 16000,
+      "default": 7000
+    },
+    {
+      "id": "exc_solo",
+      "vst3Id": 588219949,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "exc1_drive",
+      "vst3Id": 758275103,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "exc1_mix",
+      "vst3Id": 749162601,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "exc1_mode",
+      "vst3Id": 156032378,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "exc2_drive",
+      "vst3Id": 12508118,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "exc2_mix",
+      "vst3Id": 1308467420,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "exc2_mode",
+      "vst3Id": 2046235961,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "exc3_drive",
+      "vst3Id": 1252289905,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "exc3_mix",
+      "vst3Id": 1913856587,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "exc3_mode",
+      "vst3Id": 391637284,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "exc4_drive",
+      "vst3Id": 294044600,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "exc4_mix",
+      "vst3Id": 1159525894,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "exc4_mode",
+      "vst3Id": 500516115,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "img_on",
+      "vst3Id": 1885920332,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "img_bands",
+      "vst3Id": 800180867,
+      "min": 0,
+      "max": 3,
+      "default": 2
+    },
+    {
+      "id": "img_x1",
+      "vst3Id": 1199862334,
+      "min": 40,
+      "max": 600,
+      "default": 150
+    },
+    {
+      "id": "img_x2",
+      "vst3Id": 1183084715,
+      "min": 300,
+      "max": 5000,
+      "default": 1500
+    },
+    {
+      "id": "img_x3",
+      "vst3Id": 1166307096,
+      "min": 2000,
+      "max": 16000,
+      "default": 7000
+    },
+    {
+      "id": "img_mono",
+      "vst3Id": 152340294,
+      "min": 0,
+      "max": 300,
+      "default": 0
+    },
+    {
+      "id": "img_solo",
+      "vst3Id": 211899854,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "img1_width",
+      "vst3Id": 270933980,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "img2_width",
+      "vst3Id": 721969097,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "img3_width",
+      "vst3Id": 1827019354,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "img4_width",
+      "vst3Id": 1714715047,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "max_on",
+      "vst3Id": 988840747,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "max_thresh",
+      "vst3Id": 173170504,
+      "min": -24,
+      "max": 0,
+      "default": -4
+    },
+    {
+      "id": "max_ceiling",
+      "vst3Id": 114337153,
+      "min": -3,
+      "max": 0,
+      "default": -1
+    },
+    {
+      "id": "max_release",
+      "vst3Id": 1813049267,
+      "min": 10,
+      "max": 500,
+      "default": 120
+    },
+    {
+      "id": "max_oversample",
+      "vst3Id": 1165104994,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "max_mode",
+      "vst3Id": 1405977049,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "max_transient",
+      "vst3Id": 2008749996,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "max_link",
+      "vst3Id": 698090794,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "max_isp_safe",
+      "vst3Id": 1090292306,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dither_on",
+      "vst3Id": 616129863,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "dither_bits",
+      "vst3Id": 481725822,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "dither_shaped",
+      "vst3Id": 1639850173,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "dither_auto_blank",
+      "vst3Id": 2119109248,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "max.gr",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "corr",
+      "min": -1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:96de855f1d6405cafa5951d514230ba1300af36d695cf5f3285e4dbe73765d59",
+    "meters": "sha256:01d8650112baab3071e5e135738babbce31057dc8dd562d8aa20c5d4bad89b1a",
+    "plugin": "sha256:84450394199f43663946055230aefa49e888be3215e473296d3757c4f1dcf831",
+    "surface": "sha256:04bc919a07d130daab776e9af0cab25367465e80ecd712c5f0ea17e91f2ca776"
+  }
+}

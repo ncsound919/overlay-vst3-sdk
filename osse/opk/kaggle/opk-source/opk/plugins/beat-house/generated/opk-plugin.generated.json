@@ -1,0 +1,371 @@
+{
+  "id": "beat-house",
+  "name": "Beat House",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1329113867,
+  "parameters": [
+    {
+      "id": "kit.level",
+      "vst3Id": 1574942715,
+      "min": -24,
+      "max": 6,
+      "default": -6
+    },
+    {
+      "id": "kit.tune",
+      "vst3Id": 1808036581,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "kit.decay",
+      "vst3Id": 1779692795,
+      "min": 0.25,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "kit.tone",
+      "vst3Id": 932482487,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "kit.punch",
+      "vst3Id": 1155591541,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "kit.width",
+      "vst3Id": 1485370173,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "groove.velocity_layers",
+      "vst3Id": 821634879,
+      "min": 1,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "groove.round_robin",
+      "vst3Id": 1674818418,
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "groove.micro_timing",
+      "vst3Id": 696727024,
+      "min": -20,
+      "max": 20,
+      "default": 0
+    },
+    {
+      "id": "seq.enabled",
+      "vst3Id": 150868227,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "seq.bars",
+      "vst3Id": 1131550676,
+      "min": 1,
+      "max": 64,
+      "default": 4
+    },
+    {
+      "id": "player.key",
+      "vst3Id": 410782177,
+      "min": 0,
+      "max": 23,
+      "default": 13
+    },
+    {
+      "id": "player.bars",
+      "vst3Id": 1772289288,
+      "min": 1,
+      "max": 8,
+      "default": 4
+    },
+    {
+      "id": "player.density",
+      "vst3Id": 119155630,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "player.seed",
+      "vst3Id": 572184619,
+      "min": 1,
+      "max": 65535,
+      "default": 4660
+    },
+    {
+      "id": "clip.bars",
+      "vst3Id": 1986180249,
+      "min": 1,
+      "max": 64,
+      "default": 4
+    },
+    {
+      "id": "clip.loop",
+      "vst3Id": 1408226405,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chop.slices_per_bar",
+      "vst3Id": 1552083168,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "chop.pad",
+      "vst3Id": 1749044762,
+      "min": 0,
+      "max": 23,
+      "default": 3
+    },
+    {
+      "id": "choke.hats",
+      "vst3Id": 774334165,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "choke.cymbals",
+      "vst3Id": 684989202,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pads.base_note",
+      "vst3Id": 366984551,
+      "min": 0,
+      "max": 104,
+      "default": 36
+    },
+    {
+      "id": "pads.wrap",
+      "vst3Id": 178113015,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.01.mute",
+      "vst3Id": 1350002586,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.mute",
+      "vst3Id": 185797229,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.mute",
+      "vst3Id": 78910752,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.mute",
+      "vst3Id": 1879732459,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.mute",
+      "vst3Id": 1077437582,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.mute",
+      "vst3Id": 1734975761,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.mute",
+      "vst3Id": 321719876,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.mute",
+      "vst3Id": 117209375,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.mute",
+      "vst3Id": 543706978,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.mute",
+      "vst3Id": 1022498320,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.mute",
+      "vst3Id": 1319898973,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.mute",
+      "vst3Id": 1457929930,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.mute",
+      "vst3Id": 344780455,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.mute",
+      "vst3Id": 1787258612,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.mute",
+      "vst3Id": 913960449,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.mute",
+      "vst3Id": 18473662,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.17.mute",
+      "vst3Id": 1052911003,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.18.mute",
+      "vst3Id": 564793272,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.19.mute",
+      "vst3Id": 1244035205,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.20.mute",
+      "vst3Id": 39876473,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.21.mute",
+      "vst3Id": 51695180,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.22.mute",
+      "vst3Id": 447525651,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.23.mute",
+      "vst3Id": 692317430,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.24.mute",
+      "vst3Id": 543590965,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "seq.step",
+      "min": 0,
+      "max": 15
+    },
+    {
+      "id": "hits",
+      "min": 0,
+      "max": 2048
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:425c8fcb82d7b0b7a0a0bb84028198639bb059224d3b28119282ab03f0b1ad72",
+    "meters": "sha256:10237acec3b21e7b081b527968fa4db2faf6daa6de31ffbafffc2eea355a8bdb",
+    "plugin": "sha256:5eb9ec55b6ca5490b4aec3692bf5e3fe36da4fc71fe6b3cd0b2ff943f0e21e6c",
+    "surface": "sha256:77100194dd840e3a3c245199341e8d439bb6a2d0712d1971ce98c73e08ee48a6"
+  }
+}

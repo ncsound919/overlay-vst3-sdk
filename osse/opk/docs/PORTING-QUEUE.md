@@ -4,7 +4,7 @@ Snapshot of the "port everything to OPK" campaign. `opk/plugins/` is the
 source of truth; several agents work in parallel, so this table drifts - check
 the directory before starting a port.
 
-Completeness gate (2026-12-12): **26/26 plugins complete**.
+Completeness gate (2026-12-13): **37/37 plugins complete** (`bun tools/opk-port-check/check.ts`). The tables below record the earlier campaign and its per-plugin verification notes; `opk/plugins/` is the current list.
 
 Every port must pass:
 
@@ -29,7 +29,6 @@ registration - and rejects TODO markers.
 | BeatHouse | `beat-house` | tests |
 | MPC3000 (VST3) | `mpc-3000` | tests + pluginval 5 |
 | Chop-Station | `chop-station` | tests (3 runs) |
-| Nexus-Reverb | `nexus-reverb` | tests + pluginval 5 |
 | Supa-Level | `supa-level` | tests + pluginval 5 |
 | VocalPrep | `vocal-prep` | tests + pluginval 5 (pins libspecbleach, LGPL 2.1) |
 | wavechip | `wavechip` | tests + pluginval 5 (1 upstream mayfail) |
@@ -40,7 +39,6 @@ registration - and rejects TODO markers.
 | Resonance Piano | `resonance-piano` | parallel session |
 | KR106 | `kr106` | parallel session |
 | Beasty | `beasty` | parallel session |
-| Temporal Delay | `temporal-delay` | parallel session |
 | Overlay Lo-Fi | `overlay-lo-fi` | parallel session |
 | Overlay Master | `overlay-master` | parallel session |
 | Overlay Delay | `overlay-delay` | parallel session |
@@ -52,18 +50,14 @@ registration - and rejects TODO markers.
 
 | Project | Notes |
 |---|---|
-| chord-studio-rompler | suite app with `overlay-fx` plugins inside |
-| Custom-Studio-Tape | |
-| Mixology | |
-| Percussion | |
-| Effecto | in flight |
-| SuperSynth | |
-| Mellotron | |
-| DrumCore | |
-| SmokinMelody | |
-| NC-Sound-Hub | |
-| Perry Synth | |
-| Overlay-80 | largest remaining Overlay plugin (~18.5k lines) |
+| (none) | The fleet queue is empty - every scanned JUCE project has an OPK port. |
+
+## Final batch (verified)
+
+| Plugin | Tests |
+|---|---|
+| Perry Synth | 28 cases / 27,198 assertions |
+| Overlay 80 (374 params, 18 pages) | 69 cases / 26,763 assertions |
 
 ## Rules of the road
 
@@ -78,6 +72,8 @@ registration - and rejects TODO markers.
   first minute until the port is really finished.
 - One port at a time per codegen pipeline: `opk new` and `codegen.ts` rewrite
   shared files (`codegen.json`, the UI registry), so parallel ports collide.
+  For parallel ports: `codegen.ts` takes an internal lock and builds go
+  through `tools/opk-lock/with-lock.ps1`.
 - Every port is verified independently: build, Catch2, pluginval strictness 5
   (strictness 10 on the Release binary for release sign-off).
 - DSP that is already JUCE-free is reused byte-identical (hash in

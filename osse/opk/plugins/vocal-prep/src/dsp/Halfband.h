@@ -71,9 +71,13 @@ class HalfbandStage {
         for (int j = 0; j < taps; j += 2) evenH_.push_back(h_[static_cast<size_t>(j)]);
         hc_ = h_[static_cast<size_t>(c_)];
         len_ = static_cast<int>(evenH_.size()); // = 2M+2
-        upBuf_.assign(static_cast<size_t>(len_), 0.0);
-        dnE_.assign(static_cast<size_t>(len_), 0.0);
-        dnO_.assign(static_cast<size_t>((c_ + 1) / 2 + 1), 0.0);
+        ol_ = (c_ + 1) / 2 + 1;
+        // The history buffers are mirrored (value written twice, one length
+        // apart), so the dot-product window is contiguous backwards and the
+        // inner loops need no wrap-around branch.
+        upBuf_.assign(static_cast<size_t>(2 * len_), 0.0);
+        dnE_.assign(static_cast<size_t>(2 * len_), 0.0);
+        dnO_.assign(static_cast<size_t>(2 * ol_), 0.0);
         upW_ = dnW_ = dnOW_ = 0;
     }
 
@@ -93,43 +97,69 @@ class HalfbandStage {
     // x[n] -> y[2n], y[2n+1] (gain compensated).
     inline void up(double x, double& y0, double& y1) {
         upBuf_[static_cast<size_t>(upW_)] = x;
+        upBuf_[static_cast<size_t>(upW_ + len_)] = x;
+        // x[n], x[n-1], ... without wrapping. Unrolled 8x while keeping the
+        // exact summation order of the scalar loop.
+        const double* history = upBuf_.data() + upW_ + len_;
+        const double* h = evenH_.data();
         double acc = 0.0;
-        int idx = upW_;
-        for (int k = 0; k < len_; ++k) { // x[n-k] * h[2k]
-            acc += evenH_[static_cast<size_t>(k)] * upBuf_[static_cast<size_t>(idx)];
-            if (--idx < 0) idx = len_ - 1;
+        int k = 0;
+        for (; k + 7 < len_; k += 8) {
+            const double* hk = h + k;
+            const double* p = history - k;
+            acc += hk[0] * p[0];
+            acc += hk[1] * p[-1];
+            acc += hk[2] * p[-2];
+            acc += hk[3] * p[-3];
+            acc += hk[4] * p[-4];
+            acc += hk[5] * p[-5];
+            acc += hk[6] * p[-6];
+            acc += hk[7] * p[-7];
+        }
+        for (; k < len_; ++k) { // x[n-k] * h[2k]
+            acc += h[k] * history[-k];
         }
         y0 = 2.0 * acc;
         const int m = (c_ - 1) / 2; // x[n - m]
-        int r = upW_ - m;
-        if (r < 0) r += len_;
         // 2x compensation: the ideal odd-phase output is 2*h[c]*x[n-m].
-        y1 = 2.0 * hc_ * upBuf_[static_cast<size_t>(r)];
+        y1 = 2.0 * hc_ * history[-m];
         if (++upW_ == len_) upW_ = 0;
     }
 
     // u[2n], u[2n+1] -> out[n].
     inline double down(double u0, double u1) {
         dnE_[static_cast<size_t>(dnW_)] = u0;
-        const int ol = static_cast<int>(dnO_.size());
+        dnE_[static_cast<size_t>(dnW_ + len_)] = u0;
         dnO_[static_cast<size_t>(dnOW_)] = u1;
+        dnO_[static_cast<size_t>(dnOW_ + ol_)] = u1;
+        const double* history = dnE_.data() + dnW_ + len_;
+        const double* h = evenH_.data();
         double acc = 0.0;
-        int idx = dnW_;
-        for (int k = 0; k < len_; ++k) { // e[n-k] * h[2k]
-            acc += evenH_[static_cast<size_t>(k)] * dnE_[static_cast<size_t>(idx)];
-            if (--idx < 0) idx = len_ - 1;
+        int k = 0;
+        for (; k + 7 < len_; k += 8) {
+            const double* hk = h + k;
+            const double* p = history - k;
+            acc += hk[0] * p[0];
+            acc += hk[1] * p[-1];
+            acc += hk[2] * p[-2];
+            acc += hk[3] * p[-3];
+            acc += hk[4] * p[-4];
+            acc += hk[5] * p[-5];
+            acc += hk[6] * p[-6];
+            acc += hk[7] * p[-7];
+        }
+        for (; k < len_; ++k) { // e[n-k] * h[2k]
+            acc += h[k] * history[-k];
         }
         const int d = (c_ + 1) / 2; // o[n - d] * h[c]
-        int r = dnOW_ - d;
-        if (r < 0) r += ol;
-        acc += hc_ * dnO_[static_cast<size_t>(r)];
+        acc += hc_ * dnO_[static_cast<size_t>(dnOW_ + ol_ - d)];
         if (++dnW_ == len_) dnW_ = 0;
-        if (++dnOW_ == ol) dnOW_ = 0;
+        if (++dnOW_ == ol_) dnOW_ = 0;
         return acc;
     }
 
   private:
-    int taps_ = 0, c_ = 0, len_ = 0, upW_ = 0, dnW_ = 0, dnOW_ = 0;
+    int taps_ = 0, c_ = 0, len_ = 0, ol_ = 0, upW_ = 0, dnW_ = 0, dnOW_ = 0;
     double hc_ = 0.5;
     std::vector<double> h_, evenH_, upBuf_, dnE_, dnO_;
 };
@@ -177,6 +207,35 @@ class Oversampler4x {
         const double m0 = b_.down(s[0], s[1]);
         const double m1 = b_.down(s[2], s[3]);
         return static_cast<float>(a_.down(m0, m1));
+    }
+
+    // Block form for models that shape a whole buffer at the high rate.
+    // upBlock writes the 4x signal; downBlock applies the same 2-sample pad
+    // and decimation as process(), so the pair keeps the fixed latency.
+    void upBlock(const float* x, float* y, int n) {
+        for (int i = 0; i < n; ++i) {
+            double h0, h1;
+            a_.up(static_cast<double>(x[i]), h0, h1);
+            double q[4];
+            b_.up(h0, q[0], q[1]);
+            b_.up(h1, q[2], q[3]);
+            y[4 * i + 0] = static_cast<float>(q[0]);
+            y[4 * i + 1] = static_cast<float>(q[1]);
+            y[4 * i + 2] = static_cast<float>(q[2]);
+            y[4 * i + 3] = static_cast<float>(q[3]);
+        }
+    }
+
+    void downBlock(const float* y, float* out, int n) {
+        for (int i = 0; i < n; ++i) {
+            const double s[4] = {pad_[0], pad_[1], static_cast<double>(y[4 * i + 0]),
+                                static_cast<double>(y[4 * i + 1])};
+            pad_[0] = static_cast<double>(y[4 * i + 2]);
+            pad_[1] = static_cast<double>(y[4 * i + 3]);
+            const double m0 = b_.down(s[0], s[1]);
+            const double m1 = b_.down(s[2], s[3]);
+            out[i] = static_cast<float>(a_.down(m0, m1));
+        }
     }
 
   private:

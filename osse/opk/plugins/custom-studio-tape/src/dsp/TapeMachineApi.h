@@ -34,6 +34,17 @@ namespace tape
         std::atomic<float> crosstalk { 0.2f };
         std::atomic<float> printThrough { 0.15f };
         std::atomic<float> inputGainDb { 0.0f };
+
+        // Summing/master section, read only by makeSummingMaster().
+        std::atomic<float> glue { 0.35f };
+        std::atomic<float> thd { 0.2f };
+        std::atomic<float> analog { 0.4f };
+        std::atomic<float> sumTracks { 8.0f };
+        std::atomic<float> sumTrimDb { 0.0f };
+        std::atomic<int> thdFlavour { 0 };
+        mutable std::atomic<float> glueGrDb { 0.0f };
+        mutable std::atomic<float> thdPct { 0.0f };
+        mutable std::atomic<float> analogDrive { 0.0f };
     };
 
     /* Slot diagnostics. Every slot that modulates or filters time exposes its

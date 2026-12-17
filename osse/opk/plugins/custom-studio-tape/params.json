@@ -224,11 +224,123 @@
       "kind": "choice",
       "min": 0,
       "max": 3,
-      "default": 3,
+      "default": 2,
       "smoothMs": 0,
       "ui": {
         "control": "choice",
         "group": "Machine"
+      }
+    },
+    {
+      "id": "role",
+      "name": "Role",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "sum_tracks",
+      "name": "Summing Tracks",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 64,
+      "default": 8,
+      "smoothMs": 100,
+      "ui": {
+        "control": "knob",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "glue",
+      "name": "Glue",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 50,
+      "ui": {
+        "control": "knob",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "thd",
+      "name": "THD",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 50,
+      "ui": {
+        "control": "knob",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "thd_flavor",
+      "name": "THD Flavor",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "analog",
+      "name": "Analog",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 50,
+      "ui": {
+        "control": "knob",
+        "group": "Summing"
+      }
+    },
+    {
+      "id": "sum_trim_db",
+      "name": "Sum Trim",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Summing"
       }
     },
     {

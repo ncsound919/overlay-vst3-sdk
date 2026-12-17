@@ -42,6 +42,17 @@ namespace mixology
         void measureSession();
         void revertSession();
 
+        /// Ask the host for the current insert chains (getChainState). The
+        /// response is delivered to the plugin shell by the host.
+        void requestChainState();
+
+        /// Direct mixer routes (Data/ChordStudioCapabilities.h).
+        void addInsert (int trackIndex, const std::string& pluginId);
+        void addMasterInsert (const std::string& pluginId);
+        void setTrackMix (int trackIndex, double gainDb, double pan);
+        void setSlotBypass (const std::string& scope, int trackIndex, int index, bool bypass);
+        void setChannelRouting (int trackIndex, int sourceChannel, int sourceBus, int outputBus);
+
         /// Headless agent commands (Source/app/HeadlessBridge.cpp).
         void regenerate (double tempo, int styleId, long long seed);
         void sequenceSummary();

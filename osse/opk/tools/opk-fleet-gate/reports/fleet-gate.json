@@ -1,0 +1,1074 @@
+{
+  "generated_at": "2026-12-14T02:33:53.628Z",
+  "build_dir": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release",
+  "validator": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-debug\\bin\\validator.exe",
+  "gui": false,
+  "summary": "38 bundles: 37 pass, 0 warn, 1 fail",
+  "bundles": [
+    {
+      "name": "808 Designer",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\808 Designer.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "808 Designer 0.1.0 (808 Designer.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1526
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6996
+        }
+      ]
+    },
+    {
+      "name": "Aero Amp",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Aero Amp.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Aero Amp 0.1.0 (Aero Amp.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1739
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 7491
+        }
+      ]
+    },
+    {
+      "name": "Ambios Pad",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Ambios Pad.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Ambios Pad 0.1.0 (Ambios Pad.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 991
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6478
+        }
+      ]
+    },
+    {
+      "name": "Beasty",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Beasty.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Beasty 0.1.0 (Beasty.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 773
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 5497
+        }
+      ]
+    },
+    {
+      "name": "Beat House",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Beat House.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Beat House 0.1.0 (Beat House.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1138
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 14395
+        }
+      ]
+    },
+    {
+      "name": "Chop Station",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Chop Station.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Chop Station 0.1.0 (Chop Station.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1403
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 7857
+        }
+      ]
+    },
+    {
+      "name": "Chord Studio Rompler",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Chord Studio Rompler.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Chord Studio Rompler 0.1.0 (Chord Studio Rompler.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 10128
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 75001
+        }
+      ]
+    },
+    {
+      "name": "Custom Studio Tape",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Custom Studio Tape.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Custom Studio Tape 0.1.0 (Custom Studio Tape.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 46141
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 91504
+        }
+      ]
+    },
+    {
+      "name": "DrumCore",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\DrumCore.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "DrumCore 0.1.0 (DrumCore.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 7823
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 55075
+        }
+      ]
+    },
+    {
+      "name": "Effecto",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Effecto.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Effecto 0.1.0 (Effecto.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1611
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 7915
+        }
+      ]
+    },
+    {
+      "name": "Hello Analog",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Hello Analog.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Hello Analog 0.1.0 (Hello Analog.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 2526
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 8632
+        }
+      ]
+    },
+    {
+      "name": "KR-106",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\KR-106.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "KR-106 0.1.0 (KR-106.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 39344
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 175689
+        }
+      ]
+    },
+    {
+      "name": "MPC 3000",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\MPC 3000.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "MPC 3000 0.1.0 (MPC 3000.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 6844
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 37230
+        }
+      ]
+    },
+    {
+      "name": "Mellotron",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Mellotron.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Mellotron 0.1.0 (Mellotron.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 914
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 5037
+        }
+      ]
+    },
+    {
+      "name": "Mixology",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Mixology.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Mixology 0.1.0 (Mixology.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 12562
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 29021
+        }
+      ]
+    },
+    {
+      "name": "Modi",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Modi.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Modi 0.1.0 (Modi.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 856
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6040
+        }
+      ]
+    },
+    {
+      "name": "NC-Sound-Hub",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\NC-Sound-Hub.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "NC-Sound-Hub 0.1.0 (NC-Sound-Hub.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 720
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 5326
+        }
+      ]
+    },
+    {
+      "name": "Nexus Reverb",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Nexus Reverb.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Nexus Reverb 0.1.0 (Nexus Reverb.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 3236
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 12101
+        }
+      ]
+    },
+    {
+      "name": "Overlay 80",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay 80.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay 80 0.1.0 (Overlay 80.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 10840
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 79052
+        }
+      ]
+    },
+    {
+      "name": "Overlay Channel Strip",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Channel Strip.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Channel Strip 0.1.0 (Overlay Channel Strip.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 5776
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 18461
+        }
+      ]
+    },
+    {
+      "name": "Overlay Delay",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Delay.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Delay 0.1.0 (Overlay Delay.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 4338
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 12811
+        }
+      ]
+    },
+    {
+      "name": "Overlay Lo-Fi",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Lo-Fi.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Lo-Fi 0.1.0 (Overlay Lo-Fi.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 3337
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 10159
+        }
+      ]
+    },
+    {
+      "name": "Overlay Master",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Master.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Master 0.1.0 (Overlay Master.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 3742
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 12497
+        }
+      ]
+    },
+    {
+      "name": "Overlay Modulator",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Modulator.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Modulator 0.1.0 (Overlay Modulator.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1706
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6952
+        }
+      ]
+    },
+    {
+      "name": "Overlay Reverb",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Reverb.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Reverb 0.1.0 (Overlay Reverb.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 6120
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 22548
+        }
+      ]
+    },
+    {
+      "name": "Percussion",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Percussion.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Percussion 0.1.0 (Percussion.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 797
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 5087
+        }
+      ]
+    },
+    {
+      "name": "Perry Synth",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Perry Synth.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Perry Synth 0.1.0 (Perry Synth.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 889
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 5362
+        }
+      ]
+    },
+    {
+      "name": "Resonance Piano",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Resonance Piano.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Resonance Piano 0.1.0 (Resonance Piano.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1292
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6979
+        }
+      ]
+    },
+    {
+      "name": "Self-Synth",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Self-Synth.vst3",
+      "verdict": "fail",
+      "initialVerdict": "fail",
+      "attempts": 2,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Self-Synth 0.1.0 (Self-Synth.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 2066
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "fail",
+          "summary": "5: PASS, 10: FAIL",
+          "durationMs": 8949
+        }
+      ]
+    },
+    {
+      "name": "SmokinMelody",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\SmokinMelody.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "SmokinMelody 0.1.0 (SmokinMelody.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1233
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 6404
+        }
+      ]
+    },
+    {
+      "name": "Stringer",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Stringer.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Stringer 0.1.0 (Stringer.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 4510
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 38604
+        }
+      ]
+    },
+    {
+      "name": "Supa Level",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Supa Level.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Supa Level 0.1.0 (Supa Level.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 4692
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 13642
+        }
+      ]
+    },
+    {
+      "name": "SuperSynth",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\SuperSynth.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "SuperSynth 0.1.0 (SuperSynth.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1181
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 9272
+        }
+      ]
+    },
+    {
+      "name": "Temporal Delay",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Temporal Delay.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Temporal Delay 0.1.0 (Temporal Delay.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 2254
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 9507
+        }
+      ]
+    },
+    {
+      "name": "Tone Wheel",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Tone Wheel.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Tone Wheel 0.1.0 (Tone Wheel.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 2214
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 7568
+        }
+      ]
+    },
+    {
+      "name": "VE-1 Vinyl",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\VE-1 Vinyl.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "VE-1 Vinyl 0.1.0 (VE-1 Vinyl.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 6453
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 63040
+        }
+      ]
+    },
+    {
+      "name": "Vocal Prep",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Vocal Prep.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Vocal Prep 0.1.0 (Vocal Prep.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 8128
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 27251
+        }
+      ]
+    },
+    {
+      "name": "Wavechip",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Wavechip.vst3",
+      "verdict": "pass",
+      "attempts": 1,
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Wavechip 0.1.0 (Wavechip.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 1798
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 8548
+        }
+      ]
+    }
+  ]
+}

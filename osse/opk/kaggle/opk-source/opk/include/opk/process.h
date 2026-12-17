@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstdint>
+#include <span>
+#include <string_view>
 
 #include "opk/defaults.h"
 
@@ -14,6 +16,35 @@ struct AudioBlock {
     int numFrames = 0;
 
     bool valid() const noexcept { return channels != nullptr && numChannels > 0 && numFrames >= 0; }
+};
+
+enum class BusDirection : std::uint8_t { Input = 0, Output };
+
+// Main is the normal audio path. Sidechain is an auxiliary input a plugin reads
+// as a detector (e.g. a compressor key). Aux is any other extra bus.
+enum class BusKind : std::uint8_t { Main = 0, Sidechain, Aux };
+
+// One host-visible audio bus. Plugins describe their buses through
+// Plugin::numBuses()/busInfo(); each becomes a port in the format adapter.
+struct BusInfo {
+    std::string_view id;   // stable, e.g. "main", "sidechain"
+    std::string_view name; // host display name
+    BusDirection direction = BusDirection::Input;
+    BusKind kind = BusKind::Main;
+    int minChannels = 1;
+    int maxChannels = 2;
+    // Optional buses start inactive in the host; the plugin must handle an
+    // inactive bus (an AudioBlock that is not valid()).
+    bool optional = false;
+};
+
+// Audio for one process() call: one AudioBlock per active bus, in declaration
+// order. The adapter guarantees outputs[0] already holds inputs[0] when a main
+// input exists (the in-place contract). A span may be shorter than the declared
+// bus list when the host deactivates optional buses.
+struct AudioBuses {
+    std::span<const AudioBlock> inputs;
+    std::span<const AudioBlock> outputs;
 };
 
 struct Transport {

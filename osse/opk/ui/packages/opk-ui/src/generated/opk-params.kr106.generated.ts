@@ -14,6 +14,7 @@ export interface ParamDescriptor {
   skew: number;
   smoothMs: number;
   vst3Id: number;
+  options: readonly string[];
   ui: { control: ParamControl; group: string };
 }
 
@@ -37,6 +38,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x778af2f5,
+    options: [],
     ui: { control: "knob", group: "DCO" },
   },
   {
@@ -50,6 +52,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7772bbd6,
+    options: [],
     ui: { control: "knob", group: "DCO" },
   },
   {
@@ -63,6 +66,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x119d4154,
+    options: [],
     ui: { control: "knob", group: "DCO" },
   },
   {
@@ -76,6 +80,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x62989ab9,
+    options: [],
     ui: { control: "knob", group: "DCO" },
   },
   {
@@ -89,6 +94,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7b395dc7,
+    options: [],
     ui: { control: "knob", group: "VCF" },
   },
   {
@@ -102,6 +108,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x23405649,
+    options: [],
     ui: { control: "knob", group: "VCF" },
   },
   {
@@ -115,6 +122,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x9edb504,
+    options: [],
     ui: { control: "knob", group: "VCF" },
   },
   {
@@ -128,6 +136,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x464d5e58,
+    options: [],
     ui: { control: "knob", group: "VCF" },
   },
   {
@@ -141,6 +150,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x63d1c1c4,
+    options: [],
     ui: { control: "knob", group: "VCA" },
   },
   {
@@ -154,6 +164,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x79fac8b0,
+    options: [],
     ui: { control: "knob", group: "Envelope" },
   },
   {
@@ -167,6 +178,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7efad08f,
+    options: [],
     ui: { control: "knob", group: "Envelope" },
   },
   {
@@ -180,6 +192,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6bfab2a6,
+    options: [],
     ui: { control: "knob", group: "Envelope" },
   },
   {
@@ -193,6 +206,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6cfab439,
+    options: [],
     ui: { control: "knob", group: "Envelope" },
   },
   {
@@ -206,6 +220,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 30,
     vst3Id: 0x58ab0533,
+    options: [],
     ui: { control: "knob", group: "Chorus" },
   },
   {
@@ -219,6 +234,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7e9dd977,
+    options: [],
     ui: { control: "knob", group: "Chorus" },
   },
   {
@@ -232,6 +248,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4a8dbf33,
+    options: [],
     ui: { control: "slider", group: "Output" },
   },
 ] as const;

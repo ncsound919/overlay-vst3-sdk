@@ -3,6 +3,11 @@
 OPK plugin `plugins/supa-level`, ported from the JUCE plugin at
 `E:\VST PLUGINS\Supa-Level\source\supalevel`.
 
+**Status 2026-12-15: retired as a standalone plugin.** The engine is absorbed
+into Overlay Channel Strip and Overlay Master (`src/supalevel/` in each). This
+spec describes the engine and the original plugin shell; only the engine
+library and its tests remain in the build.
+
 ## Goal
 
 Move Supa Level off JUCE onto `opk::Plugin` with the same parameters, the same

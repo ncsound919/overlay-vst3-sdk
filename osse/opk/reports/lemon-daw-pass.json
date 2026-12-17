@@ -1,0 +1,26 @@
+{
+  "plugin": "KR-106",
+  "parameter": "VCF Cutoff",
+  "parameterIndex": 4,
+  "target": 98308,
+  "flatProject": "C:\\Users\\Asus\\AppData\\Local\\Temp\\opk-lemon-pass\\out\\flat.lemon",
+  "rampProject": "C:\\Users\\Asus\\AppData\\Local\\Temp\\opk-lemon-pass\\out\\ramp.lemon",
+  "rate": 48000,
+  "seconds": 5.0,
+  "flat": {
+    "wav": "C:\\Users\\Asus\\AppData\\Local\\Temp\\opk-lemon-pass\\out\\flat.wav",
+    "hostExit": 3221226505,
+    "summary": "RENDERED 5.08 s (song 2.77 s) at 48000 Hz in 4.1 s, peak 0.779"
+  },
+  "ramp": {
+    "wav": "C:\\Users\\Asus\\AppData\\Local\\Temp\\opk-lemon-pass\\out\\ramp.wav",
+    "hostExit": 3221226505,
+    "summary": "RENDERED 5.08 s (song 2.77 s) at 48000 Hz in 3.2 s, peak 0.779"
+  },
+  "flatPeak": 0.7792466282844543,
+  "rampPeak": 0.7792466282844543,
+  "flatSamples": 487384,
+  "rampSamples": 487384,
+  "maxDifference": 1.4883729219436646,
+  "pass": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "selfsynth-ui-protocol",
+  "version": "0.1.0",
+  "description": "Bridge protocol between the Self-Synth C++ core and its React UI shells",
+  "license": "AGPL-3.0-or-later",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

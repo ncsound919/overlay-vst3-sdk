@@ -26,7 +26,7 @@ user reorder modules and persists that order in its state; OPK v1 does not.
 | `juce::dsp::FFT` in the spectral freeze | `src/dsp/Fft.h` (radix-2 complex FFT) + rewritten `SpectralFreeze.h` |
 | shine MP3 encoder + minimp3 decoder | `src/codec/**`, copied; the shine C sources build as C |
 | Opus-style PLC model | `src/codec/OpusPlcModel.h`, copied |
-| APVTS parameters (121) | `params.json` -> `opk_params.generated.h` |
+| APVTS parameters (121, plus 22 preamp controls from Vocal Prep) | `params.json` -> `opk_params.generated.h` |
 | Web editor (`OverlayUI` React app) | `surface.json` -> shared OPK React UI |
 | `vst-unified` layer (`uniMix`, `uniOversample`, `uniAutogain`) | Dropped: OPK owns the standard layer |
 
@@ -40,10 +40,21 @@ user reorder modules and persists that order in its state; OPK v1 does not.
 - The bespoke FFT analyser display; the plugin still publishes a stereo
   `opk::Scope`, so the shared waveform/spectrum/stereo widgets work.
 
+## Preamp (ported from Vocal Prep)
+
+The full mic preamp from Vocal Prep now runs at the top of the chain, after the
+input gain: ten circuit models, smoothed pre-gain, 2nd/3rd harmonic injection,
+a transformer core with Jiles-Atherton hysteresis, the 610 tone stack, the
+1073 three-band EQ, low shelf, pad/phase, auto gain and output trim. It runs at
+4x oversampling (`src/preamp/`, a verbatim copy of Vocal Prep's JUCE-free DSP).
+The stage reports a constant 38-sample latency and a bypass ring keeps the dry
+path aligned when `pre_on` is off.
+
 ## Parameters
 
-121 parameters generated from `params.json`, grouped as Drift, Noise, Wobble,
-Distortion, Saturation, Digital, Space, Magnetic, Codec, Echo and Master.
+143 parameters generated from `params.json`, grouped as Drift, Noise, Wobble,
+Distortion, Saturation, Digital, Space, Magnetic, Codec, Echo, Master and
+Preamp.
 Ranges, defaults and choice indices match the JUCE plugin. IDs are OPK's
 lowercase schema, so automation from the JUCE build does not map automatically.
 
@@ -66,7 +77,7 @@ The VST3 bundle lands in `build/msvc-debug/VST3/Debug/Overlay Lo-Fi.vst3`.
 - VST3 SDK validator: **47 tests passed, 0 failed**.
 - pluginval strictness 5 including GUI: **SUCCESS**.
 - pluginval strictness 10: **SUCCESS**.
-- Catch2 suite: **6 cases, 524 assertions**, pass.
+- Catch2 suite: **10 cases, 547 assertions**, pass.
 
 ## Tests
 

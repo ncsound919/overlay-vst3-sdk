@@ -9,6 +9,7 @@ Record every component here with its version and licence.
 | `AnalogCore` (workspace) | pinned copy | No LICENSE file in the source repo - owner decision required | `opk_analog`, DSP |
 | Steinberg VST3 SDK | 3.8.1 (tag `v3.8.1_build_84`) | MIT (since Oct 2025) | `adapters/vst3` only |
 | CLAP headers | 1.2.7 | MIT | `adapters/clap` (pinned at `external/clap`) |
+| Microsoft WebView2 SDK | 1.0.3485.44 | Microsoft terms | Shared `ui/host/win` (VST3 + CLAP GUI) |
 | Avid AAX SDK | developer-supplied | Avid AAX agreement or GPLv3 | `adapters/aax` only; kept at `external/aaxsdk`, never redistributed by OPK |
 | WebView2 SDK | 1.0.3485.44 | Microsoft redistributable terms | UI host on Windows |
 | `nlohmann/json` | 3.11.3 | MIT | UI bridge in the VST3 adapter |

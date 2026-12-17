@@ -212,6 +212,70 @@ TEST_CASE("Overlay Delay legacy division migrates to note division", "[overlay-d
     CHECK(plugin.paramValue(opk::plugins::kNoteDiv) == Catch::Approx(8.0f)); // 1/8
 }
 
+TEST_CASE("Overlay Delay Temporal engine renders finite audible stereo",
+          "[overlay-delay][temporal]") {
+    OverlayDelayPlugin plugin;
+    set(plugin, opk::plugins::kEngine, 1.0f);
+    const Render result = render(plugin);
+    CHECK(result.finite);
+    CHECK(result.peak > 0.001f);
+}
+
+TEST_CASE("Overlay Delay Temporal engine is deterministic", "[overlay-delay][temporal]") {
+    OverlayDelayPlugin a;
+    OverlayDelayPlugin b;
+    set(a, opk::plugins::kEngine, 1.0f);
+    set(b, opk::plugins::kEngine, 1.0f);
+    CHECK(render(a).hash == render(b).hash);
+}
+
+TEST_CASE("Overlay Delay Temporal engine differs from the Overlay engine",
+          "[overlay-delay][temporal]") {
+    OverlayDelayPlugin overlay;
+    OverlayDelayPlugin temporal;
+    // Short delay + long render so the wet path is exercised in both engines;
+    // at the default 250 ms sync time an 8-block render never reaches an echo.
+    for (auto* plugin : {&overlay, &temporal}) {
+        set(*plugin, opk::plugins::kSync, 0.0f);
+        set(*plugin, opk::plugins::kTimeMs, 60.0f);
+        set(*plugin, opk::plugins::kFeedback, 0.5f);
+        set(*plugin, opk::plugins::kMix, 0.6f);
+    }
+    set(temporal, opk::plugins::kEngine, 1.0f);
+    CHECK(render(overlay, 32).hash != render(temporal, 32).hash);
+}
+
+TEST_CASE("Overlay Delay Temporal engine with mix 0 is a dry passthrough",
+          "[overlay-delay][temporal]") {
+    OverlayDelayPlugin plugin;
+    set(plugin, opk::plugins::kEngine, 1.0f);
+    set(plugin, opk::plugins::kMix, 0.0f);
+    plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+
+    std::vector<float> left(kBlockSize);
+    std::vector<float> right(kBlockSize);
+    for (int i = 0; i < kBlockSize; ++i) {
+        left[static_cast<std::size_t>(i)] =
+            0.5f * std::sin(2.0f * kPi * 330.0f * static_cast<float>(i) / 48000.0f);
+        right[static_cast<std::size_t>(i)] = -0.25f * left[static_cast<std::size_t>(i)];
+    }
+    const std::vector<float> dryLeft = left;
+    const std::vector<float> dryRight = right;
+
+    float* channels[2] = {left.data(), right.data()};
+    opk::ProcessContext context;
+    context.sampleRate = kSampleRate;
+    context.maxBlockSize = kBlockSize;
+    plugin.process(context, opk::AudioBlock{channels, 2, kBlockSize}, {});
+
+    for (int i = 0; i < kBlockSize; ++i) {
+        CHECK(left[static_cast<std::size_t>(i)] ==
+              Catch::Approx(dryLeft[static_cast<std::size_t>(i)]).margin(1.0e-6f));
+        CHECK(right[static_cast<std::size_t>(i)] ==
+              Catch::Approx(dryRight[static_cast<std::size_t>(i)]).margin(1.0e-6f));
+    }
+}
+
 TEST_CASE("Overlay Delay state round-trips", "[overlay-delay]") {
     OverlayDelayPlugin plugin;
     const float saved = plugin.paramValue(opk::plugins::kFeedback);

@@ -413,8 +413,23 @@ export const SURFACE: SurfaceDef = {
           ]
         }
       ]
+    },
+    {
+      "id": "midi",
+      "title": "MIDI",
+      "groups": [
+        {
+          "title": "CC Automation",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "automation"
+            }
+          ]
+        }
+      ]
     }
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:0deed7b55b18e1a2d8a5a815289b960f71f89840412288ca9d30ec2c34710850";
+export const SURFACE_HASH = "sha256:a5d50ade5b01e06e50ccde33cf08f84fd275b4c8facb0eb64221ea9782e51674";

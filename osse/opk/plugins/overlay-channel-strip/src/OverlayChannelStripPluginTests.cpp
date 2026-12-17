@@ -144,3 +144,97 @@ TEST_CASE("channel strip state round-trips parameters", "[strip][state]") {
     CHECK(destination.paramValue(opk::plugins::OverlayChannelStripPlugin::kOutput) ==
           Catch::Approx(-6.0f));
 }
+
+TEST_CASE("parameter enum maps to the generated ids", "[strip][params]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    Plugin plugin;
+    const auto id = [&plugin](int index) {
+        return std::string(plugin.params().info(index).id);
+    };
+    CHECK(id(Plugin::kSlRecover) == "sl_recover");
+    CHECK(id(Plugin::kSlOn) == "sl_on");
+    CHECK(id(Plugin::kEqHwMode) == "eq_hw_mode");
+    CHECK(id(Plugin::kResOn) == "res_on");
+    CHECK(id(Plugin::kResDepth) == "res_depth");
+    CHECK(id(Plugin::kRideOn) == "ride_on");
+    CHECK(id(Plugin::kRideTarget) == "ride_target");
+    CHECK(id(Plugin::kSmart) == "smart");
+    CHECK(id(Plugin::kComp2On) == "comp2_on");
+    CHECK(id(Plugin::kComp2Mix) == "comp2_mix");
+}
+
+TEST_CASE("Supa Level adds latency only while enabled", "[strip][supa]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    Plugin plugin;
+    plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    const int off = plugin.latencySamples();
+    plugin.paramChanged(Plugin::kSlOn, 1.0f);
+    const int on = plugin.latencySamples();
+    CHECK(on > off);
+    plugin.paramChanged(Plugin::kSlOn, 0.0f);
+    CHECK(plugin.latencySamples() == off);
+}
+
+TEST_CASE("Supa Level changes the render", "[strip][supa]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    Plugin a;
+    Plugin b;
+    b.paramChanged(Plugin::kSlOn, 1.0f);
+    b.paramChanged(Plugin::kSlRecover, 0.8f);
+    b.paramChanged(Plugin::kSlTame, 0.6f);
+    CHECK(render(a).hash != render(b).hash);
+}
+
+TEST_CASE("vocal-grade extras change the render", "[strip][vocal]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    // One plugin alive at a time: the object is large (both model banks, the
+    // Supa engine and the analyzer), so stacking several overflows the test
+    // thread's stack.
+    const auto hashWith = [](const auto& setup, int blocks = 8) {
+        Plugin plugin;
+        setup(plugin);
+        return render(plugin, blocks).hash;
+    };
+    const std::uint64_t reference = hashWith([](Plugin&) {});
+
+    CHECK(reference != hashWith([](Plugin& p) {
+        p.paramChanged(Plugin::kEqHwMode, 2.0f); // 1073
+    }));
+    // The resonance detector needs ~200 ms before it reports a band.
+    const std::uint64_t referenceLong = hashWith([](Plugin&) {}, 40);
+    CHECK(referenceLong != hashWith([](Plugin& p) {
+        p.paramChanged(Plugin::kResOn, 1.0f);
+        p.paramChanged(Plugin::kResDepth, 18.0f);
+    }, 40));
+    CHECK(reference != hashWith([](Plugin& p) {
+        p.paramChanged(Plugin::kRideOn, 1.0f);
+        p.paramChanged(Plugin::kRideTarget, -24.0f);
+    }));
+    CHECK(reference != hashWith([](Plugin& p) {
+        p.paramChanged(Plugin::kComp2On, 1.0f);
+        p.paramChanged(Plugin::kComp2Thresh, -30.0f);
+    }));
+}
+
+TEST_CASE("Smart releases an owned control on a user write", "[strip][smart]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    Plugin plugin;
+    plugin.paramChanged(Plugin::kSmart, 1.0f);
+    plugin.paramChanged(Plugin::kRideOn, 1.0f);
+    (void)render(plugin, 12);
+    CHECK(plugin.paramValue(Plugin::kRideAuto) == Catch::Approx(1.0f));
+    plugin.paramChanged(Plugin::kRideTarget, -20.0f);
+    CHECK(plugin.paramValue(Plugin::kRideAuto) == Catch::Approx(0.0f));
+}
+
+TEST_CASE("Smart stays finite with its owned stages armed", "[strip][smart]") {
+    using Plugin = opk::plugins::OverlayChannelStripPlugin;
+    Plugin plugin;
+    plugin.paramChanged(Plugin::kSmart, 1.0f);
+    plugin.paramChanged(Plugin::kResOn, 1.0f);
+    plugin.paramChanged(Plugin::kRideOn, 1.0f);
+    plugin.paramChanged(Plugin::kRideAuto, 1.0f);
+    const Render result = render(plugin, 12);
+    CHECK(result.finite);
+    CHECK(result.peak < 100.0f);
+}

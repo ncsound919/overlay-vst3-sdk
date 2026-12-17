@@ -3,22 +3,39 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <string>
+#include <string_view>
 
 #include "clap/clap.h"
 #include "opk/events.h"
 #include "opk/plugin.h"
 #include "opk/spsc_queue.h"
+#include "opk/ui_host.h"
+
+namespace opk::win {
+class WebView2Host;
+}
 
 namespace opk::clap {
 
 // CLAP adapter around any opk::Plugin. CLAP is a pure C ABI, so this class
 // fills the clap_plugin_t function table and serves extensions from static
 // structs. No Steinberg or JUCE code is involved.
-class OpkClapPlugin {
+class OpkClapPlugin final : public opk::UiHost {
   public:
     static const clap_plugin_t* create(const clap_host_t* host,
                                        const clap_plugin_descriptor_t* descriptor,
                                        std::unique_ptr<opk::Plugin> plugin) noexcept;
+
+    //--- opk::UiHost
+    std::string uiInitMessage() const override;
+    std::string uiTickMessage() override;
+    void uiParamBegin(std::string_view paramId) override;
+    void uiParamSet(std::string_view paramId, float normalizedValue) override;
+    void uiParamEnd(std::string_view paramId) override;
+    void uiNoteOn(int note, float velocity) override;
+    void uiNoteOff(int note) override;
+    void uiAction(std::string_view actionId, std::string_view payload, bool wantsFile) override;
 
   private:
     OpkClapPlugin(const clap_host_t* host, const clap_plugin_descriptor_t* descriptor,
@@ -80,15 +97,34 @@ class OpkClapPlugin {
     static bool stateSave(const clap_plugin_t* plugin, const clap_ostream_t* stream);
     static bool stateLoad(const clap_plugin_t* plugin, const clap_istream_t* stream);
 
+    //--- gui
+    static bool guiIsApiSupported(const clap_plugin_t* plugin, const char* api, bool isFloating);
+    static bool guiGetPreferredApi(const clap_plugin_t* plugin, const char** api, bool* isFloating);
+    static bool guiCreate(const clap_plugin_t* plugin, const char* api, bool isFloating);
+    static void guiDestroy(const clap_plugin_t* plugin);
+    static bool guiSetScale(const clap_plugin_t* plugin, double scale);
+    static bool guiGetSize(const clap_plugin_t* plugin, std::uint32_t* width, std::uint32_t* height);
+    static bool guiCanResize(const clap_plugin_t* plugin);
+    static bool guiGetResizeHints(const clap_plugin_t* plugin, clap_gui_resize_hints_t* hints);
+    static bool guiAdjustSize(const clap_plugin_t* plugin, std::uint32_t* width, std::uint32_t* height);
+    static bool guiSetSize(const clap_plugin_t* plugin, std::uint32_t width, std::uint32_t height);
+    static bool guiSetParent(const clap_plugin_t* plugin, const clap_window_t* window);
+    static bool guiSetTransient(const clap_plugin_t* plugin, const clap_window_t* window);
+    static void guiSuggestTitle(const clap_plugin_t* plugin, const char* title);
+    static bool guiShow(const clap_plugin_t* plugin);
+    static bool guiHide(const clap_plugin_t* plugin);
+
     void applyEvent(const clap_event_header_t& header) noexcept;
     void drainUiEdits(const clap_output_events_t* out) noexcept;
     void notifyHostFlush() noexcept;
+    void markUiParamChange(opk::ParamIndex index, float normalized) noexcept;
     opk::ParamIndex findParam(clap_id id) const noexcept;
 
     static const clap_plugin_audio_ports_t kAudioPorts;
     static const clap_plugin_note_ports_t kNotePorts;
     static const clap_plugin_params_t kParams;
     static const clap_plugin_state_t kState;
+    static const clap_plugin_gui_t kGui;
 
     clap_plugin_t plugin_ {};
     const clap_host_t* host_ = nullptr;
@@ -101,7 +137,20 @@ class OpkClapPlugin {
 
     opk::EventList events_;
     opk::SpscQueue<UiParamEdit, 256> uiEdits_;
+    opk::SpscQueue<opk::Event, 256> uiNotes_;
     opk::Transport transport_;
+
+    // Host -> UI direction: atomics written by the audio or message thread,
+    // drained by the WebView timer.
+    std::array<std::atomic<float>, opk::kMaxParams> uiValues_ {};
+    std::array<std::atomic<std::uint32_t>, (opk::kMaxParams + 31) / 32> uiDirty_ {};
+
+#if defined(OPK_CLAP_GUI)
+    std::unique_ptr<opk::win::WebView2Host> gui_;
+#endif
+    std::uint32_t guiWidth_ = 720;
+    std::uint32_t guiHeight_ = 480;
+    double guiScale_ = 1.0;
 
     bool activated_ = false;
     bool processing_ = false;

@@ -3,24 +3,91 @@ import type { SurfaceDef } from '../surface';
 
 export const SURFACE: SurfaceDef = {
   "version": "opk.ui/2",
-  "theme": "pitch",
+  "theme": "rack",
   "columns": 12,
   "pages": [
     {
       "id": "main",
-      "title": "Main",
+      "title": "Kit",
       "groups": [
         {
-          "title": "Filter",
+          "title": "Kit",
           "span": 6,
           "widgets": [
             {
-              "kind": "knob",
-              "param": "cutoff"
+              "kind": "select",
+              "param": "preset",
+              "options": [
+                "EDM Kick",
+                "Trap Sub",
+                "Boom Bap Kick",
+                "Techno Kick",
+                "EDM Snare",
+                "Boom Bap Snare",
+                "Trap Snare",
+                "EDM Clap",
+                "Boom Bap Clap",
+                "Trap Clap",
+                "Closed Hat",
+                "Open Hat",
+                "Trap Hat",
+                "FM Hat",
+                "Floor Tom",
+                "Rack Tom",
+                "EDM Kit",
+                "Boom Bap Kit",
+                "Trap Kit"
+              ]
             },
             {
               "kind": "knob",
-              "param": "resonance"
+              "param": "master",
+              "size": "lg"
+            }
+          ]
+        },
+        {
+          "title": "Pads",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "button",
+              "action": "pad.01",
+              "label": "Kick"
+            },
+            {
+              "kind": "button",
+              "action": "pad.02",
+              "label": "Snare"
+            },
+            {
+              "kind": "button",
+              "action": "pad.03",
+              "label": "Clap"
+            },
+            {
+              "kind": "button",
+              "action": "pad.04",
+              "label": "Closed Hat"
+            },
+            {
+              "kind": "button",
+              "action": "pad.05",
+              "label": "Open Hat"
+            },
+            {
+              "kind": "button",
+              "action": "pad.06",
+              "label": "Tom"
+            }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "keys"
             }
           ]
         },
@@ -38,8 +105,102 @@ export const SURFACE: SurfaceDef = {
               "meter": "out.r"
             },
             {
+              "kind": "meter",
+              "meter": "voices"
+            },
+            {
+              "kind": "scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voices",
+      "title": "Voices",
+      "groups": [
+        {
+          "title": "Voice Levels",
+          "span": 8,
+          "widgets": [
+            {
               "kind": "knob",
-              "param": "level"
+              "param": "level_kick"
+            },
+            {
+              "kind": "knob",
+              "param": "level_snare"
+            },
+            {
+              "kind": "knob",
+              "param": "level_clap"
+            },
+            {
+              "kind": "knob",
+              "param": "level_hat"
+            },
+            {
+              "kind": "knob",
+              "param": "level_hat_open"
+            },
+            {
+              "kind": "knob",
+              "param": "level_tom"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "meter",
+              "meter": "voices"
+            }
+          ]
+        },
+        {
+          "title": "Pads",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "button",
+              "action": "pad.01",
+              "label": "Kick"
+            },
+            {
+              "kind": "button",
+              "action": "pad.02",
+              "label": "Snare"
+            },
+            {
+              "kind": "button",
+              "action": "pad.03",
+              "label": "Clap"
+            },
+            {
+              "kind": "button",
+              "action": "pad.04",
+              "label": "Closed Hat"
+            },
+            {
+              "kind": "button",
+              "action": "pad.05",
+              "label": "Open Hat"
+            },
+            {
+              "kind": "button",
+              "action": "pad.06",
+              "label": "Tom"
             }
           ]
         }
@@ -48,4 +209,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea";
+export const SURFACE_HASH = "sha256:953eba85c20cf53779cc4fed54139653286ee1b5453c2ca92cb5f6302f22844d";

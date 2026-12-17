@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { connect, hosted, send, type ParamInfo, type ToUi } from './bridge';
+import { connect, mockEntry, send, type ParamInfo, type ToUi } from './bridge';
 import { Surface } from './components/Surface';
-import { PLUGIN_IDS, PLUGINS } from './generated/opk-registry.generated';
+import { PLUGINS } from './generated/opk-registry.generated';
 import { pushMeters, setMeterInfo } from './meters';
 import { pushPluginState, pushPrograms } from './pluginState';
 import { pushResponse } from './response';
 import { pushScope } from './scope';
 import type { SurfaceDef } from './surface';
+import { StudioView } from './plugins/StudioView';
+import { STUDIO_PLUGIN_IDS } from './plugins/studioPlugins';
+import { VocalPrepView } from './plugins/VocalPrepView';
+import { SmokinmelodyView } from './plugins/SmokinmelodyView';
 
 const THEMES = ['rack', 'tape', 'pitch'] as const;
 type Theme = (typeof THEMES)[number];
@@ -14,7 +18,7 @@ type Theme = (typeof THEMES)[number];
 const byId = (params: ParamInfo[]): Record<string, ParamInfo> =>
   Object.fromEntries(params.map((param) => [param.id, param]));
 
-const FIRST_ENTRY = PLUGINS[PLUGIN_IDS[0]];
+const FIRST_ENTRY = mockEntry;
 const FIRST_SURFACE: SurfaceDef | null =
   FIRST_ENTRY && 'surface' in FIRST_ENTRY ? FIRST_ENTRY.surface : null;
 
@@ -29,6 +33,7 @@ export function App() {
   const [status, setStatus] = useState('connecting');
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [pluginName, setPluginName] = useState('OPK');
+  const [pluginKind, setPluginKind] = useState<string>(FIRST_ENTRY?.id ?? '');
   const [surface, setSurface] = useState<SurfaceDef | null>(FIRST_SURFACE);
 
   useEffect(() => {
@@ -42,6 +47,7 @@ export function App() {
         const entry = PLUGINS[String(message.pluginId) as keyof typeof PLUGINS];
         if (entry) {
           setPluginName(entry.meta.name);
+          setPluginKind(entry.id);
           if ('surface' in entry) setSurface(entry.surface);
         }
         setMeterInfo(message.meters);
@@ -91,28 +97,60 @@ export function App() {
     send({ type: 'ui.ready' });
   }, []);
 
+  const isVocalPrep = pluginKind === 'vocal-prep';
+  const isStudio = STUDIO_PLUGIN_IDS.has(pluginKind);
+  const isSmokinmelody = pluginKind === 'smokinmelody';
+  const hasCustomEditor = isVocalPrep || isStudio || isSmokinmelody;
+
   return (
     <div className="rack">
-      <header className="rack-header">
-        <div className="rack-identity">
-          <h1>{pluginName}</h1>
-          <span className="rack-status">{hosted ? status : `mock bridge \u00b7 ${status}`}</span>
-        </div>
-        <label className="theme-picker">
-          <span>Theme</span>
-          <select value={theme} onChange={(event) => setTheme(event.target.value as Theme)}>
-            {THEMES.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-      </header>
+      {!hasCustomEditor && (
+        <header className="rack-header">
+          <div className="rack-identity">
+            <h1>{pluginName}</h1>
+            {status !== 'ready' && status !== 'connecting' && (
+              <span className="rack-status">{status}</span>
+            )}
+          </div>
+          <label className="theme-picker">
+            <span>Theme</span>
+            <select value={theme} onChange={(event) => setTheme(event.target.value as Theme)}>
+              {THEMES.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </header>
+      )}
 
       <main className="rack-body">
         {Object.keys(params).length === 0 ? (
           <p className="empty">No parameters received.</p>
+        ) : isVocalPrep ? (
+          <VocalPrepView
+            params={params}
+            theme={theme}
+            onThemeChange={(next) => setTheme(next as Theme)}
+          />
+        ) : isSmokinmelody && surface ? (
+          <SmokinmelodyView
+            surface={surface}
+            params={params}
+            name={pluginName}
+            theme={theme}
+            onThemeChange={(next) => setTheme(next as Theme)}
+          />
+        ) : isStudio && surface ? (
+          <StudioView
+            surface={surface}
+            params={params}
+            name={pluginName}
+            pluginId={pluginKind}
+            theme={theme}
+            onThemeChange={(next) => setTheme(next as Theme)}
+          />
         ) : surface ? (
           <Surface def={surface} params={params} />
         ) : (
@@ -120,7 +158,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="rack-footer">OPK \u00b7 Overlay Plugin Kit</footer>
+      {!hasCustomEditor && <footer className="rack-footer">OPK \u00b7 Overlay Plugin Kit</footer>}
     </div>
   );
 }

@@ -37,7 +37,6 @@ typedef struct SpreadingParams {
 } SpreadingParams;
 
 static SpreadingParams compute_spreading_params(float level_db);
-static float evaluate_spreading_gain(float dz, const SpreadingParams* params);
 static void spread_critical_bands(MaskingEstimator* self,
                                   const float* cb_spectrum, float* spreaded_out,
                                   float spectral_p, float spectral_inv_p);
@@ -269,15 +268,17 @@ static void prepare_future_thresholds(MaskingEstimator* self,
                         self->scratch.spreaded_future_buf, spectral_p,
                         spectral_inv_p);
 
+  const float offset_to_exp2 = -0.1F * 3.321928094887362F;
   for (uint32_t j = 0U; j < self->config.number_critical_bands; j++) {
     const float tonality_factor =
         compute_tonality_factor(self, future_spectrum, j);
     const float bark_idx = fminf((float)(j + 1), 25.0F);
     const float offset = compute_tmn_nmt_offset(tonality_factor, bark_idx);
 
-    self->state.future_thresholds[j] = powf(
-        10.F, (log10f(self->scratch.spreaded_future_buf[j] + SPECTRAL_EPSILON) -
-               (offset / 10.F)));
+    // 10^(log10(x) - offset/10) == x * 10^(-offset/10)
+    self->state.future_thresholds[j] =
+        (self->scratch.spreaded_future_buf[j] + SPECTRAL_EPSILON) *
+        exp2f(offset * offset_to_exp2);
   }
 }
 
@@ -341,6 +342,7 @@ bool compute_masking_thresholds(MaskingEstimator* self, const float* spectrum,
                         self->scratch.spreaded_current_buf, spectral_p,
                         spectral_inv_p);
 
+  const float offset_to_exp2 = -0.1F * 3.321928094887362F;
   for (uint32_t j = 0U; j < self->config.number_critical_bands; j++) {
 
     const float tonality_factor = compute_tonality_factor(self, spectrum, j);
@@ -350,11 +352,11 @@ bool compute_masking_thresholds(MaskingEstimator* self, const float* spectrum,
         (tonality_factor * (TMN_OFFSET_BASE + bark_idx)) +
         (NMT_OFFSET_DB * (1.F - tonality_factor));
 
-    // 1. Calculate frequency masking threshold for current frame
+    // 1. Calculate frequency masking threshold for current frame:
+    // 10^(log10(x) - offset/10) == x * 10^(-offset/10)
     float threshold =
-        powf(10.F,
-             (log10f(self->scratch.spreaded_current_buf[j] + SPECTRAL_EPSILON) -
-              (self->state.masking_offset[j] / 10.F)));
+        (self->scratch.spreaded_current_buf[j] + SPECTRAL_EPSILON) *
+        exp2f(self->state.masking_offset[j] * offset_to_exp2);
 
     // 2. Combine with temporal masking using the power-law non-linear
     // summation of the model's temporal layer (integrate_temporal_masking).
@@ -389,21 +391,31 @@ static void spread_critical_bands(MaskingEstimator* self,
                                   const float* cb_spectrum, float* spreaded_out,
                                   float spectral_p, float spectral_inv_p) {
   const uint32_t bands = self->config.number_critical_bands;
+  // powf(10, sf_db * 0.1) raised to spectral_p = exp2f(sf_db * scale).
+  const float power_scale = 0.1F * spectral_p * 3.321928094887362F;
 
+  // Reuse bark_levels_buf to hold cb_spectrum[j]^spectral_p: the same
+  // per-band power appears in every row of the spreading sum.
   for (uint32_t j = 0U; j < bands; j++) {
-    self->scratch.bark_levels_buf[j] =
-        (10.F * log10f(cb_spectrum[j] + SPECTRAL_EPSILON)) + DB_FS_TO_SPL_REF;
-    self->scratch.spreading_params_buf[j] =
-        compute_spreading_params(self->scratch.bark_levels_buf[j]);
+    const float bark_level =
+        (3.010299956639812F * log2f(cb_spectrum[j] + SPECTRAL_EPSILON)) +
+        DB_FS_TO_SPL_REF;
+    self->scratch.spreading_params_buf[j] = compute_spreading_params(bark_level);
+    self->scratch.bark_levels_buf[j] = powf(cb_spectrum[j], spectral_p);
   }
 
+  const SpreadingParams* params = self->scratch.spreading_params_buf;
+  const float* band_power = self->scratch.bark_levels_buf;
   for (uint32_t i = 0U; i < bands; i++) {
     float spreaded_p = 0.F;
+    float dz = (float)i;
     for (uint32_t j = 0U; j < bands; j++) {
-      const float dz = (float)i - (float)j;
-      const float gain =
-          evaluate_spreading_gain(dz, &self->scratch.spreading_params_buf[j]);
-      spreaded_p += powf(cb_spectrum[j] * gain, spectral_p);
+      const SpreadingParams* p = &params[j];
+      const float y = dz + p->y_shift;
+      const float sf_db = p->norm_factor + (p->s_offset * y) -
+                          (p->s_total * sqrtf(1.0F + (y * y)));
+      spreaded_p += band_power[j] * exp2f(sf_db * power_scale);
+      dz -= 1.0F;
     }
     spreaded_out[i] = powf(spreaded_p, spectral_inv_p);
   }
@@ -432,14 +444,6 @@ static SpreadingParams compute_spreading_params(float level_db) {
   return params;
 }
 
-static float evaluate_spreading_gain(float dz, const SpreadingParams* params) {
-  const float y = dz + params->y_shift;
-  const float sf_db = params->norm_factor + (params->s_offset * y) -
-                      (params->s_total * sqrtf(1.0F + (y * y)));
-
-  return powf(10.0F, sf_db * 0.1F);
-}
-
 static float compute_tonality_factor(MaskingEstimator* self,
                                      const float* spectrum, uint32_t band) {
   float sum_bins = 0.F;
@@ -451,7 +455,7 @@ static float compute_tonality_factor(MaskingEstimator* self,
        k < self->owned.band_indexes.end_position; k++) {
     const float val = fmaxf(spectrum[k], SPECTRAL_EPSILON);
     sum_bins += val;
-    sum_log_bins += log10f(val);
+    sum_log_bins += log2f(val);
   }
 
   float bins_in_band = (float)self->owned.band_indexes.end_position -
@@ -462,7 +466,8 @@ static float compute_tonality_factor(MaskingEstimator* self,
   }
 
   const float sfm =
-      10.F * ((sum_log_bins / bins_in_band) - log10f(sum_bins / bins_in_band));
+      3.010299956639812F *
+      ((sum_log_bins / bins_in_band) - log2f(sum_bins / bins_in_band));
 
   // SFM range is mapped to [0, 1] tonality factor
   const float tonality_factor =

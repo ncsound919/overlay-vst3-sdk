@@ -4,7 +4,7 @@
 
 #include "VocalPrepPlugin.h"
 #include "OpkVst3Processor.h"
-#include "opk/version.h"
+#include "opk_params.generated.h"
 #include "public.sdk/source/main/pluginfactory.h"
 
 namespace opk::plugins {
@@ -26,7 +26,7 @@ DEF_CLASS2(INLINE_UID(0xB5AB7EEC, 0xE8BDA10B, 0xD0E1FF5C, 0xB4CAF5DE),
            "Vocal Prep",
            0,
            Steinberg::Vst::PlugType::kFx,
-           OPK_VERSION_STRING,
+           opk::generated::kPluginVersion.data(),
            kVstVersionString,
            opk::plugins::createVocalPrepVst3)
 

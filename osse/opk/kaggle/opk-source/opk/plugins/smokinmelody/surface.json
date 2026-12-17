@@ -1,0 +1,259 @@
+{
+  "version": "opk.ui/2",
+  "theme": "pitch",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "studio",
+      "title": "Studio",
+      "groups": [
+        {
+          "title": "Generate",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "seed", "size": "lg" },
+            { "kind": "segmented", "param": "bars", "options": ["2", "4", "8"] },
+            { "kind": "select", "param": "root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "mode", "options": ["Major", "Natural Minor", "Dorian", "Mixolydian"] }
+          ]
+        },
+        {
+          "title": "Blend",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "strain_a", "options": ["Trap", "Drill", "House", "Pop", "Jazz", "Gospel", "Hip Hop", "R&B", "Neo Soul"] },
+            { "kind": "select", "param": "strain_b", "options": ["Trap", "Drill", "House", "Pop", "Jazz", "Gospel", "Hip Hop", "R&B", "Neo Soul"] },
+            { "kind": "knob", "param": "blend", "size": "lg" },
+            { "kind": "segmented", "param": "blend_mode", "options": ["Pair", "Custom"] }
+          ]
+        },
+        {
+          "title": "Groove",
+          "span": 4,
+          "widgets": [
+            { "kind": "knob", "param": "swing" },
+            { "kind": "knob", "param": "complexity" },
+            { "kind": "knob", "param": "tempo" }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "toggle", "param": "audition" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "scope" }
+          ]
+        },
+        {
+          "title": "Player",
+          "span": 4,
+          "widgets": [
+            { "kind": "toggle", "param": "player_enabled" },
+            { "kind": "button", "action": "player.next", "label": "Next Take" },
+            { "kind": "button", "action": "player.like", "label": "Keep Take" },
+            { "kind": "button", "action": "player.clear", "label": "Clear Takes" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blend-lab",
+      "title": "Blend Lab",
+      "groups": [
+        {
+          "title": "Pair",
+          "span": 4,
+          "widgets": [
+            { "kind": "select", "param": "strain_a", "options": ["Trap", "Drill", "House", "Pop", "Jazz", "Gospel", "Hip Hop", "R&B", "Neo Soul"] },
+            { "kind": "select", "param": "strain_b", "options": ["Trap", "Drill", "House", "Pop", "Jazz", "Gospel", "Hip Hop", "R&B", "Neo Soul"] },
+            { "kind": "knob", "param": "blend", "size": "lg" },
+            { "kind": "segmented", "param": "blend_mode", "options": ["Pair", "Custom"] }
+          ]
+        },
+        {
+          "title": "Custom mix",
+          "span": 8,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "knob", "param": "weight_trap", "size": "sm" },
+            { "kind": "knob", "param": "weight_drill", "size": "sm" },
+            { "kind": "knob", "param": "weight_house", "size": "sm" },
+            { "kind": "knob", "param": "weight_pop", "size": "sm" },
+            { "kind": "knob", "param": "weight_jazz", "size": "sm" },
+            { "kind": "knob", "param": "weight_gospel", "size": "sm" },
+            { "kind": "knob", "param": "weight_hip_hop", "size": "sm" },
+            { "kind": "knob", "param": "weight_rnb", "size": "sm" },
+            { "kind": "knob", "param": "weight_neo_soul", "size": "sm" }
+          ]
+        },
+        {
+          "title": "Shortcuts",
+          "span": 12,
+          "widgets": [
+            { "kind": "button", "action": "blend.sync", "label": "Sync from pair" },
+            { "kind": "button", "action": "blend.solo.trap", "label": "Solo Trap" },
+            { "kind": "button", "action": "blend.solo.drill", "label": "Solo Drill" },
+            { "kind": "button", "action": "blend.solo.house", "label": "Solo House" },
+            { "kind": "button", "action": "blend.solo.pop", "label": "Solo Pop" },
+            { "kind": "button", "action": "blend.solo.jazz", "label": "Solo Jazz" },
+            { "kind": "button", "action": "blend.solo.gospel", "label": "Solo Gospel" },
+            { "kind": "button", "action": "blend.solo.hip-hop", "label": "Solo Hip Hop" },
+            { "kind": "button", "action": "blend.solo.rnb", "label": "Solo R&B" },
+            { "kind": "button", "action": "blend.solo.neo-soul", "label": "Solo Neo Soul" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmony",
+      "title": "Harmony",
+      "groups": [
+        {
+          "title": "Key & mode",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "segmented", "param": "mode", "options": ["Major", "Natural Minor", "Dorian", "Mixolydian"] },
+            { "kind": "knob", "param": "complexity", "size": "lg" }
+          ]
+        },
+        {
+          "title": "Register",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "knob", "param": "register_low" },
+            { "kind": "knob", "param": "register_high" },
+            { "kind": "knob", "param": "register_span" },
+            { "kind": "keys" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groove",
+      "title": "Groove",
+      "groups": [
+        {
+          "title": "Timing",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "swing", "size": "lg" },
+            { "kind": "knob", "param": "tempo" },
+            { "kind": "knob", "param": "complexity" }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "toggle", "param": "audition" },
+            { "kind": "scope" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "title": "Bass & Accents",
+      "groups": [
+        {
+          "title": "Bass behavior",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "bass_behavior", "options": ["Auto", "808", "Walk", "Pump", "Sub", "Slap", "Pedal", "Soul", "80s"] }
+          ]
+        },
+        {
+          "title": "Accent behavior",
+          "span": 6,
+          "widgets": [
+            { "kind": "segmented", "param": "accent_behavior", "options": ["Auto", "Stabs", "Plucks", "Fills", "None"] },
+            { "kind": "select", "param": "drum_bank", "options": ["Auto", "Trap", "Drill", "House", "Pop", "Jazz", "Gospel", "Hip Hop", "R&B", "Neo Soul"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracks",
+      "title": "Tracks",
+      "groups": [
+        {
+          "title": "Mutes",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "track_progression_mute" },
+            { "kind": "toggle", "param": "track_bass_mute" },
+            { "kind": "toggle", "param": "track_accents_mute" },
+            { "kind": "toggle", "param": "track_rhythm_mute" }
+          ]
+        },
+        {
+          "title": "Solos",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "track_progression_solo" },
+            { "kind": "toggle", "param": "track_bass_solo" },
+            { "kind": "toggle", "param": "track_accents_solo" },
+            { "kind": "toggle", "param": "track_rhythm_solo" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 12,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "scope" },
+            { "kind": "stereo" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "Engine",
+      "groups": [
+        {
+          "title": "Seed & clock",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "seed", "size": "lg" },
+            { "kind": "knob", "param": "tempo" },
+            { "kind": "toggle", "param": "audition" },
+            { "kind": "toggle", "param": "player_enabled" }
+          ]
+        },
+        {
+          "title": "Guard rails",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "register_low" },
+            { "kind": "knob", "param": "register_high" },
+            { "kind": "knob", "param": "register_span" }
+          ]
+        },
+        {
+          "title": "Actions",
+          "span": 12,
+          "widgets": [
+            { "kind": "button", "action": "generate.puff", "label": "Puff (seed + 1)" },
+            { "kind": "button", "action": "generate.random", "label": "Roll the dice" },
+            { "kind": "button", "action": "player.next", "label": "Next Take" },
+            { "kind": "button", "action": "player.like", "label": "Keep Take" },
+            { "kind": "button", "action": "player.clear", "label": "Clear Takes" },
+            { "kind": "button", "action": "player.reset", "label": "Reset Ledger" },
+            { "kind": "file", "action": "midi.export", "label": "Export MIDI..." }
+          ]
+        }
+      ]
+    }
+  ]
+}

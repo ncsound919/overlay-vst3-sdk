@@ -175,11 +175,16 @@ void spectral_smoothing_apply_spatial(float* data, uint32_t size) {
   }
 
   float prev = data[0];
-  for (uint32_t i = 1U; i < size; i++) {
-    float curr = data[i];
-    data[i] = (0.25F * prev) + (0.5F * curr) +
-              (0.25F * (i + 1 < size ? data[i + 1] : curr));
+  uint32_t i = 1U;
+  for (; i + 1U < size; i++) {
+    const float curr = data[i];
+    data[i] = (0.25F * prev) + (0.5F * curr) + (0.25F * data[i + 1]);
     prev = curr;
+  }
+  if (size > 1U) {
+    const float curr = data[size - 1U];
+    data[size - 1U] =
+        (0.25F * prev) + (0.5F * curr) + (0.25F * curr);
   }
 }
 

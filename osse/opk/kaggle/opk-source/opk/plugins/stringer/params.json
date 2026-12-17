@@ -1,0 +1,61 @@
+{
+  "plugin": {
+    "id": "stringer",
+    "name": "Stringer",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1487842215
+  },
+  "params": [
+    { "id": "instrument", "name": "Instrument", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Instrument" } },
+    { "id": "quality", "name": "Quality", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Instrument" } },
+    { "id": "outputlevel", "name": "Output", "unit": "dB", "kind": "continuous", "min": -24, "max": 12, "default": 0, "smoothMs": 0, "ui": { "control": "knob", "group": "Output" } },
+    { "id": "stereowidth", "name": "Width", "unit": "", "kind": "continuous", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "knob", "group": "Output" } },
+
+    { "id": "stringgauge", "name": "String Set", "unit": "", "kind": "choice", "min": 0, "max": 2, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Strings" } },
+    { "id": "stringmode", "name": "Strings", "unit": "", "kind": "choice", "min": 0, "max": 1, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Strings" } },
+    { "id": "tuning", "name": "Tuning", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Strings" } },
+    { "id": "capo", "name": "Capo", "unit": "fret", "kind": "continuous", "min": 0, "max": 7, "default": 0, "smoothMs": 0, "ui": { "control": "knob", "group": "Strings" } },
+
+    { "id": "decay", "name": "Sustain", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.55, "smoothMs": 0, "ui": { "control": "knob", "group": "Resonance" } },
+    { "id": "brightness", "name": "Brightness", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.52, "smoothMs": 0, "ui": { "control": "knob", "group": "Resonance" } },
+    { "id": "inharmonicity", "name": "Stiffness", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.3, "smoothMs": 0, "ui": { "control": "knob", "group": "Bridge" } },
+    { "id": "detune", "name": "Polarisation", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.35, "smoothMs": 0, "ui": { "control": "knob", "group": "Bridge" } },
+
+    { "id": "bodyresonance", "name": "Resonance Amount", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Body" } },
+    { "id": "bodyq", "name": "Resonance Q", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.4, "smoothMs": 0, "ui": { "control": "knob", "group": "Body" } },
+    { "id": "bodycoupling", "name": "Body Coupling", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Body" } },
+    { "id": "sympathy", "name": "Sympathy", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0, "smoothMs": 0, "ui": { "control": "knob", "group": "Body" } },
+    { "id": "aircavity", "name": "Air Cavity", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Body" } },
+
+    { "id": "pluckposition", "name": "Pluck Position", "unit": "", "kind": "continuous", "min": 0.02, "max": 0.48, "default": 0.14, "smoothMs": 0, "ui": { "control": "knob", "group": "Contact" } },
+    { "id": "pluckforce", "name": "Excitation", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.6, "smoothMs": 0, "ui": { "control": "knob", "group": "Contact" } },
+    { "id": "pickmaterial", "name": "Contact", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Contact" } },
+    { "id": "fretnoise", "name": "Fret Noise", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.22, "smoothMs": 0, "ui": { "control": "knob", "group": "Contact" } },
+    { "id": "humanize", "name": "Humanise", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.12, "smoothMs": 0, "ui": { "control": "knob", "group": "Expression" } },
+
+    { "id": "selector", "name": "Pickup Selector", "unit": "", "kind": "choice", "min": 0, "max": 4, "default": 4, "smoothMs": 0, "ui": { "control": "choice", "group": "Pickups" } },
+    { "id": "pickupheight", "name": "Pickup Height", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Pickups" } },
+    { "id": "pickupinductance", "name": "Coil Inductance", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Pickups" } },
+    { "id": "cablecapacitance", "name": "Cable Capacitance", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.4, "smoothMs": 0, "ui": { "control": "knob", "group": "Pickups" } },
+
+    { "id": "volume", "name": "Volume", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.85, "smoothMs": 0, "ui": { "control": "knob", "group": "Controls" } },
+    { "id": "tone", "name": "Tone", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.7, "smoothMs": 0, "ui": { "control": "knob", "group": "Controls" } },
+    { "id": "tonecap", "name": "Tone Capacitor", "unit": "uF", "kind": "choice", "min": 0, "max": 2, "default": 2, "smoothMs": 0, "ui": { "control": "choice", "group": "Controls" } },
+
+    { "id": "micposition", "name": "Capture", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 1, "smoothMs": 0, "ui": { "control": "choice", "group": "Capture" } },
+    { "id": "micdistance", "name": "Distance", "unit": "m", "kind": "continuous", "min": 0, "max": 1, "default": 0.35, "smoothMs": 0, "ui": { "control": "knob", "group": "Capture" } },
+
+    { "id": "articulation", "name": "Articulation", "unit": "", "kind": "choice", "min": 0, "max": 3, "default": 0, "smoothMs": 0, "ui": { "control": "choice", "group": "Articulation" } },
+    { "id": "bendrange", "name": "Bend Range", "unit": "st", "kind": "continuous", "min": 1, "max": 24, "default": 2, "smoothMs": 0, "ui": { "control": "knob", "group": "Expression" } },
+    { "id": "glide", "name": "Glide", "unit": "s", "kind": "continuous", "min": 0, "max": 2, "default": 0.15, "smoothMs": 0, "ui": { "control": "knob", "group": "Expression" } },
+    { "id": "velocitycurve", "name": "Velocity Curve", "unit": "", "kind": "continuous", "min": 0, "max": 1, "default": 0.5, "smoothMs": 0, "ui": { "control": "knob", "group": "Expression" } }
+  ],
+  "meters": [
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "voices", "name": "Sounding Voices", "unit": "", "min": 0, "max": 12 },
+    { "id": "clip", "name": "Clip Count", "unit": "", "min": 0, "max": 64 },
+    { "id": "cpu", "name": "CPU", "unit": "%", "min": 0, "max": 100 }
+  ]
+}

@@ -28,6 +28,27 @@ Scope: the format-neutral contracts in `include/opk`. VST3 translation lives in
   position and transport.
 - `PrepareContext` is delivered before audio starts and on format changes.
 
+## Voice manager (`voice.h`)
+
+- `VoiceManager<MaxVoices>` turns note and MIDI events into `VoiceCommand`s
+  (`Start`, `Release`, `Stop`) for a plugin-owned fixed pool of DSP voices.
+  The plugin indexes its voices by the command's slot; the manager owns note
+  lifecycle only.
+- Slot allocation and stealing reuse `synth_foundation::VoiceAllocator`.
+  Release tails are reclaimed before held voices; the allocator's
+  `Oldest`/`LowestNote`/`HighestNote` mode applies to held voices.
+- Lifecycle: a note-on starts a voice, a note-off starts its release tail, and
+  the plugin calls `voiceFinished(slot)` when the tail is silent so the slot can
+  be reused. A repeated note retriggers its existing slot.
+- Sustain (CC64) and sostenuto (CC66) keep released notes sounding; lifting the
+  pedal releases them. CC120 stops every voice, CC121 resets the pedals, CC123
+  releases every voice. A note-on at velocity 0 is a note-off, both as
+  `NoteOn.value == 0` and as MIDI `0x90` with data 2 zero.
+- The manager is channel-agnostic: OPK note events do not carry a MIDI channel,
+  so a CC applies to the whole instance.
+- `handle()` is allocation-free, lock-free and bounded by `MaxVoices`; the
+  returned command span is valid until the next call.
+
 ## Plugin (`plugin.h`)
 
 Threading contract:

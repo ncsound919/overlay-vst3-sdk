@@ -8,12 +8,33 @@
       "title": "Main",
       "groups": [
         {
-          "title": "Main",
+          "title": "Drawbars",
           "span": 6,
           "widgets": [
             {
               "kind": "knob",
-              "param": "gain"
+              "param": "bass",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "mid",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "treble",
+              "size": "lg"
+            }
+          ]
+        },
+        {
+          "title": "Character",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "drive"
             },
             {
               "kind": "knob",
@@ -23,9 +44,13 @@
         },
         {
           "title": "Output",
-          "span": 6,
+          "span": 3,
           "tone": "inset",
           "widgets": [
+            {
+              "kind": "knob",
+              "param": "output"
+            },
             {
               "kind": "meter",
               "meter": "out.l"
@@ -33,6 +58,21 @@
             {
               "kind": "meter",
               "meter": "out.r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Waveform",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "scope"
             }
           ]
         }

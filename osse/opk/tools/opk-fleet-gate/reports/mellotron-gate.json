@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-13T22:27:29.684Z",
+  "build_dir": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release",
+  "validator": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-debug\\bin\\validator.exe",
+  "gui": false,
+  "summary": "1 bundles: 1 pass, 0 warn, 0 fail",
+  "bundles": [
+    {
+      "name": "Mellotron",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Mellotron.vst3",
+      "verdict": "pass",
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Mellotron 0.1.0 (Mellotron.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 763
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 4471
+        }
+      ]
+    }
+  ]
+}

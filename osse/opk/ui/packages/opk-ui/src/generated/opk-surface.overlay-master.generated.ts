@@ -1255,6 +1255,98 @@ export const SURFACE: SurfaceDef = {
               "param": "img4_width"
             }
           ]
+        },
+        {
+          "title": "Supa Level",
+          "span": 9,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "sl_on"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_recover",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_tame",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_bias"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_brighten"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_boost"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_out_gain"
+            },
+            {
+              "kind": "select",
+              "param": "sl_listen",
+              "options": [
+                "Processed",
+                "Bypass",
+                "Delta"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_limit"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_link"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_min_phase"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_punch"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_ear_wt"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_loud_match"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_tone_learn"
+            }
+          ]
+        },
+        {
+          "title": "Supa Meters",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "sl_true_peak"
+            },
+            {
+              "kind": "meter",
+              "meter": "sl_match"
+            },
+            {
+              "kind": "meter",
+              "meter": "sl_limit_active"
+            }
+          ]
         }
       ]
     },
@@ -1294,4 +1386,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:04bc919a07d130daab776e9af0cab25367465e80ecd712c5f0ea17e91f2ca776";
+export const SURFACE_HASH = "sha256:cdd06c4df26f4551337a348e8227559d723d352311e2ab8752bca91080ff27ef";

@@ -1,0 +1,877 @@
+/* PitchO controls - Overlay UI protocol component anatomy. */
+
+/* ---- knob ----------------------------------------------------------------- */
+.knob-param {
+  --dial-size: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 58px;
+}
+
+.knob-param.dial-sm {
+  --dial-size: 42px;
+  min-width: 48px;
+}
+
+.knob-param.dial-lg {
+  --dial-size: 68px;
+}
+
+.knob-param.dial-xl {
+  --dial-size: 82px;
+}
+
+.knob-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.knob-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--t-mid);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knob {
+  width: var(--dial-size);
+  height: var(--dial-size);
+  border-radius: 50%;
+  outline: none;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.knob:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.knob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.k-grad {
+  stroke: #33333b;
+  stroke-width: 1;
+}
+
+.k-grad.major {
+  stroke: #4a4a53;
+}
+
+.k-grad.zero {
+  stroke: var(--a);
+  stroke-width: 1.4;
+}
+
+.k-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.k-fill {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.k-cap {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 0.8;
+}
+
+.k-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+}
+
+.k-hub {
+  fill: var(--s-inset);
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 0.8;
+}
+
+.k-pointer {
+  stroke: var(--t-hi);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.k-tip {
+  fill: var(--a-hot);
+  filter: drop-shadow(0 0 3px var(--a-glow));
+}
+
+.knob.is-dragging .k-fill {
+  filter: drop-shadow(0 0 3px var(--a-glow));
+}
+
+.knob.is-dragging .k-tip {
+  fill: var(--a);
+}
+
+.knob-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  min-height: 13px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--t-white);
+  font-family: var(--f-mono);
+  font-size: var(--fs-value);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+
+.knob-unit {
+  color: var(--t-low);
+  font-size: 10px;
+  font-style: normal;
+}
+
+.knob-entry {
+  width: 68px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--s-inset);
+  color: var(--t-white);
+  border: 1px solid var(--a-line);
+  border-radius: var(--r-1);
+  font-family: var(--f-mono);
+  font-size: var(--fs-value);
+  text-align: center;
+  outline: none;
+}
+
+/* ---- switch --------------------------------------------------------------- */
+.switch-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 24px;
+}
+
+.switch-label {
+  color: var(--t-mid);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  padding: 0;
+  background: var(--s-control);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    background var(--mo-fast) var(--ease),
+    border-color var(--mo-fast) var(--ease);
+}
+
+.switch::before {
+  /* invisible 24px hit target */
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  background: var(--t-low);
+  border-radius: 50%;
+  transition:
+    transform var(--mo-fast) var(--ease),
+    background var(--mo-fast) var(--ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--a);
+  border-color: var(--a-line);
+}
+
+.switch[aria-checked="true"] .switch-thumb {
+  background: var(--s-inset);
+  transform: translateX(16px);
+}
+
+.switch:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.switch:active {
+  transform: var(--press);
+}
+
+/* ---- segmented ------------------------------------------------------------ */
+.segmented {
+  display: flex;
+  width: 100%;
+  padding: 2px;
+  gap: 2px;
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-2);
+}
+
+.seg-item {
+  flex: 1 1 0;
+  min-height: 26px;
+  padding: 0 var(--sp-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-1);
+  color: var(--t-low);
+  font-family: var(--f-ui);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--mo-fast) var(--ease),
+    color var(--mo-fast) var(--ease);
+}
+
+.seg-item:hover {
+  color: var(--t-hi);
+}
+
+.seg-item[aria-checked="true"] {
+  background: var(--a-dim);
+  color: var(--a-hot);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+}
+
+.seg-item:active {
+  transform: var(--press);
+}
+
+.seg-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---- select / input / button ----------------------------------------------- */
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.select-label {
+  color: var(--t-mid);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.select,
+.text-input {
+  height: 26px;
+  padding: 0 var(--sp-2);
+  background: var(--s-inset);
+  color: var(--t-hi);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  font-family: var(--f-ui);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  outline: none;
+}
+
+.select {
+  appearance: none;
+  padding-right: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%238b867d' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.select:focus-visible,
+.text-input:focus-visible {
+  border-color: var(--a-line);
+  box-shadow: var(--focus-ring);
+}
+
+.text-input::placeholder {
+  color: var(--t-dim);
+}
+
+.btn {
+  height: 26px;
+  padding: 0 10px;
+  background: var(--s-control);
+  color: var(--t-mid);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+  font-family: var(--f-ui);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--mo-fast) var(--ease),
+    border-color var(--mo-fast) var(--ease),
+    color var(--mo-fast) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+
+.btn:active:not(:disabled) {
+  transform: var(--press);
+}
+
+.btn:disabled {
+  color: var(--t-dim);
+  opacity: 0.62;
+  cursor: default;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---- control strip -------------------------------------------------------- */
+.ctl-strip {
+  --cols: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: end;
+  justify-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.ctl-strip[data-cols="1"] {
+  --cols: 1;
+}
+
+.ctl-strip[data-cols="2"] {
+  --cols: 2;
+}
+
+.ctl-strip[data-cols="3"] {
+  --cols: 3;
+}
+
+.ctl-strip[data-cols="4"] {
+  --cols: 4;
+}
+
+.ctl-strip > .select-field:first-child {
+  justify-self: start;
+}
+
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+/* ---- meters --------------------------------------------------------------- */
+.meters {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+
+.meter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.meter-group-label {
+  color: var(--t-low);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.meter-pair {
+  display: flex;
+  gap: 3px;
+  height: 84px;
+}
+
+.meter-bar {
+  position: relative;
+  width: 9px;
+  overflow: hidden;
+  background: var(--s-inset);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.meter-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, var(--a), var(--a-hot));
+}
+
+.meter-peak {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--t-white);
+  opacity: 0.75;
+}
+
+.meter-clip {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  left: 1px;
+  height: 3px;
+  background: var(--line);
+  border-radius: 1px;
+}
+
+.meter-clip.is-clipping {
+  background: var(--danger);
+  box-shadow: 0 0 4px var(--danger);
+}
+
+.meter-scale {
+  position: relative;
+  width: 24px;
+  height: 84px;
+  color: var(--t-dim);
+  font-family: var(--f-mono);
+  font-size: var(--fs-micro);
+}
+
+.meter-scale span {
+  position: absolute;
+  right: 0;
+  line-height: 1;
+  transform: translateY(50%);
+}
+
+/* ---- live pitch readout --------------------------------------------------- */
+.live-pitch {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.live-value {
+  color: var(--a-hot);
+  font-family: var(--f-mono);
+  font-size: var(--fs-sec);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-unit {
+  color: var(--t-dim);
+  font-size: var(--fs-micro);
+}
+
+/* ---- hero pitch wheel ----------------------------------------------------- */
+.wheel-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.wheel:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.wheel-tick {
+  stroke: #33333b;
+  stroke-width: 1;
+}
+
+.wheel-tick.medium {
+  stroke: #4a4a53;
+}
+
+.wheel-tick.major {
+  stroke: #5a5a63;
+  stroke-width: 1.3;
+}
+
+.wheel-tick.zero {
+  stroke: var(--a);
+  stroke-width: 1.6;
+}
+
+.wheel-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wheel-well {
+  fill: var(--s-inset);
+  stroke: var(--line-soft);
+  stroke-width: 1;
+}
+
+.wheel-actual {
+  fill: none;
+  stroke: var(--mod);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.wheel-actual-dot {
+  fill: var(--mod);
+  filter: drop-shadow(0 0 3px rgba(53, 208, 216, 0.5));
+}
+
+.wheel-target {
+  fill: none;
+  stroke: var(--a);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wheel-cap {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+}
+
+.wheel-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+}
+
+.wheel-hub {
+  fill: var(--s-inset);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+}
+
+.wheel-pointer {
+  stroke: var(--t-hi);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wheel-tip {
+  fill: var(--a-hot);
+  filter: drop-shadow(0 0 4px var(--a-glow));
+}
+
+.wheel-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.wheel-value {
+  color: var(--t-white);
+  font-family: var(--f-mono);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel-value.snapped {
+  color: var(--a-hot);
+}
+
+.wheel-unit {
+  margin-left: 3px;
+  color: var(--t-dim);
+  font-size: var(--fs-micro);
+  font-style: normal;
+}
+
+.wheel-hint {
+  color: var(--t-dim);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ---- compact header context ------------------------------------------------- */
+.hgroup .segmented {
+  width: auto;
+  padding: 2px;
+  gap: 2px;
+  border-color: var(--line-strong);
+  border-radius: var(--r-1);
+}
+
+.hgroup .seg-item {
+  flex: 0 0 auto;
+  min-height: 24px;
+  padding: 0 5px;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+}
+
+.hgroup .switch-field {
+  gap: 5px;
+}
+
+.hgroup .switch {
+  width: 30px;
+  height: 16px;
+}
+
+.hgroup .switch-thumb {
+  width: 12px;
+  height: 12px;
+}
+
+.hgroup .switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(12px);
+}
+
+.hgroup .switch-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* ---- inline knob: dial + label/value beside it ------------------------------- */
+.knob-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.knob-inline.dial-sm { --dial-size: 24px; }
+.knob-inline.dial-md { --dial-size: 28px; }
+.knob-inline.dial-lg { --dial-size: 32px; }
+
+.knob-inline .ki-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.knob-inline .ki-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--t-low);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knob-inline .ki-val {
+  justify-content: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--t-hi);
+  font-size: 11px;
+  line-height: 1;
+  text-align: left;
+}
+
+.knob-inline .ki-val .knob-unit {
+  font-size: 10px;
+  color: var(--t-low);
+}
+
+/* ---- mini knob: dial over name/value ----------------------------------------- */
+.knob-mini {
+  align-items: center;
+  gap: 1px;
+}
+
+.knob-mini.dial-sm { --dial-size: 26px; }
+.knob-mini.dial-md { --dial-size: 30px; }
+
+.knob-mini .km-name {
+  color: var(--t-low);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knob-mini .knob-readout {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--t-hi);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.knob-mini .knob-unit {
+  font-size: 10px;
+  color: var(--t-low);
+}
+
+.knob-mini .knob-entry {
+  width: 46px;
+  font-size: var(--fs-micro);
+}
+
+/* ============================= legibility floor ============================= */
+/* Functional text at 11px minimum (Impeccable audit P1). 9px is reserved for
+   purely decorative marks. Values were already 11px mono. */
+.sec-top .eyebrow,
+.sec-top .idx,
+.sec-top .note,
+.rb-head .eyebrow,
+.rb-note,
+.ro-cell .k,
+.ro-ruler .ends,
+.bay-tag,
+.brand .sub,
+.meter-row .mr-id,
+.meter-row .mr-val,
+.mr-scale,
+.switch-label,
+.select-field .select-label,
+.knob-name,
+.knob-mini .km-name,
+.knob-inline .ki-name,
+.knob-unit,
+.knob-mini .knob-unit,
+.knob-inline .ki-val .knob-unit,
+.knob-mini .knob-readout,
+.knob-inline .ki-val,
+.vcell .vnum,
+.vcell .vdeg,
+.hgroup .seg-item,
+.pstep,
+.preset-chip select,
+.icon-toggle {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.meter-row .mr-id {
+  width: 30px;
+}
+
+.meter-row .mr-val {
+  width: 28px;
+}
+
+.tag,
+.midi-badge {
+  font-size: 10px;
+}
+
+/* compact text toggle (role=switch) for tight rails */
+.pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 6px;
+  color: var(--t-mid);
+  background: linear-gradient(180deg, #212127, #18181d);
+  border: 1px solid #2c2c33;
+  border-radius: var(--r-1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  font-family: var(--f-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pill-toggle:hover {
+  color: var(--t-hi);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pill-toggle.on {
+  color: var(--a-hot);
+  background: linear-gradient(180deg, rgba(255, 138, 0, 0.18), rgba(255, 138, 0, 0.07));
+  border-color: var(--a-line);
+}
+
+.pill-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* compact waveform cycle button (LFO shape) */
+.shape-cycle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--t-mid);
+  background: linear-gradient(180deg, #232329, #17171b);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-1);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  cursor: pointer;
+}
+
+.shape-cycle:hover {
+  color: var(--a-hot);
+  border-color: var(--a-line);
+}
+
+.shape-cycle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

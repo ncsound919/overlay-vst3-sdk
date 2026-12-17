@@ -55,6 +55,16 @@ class HelloAnalog final : public Plugin {
             targets_[static_cast<std::size_t>(i)].store(params_.info(i).defaultValue,
                                                         std::memory_order_relaxed);
         }
+        // One LFO routed to cutoff: the adapter ticks it every block, so the
+        // filter breathes without any plugin-side clock.
+        modLfo_ = modulation_.addSource({"lfo1", "LFO 1", ModSourceKind::Lfo, true});
+        if (modLfo_ >= 0) {
+            if (auto* oscillator = modulation_.lfo(modLfo_)) {
+                oscillator->setShape(synth_foundation::Lfo::Shape::Sine);
+                oscillator->setRateHz(0.5f);
+            }
+            modulation_.addRoute({modLfo_, kCutoff, 0.1f});
+        }
     }
 
     const PluginInfo& info() const noexcept override {
@@ -69,6 +79,46 @@ class HelloAnalog final : public Plugin {
     MeterRegistry& meters() noexcept override { return meters_; }
     Scope* scope() noexcept override { return &scope_; }
     ResponseCurve* response() noexcept override { return &response_; }
+    ModMatrix* modulation() noexcept override { return &modulation_; }
+
+    // Main in/out plus an optional sidechain input. The sidechain keys the
+    // filter cutoff, so a host can duck the tone from another track.
+    int numBuses() const noexcept override { return 3; }
+    BusInfo busInfo(int index) const noexcept override {
+        switch (index) {
+        case 0:
+            return BusInfo{"main_in", "Main In", BusDirection::Input, BusKind::Main, 1, 2, false};
+        case 1:
+            return BusInfo{"sidechain", "Sidechain", BusDirection::Input, BusKind::Sidechain,
+                           1, 2, true};
+        case 2:
+            return BusInfo{"main_out", "Main Out", BusDirection::Output, BusKind::Main, 1, 2,
+                           false};
+        default:
+            return {};
+        }
+    }
+
+    OPK_NONBLOCKING void processBuses(const ProcessContext& context, const AudioBuses& buses,
+                                      std::span<const Event> events) noexcept override {
+        // Sidechain envelope (RMS) for this block. An inactive bus is invalid.
+        float key = 0.0f;
+        if (buses.inputs.size() > 1 && buses.inputs[1].valid()) {
+            const AudioBlock& sidechain = buses.inputs[1];
+            double sum = 0.0;
+            for (int channel = 0; channel < sidechain.numChannels; ++channel) {
+                for (int i = 0; i < sidechain.numFrames; ++i) {
+                    const float v = sidechain.channels[channel][i];
+                    sum += static_cast<double>(v) * v;
+                }
+            }
+            const double count =
+                static_cast<double>(sidechain.numChannels) * sidechain.numFrames;
+            if (count > 0.0) key = static_cast<float>(std::sqrt(sum / count));
+        }
+        sidechainTarget_ = std::min(1.0f, key * 4.0f);
+        process(context, buses.outputs.empty() ? AudioBlock{} : buses.outputs[0], events);
+    }
 
     void prepare(const PrepareContext& context) override {
         sampleRate_ = context.sampleRate > 0.0 ? context.sampleRate : kDefaultSampleRate;
@@ -101,6 +151,8 @@ class HelloAnalog final : public Plugin {
             meters_.setValue(i, meters_.info(i).min);
         }
         scope_.clear();
+        sidechainTarget_ = 0.0f;
+        sidechain_ = 0.0f;
     }
 
     OPK_NONBLOCKING void process(const ProcessContext& context, const AudioBlock& audio,
@@ -141,8 +193,12 @@ class HelloAnalog final : public Plugin {
                 const float resonance = smoothed_[kResonance].next();
                 drive = smoothed_[kDrive].next();
                 const float levelDb = smoothed_[kLevel].next();
-                ladderL_.set(cutoff, resonance, drive, fs);
-                ladderR_.set(cutoff, resonance, drive, fs);
+                // The sidechain keys the cutoff with its own smoothing.
+                sidechain_ += (sidechainTarget_ - sidechain_) * 0.05f;
+                const float keyedCutoff =
+                    std::min(0.45f * fs, cutoff * (1.0f + 6.0f * sidechain_));
+                ladderL_.set(keyedCutoff, resonance, drive, fs);
+                ladderR_.set(keyedCutoff, resonance, drive, fs);
                 levelGain = std::pow(10.0f, levelDb * 0.05f);
             }
 
@@ -215,6 +271,23 @@ class HelloAnalog final : public Plugin {
 
     float paramValue(ParamIndex index) const noexcept override { return target(index); }
 
+    // Factory programs: a tiny bank so hosts can enumerate and recall presets.
+    static constexpr int kNumPrograms = 3;
+    int numPrograms() const override { return kNumPrograms; }
+    const char* programName(int index) const override {
+        static constexpr const char* kNames[kNumPrograms] = {"Init", "Dark", "Bright"};
+        return index >= 0 && index < kNumPrograms ? kNames[index] : nullptr;
+    }
+    int currentProgram() const override { return currentProgram_; }
+    void setProgram(int index) override {
+        if (index < 0 || index >= kNumPrograms) return;
+        currentProgram_ = index;
+        static constexpr float kCutoffs[kNumPrograms] = {1800.0f, 300.0f, 12000.0f};
+        static constexpr float kDrives[kNumPrograms] = {0.2f, 0.6f, 0.1f};
+        paramChanged(kCutoff, kCutoffs[index]);
+        paramChanged(kDrive, kDrives[index]);
+    }
+
   private:
     // Linear approximation of the 4-pole TPT ladder with feedback, evaluated at
     // the digital frequency. Used to draw the response curve on the message
@@ -260,6 +333,14 @@ class HelloAnalog final : public Plugin {
     analog::OutputStage outR_{};
 
     double sampleRate_ = kDefaultSampleRate;
+    // Sidechain key envelope: target set once per block, smoothed per control
+    // block. Audio-thread only.
+    float sidechainTarget_ = 0.0f;
+    float sidechain_ = 0.0f;
+    // Adapter-driven modulation (LFO -> cutoff in this example).
+    ModMatrix modulation_;
+    int modLfo_ = -1;
+    int currentProgram_ = 0;
 };
 
 } // namespace opk::examples

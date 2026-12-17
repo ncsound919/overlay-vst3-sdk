@@ -12,7 +12,7 @@ export const SURFACE: SurfaceDef = {
       "groups": [
         {
           "title": "Gain Staging",
-          "span": 6,
+          "span": 5,
           "widgets": [
             {
               "kind": "knob",
@@ -34,14 +34,6 @@ export const SURFACE: SurfaceDef = {
             {
               "kind": "knob",
               "param": "out_trim"
-            },
-            {
-              "kind": "meter",
-              "meter": "in.l"
-            },
-            {
-              "kind": "meter",
-              "meter": "in.r"
             }
           ]
         },
@@ -55,10 +47,18 @@ export const SURFACE: SurfaceDef = {
           ]
         },
         {
-          "title": "Output",
-          "span": 3,
+          "title": "Meters",
+          "span": 4,
           "tone": "inset",
           "widgets": [
+            {
+              "kind": "meter",
+              "meter": "in.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "in.r"
+            },
             {
               "kind": "meter",
               "meter": "out.l"
@@ -81,121 +81,302 @@ export const SURFACE: SurfaceDef = {
     },
     {
       "id": "filter",
-      "title": "Filter",
+      "title": "EQ",
       "groups": [
         {
-          "title": "High-Pass",
-          "span": 3,
-          "widgets": [
-            {
-              "kind": "toggle",
-              "param": "hpf_on"
-            },
-            {
-              "kind": "knob",
-              "param": "hpf_freq",
-              "size": "lg"
-            },
-            {
-              "kind": "select",
-              "param": "hpf_slope",
-              "options": [
-                "12 dB/oct",
-                "24 dB/oct",
-                "36 dB/oct",
-                "48 dB/oct"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Low Bell",
-          "span": 3,
-          "widgets": [
-            {
-              "kind": "knob",
-              "param": "lo_gain",
-              "size": "lg"
-            },
-            {
-              "kind": "knob",
-              "param": "lo_freq"
-            },
-            {
-              "kind": "knob",
-              "param": "lo_q"
-            }
-          ]
-        },
-        {
-          "title": "Mid Bell",
-          "span": 3,
-          "widgets": [
-            {
-              "kind": "knob",
-              "param": "mid_gain",
-              "size": "lg"
-            },
-            {
-              "kind": "knob",
-              "param": "mid_freq"
-            },
-            {
-              "kind": "knob",
-              "param": "mid_q"
-            }
-          ]
-        },
-        {
-          "title": "High Bell",
-          "span": 3,
-          "widgets": [
-            {
-              "kind": "knob",
-              "param": "hi_gain",
-              "size": "lg"
-            },
-            {
-              "kind": "knob",
-              "param": "hi_freq"
-            },
-            {
-              "kind": "knob",
-              "param": "hi_q"
-            }
-          ]
-        },
-        {
-          "title": "Low-Pass",
-          "span": 3,
-          "widgets": [
-            {
-              "kind": "toggle",
-              "param": "lpf_on"
-            },
-            {
-              "kind": "knob",
-              "param": "lpf_freq",
-              "size": "lg"
-            },
-            {
-              "kind": "select",
-              "param": "lpf_slope",
-              "options": [
-                "12 dB/oct",
-                "24 dB/oct",
-                "36 dB/oct",
-                "48 dB/oct"
-              ]
-            }
-          ]
-        },
-        {
           "title": "Response",
-          "span": 9,
+          "span": 12,
           "widgets": [
             {
               "kind": "response"
+            }
+          ]
+        },
+        {
+          "title": "Band 1",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq1_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq1_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq1_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 2",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq2_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq2_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq2_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 3",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq3_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq3_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq3_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 4",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq4_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq4_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq4_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 5",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq5_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq5_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq5_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 6",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq6_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq6_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq6_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 7",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq7_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq7_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq7_q"
+            }
+          ]
+        },
+        {
+          "title": "Band 8",
+          "span": 3,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "eq8_on"
+            },
+            {
+              "kind": "select",
+              "param": "eq8_type",
+              "options": [
+                "Bell",
+                "Low Shelf",
+                "High Shelf",
+                "Low Cut 12",
+                "Low Cut 24",
+                "High Cut 12",
+                "High Cut 24",
+                "Notch"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "eq8_q"
             }
           ]
         }
@@ -212,6 +393,10 @@ export const SURFACE: SurfaceDef = {
             {
               "kind": "toggle",
               "param": "nr"
+            },
+            {
+              "kind": "toggle",
+              "param": "nr_auto"
             },
             {
               "kind": "knob",
@@ -250,7 +435,13 @@ export const SURFACE: SurfaceDef = {
                 "Clean",
                 "Warm",
                 "Iron",
-                "Tube"
+                "Tube",
+                "Tube2",
+                "Tape",
+                "Transformer",
+                "Console",
+                "610",
+                "1073"
               ]
             },
             {
@@ -319,6 +510,68 @@ export const SURFACE: SurfaceDef = {
           ]
         },
         {
+          "title": "610 Tone Stack",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "pre_tone_lo_f",
+              "options": [
+                "70 Hz",
+                "100 Hz",
+                "200 Hz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_tone_lo_g"
+            },
+            {
+              "kind": "select",
+              "param": "pre_tone_hi_f",
+              "options": [
+                "4.5 kHz",
+                "7 kHz",
+                "10 kHz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_tone_hi_g"
+            }
+          ]
+        },
+        {
+          "title": "1073 EQ",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "pre_eq_lo_g"
+            },
+            {
+              "kind": "select",
+              "param": "pre_eq_mid_f",
+              "options": [
+                "360 Hz",
+                "700 Hz",
+                "1.6 kHz",
+                "3.2 kHz",
+                "4.8 kHz",
+                "7.2 kHz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_eq_mid_g"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_eq_hi_g"
+            }
+          ]
+        },
+        {
           "title": "Scope",
           "span": 12,
           "widgets": [
@@ -335,11 +588,15 @@ export const SURFACE: SurfaceDef = {
       "groups": [
         {
           "title": "Rider",
-          "span": 6,
+          "span": 4,
           "widgets": [
             {
               "kind": "toggle",
               "param": "ride"
+            },
+            {
+              "kind": "toggle",
+              "param": "ride_auto"
             },
             {
               "kind": "knob",
@@ -353,15 +610,13 @@ export const SURFACE: SurfaceDef = {
             {
               "kind": "knob",
               "param": "release"
-            },
-            {
-              "kind": "knob",
-              "param": "ride_amount"
-            },
-            {
-              "kind": "knob",
-              "param": "ride_range"
-            },
+            }
+          ]
+        },
+        {
+          "title": "Motion",
+          "span": 4,
+          "widgets": [
             {
               "kind": "select",
               "param": "ride_mode",
@@ -378,12 +633,20 @@ export const SURFACE: SurfaceDef = {
                 "Peak",
                 "RMS"
               ]
+            },
+            {
+              "kind": "knob",
+              "param": "ride_amount"
+            },
+            {
+              "kind": "knob",
+              "param": "ride_range"
             }
           ]
         },
         {
           "title": "Movement",
-          "span": 3,
+          "span": 4,
           "tone": "inset",
           "widgets": [
             {
@@ -398,7 +661,346 @@ export const SURFACE: SurfaceDef = {
         },
         {
           "title": "Scope",
-          "span": 3,
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp",
+      "title": "Compressor",
+      "groups": [
+        {
+          "title": "Stage A",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "comp1_on"
+            },
+            {
+              "kind": "select",
+              "param": "comp1_model",
+              "options": [
+                "1176",
+                "2A",
+                "3A",
+                "1B",
+                "670",
+                "Mu",
+                "SGB",
+                "160",
+                "2500",
+                "33609"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_threshold",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_release"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_knee"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_makeup"
+            },
+            {
+              "kind": "knob",
+              "param": "comp1_mix"
+            },
+            {
+              "kind": "meter",
+              "meter": "comp1_gr"
+            }
+          ]
+        },
+        {
+          "title": "Stage B",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "comp2_on"
+            },
+            {
+              "kind": "select",
+              "param": "comp2_model",
+              "options": [
+                "1176",
+                "2A",
+                "3A",
+                "1B",
+                "670",
+                "Mu",
+                "SGB",
+                "160",
+                "2500",
+                "33609"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_threshold",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_release"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_knee"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_makeup"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_mix"
+            },
+            {
+              "kind": "meter",
+              "meter": "comp2_gr"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "title": "Mic",
+      "groups": [
+        {
+          "title": "Mic Model",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "mic_on"
+            },
+            {
+              "kind": "select",
+              "param": "mic_profile",
+              "options": [
+                "Neutral",
+                "AKG C414",
+                "Coles 4038",
+                "EV RE20",
+                "Neumann U47 FET",
+                "Neumann U87",
+                "Rode K2",
+                "Rode NT2-A",
+                "Sennheiser MD441",
+                "Shure SM57",
+                "Shure SM58",
+                "Sony C-800G"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mic_pattern",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "mic_dist"
+            }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 8,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resonance",
+      "title": "Resonance",
+      "groups": [
+        {
+          "title": "Suppression",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "res_on"
+            },
+            {
+              "kind": "select",
+              "param": "res_mode",
+              "options": [
+                "Adaptive",
+                "Static"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "res_depth",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "res_sens"
+            },
+            {
+              "kind": "knob",
+              "param": "res_sharp"
+            }
+          ]
+        },
+        {
+          "title": "Shape",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "res_speed"
+            },
+            {
+              "kind": "knob",
+              "param": "res_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "res_lo"
+            },
+            {
+              "kind": "knob",
+              "param": "res_hi"
+            }
+          ]
+        },
+        {
+          "title": "Capture",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "button",
+              "action": "resonance.analyze",
+              "label": "Analyze"
+            },
+            {
+              "kind": "button",
+              "action": "resonance.apply",
+              "label": "Apply"
+            },
+            {
+              "kind": "button",
+              "action": "resonance.clear",
+              "label": "Clear"
+            },
+            {
+              "kind": "meter",
+              "meter": "res_reduction"
+            },
+            {
+              "kind": "meter",
+              "meter": "res_bands"
+            }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "spectrum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart",
+      "title": "Smart",
+      "groups": [
+        {
+          "title": "Decision Engine",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "smart"
+            },
+            {
+              "kind": "toggle",
+              "param": "nr_auto"
+            },
+            {
+              "kind": "toggle",
+              "param": "ride_auto"
+            },
+            {
+              "kind": "meter",
+              "meter": "stage_level"
+            },
+            {
+              "kind": "meter",
+              "meter": "noise_floor"
+            },
+            {
+              "kind": "button",
+              "action": "smart.analyze",
+              "label": "Analyze"
+            },
+            {
+              "kind": "button",
+              "action": "smart.resmart",
+              "label": "Re-smart"
+            }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 6,
           "widgets": [
             {
               "kind": "scope"
@@ -443,4 +1045,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:c15d398d539f50fcf8fb287592a55517a122aa9f22201ba5d6bf27e7bb83d525";
+export const SURFACE_HASH = "sha256:fbf499a0f11939d1189af38c42416183503147cdf8c7ad4e6e6d4b6877073138";

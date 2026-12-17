@@ -2653,6 +2653,171 @@
         "control": "toggle",
         "group": "Dither"
       }
+    },
+    {
+      "id": "sl_recover",
+      "name": "Recover",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_tame",
+      "name": "Tame",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_bias",
+      "name": "Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_brighten",
+      "name": "Brighten",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_boost",
+      "name": "Boost",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_listen",
+      "name": "Listen",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_limit",
+      "name": "Limiter",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_out_gain",
+      "name": "Supa Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_link",
+      "name": "Supa Link",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_min_phase",
+      "name": "Min Phase",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_punch",
+      "name": "Punch",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_ear_wt",
+      "name": "Ear Weight",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_loud_match",
+      "name": "Loud Match",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_tone_learn",
+      "name": "Tone Learn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_on",
+      "name": "Supa On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
     }
   ],
   "meters": [
@@ -2682,6 +2847,27 @@
       "name": "Correlation",
       "unit": "",
       "min": -1,
+      "max": 1
+    },
+    {
+      "id": "sl_true_peak",
+      "name": "Supa True Peak",
+      "unit": "dB",
+      "min": -140,
+      "max": 12
+    },
+    {
+      "id": "sl_match",
+      "name": "Supa Match",
+      "unit": "dB",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "id": "sl_limit_active",
+      "name": "Supa Limiter Active",
+      "unit": "",
+      "min": 0,
       "max": 1
     }
   ]

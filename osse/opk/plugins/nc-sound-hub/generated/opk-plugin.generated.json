@@ -6,25 +6,179 @@
   "uniqueId": 604635181,
   "parameters": [
     {
-      "id": "cutoff",
-      "vst3Id": 1801646368,
-      "min": 20,
-      "max": 20000,
-      "default": 1800
+      "id": "a_wave",
+      "vst3Id": 895048816,
+      "min": 0,
+      "max": 4,
+      "default": 0
     },
     {
-      "id": "resonance",
-      "vst3Id": 958726815,
+      "id": "a_pitch_atk",
+      "vst3Id": 1594937808,
+      "min": -24,
+      "max": 24,
+      "default": 12
+    },
+    {
+      "id": "a_pitch_dec",
+      "vst3Id": 902510870,
+      "min": -24,
+      "max": 24,
+      "default": -24
+    },
+    {
+      "id": "a_pitch_curve",
+      "vst3Id": 2123756081,
+      "min": 0.05,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "a_pitch_time",
+      "vst3Id": 709646775,
+      "min": 5,
+      "max": 4000,
+      "default": 350
+    },
+    {
+      "id": "a_decay",
+      "vst3Id": 177567529,
+      "min": 10,
+      "max": 8000,
+      "default": 1200
+    },
+    {
+      "id": "a_sustain",
+      "vst3Id": 321472446,
       "min": 0,
       "max": 1,
-      "default": 0.2
+      "default": 0
     },
     {
-      "id": "level",
-      "vst3Id": 463071197,
+      "id": "a_level",
+      "vst3Id": 99016161,
+      "min": -60,
+      "max": 0,
+      "default": 0
+    },
+    {
+      "id": "c_level",
+      "vst3Id": 483137799,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "c_damping",
+      "vst3Id": 2036172755,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "c_tilt",
+      "vst3Id": 198573600,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "g_glide_time",
+      "vst3Id": 2046585884,
+      "min": 0,
+      "max": 2000,
+      "default": 80
+    },
+    {
+      "id": "g_glide_mode",
+      "vst3Id": 975047850,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "g_voices",
+      "vst3Id": 719882900,
+      "min": 1,
+      "max": 8,
+      "default": 8
+    },
+    {
+      "id": "m_lock_on",
+      "vst3Id": 1647045218,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "m_xover",
+      "vst3Id": 1966670781,
+      "min": 40,
+      "max": 300,
+      "default": 120
+    },
+    {
+      "id": "out_sub_filter",
+      "vst3Id": 2142890849,
+      "min": 20,
+      "max": 80,
+      "default": 30
+    },
+    {
+      "id": "out_clip",
+      "vst3Id": 1972857254,
+      "min": -6,
+      "max": 0,
+      "default": -1
+    },
+    {
+      "id": "out_level",
+      "vst3Id": 1448630342,
       "min": -24,
-      "max": 6,
-      "default": -6
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pc_on",
+      "vst3Id": 448796396,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pc_circuit",
+      "vst3Id": 1312330616,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "pc_drive",
+      "vst3Id": 2005269939,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "pc_iron",
+      "vst3Id": 1558153143,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "pc_tone",
+      "vst3Id": 1847140093,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pc_out",
+      "vst3Id": 916879963,
+      "min": -24,
+      "max": 12,
+      "default": 0
     }
   ],
   "meters": [
@@ -40,9 +194,9 @@
     }
   ],
   "hashes": {
-    "parameters": "sha256:d2584d35ff5ed43ef260c26d4189bc3470d1cee8d7deda927c209ac14823965a",
+    "parameters": "sha256:5bbe4a2a4160c995a89141eec525479b1ff1b15a51e9c7b61fba9303b282bc19",
     "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
-    "plugin": "sha256:5f02779d8756c559715f9ea8cf5e03ac812aec252d982c8aa84b18c1ba6cc96a",
-    "surface": "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea"
+    "plugin": "sha256:39d9d9d48ceb79a87b5393a757febba1e8bc8201cf75237e8f2e3d8fccd6ac15",
+    "surface": "sha256:f1a80c78c541be789e6916a90d9a54f3c6ec5b606f64d0f477c2b1daf0f23b19"
   }
 }

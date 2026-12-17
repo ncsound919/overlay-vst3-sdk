@@ -14,6 +14,12 @@
 
 #include "Compat.h"
 
+#if defined(_MSC_VER)
+    #define TAPE_RESTRICT __restrict
+#else
+    #define TAPE_RESTRICT __restrict__
+#endif
+
 namespace tape::dsp
 {
     constexpr double kPi = juce::MathConstants<double>::pi;
@@ -227,7 +233,14 @@ namespace tape::dsp
        back to the midpoint sample when consecutive samples are nearly identical. */
     struct AsymTanhADAA1
     {
-        void reset() { xPrev = 0.0; primed = false; }
+        void reset()
+        {
+            xPrev = 0.0;
+            fPrev = 0.0;
+            dPrev = 0.0;
+            asymPrev = 0.0;
+            primed = false;
+        }
 
         float process (float x, double drive, double asym)
         {
@@ -240,25 +253,33 @@ namespace tape::dsp
             {
                 primed = true;
                 xPrev = xCur;
+                dPrev = d;
+                asymPrev = asym;
+                fPrev = antiderivative (xCur, d, t, asym);
                 return (float) ((std::tanh (d * xCur + asym) - t) / denom);
             }
 
+            // The cached antiderivative belongs to the curve it was evaluated
+            // on. When drive or bias moves between blocks, recompute it at the
+            // same xPrev on the new curve: otherwise (fCur - fPrev) mixes two
+            // curves and a near-zero dx turns the mismatch into a huge spike.
+            if (d != dPrev || asym != asymPrev)
+            {
+                fPrev = antiderivative (xPrev, d, t, asym);
+                dPrev = d;
+                asymPrev = asym;
+            }
+
             const double dx = xCur - xPrev;
+
+            // The antiderivative at xPrev is last sample's xCur: reuse it
+            // instead of paying for the transcendental twice per sample.
+            const double fCur = antiderivative (xCur, d, t, asym);
             float y;
 
             if (std::abs (dx) > 1.0e-6)
             {
-                // Stable log(cosh(z)) = |z| + log1p(exp(-2*|z|)) - ln(2)
-                // avoids cosh overflow for large |z|.
-                const auto F = [d, t, asym] (double v)
-                {
-                    const double z = d * v + asym;
-                    const double az = std::abs (z);
-                    const double logCosh = az + std::log1p (std::exp (-2.0 * az))
-                                           - 0.69314718055994530942;
-                    return (logCosh / d - t * v);
-                };
-                y = (float) ((F (xCur) - F (xPrev)) / (dx * denom));
+                y = (float) ((fCur - fPrev) / (dx * denom));
             }
             else
             {
@@ -267,11 +288,40 @@ namespace tape::dsp
             }
 
             xPrev = xCur;
+            fPrev = fCur;
             return y;
         }
 
         double xPrev = 0.0;
+        double fPrev = 0.0;
+        double dPrev = 0.0;
+        double asymPrev = 0.0;
         bool primed = false;
+
+    private:
+        static double antiderivative (double v, double d, double t, double asym)
+        {
+            const double z = d * v + asym;
+            const double az = std::abs (z);
+
+            // log(cosh z) = log1p(sinh(z)^2) / 2: sinh is accurate for small
+            // z, where cosh rounds to 1 + eps and the direct log loses every
+            // significant digit. The asymptotic form is used only where sinh
+            // would overflow.
+            double logCosh;
+
+            if (az < 12.0)
+            {
+                const auto s = std::sinh (z);
+                logCosh = 0.5 * std::log1p (s * s);
+            }
+            else
+            {
+                logCosh = az + std::log1p (std::exp (-2.0 * az)) - 0.69314718055994530942;
+            }
+
+            return logCosh / d - t * v;
+        }
     };
 
     /* Smooth tanh whose fundamental compresses by exactly 1 dB when the input
@@ -428,6 +478,12 @@ namespace tape::dsp
             for (int i = 0; i < kHalfTaps; ++i)
                 evenTaps[(size_t) i] = taps[(size_t) (2 * i)];
 
+            // dot() reads the history forward, so the kernel is stored reversed.
+            evenTapsRev.assign ((size_t) kHalfTaps, 0.0f);
+
+            for (int i = 0; i < kHalfTaps; ++i)
+                evenTapsRev[(size_t) i] = evenTaps[(size_t) (kHalfTaps - 1 - i)];
+
             oddCentre = 0.0f;
             oddCentreIndex = (kTaps - 1) / 4;
             float largest = 0.0f;
@@ -449,9 +505,11 @@ namespace tape::dsp
 
         void reset()
         {
-            inputHist.assign ((size_t) kRing, 0.0f);
-            evenHist.assign ((size_t) kRing, 0.0f);
-            oddHist.assign ((size_t) kRing, 0.0f);
+            // The history is stored twice (see dot()) so the convolution can
+            // read a contiguous ascending window without wrapping.
+            inputHist.assign ((size_t) (2 * kRing), 0.0f);
+            evenHist.assign ((size_t) (2 * kRing), 0.0f);
+            oddHist.assign ((size_t) (2 * kRing), 0.0f);
             head = 0;
         }
 
@@ -462,58 +520,70 @@ namespace tape::dsp
                 return x;
 
             inputHist[(size_t) head] = x;
+            inputHist[(size_t) (head + kRing)] = x;
 
             // Interpolate the two high-rate phases.
-            const auto* kernel = evenTaps.data();
-            const auto even = dot (kernel, inputHist.data(), head);
+            const auto even = dot (evenTapsRev.data(),
+                                   inputHist.data() + kRing + head - (kHalfTaps - 1));
 
             const double odd = (double) oddCentre
-                * inputHist[(size_t) ((head - oddCentreIndex) & (kRing - 1))];
+                * inputHist[(size_t) (kRing + head - oddCentreIndex)];
 
             // Zero-stuffing halves the level; the filter's DC gain is unity.
             const auto na = nonlinearity ((float) (even * 2.0));
             const auto nb = nonlinearity ((float) (odd * 2.0));
 
-            // Decimate: the output at this base-rate sample uses the even phase
-            // at n and the odd phase at n-1, which is exactly the convolution
-            // the previous implementation performed.
-            const auto downEven = dot (kernel, evenHist.data(), head);
+            evenHist[(size_t) head] = na;
+            evenHist[(size_t) (head + kRing)] = na;
+            oddHist[(size_t) head] = nb;
+            oddHist[(size_t) (head + kRing)] = nb;
+
+            // Decimate: the output at this base-rate sample is
+            //   sum_j h[2j] * even[n-j] + sum_j h[2j+1] * odd[n-1-j].
+            // Writing the new phases before the dots is what makes the even
+            // term use even[n] instead of a stale ring value.
+            const auto downEven = dot (evenTapsRev.data(),
+                                       evenHist.data() + kRing + head - (kHalfTaps - 1));
 
             const double downOdd = (double) oddCentre
-                * oddHist[(size_t) ((head - 1 - oddCentreIndex) & (kRing - 1))];
+                * oddHist[(size_t) (kRing + head - 1 - oddCentreIndex)];
 
-            evenHist[(size_t) head] = na;
-            oddHist[(size_t) head] = nb;
             head = (head + 1) & (kRing - 1);
 
             return (float) (downEven + downOdd);
         }
 
     private:
-        /* Four accumulators keep the ring-buffer FIR from serialising on one
-           dependency chain; the compiler can schedule the four independent
-           multiply-adds in parallel. */
-        static double dot (const float* kernel, const float* history, int head)
+        /* Eight independent float accumulators: the products are tiny (float
+           coefficients and history), and the eight partial sums are combined
+           pairwise. The kernel is reversed at design time so this loop reads
+           forward through both arrays and can vectorise. */
+        static float dot (const float* TAPE_RESTRICT kernelRev,
+                          const float* TAPE_RESTRICT history)
         {
-            constexpr int mask = kRing - 1;
-            double a0 = 0.0, a1 = 0.0, a2 = 0.0, a3 = 0.0;
+            float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+            float a4 = 0.0f, a5 = 0.0f, a6 = 0.0f, a7 = 0.0f;
             int i = 0;
 
-            for (; i + 3 < kHalfTaps; i += 4)
+            for (; i + 7 < kHalfTaps; i += 8)
             {
-                a0 += (double) kernel[(size_t) i]     * history[(size_t) ((head - i) & mask)];
-                a1 += (double) kernel[(size_t) i + 1] * history[(size_t) ((head - i - 1) & mask)];
-                a2 += (double) kernel[(size_t) i + 2] * history[(size_t) ((head - i - 2) & mask)];
-                a3 += (double) kernel[(size_t) i + 3] * history[(size_t) ((head - i - 3) & mask)];
+                a0 += kernelRev[i]     * history[i];
+                a1 += kernelRev[i + 1] * history[i + 1];
+                a2 += kernelRev[i + 2] * history[i + 2];
+                a3 += kernelRev[i + 3] * history[i + 3];
+                a4 += kernelRev[i + 4] * history[i + 4];
+                a5 += kernelRev[i + 5] * history[i + 5];
+                a6 += kernelRev[i + 6] * history[i + 6];
+                a7 += kernelRev[i + 7] * history[i + 7];
             }
 
             for (; i < kHalfTaps; ++i)
-                a0 += (double) kernel[(size_t) i] * history[(size_t) ((head - i) & mask)];
+                a0 += kernelRev[i] * history[i];
 
-            return (a0 + a1) + (a2 + a3);
+            return ((a0 + a1) + (a2 + a3)) + ((a4 + a5) + (a6 + a7));
         }
 
-        std::vector<float> taps, evenTaps;
+        std::vector<float> taps, evenTaps, evenTapsRev;
         std::vector<float> inputHist, evenHist, oddHist;
         int head = 0;
         float oddCentre = 0.0f;

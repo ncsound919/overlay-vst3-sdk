@@ -1,0 +1,161 @@
+/* DrumO app additions on top of the SuperSynth index.css. */
+
+body {
+  background-color: #080a0d;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.035), transparent 55%),
+    url('./assets/textures/chassis-metal.webp');
+  background-size: auto, 256px 256px;
+  background-blend-mode: normal, soft-light;
+}
+
+/* Outer chassis and header: brushed anodised metal from PhotoCraft. */
+.drumo-chassis {
+  position: relative;
+  background-color: #0a0c0f;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 140px),
+    url('./assets/textures/chassis-metal.webp'),
+    linear-gradient(180deg, #0f1216, #07090c);
+  background-size: auto, 256px 256px, auto;
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+.drumo-header {
+  background-color: #15181d;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 34%, rgba(0, 0, 0, 0.3)),
+    url('./assets/textures/chassis-metal.webp'),
+    linear-gradient(180deg, #24282f, #15181c 55%, #0f1114);
+  background-size: auto, 256px 256px, auto;
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.drumo-section {
+  background-color: #0a0d11;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 30%),
+    url('./assets/textures/panel-grain.webp'),
+    linear-gradient(180deg, #0d1116, #080b0f);
+  background-size: auto, 128px 128px, auto;
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.drumo-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+.drumo-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pads: moulded cap with stippled grip texture from PhotoCraft. */
+.drumo-pad {
+  background-color: #14181c;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 30%, rgba(0, 0, 0, 0.2)),
+    url('./assets/textures/pad-grip.webp'),
+    var(--pad-bg, linear-gradient(180deg, #30363c 0%, #1b2025 55%, #0d1013 100%));
+  background-size: auto, 96px 96px, 100% 100%;
+  background-blend-mode: normal, soft-light, normal;
+}
+
+/* LCD glass: faint dot-matrix pixel grid and a soft corner reflection. */
+.drumo-lcd {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.07) 0.5px, transparent 0.7px),
+    radial-gradient(ellipse at 24% 0%, rgba(255, 255, 255, 0.1), transparent 55%);
+  background-size: 3px 3px, auto;
+}
+
+.drumo-select {
+  appearance: none;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  padding: 2px 16px 2px 4px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%239aa7b3'/%3E%3C/svg%3E");
+  background-position: right 3px center;
+  background-size: 8px 5px;
+  background-repeat: no-repeat;
+}
+
+.drumo-select option {
+  background: #0b0e11;
+  color: #dbe4eb;
+}
+
+.hw-select {
+  appearance: none;
+  border: 1px solid #3d464e;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%239aa7b3'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #2c333a, #151a1f 58%, #0c0f12);
+  background-position: right 6px center, 0 0;
+  background-size: 8px 5px, auto;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+  padding: 4px 20px 4px 8px;
+  min-height: 26px;
+  cursor: pointer;
+}
+
+.hw-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--opk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a8b5c1;
+}
+
+.hw-lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #23282d;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.hw-lamp.is-green {
+  background: #4ade80;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.drumo-app-grid {
+  border-radius: 4px;
+  border: 1px solid #232b33;
+  background-color: #06090c;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 30%),
+    url('./assets/textures/panel-grain.webp');
+  background-size: auto, 128px 128px;
+  background-blend-mode: normal, soft-light;
+  padding: 8px;
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.7);
+}

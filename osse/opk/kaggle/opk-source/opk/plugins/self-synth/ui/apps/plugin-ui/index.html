@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Self-Synth</title>
+    <!-- Inline empty favicon: stops browsers requesting /favicon.ico (404 in
+      the JUCE WebView bundle and in vite preview) during E2E. -->
+    <link rel="icon" href="data:," />
+    <!--
+      Design tokens are imported via CSS in main.tsx so Vite processes the
+      font-face @font-face rules and copies the TTF files into dist/.
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -7,26 +7,759 @@ export const SURFACE: SurfaceDef = {
   "columns": 12,
   "pages": [
     {
-      "id": "main",
-      "title": "Main",
+      "id": "studio",
+      "title": "Studio",
       "groups": [
         {
-          "title": "Filter",
+          "title": "Generate",
           "span": 6,
           "widgets": [
             {
               "kind": "knob",
-              "param": "cutoff"
+              "param": "seed",
+              "size": "lg"
+            },
+            {
+              "kind": "segmented",
+              "param": "bars",
+              "options": [
+                "2",
+                "4",
+                "8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "root",
+              "options": [
+                "C",
+                "C#",
+                "D",
+                "D#",
+                "E",
+                "F",
+                "F#",
+                "G",
+                "G#",
+                "A",
+                "A#",
+                "B"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mode",
+              "options": [
+                "Major",
+                "Natural Minor",
+                "Dorian",
+                "Mixolydian"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Blend",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "strain_a",
+              "options": [
+                "Trap",
+                "Drill",
+                "House",
+                "Pop",
+                "Jazz",
+                "Gospel",
+                "Hip Hop",
+                "R&B",
+                "Neo Soul"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "strain_b",
+              "options": [
+                "Trap",
+                "Drill",
+                "House",
+                "Pop",
+                "Jazz",
+                "Gospel",
+                "Hip Hop",
+                "R&B",
+                "Neo Soul"
+              ]
             },
             {
               "kind": "knob",
-              "param": "resonance"
+              "param": "blend",
+              "size": "lg"
+            },
+            {
+              "kind": "segmented",
+              "param": "blend_mode",
+              "options": [
+                "Pair",
+                "Custom"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reharm",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "reharm_enabled"
+            },
+            {
+              "kind": "select",
+              "param": "reharm_flavor",
+              "options": [
+                "Functional",
+                "Jazz",
+                "Gospel",
+                "Neo Soul",
+                "Cinematic",
+                "Pop"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "reharm_intensity"
+            }
+          ]
+        },
+        {
+          "title": "Groove",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "swing"
+            },
+            {
+              "kind": "knob",
+              "param": "complexity"
+            },
+            {
+              "kind": "knob",
+              "param": "tempo"
+            }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "audition"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            },
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Rompler",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "rompler_on"
+            },
+            {
+              "kind": "select",
+              "param": "rompler_category",
+              "options": [
+                "Auto (Bells)",
+                "808",
+                "Brass",
+                "Ethnic & World",
+                "FX",
+                "Loops",
+                "Mellotron Samples",
+                "Orchestra",
+                "Pluck",
+                "Strings",
+                "Vocals",
+                "bass",
+                "bell",
+                "flute",
+                "guitar",
+                "keys",
+                "lead",
+                "organ",
+                "pad",
+                "synth"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "rompler_pick"
+            },
+            {
+              "kind": "knob",
+              "param": "rompler_level"
+            }
+          ]
+        },
+        {
+          "title": "Vocals",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "vox_on"
+            },
+            {
+              "kind": "select",
+              "param": "vox_vowel",
+              "options": [
+                "Auto",
+                "Ah",
+                "Oh",
+                "Ooh",
+                "Eh",
+                "Ee"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "vox_formant"
+            },
+            {
+              "kind": "knob",
+              "param": "vox_choir"
+            },
+            {
+              "kind": "knob",
+              "param": "vox_breath"
+            },
+            {
+              "kind": "knob",
+              "param": "vox_vibrato"
+            },
+            {
+              "kind": "knob",
+              "param": "vox_humanize"
+            },
+            {
+              "kind": "knob",
+              "param": "vox_level"
+            }
+          ]
+        },
+        {
+          "title": "Synth",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "synth_preset",
+              "options": [
+                "Auto (Seed)",
+                "Bass · Low Sleeve",
+                "Bass · Rubber Circuit",
+                "Bass · Iron Engine",
+                "Bass · Dark Signal",
+                "Bass · Rubber Dust",
+                "Bass · Deep Relay II",
+                "Bass · Rubber Engine",
+                "Bass · Sub Voltage",
+                "Bass · Low Circuit IV",
+                "Bass · Low Tide",
+                "Pads · Slow Signal",
+                "Pads · Wide Dust",
+                "Pads · Lunar Engine",
+                "Pads · Halo Engine",
+                "Pads · Ethereal Engine",
+                "Pads · Glass Relay",
+                "Pads · Halo Bloom",
+                "Pads · Halo Sleeve",
+                "Pads · Bloom Rhodes",
+                "Pads · Bloom Dust",
+                "Pads · Bloom Sleeve",
+                "Pads · Wide Sleeve XI",
+                "Leads · Solar Tape",
+                "Leads · Cut Relay",
+                "Leads · Cut Horizon",
+                "Leads · Neon Engine V",
+                "Leads · Neon Bloom VIII",
+                "Leads · Cut Tape",
+                "Leads · Screaming Rhodes",
+                "Leads · Wire Horizon",
+                "Leads · Solar Rhodes",
+                "Leads · Wire Sleeve",
+                "Leads · Neon Dust VIII",
+                "Leads · Hot Bloom",
+                "Plucks · Bright Bloom",
+                "Plucks · Tight Bloom",
+                "Plucks · Tight Circuit",
+                "Plucks · Spark Relay",
+                "Plucks · Ping Engine",
+                "Plucks · Snap Engine",
+                "Plucks · Crystal Circuit",
+                "Plucks · Tight Rhodes",
+                "Plucks · Glass Horizon",
+                "Plucks · Tight Engine",
+                "Plucks · Neon Bloom V",
+                "Plucks · Glass Engine XII",
+                "Keys · Velvet Circuit",
+                "Keys · Worn Circuit",
+                "Keys · Dusty Sleeve",
+                "Keys · Velvet Sleeve",
+                "Keys · Velvet Bloom V",
+                "Keys · Amber Relay",
+                "Keys · Tape Bloom",
+                "Keys · Dusty Tape",
+                "Keys · Tape Dust",
+                "Keys · Hazy Bloom VIII",
+                "Keys · Mellow Engine IX",
+                "Keys · Lo-Fi Keys 1912"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Player",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "player_enabled"
+            },
+            {
+              "kind": "button",
+              "action": "player.next",
+              "label": "Next Take"
+            },
+            {
+              "kind": "button",
+              "action": "player.like",
+              "label": "Keep Take"
+            },
+            {
+              "kind": "button",
+              "action": "player.clear",
+              "label": "Clear Takes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blend-lab",
+      "title": "Blend Lab",
+      "groups": [
+        {
+          "title": "Pair",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "strain_a",
+              "options": [
+                "Trap",
+                "Drill",
+                "House",
+                "Pop",
+                "Jazz",
+                "Gospel",
+                "Hip Hop",
+                "R&B",
+                "Neo Soul"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "strain_b",
+              "options": [
+                "Trap",
+                "Drill",
+                "House",
+                "Pop",
+                "Jazz",
+                "Gospel",
+                "Hip Hop",
+                "R&B",
+                "Neo Soul"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "blend",
+              "size": "lg"
+            },
+            {
+              "kind": "segmented",
+              "param": "blend_mode",
+              "options": [
+                "Pair",
+                "Custom"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Custom mix",
+          "span": 8,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "weight_trap",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_drill",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_house",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_pop",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_jazz",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_gospel",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_hip_hop",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_rnb",
+              "size": "sm"
+            },
+            {
+              "kind": "knob",
+              "param": "weight_neo_soul",
+              "size": "sm"
+            }
+          ]
+        },
+        {
+          "title": "Shortcuts",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "button",
+              "action": "blend.sync",
+              "label": "Sync from pair"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.trap",
+              "label": "Solo Trap"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.drill",
+              "label": "Solo Drill"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.house",
+              "label": "Solo House"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.pop",
+              "label": "Solo Pop"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.jazz",
+              "label": "Solo Jazz"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.gospel",
+              "label": "Solo Gospel"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.hip-hop",
+              "label": "Solo Hip Hop"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.rnb",
+              "label": "Solo R&B"
+            },
+            {
+              "kind": "button",
+              "action": "blend.solo.neo-soul",
+              "label": "Solo Neo Soul"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harmony",
+      "title": "Harmony",
+      "groups": [
+        {
+          "title": "Key & mode",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "root",
+              "options": [
+                "C",
+                "C#",
+                "D",
+                "D#",
+                "E",
+                "F",
+                "F#",
+                "G",
+                "G#",
+                "A",
+                "A#",
+                "B"
+              ]
+            },
+            {
+              "kind": "segmented",
+              "param": "mode",
+              "options": [
+                "Major",
+                "Natural Minor",
+                "Dorian",
+                "Mixolydian"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "complexity",
+              "size": "lg"
+            }
+          ]
+        },
+        {
+          "title": "Register",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "register_low"
+            },
+            {
+              "kind": "knob",
+              "param": "register_high"
+            },
+            {
+              "kind": "knob",
+              "param": "register_span"
+            },
+            {
+              "kind": "keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groove",
+      "title": "Groove",
+      "groups": [
+        {
+          "title": "Timing",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "swing",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "tempo"
+            },
+            {
+              "kind": "knob",
+              "param": "complexity"
+            }
+          ]
+        },
+        {
+          "title": "Audition",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "audition"
+            },
+            {
+              "kind": "scope"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "title": "Bass & Accents",
+      "groups": [
+        {
+          "title": "Bass behavior",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "bass_behavior",
+              "options": [
+                "Auto",
+                "808",
+                "Walk",
+                "Pump",
+                "Sub",
+                "Slap",
+                "Pedal",
+                "Soul",
+                "80s"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Accent behavior",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "segmented",
+              "param": "accent_behavior",
+              "options": [
+                "Auto",
+                "Stabs",
+                "Plucks",
+                "Fills",
+                "None"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "drum_bank",
+              "options": [
+                "Auto",
+                "Trap",
+                "Drill",
+                "House",
+                "Pop",
+                "Jazz",
+                "Gospel",
+                "Hip Hop",
+                "R&B",
+                "Neo Soul"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracks",
+      "title": "Tracks",
+      "groups": [
+        {
+          "title": "Mutes",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "track_progression_mute"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_bass_mute"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_accents_mute"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_rhythm_mute"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_vocals_mute"
+            }
+          ]
+        },
+        {
+          "title": "Solos",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "track_progression_solo"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_bass_solo"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_accents_solo"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_rhythm_solo"
+            },
+            {
+              "kind": "toggle",
+              "param": "track_vocals_solo"
             }
           ]
         },
         {
           "title": "Output",
-          "span": 6,
+          "span": 12,
           "tone": "inset",
           "widgets": [
             {
@@ -38,8 +771,323 @@ export const SURFACE: SurfaceDef = {
               "meter": "out.r"
             },
             {
+              "kind": "scope"
+            },
+            {
+              "kind": "stereo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "title": "Engine",
+      "groups": [
+        {
+          "title": "Seed & clock",
+          "span": 6,
+          "widgets": [
+            {
               "kind": "knob",
-              "param": "level"
+              "param": "seed",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "tempo"
+            },
+            {
+              "kind": "toggle",
+              "param": "audition"
+            },
+            {
+              "kind": "toggle",
+              "param": "player_enabled"
+            }
+          ]
+        },
+        {
+          "title": "Guard rails",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "register_low"
+            },
+            {
+              "kind": "knob",
+              "param": "register_high"
+            },
+            {
+              "kind": "knob",
+              "param": "register_span"
+            }
+          ]
+        },
+        {
+          "title": "Actions",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "button",
+              "action": "generate.puff",
+              "label": "Puff (seed + 1)"
+            },
+            {
+              "kind": "button",
+              "action": "generate.random",
+              "label": "Roll the dice"
+            },
+            {
+              "kind": "button",
+              "action": "player.next",
+              "label": "Next Take"
+            },
+            {
+              "kind": "button",
+              "action": "player.like",
+              "label": "Keep Take"
+            },
+            {
+              "kind": "button",
+              "action": "player.clear",
+              "label": "Clear Takes"
+            },
+            {
+              "kind": "button",
+              "action": "player.reset",
+              "label": "Reset Ledger"
+            },
+            {
+              "kind": "file",
+              "action": "midi.export",
+              "label": "Export MIDI..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reharm",
+      "title": "Reharm",
+      "groups": [
+        {
+          "title": "Reharmonize",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "reharm_enabled"
+            },
+            {
+              "kind": "select",
+              "param": "reharm_flavor",
+              "options": [
+                "Functional",
+                "Jazz",
+                "Gospel",
+                "Neo Soul",
+                "Cinematic",
+                "Pop"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "reharm_intensity"
+            }
+          ]
+        },
+        {
+          "title": "Moves",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "reharm_substitutions"
+            },
+            {
+              "kind": "toggle",
+              "param": "reharm_modal"
+            },
+            {
+              "kind": "toggle",
+              "param": "reharm_extensions"
+            },
+            {
+              "kind": "toggle",
+              "param": "reharm_passing"
+            },
+            {
+              "kind": "toggle",
+              "param": "reharm_inversions"
+            }
+          ]
+        },
+        {
+          "title": "Players",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "style_keys",
+              "options": [
+                "Auto",
+                "Pocket Comp",
+                "Gospel Runs",
+                "Rhodes Sparkle",
+                "Modal Space",
+                "Impressionist",
+                "Neo Soul Pocket",
+                "Modern Jazz",
+                "Funk Stabs"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_bass",
+              "options": [
+                "Auto",
+                "Pocket Bass",
+                "Slap Bass",
+                "Walking Upright",
+                "Sub Slide",
+                "Singing Fretless",
+                "Session Pocket"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_guitar",
+              "options": [
+                "Auto",
+                "Fingerstyle",
+                "Strummer",
+                "Funky Chops",
+                "Arpeggio Harp",
+                "Virtuoso Legato",
+                "Blues Bend",
+                "Sweet Spot",
+                "Soul Rhythm",
+                "Folk Finger"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_strings",
+              "options": [
+                "Auto",
+                "Legato Strings",
+                "Slow Swell",
+                "Pizzicato Bounce",
+                "Tremolo Shimmer"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_lead",
+              "options": [
+                "Auto",
+                "Vocal Line",
+                "Flute Run",
+                "Vibrato Belter",
+                "Pentatonic Searcher",
+                "Vibes",
+                "Session Horn"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_pad",
+              "options": [
+                "Auto",
+                "Warm Pad",
+                "Air Pad",
+                "Dark Drone",
+                "Shimmer Bed"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "style_vocals",
+              "options": [
+                "Auto",
+                "Close Harmony",
+                "Gospel Stack",
+                "Airy Pad",
+                "Doo-Wop",
+                "Barbershop Ring",
+                "Call & Response",
+                "Vocal Chop",
+                "Gang Vocals",
+                "Jazz Stack",
+                "Whisper Bed"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Team & Song",
+      "groups": [
+        {
+          "title": "Agent team",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "agent_critic_on"
+            },
+            {
+              "kind": "knob",
+              "param": "agent_critic_shift"
+            },
+            {
+              "kind": "toggle",
+              "param": "agent_melody_on"
+            },
+            {
+              "kind": "knob",
+              "param": "agent_melody_shift"
+            },
+            {
+              "kind": "toggle",
+              "param": "agent_creativity_on"
+            },
+            {
+              "kind": "knob",
+              "param": "agent_creativity_shift"
+            },
+            {
+              "kind": "toggle",
+              "param": "agent_cohesion_on"
+            },
+            {
+              "kind": "knob",
+              "param": "agent_cohesion_shift"
+            }
+          ]
+        },
+        {
+          "title": "Song mode",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "song_enabled"
+            },
+            {
+              "kind": "segmented",
+              "param": "song_bars",
+              "options": [
+                "2",
+                "4",
+                "8"
+              ]
             }
           ]
         }
@@ -48,4 +1096,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea";
+export const SURFACE_HASH = "sha256:235bd812633838fdeba53b94b94562ddba7e1628031d1c01ed9af54ae705c707";

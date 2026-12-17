@@ -187,7 +187,9 @@ static float mv_floor_target(float band_noise_energy, float band_threshold,
   const float floor = (spectrum_type == POWER_SPECTRUM) ? sqrtf(ratio) : ratio;
   // Relief fades to zero as the noise becomes clearly audible above the
   // mask (legacy protection ramp over MASKING_VETO_RELIEF_RANGE_DB).
-  const float nmr_db = -10.0F * log10f(ratio + SPECTRAL_EPSILON);
+  // 10*log10(x) == 10*log10(2)*log2(x).
+  const float nmr_db = -3.010299956639812F *
+                       log2f(ratio + SPECTRAL_EPSILON);
   const float protection = 1.0F - (nmr_db / MASKING_VETO_RELIEF_RANGE_DB);
   const float relief =
       fminf(floor, relief_ceiling) * fminf(fmaxf(protection, 0.0F), 1.0F);
@@ -340,21 +342,30 @@ static void mv_apply_floor(const MaskingVeto* self, float* gain, float depth,
    * by the masked-audibility level, so relief flicker cannot excavate.
    */
   uint32_t current_band = 0;
+  // Cache the interpolating segment; the band only advances ~25 times per
+  // frame, so the per-band width division is hoisted out of the bin loop.
+  float x0 = self->band_centers[0];
+  float x1 = (num_bands > 1U) ? self->band_centers[1] : x0;
+  float y0 = self->band_floor_smooth[0];
+  float y1 = (num_bands > 1U) ? self->band_floor_smooth[1] : y0;
+  float inv_width = (x1 > x0) ? (1.0F / (x1 - x0)) : 0.0F;
   for (uint32_t k = 0; k < self->real_spectrum_size; k++) {
     while (current_band < num_bands - 1 &&
            (float)k > self->band_centers[current_band + 1]) {
       current_band++;
+      if (current_band < num_bands - 1) {
+        x0 = self->band_centers[current_band];
+        x1 = self->band_centers[current_band + 1];
+        y0 = self->band_floor_smooth[current_band];
+        y1 = self->band_floor_smooth[current_band + 1];
+        inv_width = (x1 > x0) ? (1.0F / (x1 - x0)) : 0.0F;
+      }
     }
 
     float bin_floor;
     if (current_band < num_bands - 1) {
-      const float x0 = self->band_centers[current_band];
-      const float x1 = self->band_centers[current_band + 1];
-      const float y0 = self->band_floor_smooth[current_band];
-      const float y1 = self->band_floor_smooth[current_band + 1];
-
-      if (x1 > x0) {
-        const float t = ((float)k - x0) / (x1 - x0);
+      if (inv_width > 0.0F) {
+        const float t = ((float)k - x0) * inv_width;
         const float t_clamped = fmaxf(0.0F, fminf(1.0F, t));
         bin_floor = (y0 * (1.0F - t_clamped)) + (y1 * t_clamped);
       } else {

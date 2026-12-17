@@ -27,6 +27,8 @@ namespace {
 
 constexpr std::size_t kMaxStateBytes = 8u << 20;
 constexpr double kBeatTimeToQuarterNotes = 1.0 / 4294967296.0; // 2^32 fixed point
+// Host ports handled per direction in one process call (main + aux buses).
+constexpr std::uint32_t kMaxHostBuses = 8;
 
 } // namespace
 
@@ -166,27 +168,43 @@ clap_process_status OpkClapPlugin::clapProcess(const clap_plugin_t* plugin,
     // 2. UI edits become host automation events (value / gesture begin/end).
     instance->drainUiEdits(process->out_events);
 
-    // 3. Audio buffers, 32-bit float only.
-    clap_audio_buffer_t* output =
-        process->audio_outputs_count > 0 ? &process->audio_outputs[0] : nullptr;
-    if (!output || !output->data32) return CLAP_PROCESS_ERROR;
-
-    const clap_audio_buffer_t* input =
-        process->audio_inputs_count > 0 ? &process->audio_inputs[0] : nullptr;
+    // 3. Audio buffers: one block per active port, outputs seeded from the
+    // matching input (in-place contract).
     const std::uint32_t frames = process->frames_count;
+    const std::uint32_t inputCount = process->audio_inputs_count;
+    const std::uint32_t outputCount = process->audio_outputs_count;
+    if (outputCount == 0 || !process->audio_outputs[0].data32) return CLAP_PROCESS_ERROR;
+    if (inputCount + outputCount > kMaxHostBuses) return CLAP_PROCESS_ERROR;
 
-    for (std::uint32_t channel = 0; channel < output->channel_count; ++channel) {
-        float* out = output->data32[channel];
+    std::array<opk::AudioBlock, kMaxHostBuses> inputBlocks{};
+    std::array<opk::AudioBlock, kMaxHostBuses> outputBlocks{};
+    for (std::uint32_t i = 0; i < inputCount; ++i) {
+        const clap_audio_buffer_t& buffer = process->audio_inputs[i];
+        inputBlocks[i] = opk::AudioBlock{buffer.data32,
+                                        static_cast<int>(buffer.channel_count),
+                                        static_cast<int>(frames)};
+    }
+    for (std::uint32_t o = 0; o < outputCount; ++o) {
+        const clap_audio_buffer_t& buffer = process->audio_outputs[o];
+        float** out = buffer.data32;
+        outputBlocks[o] = opk::AudioBlock{out, static_cast<int>(buffer.channel_count),
+                                         static_cast<int>(frames)};
         if (!out) continue;
-        if (input && channel < input->channel_count && input->data32
-            && input->data32[channel]) {
-            if (input->data32[channel] != out) {
-                std::memcpy(out, input->data32[channel], sizeof(float) * frames);
+        const clap_audio_buffer_t* source = o < inputCount ? &process->audio_inputs[o] : nullptr;
+        for (std::uint32_t channel = 0; channel < buffer.channel_count; ++channel) {
+            float* dst = out[channel];
+            if (!dst) continue;
+            if (source && channel < source->channel_count && source->data32 &&
+                source->data32[channel]) {
+                if (source->data32[channel] != dst) {
+                    std::memcpy(dst, source->data32[channel], sizeof(float) * frames);
+                }
+            } else {
+                std::memset(dst, 0, sizeof(float) * frames);
             }
-        } else {
-            std::memset(out, 0, sizeof(float) * frames);
         }
     }
+    if (!outputBlocks[0].channels) return CLAP_PROCESS_ERROR;
 
     // 4. Process.
     opk::ProcessContext context;
@@ -206,13 +224,13 @@ clap_process_status OpkClapPlugin::clapProcess(const clap_plugin_t* plugin,
     }
     context.transport = instance->transport_;
 
+    opk::applyModulation(*instance->impl_, instance->events_,
+                         static_cast<int>(process->frames_count), instance->sampleRate_);
     instance->events_.sortBySampleOffset();
-    const opk::AudioBlock audio{
-        output->data32,
-        static_cast<int>(output->channel_count),
-        static_cast<int>(frames),
-    };
-    instance->impl_->process(context, audio, instance->events_.view());
+    const opk::AudioBuses buses{
+        {inputBlocks.data(), static_cast<std::size_t>(inputCount)},
+        {outputBlocks.data(), static_cast<std::size_t>(outputCount)}};
+    instance->impl_->processBuses(context, buses, instance->events_.view());
 
     instance->samplePosition_ += frames;
     return CLAP_PROCESS_CONTINUE;
@@ -234,6 +252,15 @@ std::uint32_t OpkClapPlugin::audioPortsCount(const clap_plugin_t* plugin, bool i
 {
     const auto* instance = self(plugin);
     if (!instance) return 0;
+    const int buses = instance->impl_->numBuses();
+    if (buses > 0) {
+        std::uint32_t count = 0;
+        for (int i = 0; i < buses; ++i) {
+            const opk::BusInfo bus = instance->impl_->busInfo(i);
+            if ((bus.direction == opk::BusDirection::Input) == isInput) ++count;
+        }
+        return count;
+    }
     if (isInput) return instance->impl_->info().isInstrument ? 0 : 1;
     return 1;
 }
@@ -242,15 +269,53 @@ bool OpkClapPlugin::audioPortsGet(const clap_plugin_t* plugin, std::uint32_t ind
                                   bool isInput, clap_audio_port_info_t* info)
 {
     const auto* instance = self(plugin);
-    if (!instance || !info || index != 0) return false;
+    if (!instance || !info) return false;
 
     std::memset(info, 0, sizeof(*info));
-    info->id = isInput ? 0 : 1;
-    std::snprintf(info->name, sizeof(info->name), "%s", isInput ? "Stereo In" : "Stereo Out");
-    info->flags = CLAP_AUDIO_PORT_IS_MAIN;
-    info->channel_count = 2;
-    info->port_type = CLAP_PORT_STEREO;
-    info->in_place_pair = isInput ? 1 : 0;
+    const int buses = instance->impl_->numBuses();
+    if (buses == 0) {
+        if (index != 0) return false;
+        info->id = isInput ? 0 : 1;
+        std::snprintf(info->name, sizeof(info->name), "%s", isInput ? "Stereo In" : "Stereo Out");
+        info->flags = CLAP_AUDIO_PORT_IS_MAIN;
+        info->channel_count = 2;
+        info->port_type = CLAP_PORT_STEREO;
+        info->in_place_pair = isInput ? 1 : 0;
+        return true;
+    }
+
+    // The index-th declared bus in this direction, addressed by its position in
+    // the global bus list so ids stay unique across directions.
+    int found = -1;
+    std::uint32_t seen = 0;
+    for (int i = 0; i < buses; ++i) {
+        const opk::BusInfo bus = instance->impl_->busInfo(i);
+        if ((bus.direction == opk::BusDirection::Input) != isInput) continue;
+        if (seen == index) {
+            found = i;
+            break;
+        }
+        ++seen;
+    }
+    if (found < 0) return false;
+
+    const opk::BusInfo bus = instance->impl_->busInfo(found);
+    info->id = static_cast<std::uint32_t>(found + 1);
+    std::snprintf(info->name, sizeof(info->name), "%.*s", static_cast<int>(bus.name.size()),
+                  bus.name.data());
+    if (bus.kind == opk::BusKind::Main) info->flags = CLAP_AUDIO_PORT_IS_MAIN;
+    info->channel_count = static_cast<std::uint32_t>(bus.maxChannels);
+    info->port_type = bus.maxChannels >= 2 ? CLAP_PORT_STEREO : CLAP_PORT_MONO;
+    info->in_place_pair = CLAP_INVALID_ID;
+    if (bus.kind == opk::BusKind::Main) {
+        for (int i = 0; i < buses; ++i) {
+            const opk::BusInfo other = instance->impl_->busInfo(i);
+            if (other.kind == opk::BusKind::Main && other.direction != bus.direction) {
+                info->in_place_pair = static_cast<std::uint32_t>(i + 1);
+                break;
+            }
+        }
+    }
     return true;
 }
 
@@ -340,12 +405,7 @@ bool OpkClapPlugin::paramsValueToText(const clap_plugin_t* plugin, clap_id id, d
     if (index == opk::kInvalidParam) return false;
 
     const opk::ParamInfo& meta = instance->impl_->params().info(index);
-    if (meta.unit.empty()) {
-        std::snprintf(display, size, "%.2f", value);
-    } else {
-        std::snprintf(display, size, "%.2f %.*s", value, static_cast<int>(meta.unit.size()),
-                      meta.unit.data());
-    }
+    meta.formatValue(static_cast<float>(value), display, size);
     return true;
 }
 
@@ -357,12 +417,10 @@ bool OpkClapPlugin::paramsTextToValue(const clap_plugin_t* plugin, clap_id id,
     const opk::ParamIndex index = instance->findParam(id);
     if (index == opk::kInvalidParam) return false;
 
-    char* end = nullptr;
-    const double parsed = std::strtod(display, &end);
-    if (end == display) return false;
-
     const opk::ParamInfo& meta = instance->impl_->params().info(index);
-    *value = std::min<double>(meta.max, std::max<double>(meta.min, parsed));
+    float parsed = 0.0f;
+    if (!meta.parseValue(display, parsed)) return false;
+    *value = parsed;
     return true;
 }
 
@@ -440,6 +498,7 @@ void OpkClapPlugin::applyEvent(const clap_event_header_t& header) noexcept
             event.sampleOffset = static_cast<std::int32_t>(header.time);
             event.note = static_cast<std::int16_t>(note->key);
             event.value = static_cast<float>(note->velocity);
+            event.channel = static_cast<std::uint8_t>(note->channel & 0x0F);
             events_.add(event);
             break;
         }
@@ -691,6 +750,21 @@ void OpkClapPlugin::uiAction(std::string_view actionId, std::string_view payload
     (void)actionId;
     (void)payload;
     (void)wantsFile;
+}
+
+bool OpkClapPlugin::uiCustomProtocol() const
+{
+    return impl_ && impl_->uiUsesCustomProtocol();
+}
+
+bool OpkClapPlugin::uiHandleRawMessage(std::string_view json)
+{
+    return impl_ && impl_->uiHandleRawMessage(json);
+}
+
+void OpkClapPlugin::uiPumpRawMessages(std::vector<std::string>& out)
+{
+    if (impl_) impl_->uiPumpRawMessages(out);
 }
 
 //------------------------------------------------------------------------

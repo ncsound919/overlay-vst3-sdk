@@ -1,0 +1,724 @@
+/* =============================================================================
+   Overlay UI Protocol — port layer for BeatHouse / MPC3000
+
+   House rules adopted from `E:\ui protocol`:
+     - one amber accent (house amber preserved: #e5a63f)
+     - state is luminance, never hue
+     - 4 px spacing grid, radius ladder max 12 px
+     - labels 9–11 px caps / 700; values JetBrains Mono tabular
+     - nothing below 9 px type, nothing below 24 px hit target
+     - raised surfaces are expressed with 1 px seams + soft elevation,
+       not with a second accent colour.
+
+   The tactile elevation requested for this instrument is kept on purpose;
+   colour, type, spacing and state grammar follow the protocol.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("./assets/fonts/archivo-latin-variable.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./assets/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+
+:root {
+  --f-ui: "Archivo Variable", Archivo, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --fs-micro: 9px;
+  --fs-label: 10px;
+  --fs-value: 11px;
+  --fs-ui: 12px;
+  --fs-sec: 15px;
+  --fs-title: 22px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --r-1: 4px;
+  --r-2: 6px;
+  --r-3: 8px;
+  --r-4: 12px;
+  --mo-fast: 110ms;
+  --mo-med: 170ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html,
+body {
+  font-family: var(--f-ui);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono-tech {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Type floor: no rendered UI text below 9 px ------------------------- */
+[class*="text-[6px]"],
+[class*="text-[7px]"],
+[class*="text-[8px]"] {
+  font-size: var(--fs-micro) !important;
+  line-height: 1.15 !important;
+}
+
+/* The 9 px floor is declared in `index.css` itself, so this block only aligns
+   the compact mixer vocabulary's line-height. It no longer rescues font sizes. */
+.neve-knob-label,
+.neve-knob-value,
+.neve-knob-val,
+.neve-section-label,
+.neve-btn,
+.neve-meter-readout,
+.neve-meter-lr,
+.neve-meter-scale,
+.neve-span-head,
+.neve-span-readout,
+.neve-fader-scale,
+.neve-fader-readout,
+.neve-status-pill,
+.neve-insight-mode,
+.neve-channel-num,
+.neve-route-btn,
+.neve-fx-slot,
+.neve-brand-sub,
+.neve-header-chip,
+.neve-strip-name-sub,
+.neve-eq-viz-labels,
+.neve-comp-meter-label,
+.rack-ear-label,
+.readout-lcd-label {
+  line-height: 1.15;
+}
+
+/* ---- Labels: 9–11 px caps, 700, 0.12–0.2 em ----------------------------- */
+.silkscreen,
+.neve-section-label,
+.neve-silkscreen,
+.neve-strip-name-main,
+.neve-strip-name-sub,
+.neve-channel-num,
+.neve-btn,
+.neve-route-btn,
+.neve-status-pill,
+.neve-insight-mode,
+.readout-lcd-label,
+.panel-heading {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.silkscreen {
+  font-family: var(--f-ui);
+  font-size: var(--fs-label);
+  color: var(--t-low);
+}
+
+.panel-heading {
+  font-family: var(--f-ui);
+  font-size: var(--fs-label);
+  color: var(--t-white);
+  letter-spacing: 0.16em;
+}
+
+.engraved {
+  color: var(--t-white);
+  text-shadow: none;
+  letter-spacing: 0.16em;
+}
+
+/* Mixer labels use Archivo; mixer values use JetBrains Mono (protocol rule 5). */
+.neve-section-label,
+.neve-btn,
+.neve-route-btn,
+.neve-status-pill,
+.neve-insight-mode,
+.neve-strip-name-main,
+.neve-strip-name-sub,
+.neve-brand-sub,
+.neve-header-chip,
+.neve-knob-label,
+.neve-channel-num {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.neve-knob-value,
+.neve-knob-val,
+.neve-meter-readout,
+.neve-span-readout,
+.neve-fader-readout,
+.neve-fader-scale,
+.neve-meter-scale,
+.neve-meter-lr,
+.neve-eq-viz-labels,
+.neve-comp-meter-label {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Raised surfaces: keep elevation, drop decorative texture ----------- */
+.app-chassis {
+  border-radius: var(--r-4);
+  border: 1px solid var(--line-soft);
+  background: var(--s-shell);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 var(--seam-hi),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.app-chassis::before,
+.instrument-panel::before,
+.instrument-panel::after,
+.hero-bay::after,
+.lcd-screen::after,
+.readout-lcd::after,
+.hardware-btn::after,
+.lcd-bezel::after,
+.glass-highlight::after {
+  display: none;
+}
+
+.chassis-frame {
+  background: var(--s-panel);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+}
+
+.instrument-panel {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-4);
+  background: var(--s-panel);
+  box-shadow:
+    0 1px 0 var(--seam-lo),
+    0 6px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 var(--seam-hi);
+}
+
+.instrument-panel-inset {
+  border: 1px solid var(--line-soft);
+  background: var(--s-inset);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--seam-hi);
+}
+
+.hero-bay {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-4);
+  background: var(--s-inset);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.6),
+    0 1px 0 var(--seam-hi);
+}
+
+.workspace-bed {
+  border-radius: var(--r-3);
+  background: var(--s-canvas);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.018);
+}
+
+/* Ornament that the protocol deletes. */
+.hw-screw,
+.vent-grille,
+.ambient-glow {
+  display: none !important;
+}
+
+.nameplate {
+  background: var(--s-raised);
+  border: 1px solid var(--line-soft);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+  color: var(--t-mid);
+}
+
+/* ---- Controls: raised faces, protocol state grammar --------------------- */
+button {
+  min-height: 24px;
+  min-width: 24px;
+}
+[role="slider"] {
+  min-height: 24px;
+}
+select,
+input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 24px;
+}
+.hardware-btn,
+.transport-key,
+.neve-btn {
+  min-width: 24px;
+}
+.hardware-btn,
+.transport-key {
+  min-height: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--s-control);
+  box-shadow:
+    inset 0 1px 0 var(--seam-hi),
+    0 1px 0 var(--seam-lo),
+    0 2px 4px rgba(0, 0, 0, 0.28);
+  transition:
+    background var(--mo-fast) var(--ease),
+    border-color var(--mo-fast) var(--ease),
+    color var(--mo-fast) var(--ease),
+    box-shadow var(--mo-fast) var(--ease),
+    transform 60ms var(--ease);
+}
+
+.hardware-btn:hover:not(:disabled),
+.transport-key:hover {
+  background: #24242b;
+  border-color: var(--line-strong);
+  color: var(--t-hi);
+}
+
+.hardware-btn:active:not(:disabled),
+.transport-key:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.hardware-btn-active,
+.rail-btn-active {
+  border-color: var(--a-line);
+  background: var(--a-dim);
+  color: var(--a-hot);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 0 0 1px rgba(229, 166, 63, 0.06);
+}
+
+.transport-key.on-amber {
+  border-color: var(--a-line);
+  background: var(--a-dim);
+  color: var(--a-hot);
+}
+.transport-key.on-green {
+  border-color: rgba(85, 209, 139, 0.4);
+  background: rgba(85, 209, 139, 0.14);
+  color: var(--ok);
+}
+.transport-key.on-red {
+  border-color: rgba(255, 90, 74, 0.45);
+  background: rgba(255, 90, 74, 0.16);
+  color: var(--danger);
+}
+
+.rail-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-2);
+  color: var(--t-low);
+  transition:
+    background var(--mo-fast) var(--ease),
+    border-color var(--mo-fast) var(--ease),
+    color var(--mo-fast) var(--ease);
+}
+.rail-btn::after {
+  background: var(--line);
+}
+.rail-btn:hover {
+  color: var(--t-hi);
+  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--line-soft);
+}
+.rail-btn-active {
+  color: var(--a-hot);
+}
+.rail-btn-active::after {
+  background: var(--a);
+  box-shadow: 0 0 6px var(--a-glow);
+}
+
+.brand-plate {
+  background: var(--s-raised);
+  border: 1px solid var(--line-soft);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+}
+.brand-plate::after {
+  display: none;
+}
+
+/* Focus: the protocol ring on every focusable. */
+:focus-visible {
+  outline: 2px solid rgba(229, 166, 63, 0.55);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+.hardware-btn:focus-visible,
+.transport-key:focus-visible,
+.rail-btn:focus-visible,
+.neve-btn:focus-visible,
+.neve-knob:focus-visible,
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1.5px rgba(229, 166, 63, 0.55), 0 0 10px rgba(229, 166, 63, 0.18);
+}
+
+/* ---- Readouts / LCD: amber numeric wells -------------------------------- */
+.readout-lcd,
+.lcd-screen {
+  background: var(--lcd-bg);
+  border: 1px solid var(--line-soft);
+  box-shadow:
+    inset 0 1px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 var(--seam-hi);
+}
+.readout-lcd .tnum {
+  color: var(--a-hot);
+  text-shadow: none;
+}
+.readout-lcd-label {
+  color: var(--t-low);
+}
+.lcd-screen {
+  color: var(--lcd);
+}
+
+.seg-meter {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+}
+.seg-meter > span {
+  background: #1b1b20;
+}
+
+.lcd-bezel {
+  background: var(--s-raised);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-4);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+}
+
+/* ---- Waveform / rack wells ---------------------------------------------- */
+.waveform-display {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.55),
+    0 1px 0 var(--seam-hi);
+}
+
+.rack-case {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-3);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.rack-unit {
+  background: var(--s-panel);
+  border-radius: var(--r-1);
+  box-shadow: 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+}
+.rack-face {
+  background: var(--s-raised);
+  box-shadow: inset 0 1px 0 var(--seam-hi), inset 0 -1px 0 var(--seam-lo);
+}
+.rack-ear {
+  background: var(--s-panel);
+  border-color: var(--line-soft);
+  box-shadow: none;
+}
+.rack-ear-right {
+  border-color: var(--line-soft);
+  box-shadow: none;
+}
+.rack-bay {
+  border: 1px dashed var(--line-soft);
+  background: var(--s-inset);
+  box-shadow: none;
+}
+
+/* ---- Mixer console: keep the raised strips, protocol neutrals ----------- */
+.neve-console {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-4);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.neve-strip {
+  background: var(--s-panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-3);
+  box-shadow:
+    inset 0 1px 0 var(--seam-hi),
+    0 1px 0 var(--seam-lo),
+    0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.neve-strip::after {
+  display: none;
+}
+.neve-strip-selected {
+  border-color: var(--a-line);
+  box-shadow:
+    inset 0 1px 0 var(--seam-hi),
+    0 0 0 1px var(--a-dim),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.neve-master-strip,
+.neve-console-header {
+  background: var(--s-raised);
+  border: 1px solid var(--line-soft);
+}
+.neve-eq-section,
+.neve-dynamics-section,
+.neve-sends-section,
+.neve-pan-section,
+.neve-fx-slots,
+.neve-master-controls,
+.neve-insight {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.neve-knob::before {
+  background: var(--s-inset);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--line-soft);
+}
+/* Dial cap gradient is allowed by the protocol. */
+.neve-knob-cap {
+  background: radial-gradient(circle at 35% 26%, #34343b 0%, #24242a 52%, #14141a 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.neve-knob-cap::before {
+  /* Concentric machining marks on the face, then the single top-left light. */
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.032) 0 1px, rgba(0,0,0,0.036) 1px 2px),
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,0.14), transparent 52%),
+    radial-gradient(circle at 50% 62%, #28282f, #1b1b21 70%, #121216 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+/* Fluted grip around the rim, the way a machined knob is milled. */
+.neve-knob-cap::after {
+  inset: 0;
+  border: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(0, 0, 0, 0.46) 0deg 7deg,
+    rgba(255, 255, 255, 0.13) 7deg 9deg,
+    rgba(255, 255, 255, 0.03) 9deg 15deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  box-shadow: none;
+}
+.neve-knob-notch {
+  background: var(--a);
+  box-shadow: 0 0 4px var(--a-glow);
+}
+.neve-knob-label {
+  color: var(--t-low);
+}
+.neve-knob-value,
+.neve-knob-val {
+  color: var(--t-white);
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+}
+.neve-btn {
+  min-height: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--s-control);
+  color: var(--t-mid);
+  border-radius: var(--r-1);
+  box-shadow: inset 0 1px 0 var(--seam-hi), 0 1px 0 var(--seam-lo);
+}
+.neve-btn:hover {
+  color: var(--t-hi);
+  border-color: var(--a-line);
+}
+.neve-btn-mute {
+  background: rgba(255, 90, 74, 0.16);
+  color: var(--danger);
+  border-color: rgba(255, 90, 74, 0.45);
+}
+.neve-btn-solo {
+  background: var(--a-dim);
+  color: var(--a-hot);
+  border-color: var(--a-line);
+}
+.neve-btn-bypass {
+  background: rgba(53, 208, 216, 0.14);
+  color: var(--mod);
+  border-color: rgba(53, 208, 216, 0.4);
+}
+.neve-route-btn {
+  height: 24px;
+  background: var(--s-control);
+  border: 1px solid var(--line-strong);
+  color: var(--t-mid);
+  border-radius: var(--r-1);
+  box-shadow: inset 0 1px 0 var(--seam-hi);
+}
+.neve-route-btn-on {
+  background: var(--a-dim);
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+.neve-status-pill {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  color: var(--t-low);
+}
+.neve-status-pill.on {
+  background: var(--a-dim);
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+.neve-fx-slot {
+  min-height: 24px;
+  height: 24px;
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  color: var(--t-low);
+}
+.neve-fx-slot:hover {
+  border-color: var(--a-line);
+  color: var(--t-hi);
+}
+.neve-fx-slot-active {
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+.neve-insight-mode {
+  min-height: 24px;
+  background: var(--s-control);
+  border: 1px solid var(--line-strong);
+  color: var(--t-low);
+}
+.neve-insight-mode.on {
+  background: var(--a-dim);
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+.neve-span,
+.neve-insight-screen,
+.neve-eq-viz {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+/* The terminal well fills the strip: no dead rectangle under the visualiser. */
+.neve-strip > .neve-span {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+.neve-strip > .neve-span .neve-span-screen {
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+.neve-master-strip > .neve-insight {
+  flex: 1 1 auto;
+}
+.neve-fader-track {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+}
+.neve-strip .neve-section-toggle,
+.neve-strip button,
+.neve-master-controls button {
+  min-height: 24px;
+}
+.neve-section-toggle {
+  align-items: center;
+  padding-block: 4px;
+}
+/* Fader cap: a machined knob on a slot, not a slider thumb. Vertical brush
+   grain, a lit top bevel, a dark lower lip and a cast shadow on the track. */
+.neve-fader-cap {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 18%, rgba(0,0,0,0.16) 54%, rgba(0,0,0,0.32) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, rgba(0,0,0,0.05) 1px 2px),
+    linear-gradient(180deg, #34343b 0%, #26262c 46%, #1b1b21 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 5px 10px rgba(0, 0, 0, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.55);
+}
+.neve-fader-cap-line {
+  background: var(--a);
+  box-shadow: 0 0 4px var(--a-glow), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.neve-fader-cap-grip {
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,0.22) 0 1px, rgba(255,255,255,0.05) 1px 2px);
+}
+.neve-fader-readout {
+  color: var(--t-white);
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+}
+.neve-meter,
+.neve-meter-readout {
+  background: var(--s-inset);
+  border: 1px solid var(--line-soft);
+}
+.neve-brand,
+.neve-strip-name-main {
+  color: var(--t-white);
+}
+.neve-brand-sub,
+.neve-strip-name-sub,
+.neve-channel-num {
+  color: var(--t-low);
+}
+.neve-header-chip {
+  background: var(--s-raised);
+  border: 1px solid var(--line-soft);
+  color: var(--t-mid);
+}
+.neve-header-chip-active {
+  background: var(--a-dim);
+  border-color: var(--a-line);
+  color: var(--a-hot);
+}
+
+/* ---- Motion & scrollbars ------------------------------------------------ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 166, 63, 0.32) rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

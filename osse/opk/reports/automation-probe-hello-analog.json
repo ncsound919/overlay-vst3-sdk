@@ -1,0 +1,13 @@
+{
+  "plugin": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Hello Analog.vst3",
+  "parameter": "Cutoff",
+  "parameterIndex": 0,
+  "frames": 48000,
+  "silent": false,
+  "finite": true,
+  "diffRampVsLow": 2.0,
+  "diffRampVsHigh": 2.0,
+  "diffLowVsHigh": 2.0,
+  "automationReadBackMaxError": 0.0,
+  "pass": true
+}

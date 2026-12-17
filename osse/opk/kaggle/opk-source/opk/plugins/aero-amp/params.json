@@ -1,0 +1,182 @@
+{
+  "plugin": {
+    "id": "aero-amp",
+    "name": "Aero Amp",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1057760262
+  },
+  "params": [
+    {
+      "id": "gain",
+      "name": "Gain",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "mid",
+      "name": "Mid",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "treble",
+      "name": "Treble",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "presence",
+      "name": "Presence",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "sag",
+      "name": "Sag",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Tone Stack" }
+    },
+    {
+      "id": "model",
+      "name": "Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Amplifier" }
+    },
+    {
+      "id": "cab",
+      "name": "Cab",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Amplifier" }
+    },
+    {
+      "id": "ts_enable",
+      "name": "TS Enable",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Screwdriver" }
+    },
+    {
+      "id": "ts_drive",
+      "name": "TS Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Screwdriver" }
+    },
+    {
+      "id": "ts_tone",
+      "name": "TS Tone",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Screwdriver" }
+    },
+    {
+      "id": "ts_level",
+      "name": "TS Level",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Screwdriver" }
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Output" }
+    }
+  ],
+  "meters": [
+    { "id": "in.l", "name": "Input L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "in.r", "name": "Input R", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
+    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 }
+  ]
+}

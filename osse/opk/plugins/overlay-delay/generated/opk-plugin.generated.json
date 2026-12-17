@@ -410,6 +410,34 @@
       "min": 0,
       "max": 1,
       "default": 1
+    },
+    {
+      "id": "engine",
+      "vst3Id": 1845876795,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "wow",
+      "vst3Id": 585688324,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "flutter",
+      "vst3Id": 391927001,
+      "min": 0,
+      "max": 1,
+      "default": 0.08
+    },
+    {
+      "id": "temporal_ping_pong",
+      "vst3Id": 918382003,
+      "min": 0,
+      "max": 1,
+      "default": 0
     }
   ],
   "meters": [
@@ -425,9 +453,9 @@
     }
   ],
   "hashes": {
-    "parameters": "sha256:4eafdd4285b0e33a7af7e25ed8220f55e0b227d3388c3850c43c3b257fc1e5b5",
+    "parameters": "sha256:d11cdfbc1f235a2a889ffb8fd1cbbdf23d9c0fcd0fbb10cd7d22848e10dc7b72",
     "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
-    "plugin": "sha256:e50bcde93173631a0f3f78fa7c44e9a884fe9a3efef385c16291fe8de4e329d8",
-    "surface": "sha256:c49f22b4d7b08104312b5020e5910c4c56a484dcaf2ab58da1fd1e63625b1000"
+    "plugin": "sha256:fabeaacb49fac3be68fbe14344231b99516cb85d5748fe758ba4fb2d08943df1",
+    "surface": "sha256:de71a984b0eda7c75f28f65718721ac2adb3c82afe02eca079736a731351e44a"
   }
 }

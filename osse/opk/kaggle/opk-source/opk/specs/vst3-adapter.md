@@ -50,18 +50,26 @@ a later slice.
 
 - `setupProcessing`: store `maxSamplesPerBlock`, `sampleRate`,
   `processMode`, `symbolicSampleSize`.
-- v0.1 supports `kSample32`. `kSample64` is converted to float into a
-  scratch buffer if the host insists; never a silent failure.
-- Buses: one stereo input, one stereo output, `kMain` + `kAux` as required by
-  the host.
-- `process` fills `outputs[0].silenceFlags` only when the plugin proves it;
+- `kSample32` and `kSample64` are accepted. 64-bit host buffers are converted
+  to float in a preallocated scratch area, processed, then written back.
+- Buses: the adapter declares the plugin's `BusInfo` list (main plus
+  sidechain/aux), or the default stereo main in/out when the plugin declares
+  none. Instruments have no audio input.
+- Hosts may pass an active bus whose channel pointer array exists but whose
+  individual channel pointers are null. The adapter substitutes a zeroed
+  silence buffer for null input channels and a discarded buffer for null output
+  channels, so a plugin never dereferences a null channel.
+- A block larger than `setupProcessing`'s `maxSamplesPerBlock` is rejected
+  instead of overrunning the scratch/silence buffers.
+- `process` fills `outputs[b].silenceFlags` only when the plugin proves it;
   v0.1 leaves them 0.
 
 ## Events
 
 - `IEventList` note on/off -> `EventType::NoteOn/NoteOff` with sample offset
-  and velocity.
-- Legacy MIDI (`kLegacyMIDICCOutEvent`) -> `EventType::Midi`.
+  and velocity. A note-on at velocity 0 is translated to a note-off.
+- Legacy MIDI (`kLegacyMIDICCOutEvent`) -> `EventType::Midi` (CC64/66/120/123
+  then reach the core `VoiceManager`).
 - Transport from `ProcessContext::transport` (tempo, ppq, playing, time sig).
 
 ## State

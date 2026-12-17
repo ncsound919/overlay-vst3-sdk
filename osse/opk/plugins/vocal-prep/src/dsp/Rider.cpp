@@ -35,6 +35,8 @@ void Rider::updateCoefficients () noexcept
 {
     kAtk_ = coefficient (attackMs_, sr_);
     kRel_ = coefficient (releaseMs_, sr_);
+    // Release is program dependent: a quick first stage, then a slower tail.
+    kRelSlow_ = coefficient (releaseMs_ * 2.5, sr_);
 }
 
 float Rider::gainForLevel (float level) noexcept
@@ -62,7 +64,8 @@ float Rider::gainForLevel (float level) noexcept
         return gainSmooth_;
 
     // Desired gain in dB to reach the target, restricted by direction/range.
-    float desiredDb = 20.0f * std::log10 ((float) targetLevel_ + 1e-9f) - 20.0f * std::log10 (measured + 1e-9f);
+    // The target dB term is precomputed in setTarget().
+    float desiredDb = targetDb_ - 20.0f * std::log10 (measured + 1e-9f);
 
     if (mode_ == RideMode::down)
         desiredDb = std::min (0.0f, desiredDb);
@@ -70,12 +73,18 @@ float Rider::gainForLevel (float level) noexcept
         desiredDb = std::max (0.0f, desiredDb);
 
     desiredDb = std::max (-(float) rangeDb_, std::min ((float) rangeDb_, desiredDb));
+    if (std::fabs (desiredDb) < kDeadbandDb)
+        desiredDb = 0.0f;
 
-    float desired = std::pow (10.0f, desiredDb / 20.0f);
+    // 10^(desiredDb/20) == 2^(desiredDb * log2(10)/20)
+    float desired = std::exp2 (desiredDb * 0.16609640474436812f);
     desired       = 1.0f + (desired - 1.0f) * (float) amount_;
 
-    // Reducing uses the attack; lifting/returning uses the release.
-    const float k = desired < gainSmooth_ ? (float) kAtk_ : (float) kRel_;
+    // Reducing uses the attack; returning uses a fast release while the gain
+    // is far from unity and a slower tail once it is close.
+    const float k = desired < gainSmooth_
+                        ? (float) kAtk_
+                        : (gainSmooth_ < 0.985f ? (float) kRel_ : (float) kRelSlow_);
     gainSmooth_ += (desired - gainSmooth_) * k;
 
     return gainSmooth_;

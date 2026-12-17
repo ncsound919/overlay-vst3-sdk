@@ -9,7 +9,7 @@
  * so CI (or `opk_codegen_check`) catches drift.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 
 // ------------------------------------------------------------------- model --
@@ -76,7 +76,10 @@ type WidgetKind =
   | 'file'
   | 'ir'
   | 'curve'
-  | 'preset';
+  | 'preset'
+  | 'automation'
+  | 'button'
+  | 'echo';
 
 interface WidgetSpec {
   kind: WidgetKind;
@@ -126,9 +129,11 @@ interface Config {
   targets: Target[];
 }
 
-interface NormalizedParam extends Required<Omit<ParamSpec, 'ui'>> {
+interface NormalizedParam extends Required<Omit<ParamSpec, 'ui' | 'options'>> {
   ui: Required<UiMeta>;
   vst3Id: number;
+  /** Choice labels for host display, resolved from params.json or surface.json. */
+  choices: string[];
 }
 
 interface NormalizedMeter extends Required<MeterSpec> {}
@@ -204,6 +209,17 @@ function normalise(raw: Schema): NormalizedSchema {
     const smoothMs = p.smoothMs ?? 20;
     if (smoothMs < 0) errors.push(`${where}.smoothMs must be >= 0`);
 
+    const options = p.options ?? [];
+    if (options.some((o) => String(o).includes('|'))) {
+      errors.push(`${where}.options entries must not contain '|' (the choice separator)`);
+    }
+    if (options.length && kind !== 'choice') {
+      errors.push(`${where}.options is only valid for kind "choice"`);
+    }
+    if (options.length && options.length !== Math.round(max - min) + 1) {
+      errors.push(`${where}.options needs ${Math.round(max - min) + 1} entries for [${min}, ${max}], got ${options.length}`);
+    }
+
     const control: ParamControl = p.ui?.control ?? (kind === 'bool' ? 'toggle' : 'knob');
     if (!['knob', 'slider', 'toggle', 'choice'].includes(control)) {
       errors.push(`${where}.ui.control "${control}" is invalid`);
@@ -228,6 +244,7 @@ function normalise(raw: Schema): NormalizedSchema {
       modulatable: p.modulatable ?? true,
       ui: { control, group: p.ui?.group ?? 'Main' },
       vst3Id,
+      choices: options.map(String),
     });
   }
 
@@ -278,6 +295,7 @@ export function sha256(text: string): string {
 export const WIDGET_KINDS: WidgetKind[] = [
   'knob', 'fader', 'toggle', 'segmented', 'select', 'meter', 'readout', 'xy', 'keys',
   'scope', 'spectrum', 'stereo', 'response', 'file', 'ir', 'curve', 'preset',
+  'automation', 'button', 'echo',
 ];
 
 /** Every surface binding must resolve to a real parameter or meter. */
@@ -364,8 +382,8 @@ export function validateSurface(
         ) {
           errors.push(`${where}.options needs at least two entries for ${widget.kind}`);
         }
-        if (widget.kind === 'file' && !widget.action) {
-          errors.push(`${where}.action is required for file`);
+        if ((widget.kind === 'file' || widget.kind === 'button') && !widget.action) {
+          errors.push(`${where}.action is required for ${widget.kind}`);
         }
         if (
           widget.kind === 'curve' &&
@@ -377,6 +395,25 @@ export function validateSurface(
     }
   }
   return errors;
+}
+
+/** Choice labels declared by select/segmented widgets in a surface, by param id. */
+export function surfaceChoices(surface: SurfaceSpec): Map<string, string[]> {
+  const map = new Map<string, string[]>();
+  for (const page of surface.pages ?? []) {
+    for (const group of page.groups ?? []) {
+      for (const widget of group.widgets ?? []) {
+        if (
+          (widget.kind === 'select' || widget.kind === 'segmented') &&
+          widget.param &&
+          widget.options?.length
+        ) {
+          map.set(widget.param, widget.options.map(String));
+        }
+      }
+    }
+  }
+  return map;
 }
 
 // --------------------------------------------------------------- formatting --
@@ -436,6 +473,7 @@ function emitHeader(schema: NormalizedSchema, source: string): string {
       `        .id = ${cppString(p.id)},`,
       `        .name = ${cppString(p.name)},`,
       `        .unit = ${cppString(p.unit)},`,
+      `        .choices = ${cppString(p.choices.join('|'))},`,
       `        .kind = ${cppKind(p.kind)},`,
       `        .min = ${cppFloat(p.min)},`,
       `        .max = ${cppFloat(p.max)},`,
@@ -506,6 +544,7 @@ function emitTypescript(schema: NormalizedSchema, source: string): string {
     '  skew: number;',
     '  smoothMs: number;',
     '  vst3Id: number;',
+    '  options: readonly string[];',
     '  ui: { control: ParamControl; group: string };',
     '}',
     '',
@@ -536,6 +575,7 @@ function emitTypescript(schema: NormalizedSchema, source: string): string {
       `    skew: ${p.skew},`,
       `    smoothMs: ${p.smoothMs},`,
       `    vst3Id: 0x${p.vst3Id.toString(16)},`,
+      `    options: ${JSON.stringify(p.choices)},`,
       `    ui: { control: ${JSON.stringify(p.ui.control)}, group: ${JSON.stringify(p.ui.group)} },`,
       '  },',
     );
@@ -596,12 +636,18 @@ function emitMarkdown(schema: NormalizedSchema, source: string): string {
     `- Version: ${schema.plugin.version}`,
     `- Parameters: ${schema.params.length}`,
     '',
-    '| ID | Name | Unit | Range | Default | VST3 ID | UI |',
-    '|---|---|---|---|---|---|---|',
   ];
+  const hasChoices = schema.params.some((p) => p.choices.length > 0);
+  lines.push(
+    hasChoices
+      ? '| ID | Name | Unit | Range | Default | VST3 ID | UI | Choices |'
+      : '| ID | Name | Unit | Range | Default | VST3 ID | UI |',
+    hasChoices ? '|---|---|---|---|---|---|---|---|' : '|---|---|---|---|---|---|---|',
+  );
   for (const p of schema.params) {
+    const choices = hasChoices ? ` ${p.choices.join(', ') || '-'} |` : '';
     lines.push(
-      `| \`${p.id}\` | ${p.name} | ${p.unit || '-'} | ${p.min}..${p.max} | ${p.default} | \`0x${p.vst3Id.toString(16)}\` | ${p.ui.control} (${p.ui.group}) |`,
+      `| \`${p.id}\` | ${p.name} | ${p.unit || '-'} | ${p.min}..${p.max} | ${p.default} | \`0x${p.vst3Id.toString(16)}\` | ${p.ui.control} (${p.ui.group}) |${choices}`,
     );
   }
   lines.push(
@@ -734,6 +780,51 @@ function main(): void {
   const config = readJson<Config>(configPath);
   const root = dirname(configPath);
 
+  // Serialize concurrent runs (parallel ports in a shared workspace): two
+  // codegen processes writing the registry and per-plugin files interleave.
+  // --check writes nothing and needs no lock. A lock older than 15 minutes is
+  // treated as stale (a killed process).
+  const releaseLock = check ? () => {} : acquireLock(resolve(root, '.opk-codegen.lock'));
+  try {
+    generate(config, root, check);
+  } finally {
+    releaseLock();
+  }
+}
+
+function acquireLock(lockPath: string): () => void {
+  const deadline = Date.now() + 10 * 60 * 1000;
+  for (;;) {
+    try {
+      const fd = openSync(lockPath, 'wx');
+      writeFileSync(fd, String(process.pid));
+      closeSync(fd);
+      break;
+    } catch {
+      try {
+        if (Date.now() - statSync(lockPath).mtimeMs > 15 * 60 * 1000) {
+          unlinkSync(lockPath);
+          continue;
+        }
+      } catch {
+        // Lock vanished between checks: retry immediately.
+      }
+      if (Date.now() > deadline) throw new Error(`timed out waiting for ${lockPath}`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+  }
+  const release = () => {
+    try {
+      unlinkSync(lockPath);
+    } catch {
+      // Already released.
+    }
+  };
+  process.on('exit', release);
+  return release;
+}
+
+function generate(config: Config, root: string, check: boolean): void {
   let failures = 0;
   const emit = (path: string | undefined, content: string) => {
     if (!path) return;
@@ -758,26 +849,38 @@ function main(): void {
     const schema = normalise(readJson<Schema>(schemaPath));
     const source = target.schema.replace(/\\/g, '/');
 
+    let surfaceHash: string | null = null;
+    let surface: SurfaceSpec | null = null;
+    if (target.surface) {
+      surface = readJson<SurfaceSpec>(resolve(root, target.surface));
+      const errors = validateSurface(surface, schema.params, schema.meters);
+      if (errors.length) {
+        throw new Error(`OPK surface errors (${target.surface}):\n  - ${errors.join('\n  - ')}`);
+      }
+      // Many choice parameters declare their labels only on the surface
+      // widget. Fill them in when the value range maps 1:1 to the labels.
+      const fromSurface = surfaceChoices(surface);
+      for (const p of schema.params) {
+        if (p.kind !== 'choice' || p.choices.length) continue;
+        const options = fromSurface.get(p.id);
+        if (!options) continue;
+        if (options.length !== Math.round(p.max - p.min) + 1) continue;
+        p.choices = options;
+      }
+      surfaceHash = sha256(canonicalJson(surface));
+    }
+
     const outputs: [string | undefined, string][] = [
       [target.header, emitHeader(schema, source)],
       [target.typescript, emitTypescript(schema, source)],
       [target.markdown, emitMarkdown(schema, source)],
     ];
 
-    let surfaceHash: string | null = null;
-    if (target.surface) {
-      const surface = readJson<SurfaceSpec>(resolve(root, target.surface));
-      const errors = validateSurface(surface, schema.params, schema.meters);
-      if (errors.length) {
-        throw new Error(`OPK surface errors (${target.surface}):\n  - ${errors.join('\n  - ')}`);
-      }
-      surfaceHash = sha256(canonicalJson(surface));
-      if (target.surfaceTypescript) {
-        outputs.push([
-          target.surfaceTypescript,
-          emitSurface(surface, surfaceHash, target.surface.replace(/\\/g, '/')),
-        ]);
-      }
+    if (surface && target.surfaceTypescript) {
+      outputs.push([
+        target.surfaceTypescript,
+        emitSurface(surface, surfaceHash as string, target.surface.replace(/\\/g, '/')),
+      ]);
     }
     if (target.manifest) {
       outputs.push([target.manifest, emitManifest(schema, surfaceHash)]);

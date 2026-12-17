@@ -1,0 +1,38 @@
+{
+  "type": "snapshot",
+  "data": {
+    "version": 1,
+    "sessionId": "session-001",
+    "seed": 42,
+    "state": "running",
+    "bar": 4,
+    "bpm": 120,
+    "key": "C",
+    "progression": {
+      "ordinal": 1,
+      "kept": false,
+      "pinned": false,
+      "bars": 4,
+      "chords": [
+        { "bar": 0, "root": "C", "quality": "maj7", "duration": 1 },
+        { "bar": 1, "root": "A", "quality": "m7", "duration": 1 },
+        { "bar": 2, "root": "D", "quality": "m7", "duration": 1 },
+        { "bar": 3, "root": "G", "quality": "7", "duration": 1 }
+      ]
+    },
+    "upcomingOrdinal": 2,
+    "taste": {
+      "harmonicColour": 0.5,
+      "rootMotion": 0.5,
+      "chordDensity": 0.5,
+      "keyLift": 0.5,
+      "swing": 0.55,
+      "brightness": 0.5,
+      "width": 0.5,
+      "temperature": 0.5
+    },
+    "profileEntries": [],
+    "sessionIds": ["session-001"],
+    "logIds": ["log-001"]
+  }
+}

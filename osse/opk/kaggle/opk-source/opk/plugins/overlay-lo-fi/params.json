@@ -1,0 +1,1741 @@
+{
+  "plugin": {
+    "id": "overlay-lo-fi",
+    "name": "Overlay Lo-Fi",
+    "vendor": "Overlay",
+    "version": "0.2.0",
+    "uniqueId": 1282365545
+  },
+  "params": [
+    {
+      "id": "noise_on",
+      "name": "Noise On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_type",
+      "name": "Noise Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_level",
+      "name": "Noise Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_tone",
+      "name": "Noise Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_follow",
+      "name": "Follow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_duck",
+      "name": "Duck",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_pre_post",
+      "name": "Noise Pre/Post",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_cut_lo",
+      "name": "Noise Cut Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 20.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "noise_cut_hi",
+      "name": "Noise Cut Hi",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000.0,
+      "max": 20000.0,
+      "default": 20000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Noise"
+      }
+    },
+    {
+      "id": "wobble_on",
+      "name": "Wobble On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_balance",
+      "name": "Wow/Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_rate",
+      "name": "Wobble Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 10.0,
+      "default": 0.6,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_depth",
+      "name": "Wobble Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_stereo",
+      "name": "Wobble Stereo",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_mix",
+      "name": "Wobble Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_flutter_rate",
+      "name": "Flutter Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 2.0,
+      "max": 20.0,
+      "default": 4.8,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_shape",
+      "name": "Wobble Shape",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_warp",
+      "name": "Wobble Warp",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_focus_lo",
+      "name": "Wobble Focus Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 20.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "wobble_focus_hi",
+      "name": "Wobble Focus Hi",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200.0,
+      "max": 20000.0,
+      "default": 20000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Wobble"
+      }
+    },
+    {
+      "id": "distort_on",
+      "name": "Distort On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_mode",
+      "name": "Distort Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_drive",
+      "name": "Drive",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 24.0,
+      "default": 8.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_lo",
+      "name": "Focus Low",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 200.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_hi",
+      "name": "Focus High",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200.0,
+      "max": 20000.0,
+      "default": 8000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_mix",
+      "name": "Distort Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_overload",
+      "name": "Overload",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "distort_cut",
+      "name": "Distort Cut",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Distortion"
+      }
+    },
+    {
+      "id": "digital_on",
+      "name": "Digital On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_rate",
+      "name": "Rate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_bits",
+      "name": "Bits",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_balance",
+      "name": "Rate/Bits",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_smooth",
+      "name": "Smooth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_mix",
+      "name": "Digital Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_lo",
+      "name": "Digital Focus Low",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 20.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_hi",
+      "name": "Digital Focus High",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200.0,
+      "max": 20000.0,
+      "default": 20000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_cut",
+      "name": "Digital Cut",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_drive",
+      "name": "Digital Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "digital_sputter",
+      "name": "Digital Sputter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Digital"
+      }
+    },
+    {
+      "id": "space_on",
+      "name": "Space On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_decay",
+      "name": "Decay",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_predelay",
+      "name": "Predelay",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 200.0,
+      "default": 20.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_damping",
+      "name": "Damping",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_width",
+      "name": "Space Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.8,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_mix",
+      "name": "Space Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_type",
+      "name": "Space Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 23,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_duck",
+      "name": "Space Duck",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_focus_lo",
+      "name": "Space Focus Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 20.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_focus_hi",
+      "name": "Space Focus Hi",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200.0,
+      "max": 20000.0,
+      "default": 20000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_stretch",
+      "name": "Space Stretch",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "space_pan",
+      "name": "Space Pan",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Space"
+      }
+    },
+    {
+      "id": "magnetic_on",
+      "name": "Magnetic On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_wear",
+      "name": "Wear",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_flutter",
+      "name": "Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_mix",
+      "name": "Magnetic Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_dropouts",
+      "name": "Dropouts",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_stereo",
+      "name": "Magnetic Stereo",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_rate",
+      "name": "Magnetic Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1.0,
+      "max": 30.0,
+      "default": 7.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_tone",
+      "name": "Magnetic Vol/Filter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "magnetic_mode",
+      "name": "Loss Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Magnetic"
+      }
+    },
+    {
+      "id": "codec_quality",
+      "name": "Codec Quality",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_noise",
+      "name": "Codec Noise",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_width",
+      "name": "Codec Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_lossy_formant",
+      "name": "Codec Lossy/Formant",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_dropouts",
+      "name": "Codec Dropouts",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_dropout_mode",
+      "name": "Codec Dropout Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_stretch",
+      "name": "Codec Stretch",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_blur",
+      "name": "Codec Blur",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_mix",
+      "name": "Codec Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_speed",
+      "name": "Codec Speed",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_gate",
+      "name": "Codec Gate",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_jitter",
+      "name": "Codec Jitter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_auto_gain",
+      "name": "Codec Auto Gain",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_stereo_mode",
+      "name": "Codec Stereo Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_inverse",
+      "name": "Codec Inverse",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_cut",
+      "name": "Codec Cut",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_weighting",
+      "name": "Codec Weighting",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_disorder",
+      "name": "Codec Disorder",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_smear",
+      "name": "Codec Smear",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_algorithm",
+      "name": "Codec Algorithm",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_bitrate",
+      "name": "MP3 Bitrate",
+      "unit": "kbps",
+      "kind": "continuous",
+      "min": 8.0,
+      "max": 320.0,
+      "default": 64.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "codec_focus_lo",
+      "name": "Codec Focus Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 20.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Codec"
+      }
+    },
+    {
+      "id": "echo_on",
+      "name": "Echo On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_time",
+      "name": "Echo Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10.0,
+      "max": 2000.0,
+      "default": 320.0,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_sync",
+      "name": "Echo Sync",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_div",
+      "name": "Echo Division",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 10,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_feedback",
+      "name": "Echo Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.2,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_tone",
+      "name": "Echo Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_width",
+      "name": "Echo Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_mix",
+      "name": "Echo Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_duck",
+      "name": "Echo Duck",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_mod",
+      "name": "Echo Mod",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_ping_pong",
+      "name": "Echo PingPong",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_cut_lo",
+      "name": "Echo Cut Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 2000.0,
+      "default": 80.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_cut_hi",
+      "name": "Echo Cut Hi",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000.0,
+      "max": 20000.0,
+      "default": 12000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "echo_smooth",
+      "name": "Echo Smooth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Echo"
+      }
+    },
+    {
+      "id": "magnitude",
+      "name": "Magnitude",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24.0,
+      "max": 24.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "input_gain",
+      "name": "Input",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24.0,
+      "max": 24.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "eq_on",
+      "name": "EQ On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "tone_mode",
+      "name": "Tone Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "low_cut",
+      "name": "Low Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20.0,
+      "max": 1000.0,
+      "default": 80.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "high_cut",
+      "name": "High Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000.0,
+      "max": 20000.0,
+      "default": 16000.0,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "cut_slope",
+      "name": "Cut Slope",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "width_in",
+      "name": "Width In",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 2.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "compress",
+      "name": "Compress",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "clip",
+      "name": "Clip",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Master"
+      }
+    },
+    {
+      "id": "drift_on",
+      "name": "Drift On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_amount",
+      "name": "Drift Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_rate",
+      "name": "Drift Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 2.0,
+      "default": 0.4,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_stereo",
+      "name": "Drift Stereo",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "drift_mix",
+      "name": "Drift Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Drift"
+      }
+    },
+    {
+      "id": "sat_on",
+      "name": "Sat On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_model",
+      "name": "Sat Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_second",
+      "name": "Sat 2nd",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_third",
+      "name": "Sat 3rd",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_gain",
+      "name": "Sat Gain",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Saturation"
+      }
+    },
+    {
+      "id": "sat_mix",
+      "name": "Sat Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Saturation"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

@@ -2,6 +2,25 @@
   "version": "opk.ui/2",
   "theme": "rack",
   "columns": 12,
+  "engineSwitch": {
+    "param": "algorithm",
+    "states": [
+      {
+        "label": "Convolution",
+        "accent": "#c69a58",
+        "accentHot": "#e8c48a",
+        "mod": "#83a9c4",
+        "glow": "rgba(198, 154, 88, 0.2)"
+      },
+      {
+        "label": "Nexus FDN",
+        "accent": "#4fd1c5",
+        "accentHot": "#a7f3ec",
+        "mod": "#b48bff",
+        "glow": "rgba(79, 209, 197, 0.24)"
+      }
+    ]
+  },
   "pages": [
     {
       "id": "main",
@@ -11,6 +30,7 @@
           "title": "Impulse",
           "span": 6,
           "widgets": [
+            { "kind": "select", "param": "algorithm", "options": ["Convolution", "Nexus"] },
             { "kind": "ir", "span": 2 },
             { "kind": "file", "action": "loadIr", "label": "Load IR" },
             { "kind": "knob", "param": "ir_length", "size": "lg" },
@@ -36,6 +56,23 @@
           "widgets": [
             { "kind": "knob", "param": "mod_rate" },
             { "kind": "knob", "param": "mod_depth" }
+          ]
+        },
+        {
+          "title": "Nexus",
+          "span": 8,
+          "widgets": [
+            { "kind": "select", "param": "space", "options": ["Room", "Hall", "Plate", "Cathedral"] },
+            { "kind": "knob", "param": "size" },
+            { "kind": "knob", "param": "decay" },
+            { "kind": "knob", "param": "damping" },
+            { "kind": "knob", "param": "diffusion" },
+            { "kind": "knob", "param": "early" },
+            { "kind": "knob", "param": "stereo" },
+            { "kind": "knob", "param": "eq_low" },
+            { "kind": "knob", "param": "eq_mid" },
+            { "kind": "knob", "param": "eq_high" },
+            { "kind": "toggle", "param": "freeze" }
           ]
         },
         {

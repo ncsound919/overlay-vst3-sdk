@@ -227,3 +227,78 @@ TEST_CASE("hello analog edge cases stay finite", "[example][edge]") {
     plugin.paramChanged(-1, 0.5f);
     plugin.paramChanged(HelloAnalog::kNumParams, 0.5f);
 }
+
+TEST_CASE("sidechain bus keys the filter", "[example][buses]") {
+    const auto renderWithSidechain = [](bool withSidechain) {
+        opk::examples::HelloAnalog plugin;
+        plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+
+        std::vector<float> left(kBlockSize);
+        std::vector<float> right(kBlockSize);
+        std::vector<float> keyLeft(kBlockSize);
+        std::vector<float> keyRight(kBlockSize);
+        for (int i = 0; i < kBlockSize; ++i) {
+            const float t = static_cast<float>(i) / static_cast<float>(kSampleRate);
+            // 6 kHz sits above the 1.8 kHz default cutoff: opening the filter
+            // is visible as more energy.
+            left[static_cast<std::size_t>(i)] = 0.1f * std::sin(2.0f * kPi * 6000.0f * t);
+            right[static_cast<std::size_t>(i)] = left[static_cast<std::size_t>(i)];
+            keyLeft[static_cast<std::size_t>(i)] = 0.8f * std::sin(2.0f * kPi * 1000.0f * t);
+            keyRight[static_cast<std::size_t>(i)] = keyLeft[static_cast<std::size_t>(i)];
+        }
+
+        float* mainChannels[2] = {left.data(), right.data()};
+        float* keyChannels[2] = {keyLeft.data(), keyRight.data()};
+        std::array<opk::AudioBlock, 2> inputs{
+            opk::AudioBlock{mainChannels, 2, kBlockSize},
+            withSidechain ? opk::AudioBlock{keyChannels, 2, kBlockSize} : opk::AudioBlock{},
+        };
+        std::array<opk::AudioBlock, 1> outputs{opk::AudioBlock{mainChannels, 2, kBlockSize}};
+        const opk::AudioBuses buses{{inputs.data(), inputs.size()},
+                                    {outputs.data(), outputs.size()}};
+
+        opk::ProcessContext context;
+        context.sampleRate = kSampleRate;
+        context.maxBlockSize = kBlockSize;
+        opk::EventList events;
+        plugin.processBuses(context, buses, events.view());
+
+        double energy = 0.0;
+        for (float sample : left) energy += static_cast<double>(sample) * sample;
+        return energy;
+    };
+
+    // The keyed block opens the filter, so it passes more of the 6 kHz tone.
+    const double keyed = renderWithSidechain(true);
+    const double plain = renderWithSidechain(false);
+    CHECK(keyed > plain);
+}
+
+TEST_CASE("modulation lfo offsets the cutoff through applyModulation", "[example][modulation]") {
+    opk::examples::HelloAnalog plugin;
+    plugin.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    REQUIRE(plugin.modulation() != nullptr);
+
+    const auto renderBlock = [&] {
+        std::vector<float> left(kBlockSize);
+        std::vector<float> right(kBlockSize);
+        for (int i = 0; i < kBlockSize; ++i) {
+            const float t = static_cast<float>(i) / static_cast<float>(kSampleRate);
+            left[static_cast<std::size_t>(i)] = 0.1f * std::sin(2.0f * kPi * 6000.0f * t);
+            right[static_cast<std::size_t>(i)] = left[static_cast<std::size_t>(i)];
+        }
+        float* channels[2] = {left.data(), right.data()};
+        opk::EventList events;
+        opk::applyModulation(plugin, events, kBlockSize, kSampleRate);
+        opk::ProcessContext context;
+        context.sampleRate = kSampleRate;
+        context.maxBlockSize = kBlockSize;
+        plugin.process(context, opk::AudioBlock{channels, 2, kBlockSize}, events.view());
+        return left;
+    };
+
+    // Identical input; only the LFO clock advances between blocks.
+    const std::vector<float> first = renderBlock();
+    const std::vector<float> second = renderBlock();
+    CHECK(first != second);
+}

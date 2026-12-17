@@ -14,16 +14,17 @@ re-expressed on `opk::Plugin`.
 ```
 input -> chassis -> transport -> preampIn -> eraseHead -> recordHead ->
 tapeFormula -> capstan -> playHead -> replayEq -> preampOut -> meterBridge ->
-knobSet -> output gain -> dry/wet -> output
+knobSet -> [summing master] -> output gain -> dry/wet -> output
 ```
 
 - Every slot is a `select` parameter; the chosen catalogue model drives its DSP.
 - Continuous controls (drive, bias, headroom, wow, noise, crosstalk,
-  print-through, input gain) are published to the live chain through atomics,
-  so automation does not rebuild anything.
-- Structural changes (models, speed, EQ standard, oversampling, engine) rebuild
-  the chain on the message thread; the audio thread swaps chains through an
-  atomic pointer and retired chains are freed only after two audio blocks.
+  print-through, input gain, and the summing controls) are published to the
+  live chain through atomics, so automation does not rebuild anything.
+- Structural changes (models, speed, EQ standard, oversampling, engine, role,
+  performance tier) rebuild the chain on the message thread; the audio thread
+  swaps chains through an atomic pointer and retired chains are freed only after
+  two audio blocks.
 - The dry path is delayed to the wet chain's latency before mixing.
 - Neural Capture runs the embedded GRU + dense checkpoint (Maxell or Scotch)
   with RTNeural-compatible linearly-interpolated recurrence, followed by the
@@ -31,12 +32,31 @@ knobSet -> output gain -> dry/wet -> output
 
 Latency is the sum of the slot group delays; the host compensates it.
 
+## Summing: channel / master
+
+`Role` turns an instance into a per-track stage or a mix-bus master, the same
+split as the source plugin:
+
+- **Insert** (default) - the historical full machine.
+- **Channel** - per-track electronics and oxide. Skips the transport, erase
+  head, capstan, meter bridge and chassis (one master owns those), caps
+  oversampling by the `Performance` tier (Eco 2x, Balanced 4x, High 8x) and
+  silence-gates after every tail has flushed.
+- **Master** - full machine once, then the summing section: transformer
+  input/output, glue compressor, calibrated THD (2x oversampled) and the
+  track-density crosstalk/noise model.
+
+Put one Channel instance on every track and one Master on the mix bus. The host
+performs the sample sum; the master receives it. The process-wide instance count
+drops channel instances to 2x at twelve or more instances.
+
 ## Parameters
 
-`params.json` - 27 parameters (effect): bypass, engine, neural tape, input and
+`params.json` - 35 parameters (effect): bypass, engine, neural tape, input and
 output gain, bias, drive, headroom, wow & flutter, noise, crosstalk,
-print-through, dry/wet, tape speed, EQ standard, oversampling and the eleven
-component choices. See `docs/generated/custom-studio-tape-params.md`.
+print-through, dry/wet, tape speed, EQ standard, oversampling, role,
+performance, summing tracks, glue, THD, THD flavor, analog, sum trim, and the
+eleven component choices. See `docs/generated/custom-studio-tape-params.md`.
 
 The 33 catalogue machines are exposed as host programs.
 
@@ -55,13 +75,12 @@ The VST3 bundle lands in `build/msvc-debug/VST3/Debug/Custom Studio Tape.vst3`.
 
 Run on 2026-12-13, MSVC Debug, Windows (8 GB build machine, `--parallel 1`):
 
-- Catch2 suite (`opk_custom_studio_tape_tests.exe`): **29 test cases, 1731
+- Catch2 suite (`opk_custom_studio_tape_tests.exe`): **35 test cases, 1812
   assertions, all passed** - the source's ComponentDspTests (15 slot groups,
   re-expressed in Catch2) plus OPK parameter-surface, determinism, mono,
   extremes, state round-trip, program, latency-alignment, live-rebuild, neural
-  engine and catalog-contract cases. The suite was run twice with the same
-  result.
-- pluginval strictness 5 on the built VST3
+  engine, summing/master DSP and performance-budget cases.
+- pluginval strictness 10 with GUI tests on the built VST3
   (`Custom Studio Tape.vst3`): **SUCCESS**.
 - `bun tools/opk-port-check/check.ts custom-studio-tape`: **PASS**.
 - `bun tools/opk-codegen/codegen.ts` and

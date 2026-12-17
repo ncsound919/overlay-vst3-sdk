@@ -119,6 +119,7 @@ namespace supalevel::dsp
         // already discontinuous, so start clean instead of ramping.
         outGainSm_ = std::pow (10.0, params_.outGainDb / 20.0);
         wp_ = 0;
+        dryWp_ = 0;
         sinceHop_ = 0;
         stageCount_ = 0;
         punchHold_ = 0;
@@ -168,7 +169,7 @@ namespace supalevel::dsp
             // Window + FFT.
             for (int k = 0; k < kFftSize; ++k)
             {
-                int idx = wp_ - kFftSize + k;
+                int idx = static_cast<int>(static_cast<std::int64_t>(wp_) - kFftSize + k);
                 idx %= kFftSize;
                 if (idx < 0) idx += kFftSize;
                 ch.re[static_cast<size_t> (k)] = ch.xring[static_cast<size_t> (idx)] * window_[k];
@@ -313,6 +314,9 @@ namespace supalevel::dsp
         if (channels_.empty() || numSamples <= 0)
             return;
 
+        // The limiter indicator describes this block, not the whole session.
+        limitActive_ = false;
+
         // Output gain ramps toward the block target (~5 ms) so automation
         // and preset/state recall can't zipper between blocks.
         const double outGainTarget = std::pow (10.0, params_.outGainDb / 20.0);
@@ -328,14 +332,17 @@ namespace supalevel::dsp
             stageL_[static_cast<size_t> (stageCount_)] = inL;
             stageR_[static_cast<size_t> (stageCount_)] = inR;
 
-            // Store dry delayed path.
+            // Store dry delayed path. The cursor advances every sample: the
+            // dry tap must be a continuous delay, not a hop-rate hold.
+            const int dryLen = static_cast<int> (channels_[0].dry.size());
+            const int dryWrite = static_cast<int> (dryWp_ % static_cast<std::uint64_t> (dryLen));
             for (size_t c = 0; c < channels_.size(); ++c)
             {
                 auto& ch = channels_[c];
                 const double v = c == 0 ? inL : inR;
-                const int w = wp_ % static_cast<int> (ch.dry.size());
-                ch.dry[static_cast<size_t> (w)] = v;
+                ch.dry[static_cast<size_t> (dryWrite)] = v;
             }
+            dryWp_ = (dryWp_ + 1) % static_cast<std::uint64_t> (dryLen);
 
             ++stageCount_;
             if (stageCount_ >= kHopSize)
@@ -347,7 +354,8 @@ namespace supalevel::dsp
                     const double* stage = c == 0 ? stageL_.data() : stageR_.data();
                     for (int k = 0; k < kHopSize; ++k)
                     {
-                        int idx = (wp_ + k) % kFftSize;
+                        const int idx = static_cast<int>(
+                            (wp_ + static_cast<std::uint64_t>(k)) % static_cast<std::uint64_t>(kFftSize));
                         ch.xring[static_cast<size_t> (idx)] = stage[k];
                     }
                 }
@@ -365,16 +373,13 @@ namespace supalevel::dsp
                 --outCount_;
             }
 
-            // Dry delayed read.
+            // Dry delayed read, one sample behind the write cursor. The ring
+            // is zero-initialised, so the first `latency_` samples read zeros.
             double dryL = 0.0, dryR = 0.0;
-            const int dryLen = static_cast<int> (channels_[0].dry.size());
-            int dryIdx = (wp_ - latency_) % dryLen;
-            if (dryIdx < 0) dryIdx += dryLen;
-            if (wp_ >= latency_)
-            {
-                dryL = channels_[0].dry[static_cast<size_t> (dryIdx)];
-                dryR = channels_[1].dry[static_cast<size_t> (dryIdx)];
-            }
+            int dryIdx = dryWrite - latency_;
+            while (dryIdx < 0) dryIdx += dryLen;
+            dryL = channels_[0].dry[static_cast<size_t> (dryIdx)];
+            dryR = channels_[1].dry[static_cast<size_t> (dryIdx)];
 
             // Listen mode mix.
             double ol = wl, orr = wr;

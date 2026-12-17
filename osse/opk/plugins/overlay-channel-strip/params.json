@@ -1418,6 +1418,496 @@
         "control": "choice",
         "group": "Saturation"
       }
+    },
+    {
+      "id": "sl_recover",
+      "name": "Recover",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_tame",
+      "name": "Tame",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_bias",
+      "name": "Bias",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_brighten",
+      "name": "Brighten",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_boost",
+      "name": "Boost",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_listen",
+      "name": "Listen",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_limit",
+      "name": "Limiter",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_out_gain",
+      "name": "Supa Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_link",
+      "name": "Supa Link",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_min_phase",
+      "name": "Min Phase",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_punch",
+      "name": "Punch",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_ear_wt",
+      "name": "Ear Weight",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_loud_match",
+      "name": "Loud Match",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_tone_learn",
+      "name": "Tone Learn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "sl_on",
+      "name": "Supa On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Supa Level" }
+    },
+    {
+      "id": "eq_hw_mode",
+      "name": "EQ Hardware",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "EQ" }
+    },
+    {
+      "id": "res_on",
+      "name": "Resonance On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Resonance" }
+    },
+    {
+      "id": "res_mode",
+      "name": "Resonance Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Resonance" }
+    },
+    {
+      "id": "res_depth",
+      "name": "Resonance Depth",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_sens",
+      "name": "Resonance Sens",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 12,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_sharp",
+      "name": "Resonance Sharp",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.5,
+      "max": 12,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_speed",
+      "name": "Resonance Speed",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_mix",
+      "name": "Resonance Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_lo",
+      "name": "Resonance Low",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 2000,
+      "default": 200,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "res_hi",
+      "name": "Resonance High",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 12000,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Resonance" }
+    },
+    {
+      "id": "ride_on",
+      "name": "Rider On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Rider" }
+    },
+    {
+      "id": "ride_target",
+      "name": "Ride Target",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -36,
+      "max": 0,
+      "default": -18,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Rider" }
+    },
+    {
+      "id": "ride_attack",
+      "name": "Ride Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 100,
+      "default": 5,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Rider" }
+    },
+    {
+      "id": "ride_release",
+      "name": "Ride Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 1000,
+      "default": 250,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Rider" }
+    },
+    {
+      "id": "ride_mode",
+      "name": "Ride Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Rider" }
+    },
+    {
+      "id": "ride_amount",
+      "name": "Ride Amount",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Rider" }
+    },
+    {
+      "id": "ride_range",
+      "name": "Ride Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Rider" }
+    },
+    {
+      "id": "ride_detector",
+      "name": "Ride Detector",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Rider" }
+    },
+    {
+      "id": "ride_auto",
+      "name": "Ride Auto",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Rider" }
+    },
+    {
+      "id": "smart",
+      "name": "Smart",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Smart" }
+    },
+    {
+      "id": "comp2_on",
+      "name": "Comp 2 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_type",
+      "name": "Comp 2 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_thresh",
+      "name": "Comp 2 Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -18,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_ratio",
+      "name": "Comp 2 Ratio",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_attack",
+      "name": "Comp 2 Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 100,
+      "default": 10,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_release",
+      "name": "Comp 2 Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 1000,
+      "default": 100,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_knee",
+      "name": "Comp 2 Knee",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_makeup",
+      "name": "Comp 2 Makeup",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
+    },
+    {
+      "id": "comp2_mix",
+      "name": "Comp 2 Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": { "control": "knob", "group": "Compressor 2" }
     }
   ],
   "meters": [
@@ -1441,6 +1931,62 @@
       "unit": "dB",
       "min": -60,
       "max": 6
+    },
+    {
+      "id": "sl_true_peak",
+      "name": "Supa True Peak",
+      "unit": "dB",
+      "min": -140,
+      "max": 12
+    },
+    {
+      "id": "sl_match",
+      "name": "Supa Match",
+      "unit": "dB",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "id": "sl_limit_active",
+      "name": "Supa Limiter Active",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "res_reduction",
+      "name": "Resonance Reduction",
+      "unit": "dB",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "res_bands",
+      "name": "Resonance Bands",
+      "unit": "",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "id": "ride_gain",
+      "name": "Rider Gain",
+      "unit": "dB",
+      "min": -24,
+      "max": 24
+    },
+    {
+      "id": "comp2_gr",
+      "name": "Compressor 2 GR",
+      "unit": "dB",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "smart_active",
+      "name": "Smart Active",
+      "unit": "",
+      "min": 0,
+      "max": 1
     }
   ]
 }

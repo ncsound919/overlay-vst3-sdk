@@ -1,0 +1,24 @@
+{
+  "schema": "opk.bench-budgets.v1",
+  "tolerance": 2.0,
+  "benchmarks": {
+    "BM_StableParamId": { "budgetNs": 1, "tolerance": 5 },
+    "BM_RegistryFind512": { "budgetNs": 100 },
+    "BM_RegistryFindMiss": { "budgetNs": 100 },
+    "BM_RegistryAdd": { "budgetNs": 100000 },
+    "BM_RegistryNormalise": { "budgetNs": 25 },
+    "BM_ParamFormatValue": { "budgetNs": 2000 },
+    "BM_EventListSort1024": { "budgetNs": 1500000 },
+    "BM_StateRead": { "budgetNs": 3000 },
+    "BM_StateWrite": { "budgetNs": 3000 },
+    "BM_Crc32_4k": { "budgetNs": 200000 },
+    "BM_SpscQueueRoundTrip": { "budgetNs": 30000 },
+    "BM_ModMatrixTickProcess": { "budgetNs": 5000 },
+    "BM_HelloAnalogProcess512": { "budgetNs": 500000 },
+    "BM_HelloAnalogProcess512Events": { "budgetNs": 500000 },
+    "BM_PluginProcess_overlay_modulator/64": { "budgetNs": 20000 },
+    "BM_PluginProcess_overlay_modulator/512": { "budgetNs": 150000 },
+    "BM_PluginProcess_overlay_master/64": { "budgetNs": 100000 },
+    "BM_PluginProcess_overlay_master/512": { "budgetNs": 900000 }
+  }
+}

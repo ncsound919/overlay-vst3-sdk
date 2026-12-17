@@ -11,8 +11,15 @@ namespace opk::vst3 {
 namespace {
 
 void assignAscii(Steinberg::Vst::TChar* destination, std::size_t capacity, std::string_view text) {
+    if (destination == nullptr || capacity == 0) return;
+    // UString::fromAscii only null-terminates at the end of the destination
+    // buffer, so a host reading title/units/min/max sees the old bytes after
+    // the text. Clear first, then copy the text.
+    std::fill_n(destination, capacity, Steinberg::Vst::TChar{0});
+    const std::size_t count = std::min(text.size(), capacity - 1);
     Steinberg::UString(destination, static_cast<Steinberg::int32>(capacity))
-        .fromAscii(text.data(), static_cast<Steinberg::int32>(text.size()));
+        .fromAscii(text.data(), static_cast<Steinberg::int32>(count));
+    destination[count] = 0;
 }
 
 } // namespace
@@ -47,24 +54,20 @@ OpkParameter::OpkParameter(const opk::ParamInfo& meta, Steinberg::Vst::ParamID i
 
 void OpkParameter::toString(Steinberg::Vst::ParamValue normalized,
                             Steinberg::Vst::String128 string) const {
-    const float plain = meta_.denormalise(static_cast<float>(normalized));
-    char text[64] = {};
-    if (meta_.unit.empty()) {
-        std::snprintf(text, sizeof(text), "%.2f", plain);
-    } else {
-        std::snprintf(text, sizeof(text), "%.2f %.*s", plain, static_cast<int>(meta_.unit.size()),
-                      meta_.unit.data());
-    }
+    char text[128] = {};
+    meta_.formatValue(meta_.denormalise(static_cast<float>(normalized)), text, sizeof(text));
     // String128 parameters decay to TChar*; the capacity is the fixed 128.
     assignAscii(string, 128, text);
 }
 
 bool OpkParameter::fromString(const Steinberg::Vst::TChar* string,
                               Steinberg::Vst::ParamValue& normalized) const {
-    Steinberg::UString wrapper(const_cast<Steinberg::Vst::TChar*>(string), -1);
-    double parsed = 0.0;
-    if (!wrapper.scanFloat(parsed)) return false;
-    normalized = meta_.normalise(static_cast<float>(parsed));
+    char text[128] = {};
+    Steinberg::UString(const_cast<Steinberg::Vst::TChar*>(string), -1)
+        .toAscii(text, static_cast<Steinberg::int32>(sizeof(text)));
+    float value = 0.0f;
+    if (!meta_.parseValue(text, value)) return false;
+    normalized = meta_.normalise(value);
     return true;
 }
 

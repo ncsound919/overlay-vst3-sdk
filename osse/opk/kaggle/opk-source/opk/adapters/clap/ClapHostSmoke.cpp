@@ -200,11 +200,19 @@ int main(int argc, char** argv)
                 plugin->get_extension(plugin, CLAP_EXT_AUDIO_PORTS));
             CHECK(audioPorts != nullptr);
             if (audioPorts) {
-                CHECK(audioPorts->count(plugin, true) == 1);
+                // Hello Analog declares main + sidechain inputs, one output.
+                CHECK(audioPorts->count(plugin, true) == 2);
                 CHECK(audioPorts->count(plugin, false) == 1);
                 clap_audio_port_info_t info {};
                 CHECK(audioPorts->get(plugin, 0, false, &info));
                 CHECK(info.channel_count == 2);
+                CHECK((info.flags & CLAP_AUDIO_PORT_IS_MAIN) != 0);
+                CHECK(audioPorts->get(plugin, 0, true, &info));
+                CHECK((info.flags & CLAP_AUDIO_PORT_IS_MAIN) != 0);
+                CHECK(info.in_place_pair != CLAP_INVALID_ID);
+                CHECK(audioPorts->get(plugin, 1, true, &info));
+                CHECK((info.flags & CLAP_AUDIO_PORT_IS_MAIN) == 0);
+                CHECK(info.in_place_pair == CLAP_INVALID_ID);
             }
 
             const auto* notePorts = static_cast<const clap_plugin_note_ports_t*>(

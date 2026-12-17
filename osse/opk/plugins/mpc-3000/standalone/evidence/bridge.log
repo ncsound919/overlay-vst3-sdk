@@ -1,0 +1,4 @@
+audio 48000 Hz x 1056
+init
+tick 1
+tick 300

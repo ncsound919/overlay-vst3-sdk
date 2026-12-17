@@ -15,7 +15,7 @@ dither and a safety clamp.
 
 | Piece | Source | Treatment |
 |---|---|---|
-| Parameter set, ranges, defaults, choices | `Source/PluginProcessor.cpp` `createParameterLayout()`, `Source/Ids.h` | Re-expressed in `params.json` (185 parameters) |
+| Parameter set, ranges, defaults, choices | `Source/PluginProcessor.cpp` `createParameterLayout()`, `Source/Ids.h` | Re-expressed in `params.json` (185 parameters, plus 15 `sl_*` Supa Level controls absorbed 2026-12-15) |
 | Module chain, process order, metering | `Source/PluginProcessor.cpp` `processBlock()` | Mirrored in `src/OverlayMasterPlugin.h` and `src/MasterDsp.h` |
 | `fx::Biquad`, `Compressor`, `Crossover`, `DynamicEq`, `Dither`, `Loudness`, `MasterLimiter` | Overlay shared fx | Copied to `src/dsp/**` (all JUCE-free) |
 | `juce::dsp::FFT` in the linear-phase EQ | JUCE | `src/dsp/Fft.h` (radix-2 complex FFT) + rewritten `src/dsp/LinearPhaseFir` and kernel design |
@@ -28,9 +28,13 @@ dither and a safety clamp.
 
 ```
 input -> DC blockers -> EQ -> Dyn EQ -> Dynamics -> Exciter -> Imager ->
-output trim -> maximizer -> compare -> monitor utilities -> dither ->
-safety clamp -> output
+Supa Level -> output trim -> maximizer -> compare -> monitor utilities ->
+dither -> safety clamp -> output
 ```
+
+The Supa Level stage is the absorbed engine from the retired standalone plugin
+(`src/supalevel/`). It is off by default; its STFT latency joins the reported
+PDC while enabled.
 
 The module chain is the original's default order, fixed. Each module has an
 enable switch and per-band parameters:
@@ -52,10 +56,10 @@ oversampled exciter) and is reported to the host.
 
 ## Parameters
 
-185 parameters, all lowercase OPK IDs: monitor utilities, 8 EQ bands,
+200 parameters, all lowercase OPK IDs: monitor utilities, 8 EQ bands,
 4 dynamic-EQ bands, 4 dynamics bands, 4 exciter bands, 4 imager bands,
-maximizer, dither and global output/compare controls. Ranges, defaults and
-choice indices match the JUCE plugin.
+Supa Level (15 `sl_*`), maximizer, dither and global output/compare controls.
+Ranges, defaults and choice indices match the JUCE plugin.
 
 ## UI
 
@@ -65,9 +69,10 @@ for the shared waveform/spectrum/stereo widgets.
 
 ## Tests
 
-`src/OverlayMasterPluginTests.cpp`, six Catch2 cases: finite/audible stereo
+`src/OverlayMasterPluginTests.cpp`, eight Catch2 cases: finite/audible stereo
 render, determinism across instances, parameter extremes, maximizer ceiling
-compliance, the linear-phase EQ path, and state round-trip.
+compliance, the linear-phase EQ path, Supa Level latency/render and parameter
+ids, and state round-trip.
 
 ## Deviations
 
@@ -86,5 +91,5 @@ compliance, the linear-phase EQ path, and state round-trip.
 
 - VST3 SDK validator: 47 tests passed, 0 failed.
 - pluginval strictness 5 (GUI included): SUCCESS; strictness 10: SUCCESS.
-- Catch2 suite: 6 cases / 14 assertions, pass (recorded in the plugin README
-  and reproduced with `opk_overlay_master_tests.exe` on 2026-12-12).
+- Catch2 suite: 8 cases / 22 assertions, pass (recorded in the plugin README
+  and reproduced with `opk_overlay_master_tests.exe` on 2026-12-15).

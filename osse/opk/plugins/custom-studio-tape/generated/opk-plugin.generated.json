@@ -115,7 +115,63 @@
       "vst3Id": 1919884502,
       "min": 0,
       "max": 3,
-      "default": 3
+      "default": 2
+    },
+    {
+      "id": "role",
+      "vst3Id": 268382745,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "performance",
+      "vst3Id": 785288357,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "sum_tracks",
+      "vst3Id": 1573315661,
+      "min": 1,
+      "max": 64,
+      "default": 8
+    },
+    {
+      "id": "glue",
+      "vst3Id": 2015966012,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "thd",
+      "vst3Id": 890155951,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "thd_flavor",
+      "vst3Id": 2116754788,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "analog",
+      "vst3Id": 823453713,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "sum_trim_db",
+      "vst3Id": 1044239168,
+      "min": -12,
+      "max": 12,
+      "default": 0
     },
     {
       "id": "component.chassis",
@@ -218,9 +274,9 @@
     }
   ],
   "hashes": {
-    "parameters": "sha256:27c3f04a70c3158d36c8b9beb7f8330473a92d5ed13caad45d8f1e526c4dbbaf",
+    "parameters": "sha256:8382c3905d1d62ba25ff56628ad0a6c15e21874f67bccd5eb27bedc5476c6057",
     "meters": "sha256:4d4816fa9783d0a72af7795c3a2148c50d9cd3b1a9254eb287105cfd8dbf3966",
-    "plugin": "sha256:bddaa0275a7da4c7062249a7dd9ca5c21f42bd03de38be84a62599af1e539d9f",
-    "surface": "sha256:20788741c968ca4ec2693bf68bb252b8825ba3639735813c56cc9c559e26d6c7"
+    "plugin": "sha256:4b394da85d1a5e4849c4fa788c6684c3b6edb96c4d52a39b9ba55bd1c4cce4a1",
+    "surface": "sha256:90e092ef4e30a0b52b58c2375ba4ad571c8eef249df862f6d1fc7cd64d56937b"
   }
 }

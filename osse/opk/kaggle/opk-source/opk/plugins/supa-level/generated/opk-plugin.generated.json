@@ -1,0 +1,137 @@
+{
+  "id": "supa-level",
+  "name": "Supa Level",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1825773391,
+  "parameters": [
+    {
+      "id": "recover",
+      "vst3Id": 1407316187,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "tame",
+      "vst3Id": 103746780,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "bias",
+      "vst3Id": 977698500,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "brighten",
+      "vst3Id": 782420810,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "boost",
+      "vst3Id": 2028545068,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "listen",
+      "vst3Id": 993752742,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "limit",
+      "vst3Id": 853203252,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "out_gain",
+      "vst3Id": 2089425219,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "link",
+      "vst3Id": 232457833,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "min_phase",
+      "vst3Id": 1732129711,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "punch",
+      "vst3Id": 213872803,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "ear_wt",
+      "vst3Id": 753138759,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "loud_match",
+      "vst3Id": 455756799,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "tone_learn",
+      "vst3Id": 1557080188,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "bypass",
+      "vst3Id": 1573592237,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "true_peak",
+      "min": -140,
+      "max": 12
+    },
+    {
+      "id": "match_db",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "id": "limit_active",
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:6d674f5455a078b79f914bfe209b01ccbdd39f591b5edfa503ad80ca2e1a02a9",
+    "meters": "sha256:a5ccb97c5f7c4482009c2f44c07d907e914d932977cc1a5c03af72bf73feddb3",
+    "plugin": "sha256:0816f229344f6bf69cf3f4ebb524634f5af9789eda04db68fe5142cf862fef49",
+    "surface": "sha256:a26a13a0eeeeb740fd17fcdec9f7f2b6f7c0b7098dd74f73e969e5ecff4965d2"
+  }
+}

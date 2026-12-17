@@ -1,0 +1,180 @@
+{
+  "plugins": [
+    {
+      "name": "Timeless 3 (Tape, filters/drive off)",
+      "params": 1012,
+      "null": {
+        "latency": 0,
+        "max_error": 0.0,
+        "snr_db": 325.3506774902344
+      },
+      "echo_times_ms": [
+        247.9,
+        495.8,
+        751.1,
+        991.8,
+        1240.1,
+        1488.3,
+        1736.6,
+        1985.1
+      ],
+      "echo_levels_db": [
+        -13.4,
+        -19.9,
+        -26.5,
+        -35.4,
+        -41.6,
+        -49.1,
+        -55.7,
+        -62.9
+      ],
+      "decay_db_per_echo": -7.01,
+      "implied_feedback": 0.446,
+      "centroids_hz": [
+        10368,
+        9328,
+        6855,
+        6281,
+        6175
+      ],
+      "echo_count_above_1e4": 10
+    },
+    {
+      "name": "Overlay Delay (Digital, clean)",
+      "params": 62,
+      "null": {
+        "latency": 0,
+        "max_error": 0.0,
+        "snr_db": 324.9261779785156
+      },
+      "echo_times_ms": [
+        250.9,
+        501.8,
+        752.6,
+        1003.5,
+        1254.4,
+        1505.3,
+        1756.2,
+        2007.0
+      ],
+      "echo_levels_db": [
+        -9.6,
+        -15.8,
+        -21.6,
+        -28.4,
+        -35.8,
+        -41.8,
+        -47.5,
+        -53.9
+      ],
+      "decay_db_per_echo": -6.38,
+      "implied_feedback": 0.48,
+      "centroids_hz": [
+        10018,
+        9530,
+        9242,
+        9034,
+        8870
+      ],
+      "echo_count_above_1e4": 12
+    },
+    {
+      "name": "Overlay Delay (Tape, age 40)",
+      "params": 62,
+      "null": {
+        "latency": 0,
+        "max_error": 0.0,
+        "snr_db": 325.020751953125
+      },
+      "echo_times_ms": [
+        251.4,
+        502.8,
+        753.2,
+        1003.3,
+        1254.5,
+        1505.5,
+        1756.7,
+        2007.8
+      ],
+      "echo_levels_db": [
+        -18.7,
+        -26.6,
+        -34.3,
+        -41.5,
+        -47.3,
+        -55.1,
+        -61.7,
+        -68.3
+      ],
+      "decay_db_per_echo": -6.97,
+      "implied_feedback": 0.448,
+      "centroids_hz": [
+        5745,
+        4353,
+        3971,
+        3482,
+        3321
+      ],
+      "echo_count_above_1e4": 9
+    },
+    {
+      "name": "Space delay (Digital, clean)",
+      "params": 95,
+      "null": {
+        "latency": 0,
+        "max_error": 0.0,
+        "snr_db": 325.1375732421875
+      },
+      "echo_times_ms": [
+        250.9,
+        501.8,
+        752.6,
+        1003.5,
+        1254.4,
+        1505.3,
+        1756.2,
+        2007.0
+      ],
+      "echo_levels_db": [
+        -9.6,
+        -15.8,
+        -21.6,
+        -28.4,
+        -35.8,
+        -41.8,
+        -47.5,
+        -53.9
+      ],
+      "decay_db_per_echo": -6.38,
+      "implied_feedback": 0.48,
+      "centroids_hz": [
+        10018,
+        9530,
+        9242,
+        9034,
+        8870
+      ],
+      "echo_count_above_1e4": 12
+    }
+  ],
+  "cpu_duel": {
+    "Timeless 3": {
+      "median_wall_s": 0.14081520000036107,
+      "cpu_percent": 3.520380000009027,
+      "rt_factor": 28.406024349571236,
+      "vs_first": 1.0
+    },
+    "Overlay Delay": {
+      "median_wall_s": 0.1579596000010497,
+      "cpu_percent": 3.9489900000262423,
+      "rt_factor": 25.322930673244418,
+      "vs_first": 1.1217510609695875
+    },
+    "Overlay Space (delay)": {
+      "median_wall_s": 0.40113380000548204,
+      "cpu_percent": 10.028345000137051,
+      "rt_factor": 9.97173511667512,
+      "vs_first": 2.84865412259794
+    }
+  }
+}

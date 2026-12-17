@@ -64,6 +64,16 @@ class CustomStudioTapePlugin final : public Plugin {
         kEqStandard,
         kOversampling,
 
+        // Summing / master section.
+        kRole,
+        kPerformance,
+        kSumTracks,
+        kGlue,
+        kThd,
+        kThdFlavor,
+        kAnalog,
+        kSumTrimDb,
+
         // Swappable slots, in the source processor's chain order.
         kChassis,
         kTransport,
@@ -81,6 +91,7 @@ class CustomStudioTapePlugin final : public Plugin {
     };
 
     CustomStudioTapePlugin();
+    ~CustomStudioTapePlugin() override;
 
     const PluginInfo& info() const noexcept override;
     ParamRegistry& params() noexcept override { return params_; }
@@ -185,6 +196,11 @@ class CustomStudioTapePlugin final : public Plugin {
     std::atomic<std::uint32_t> blockCounter_{0};
     std::atomic<int> reportedLatency_{0};
     std::atomic<bool> structuralDirty_{false};
+    std::atomic<float> dspLoad_{0.0f};
+
+    // Channel-role silence gate (audio thread only).
+    int silentBlocks_ = 0;
+    bool silenceGated_ = false;
 
     juce::AudioBuffer<float> dryBuffer_;
     juce::AudioBuffer<float> dryDelayBuffer_;

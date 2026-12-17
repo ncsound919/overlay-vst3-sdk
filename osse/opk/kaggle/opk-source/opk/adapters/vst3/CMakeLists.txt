@@ -5,9 +5,20 @@
 #   every OPK plugin is one MODULE built by this function.
 
 if(NOT EXISTS "${OPK_VST3_SDK_DIR}/CMakeLists.txt")
-  message(FATAL_ERROR
-    "OPK: VST3 SDK not found at OPK_VST3_SDK_DIR='${OPK_VST3_SDK_DIR}'.\n"
-    "Clone it under opk/external/vst3sdk or pass -DOPK_VST3_SDK_DIR=<path>.")
+  # Pinned fallback instead of relying on an unversioned nested clone. The
+  # local checkout is v3.8.1_build_84; the tag keeps a clean tree reproducible.
+  # GIT_SUBMODULES "" skips vstgui, which OPK does not use.
+  include(FetchContent)
+  FetchContent_Declare(vst3sdk
+    GIT_REPOSITORY https://github.com/steinbergmedia/vst3sdk.git
+    GIT_TAG v3.8.1_build_84
+    GIT_SHALLOW TRUE
+    GIT_SUBMODULES ""
+    # Populate only: the add_subdirectory below applies EXCLUDE_FROM_ALL.
+    SOURCE_SUBDIR _opk_vst3sdk_no_subdir)
+  FetchContent_MakeAvailable(vst3sdk)
+  set(OPK_VST3_SDK_DIR "${vst3sdk_SOURCE_DIR}")
+  message(STATUS "OPK: VST3 SDK fetched at ${OPK_VST3_SDK_DIR} (pinned v3.8.1_build_84)")
 endif()
 
 # Build only what OPK needs from the SDK.
@@ -34,6 +45,8 @@ set(OPK_VST3_SUPPORT_SOURCES
 
 if(WIN32)
   list(APPEND OPK_VST3_SUPPORT_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win/WebView2Host.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win/WebView2Host.h"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win/WebView2View.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win/WebView2View.h"
   )
@@ -51,54 +64,21 @@ else()
   target_compile_options(opk_vst3_support PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-# ---------------------------------------------------------------------------
-# WebView2 UI host + JSON bridge + embedded React bundle (Windows).
-# ---------------------------------------------------------------------------
+# Shared WebView2 UI host (opk_webview2, added by the top-level CMake) plus
+# the Windows file dialog used by UI actions.
 if(WIN32)
-  if(NOT EXISTS "${OPK_WEBVIEW2_DIR}/build/native/include/WebView2.h")
-    message(FATAL_ERROR
-      "OPK: WebView2 SDK not found at OPK_WEBVIEW2_DIR='${OPK_WEBVIEW2_DIR}'.\n"
-      "Install Microsoft.Web.WebView2 or pass -DOPK_WEBVIEW2_DIR=<nuget package>.")
-  endif()
-
-  target_include_directories(opk_vst3_support PUBLIC
-    "${OPK_WEBVIEW2_DIR}/build/native/include"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win")
-
-  target_link_libraries(opk_vst3_support PUBLIC
-    "${OPK_WEBVIEW2_DIR}/build/native/x64/WebView2LoaderStatic.lib"
-    ole32 oleaut32 user32 shell32 version comdlg32)
-
-  include(FetchContent)
-  FetchContent_Declare(nlohmann_json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG v3.11.3
-    GIT_SHALLOW TRUE)
-  FetchContent_MakeAvailable(nlohmann_json)
-  target_link_libraries(opk_vst3_support PUBLIC nlohmann_json::nlohmann_json)
-
-  # One shared UI bundle for every OPK plugin: the React app selects the
-  # surface by the plugin id sent in the bridge init message.
-  set(_opk_ui_dist "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/packages/opk-ui/dist/index.html")
-  set(_opk_ui_header "${CMAKE_BINARY_DIR}/generated/OpkUiAssets.h")
-  add_custom_target(opk_ui_assets
-    COMMAND "${CMAKE_COMMAND}"
-      "-DOPK_UI_INPUT=${_opk_ui_dist}"
-      "-DOPK_UI_OUTPUT=${_opk_ui_header}"
-      -P "${CMAKE_CURRENT_SOURCE_DIR}/../../ui/host/win/EmbedUi.cmake"
-    BYPRODUCTS "${_opk_ui_header}"
-    COMMENT "Embedding OPK React UI"
-    VERBATIM)
-  add_dependencies(opk_vst3_support opk_ui_assets)
-  set_source_files_properties("${_opk_ui_header}" PROPERTIES GENERATED TRUE)
-  target_sources(opk_vst3_support PRIVATE "${_opk_ui_header}")
+  target_link_libraries(opk_vst3_support PUBLIC opk_webview2 comdlg32)
 endif()
 
 # ---------------------------------------------------------------------------
-# opk_add_vst3_plugin(<target> NAME <display> ENTRY <cpp> [INCLUDES <dirs...>])
+# opk_add_vst3_plugin(<target> NAME <display> ENTRY <cpp>
+#                     [UI_BUNDLE <index.html>] [INCLUDES <dirs...>])
+#
+# UI_BUNDLE replaces the shared OPK React UI with a plugin-specific single-file
+# HTML bundle (the plugin then implements the whole UI protocol itself).
 # ---------------------------------------------------------------------------
 function(opk_add_vst3_plugin target)
-  cmake_parse_arguments(ARG "" "NAME;ENTRY" "INCLUDES" ${ARGN})
+  cmake_parse_arguments(ARG "" "NAME;ENTRY;UI_BUNDLE" "INCLUDES" ${ARGN})
   if(NOT ARG_ENTRY)
     message(FATAL_ERROR "opk_add_vst3_plugin(${target}): ENTRY is required")
   endif()
@@ -113,6 +93,40 @@ function(opk_add_vst3_plugin target)
   target_link_libraries(${target} PRIVATE opk_vst3_support)
   target_compile_features(${target} PRIVATE cxx_std_20)
   opk_apply_warnings(${target})
+
+  # Exactly one UI bundle per plugin binary: the shared OPK UI by default, or
+  # the plugin's own single-file build.
+  if(ARG_UI_BUNDLE)
+    set(_bundle_cpp "${CMAKE_CURRENT_BINARY_DIR}/${target}_OpkUiBundle.cpp")
+    # Same multi-TU split as the shared bundle: MSVC cannot compile the whole
+    # multi-MB HTML in one translation unit (C1060).
+    set(_bundle_chunks "${OPK_UI_BUNDLE_CHUNKS}")
+    if(NOT _bundle_chunks)
+      set(_bundle_chunks 16)
+    endif()
+    set(_bundle_sources "${_bundle_cpp}")
+    set(_bundle_outputs "${_bundle_cpp}")
+    math(EXPR _bundle_last "${_bundle_chunks} - 1")
+    foreach(_i RANGE 0 ${_bundle_last})
+      set(_chunk "${CMAKE_CURRENT_BINARY_DIR}/${target}_OpkUiBundle_${_i}.cpp")
+      list(APPEND _bundle_sources "${_chunk}")
+      list(APPEND _bundle_outputs "${_chunk}")
+    endforeach()
+    add_custom_command(OUTPUT ${_bundle_outputs}
+      COMMAND "${CMAKE_COMMAND}"
+        "-DOPK_UI_INPUT=${ARG_UI_BUNDLE}"
+        "-DOPK_UI_OUTPUT=${_bundle_cpp}"
+        "-DOPK_UI_CHUNKS=${_bundle_chunks}"
+        -P "${PROJECT_SOURCE_DIR}/ui/host/win/EmbedUi.cmake"
+      DEPENDS "${ARG_UI_BUNDLE}" "${PROJECT_SOURCE_DIR}/ui/host/win/EmbedUi.cmake"
+      COMMENT "Embedding UI bundle for ${target}"
+      VERBATIM)
+    target_sources(${target} PRIVATE ${_bundle_sources})
+    target_include_directories(${target} PRIVATE
+      "${PROJECT_SOURCE_DIR}/ui/host/win")
+  elseif(TARGET opk_ui_bundle_default)
+    target_link_libraries(${target} PRIVATE opk_ui_bundle_default)
+  endif()
 
   # Incremental linking drops a .ilk next to the DLL, inside the bundle.
   if(MSVC)
@@ -142,6 +156,10 @@ target_include_directories(opk_vst3_tests PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/../../examples/hello_analog"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../examples/hello_analog/generated")
 target_link_libraries(opk_vst3_tests PRIVATE opk_vst3_support Catch2::Catch2WithMain)
+# The adapter tests instantiate the WebView host, so they need a UI bundle.
+if(TARGET opk_ui_bundle_default)
+  target_link_libraries(opk_vst3_tests PRIVATE opk_ui_bundle_default)
+endif()
 opk_apply_warnings(opk_vst3_tests)
 list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
 include(Catch)
@@ -156,4 +174,34 @@ opk_add_vst3_plugin(opk_hello_analog
   INCLUDES
     "${CMAKE_CURRENT_SOURCE_DIR}/../../examples/hello_analog"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../examples/hello_analog/generated")
+
+# ---------------------------------------------------------------------------
+# VST3 hosting backend for the app host (module scan, processing, state).
+# ---------------------------------------------------------------------------
+if(TARGET opk_app_host)
+  target_sources(opk_app_host PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../src/app/vst3/Vst3PluginHost.cpp")
+
+  # The Steinberg hosting sources are C++17-era code (char8_t breaks them
+  # under C++20), so they live in a small C++17 library of their own.
+  add_library(opk_vst3_hosting_glue STATIC
+    "${OPK_VST3_SDK_DIR}/public.sdk/source/common/memorystream.cpp"
+    "${OPK_VST3_SDK_DIR}/public.sdk/source/vst/hosting/plugprovider.cpp")
+  if(WIN32)
+    target_sources(opk_vst3_hosting_glue PRIVATE
+      "${OPK_VST3_SDK_DIR}/public.sdk/source/vst/hosting/module_win32.cpp")
+  elseif(APPLE)
+    target_sources(opk_vst3_hosting_glue PRIVATE
+      "${OPK_VST3_SDK_DIR}/public.sdk/source/vst/hosting/module_mac.mm")
+  else()
+    target_sources(opk_vst3_hosting_glue PRIVATE
+      "${OPK_VST3_SDK_DIR}/public.sdk/source/vst/hosting/module_linux.cpp")
+  endif()
+  set_target_properties(opk_vst3_hosting_glue PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON)
+  target_link_libraries(opk_vst3_hosting_glue PUBLIC sdk_hosting)
+
+  target_link_libraries(opk_app_host PRIVATE opk_vst3_hosting_glue)
+endif()
 

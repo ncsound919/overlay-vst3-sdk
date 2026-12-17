@@ -4,11 +4,11 @@ import { formatValue } from '../lib/format';
 
 // Click the readout to type a value. Enter/blur commits, Escape cancels.
 // Typed values are clamped to the parameter range before being sent.
-export function EditableValue({ param }: { param: ParamInfo }) {
+export function EditableValue({ param, disabled = false }: { param: ParamInfo; disabled?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null);
 
   const commit = () => {
-    if (draft === null) return;
+    if (disabled || draft === null) return;
     setDraft(null);
     const parsed = Number.parseFloat(draft);
     if (!Number.isFinite(parsed)) return;
@@ -38,11 +38,19 @@ export function EditableValue({ param }: { param: ParamInfo }) {
     );
   }
 
+  if (disabled) {
+    return (
+      <span className="value-readout is-disabled" aria-label={`${param.name} value: ${formatValue(param)}`}>
+        {formatValue(param)}
+      </span>
+    );
+  }
+
   return (
     <button
       type="button"
       className="value-readout"
-      aria-label={`Edit ${param.name} value`}
+      aria-label={`Edit ${param.name} value: ${formatValue(param)}`}
       title="Click to type a value"
       onPointerDown={(event) => event.stopPropagation()}
       onClick={() => setDraft(param.value.toFixed(2))}

@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-13T22:28:01.391Z",
+  "build_dir": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release",
+  "validator": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-debug\\bin\\validator.exe",
+  "gui": false,
+  "summary": "1 bundles: 1 pass, 0 warn, 0 fail",
+  "bundles": [
+    {
+      "name": "Overlay Reverb",
+      "bundle": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Overlay Reverb.vst3",
+      "verdict": "pass",
+      "checks": [
+        {
+          "id": "bundle",
+          "title": "VST3 bundle",
+          "status": "pass",
+          "summary": "Overlay Reverb 0.1.0 (Overlay Reverb.vst3)"
+        },
+        {
+          "id": "validator",
+          "title": "VST3 SDK validator",
+          "status": "pass",
+          "summary": "47 tests passed",
+          "durationMs": 6205
+        },
+        {
+          "id": "pluginval",
+          "title": "pluginval 5/10",
+          "status": "pass",
+          "summary": "5: PASS, 10: PASS",
+          "durationMs": 19599
+        }
+      ]
+    }
+  ]
+}

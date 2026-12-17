@@ -13,11 +13,13 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <filesystem>
 #include <fstream>
 #include <limits>
 #include <memory>
 #include <new>
 #include <numbers>
+#include <regex>
 #include <set>
 #include <string>
 #include <vector>
@@ -26,6 +28,9 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "MixologyPlugin.h"
+#include "Engine/ChainCompiler.h"
+#include "Engine/ChainVerifier.h"
+#include "Engine/PluginChain.h"
 
 constexpr double kSampleRate = 48000.0;
 constexpr int kBlockSize = 512;
@@ -407,6 +412,371 @@ TEST_CASE ("overlay session has real plugins and an 808 duck", "[session]")
     CHECK (foundDuck);
 }
 
+TEST_CASE ("chain compiler maps techniques to the Overlay six", "[chain]")
+{
+    using namespace mixology;
+
+    std::vector<ChainStepSource> steps;
+    {
+        ChainStepSource s;
+        s.techniqueId = "subtractive_eq_vocal";
+        s.bus = "lead_vocal";
+        s.intensity = 0.8;
+        s.freqHz = 320.0;
+        s.gainDb = -3.5;
+        s.qFactor = 1.8;
+        s.orderWeight = 1;
+        steps.push_back (s);
+    }
+    {
+        ChainStepSource s;
+        s.techniqueId = "parallel_harmonic_crush";
+        s.bus = "lead_vocal";
+        s.intensity = 0.8;
+        s.orderWeight = 2;
+        steps.push_back (s);
+    }
+
+    const auto compiled = compileChain (steps);
+    CHECK (compiled.errors.empty());
+
+    // One insert per plugin, merged across techniques.
+    std::set<std::string> plugins;
+    for (const auto& insert : compiled.inserts)
+        plugins.insert (insert.plugin);
+    CHECK (plugins.size() == compiled.inserts.size());
+    CHECK (plugins.count ("overlay-channel-strip") == 1);
+
+    // Every emitted parameter exists in the plugin and is inside its range.
+    for (const auto& insert : compiled.inserts)
+        for (const auto& [id, value] : insert.params)
+        {
+            double lo = 0.0, hi = 0.0;
+            REQUIRE (lookupPluginParamRange (insert.plugin, id, lo, hi));
+            CHECK (value >= lo);
+            CHECK (value <= hi);
+        }
+
+    // Optional creative inserts stay gated by default.
+    CHECK (plugins.count ("overlay-lo-fi") == 0);
+
+    // Techniques without an Overlay equivalent are reported, not dropped silently.
+    ChainStepSource tune;
+    tune.techniqueId = "waves_tune_realtime";
+    tune.bus = "lead_vocal";
+    tune.intensity = 0.5;
+    const auto skipped = compileChain ({ tune });
+    CHECK (skipped.inserts.empty());
+    CHECK (! skipped.skippedReasons.empty());
+
+    // Every technique compiles on every bus it applies to.
+    for (const auto& tech : techniques())
+        for (const auto bus : tech.applicableTo)
+        {
+            ChainStepSource s;
+            s.techniqueId = tech.id;
+            s.bus = busName (bus);
+            s.intensity = 0.75;
+            s.freqHz = tech.dspFreqHz;
+            s.gainDb = tech.dspGainDb;
+            s.qFactor = tech.dspQFactor;
+            const auto result = compileChain ({ s }, true);
+            CHECK (result.errors.empty());
+        }
+}
+
+namespace
+{
+    class FakeHostedPlugin final : public opk::app::HostedPlugin
+    {
+      public:
+        explicit FakeHostedPlugin (float gain = 1.0f) : gain_ (gain) {}
+
+        const opk::app::PluginDescriptor& descriptor() const noexcept override { return descriptor_; }
+
+        bool prepare (double, int, int, int, std::string*) override
+        {
+            prepared_ = true;
+            return true;
+        }
+        void release() override { prepared_ = false; }
+
+        void process (const opk::ProcessContext&, opk::AudioBlock& audio, std::span<const opk::Event>) noexcept override
+        {
+            if (! prepared_) return;
+            ++processCount_;
+            const float factor = gain_ * appliedParam_.load();
+            for (int ch = 0; ch < audio.numChannels; ++ch)
+                for (int i = 0; i < audio.numFrames; ++i)
+                    audio.channels[ch][i] *= factor;
+        }
+
+        bool saveState (std::vector<std::uint8_t>* state, std::string*) const override
+        {
+            state->assign ({ 0xAB, 0xCD });
+            return true;
+        }
+        bool loadState (std::span<const std::uint8_t> state, std::string*) override
+        {
+            if (! (state.size() == 2 && state[0] == 0xAB)) return false;
+            appliedParam_.store (1.0f); // simulate restoring the saved parameter
+            return true;
+        }
+
+        int parameterCount() const override { return 1; }
+        bool parameterInfo (int index, opk::app::ParameterInfo* info) const override
+        {
+            if (index != 0 || info == nullptr) return false;
+            info->id = 1;
+            info->title = "Gain";
+            info->defaultNormalized = 1.0;
+            return true;
+        }
+        bool setParameter (std::uint32_t id, double normalized) override
+        {
+            if (id != 1) return false;
+            appliedParam_.store (static_cast<float> (normalized));
+            return true;
+        }
+        double getParameter (std::uint32_t) const override { return appliedParam_.load(); }
+        int latencySamples() const override { return 64; }
+
+        int processCount() const { return processCount_; }
+
+      private:
+        opk::app::PluginDescriptor descriptor_ {};
+        float gain_ { 1.0f };
+        std::atomic<float> appliedParam_ { 1.0f };
+        int processCount_ { 0 };
+        bool prepared_ { false };
+    };
+
+    class FakePluginHost final : public opk::app::PluginHost
+    {
+      public:
+        opk::app::PluginScanResult scan (const std::vector<std::string>& modulePaths) override
+        {
+            opk::app::PluginScanResult result;
+            for (const auto& modulePath : modulePaths)
+            {
+                opk::app::PluginDescriptor descriptor;
+                descriptor.modulePath = modulePath;
+                descriptor.name = "Fake " + modulePath;
+                result.plugins.push_back (std::move (descriptor));
+            }
+            return result;
+        }
+
+        std::unique_ptr<opk::app::HostedPlugin> create (const opk::app::PluginDescriptor&, std::string*) override
+        {
+            return std::make_unique<FakeHostedPlugin>();
+        }
+    };
+}
+
+TEST_CASE ("plugin chain hosts, processes and controls plugins", "[chain]")
+{
+    mixology::PluginChain chain (std::make_unique<FakePluginHost>());
+    std::string error;
+
+    REQUIRE (chain.scan ({ "fake-a.vst3", "fake-b.vst3" }, &error));
+    REQUIRE (chain.load ({ "slot-a", "overlay-channel-strip", "fake-a.vst3" }, &error));
+    REQUIRE (chain.load ({ "slot-b", "overlay-master", "fake-b.vst3" }, &error));
+    REQUIRE (chain.prepare (48000.0, 512, 2, &error));
+
+    CHECK (chain.slots().size() == 2);
+    CHECK (chain.availablePlugins().size() == 2);
+    CHECK (chain.totalLatencySamples() == 128);
+    CHECK (chain.slots()[0].parameterCount == 1);
+
+    // A parameter write takes effect on the next process call.
+    REQUIRE (chain.setParameter ("slot-a", 1, 0.5));
+    CHECK (chain.getParameter ("slot-a", 1) == Catch::Approx (0.5));
+    CHECK (chain.getParameter ("slot-b", 1) == Catch::Approx (1.0));
+
+    std::vector<float> left (16, 1.0f), right (16, 1.0f);
+    float* channels[] = { left.data(), right.data() };
+    opk::AudioBlock block { channels, 2, 16 };
+    opk::ProcessContext context {};
+    chain.process (context, block, {});
+
+    // slot-a applies 0.5, slot-b stays unity: the chain is serial.
+    CHECK (left[0] == Catch::Approx (0.5f));
+    CHECK (right[15] == Catch::Approx (0.5f));
+
+    std::vector<std::uint8_t> state;
+    REQUIRE (chain.saveState ("slot-a", &state, &error));
+    REQUIRE (chain.loadState ("slot-a", state, &error));
+    CHECK (! chain.loadState ("missing-slot", state, &error));
+
+    chain.release();
+    CHECK (chain.empty());
+}
+
+TEST_CASE ("chain verifier renders, measures and rolls back", "[chain]")
+{
+    mixology::PluginChain chain (std::make_unique<FakePluginHost>());
+    std::string error;
+    REQUIRE (chain.scan ({ "fake-a.vst3" }, &error));
+    REQUIRE (chain.load ({ "slot-a", "overlay-channel-strip", "fake-a.vst3" }, &error));
+    REQUIRE (chain.prepare (48000.0, 512, 2, &error));
+
+    const int frames = 96000; // 2 s
+    std::vector<float> left (static_cast<std::size_t> (frames));
+    std::vector<float> right (static_cast<std::size_t> (frames));
+    for (int i = 0; i < frames; ++i)
+    {
+        const float v = 0.2f * std::sin (2.0f * 3.14159265f * 220.0f * static_cast<float> (i) / 48000.0f);
+        left[static_cast<std::size_t> (i)] = v;
+        right[static_cast<std::size_t> (i)] = v;
+    }
+
+    const auto pass = mixology::verifyChainRender (chain, left.data(), right.data(), frames, 48000.0);
+    CHECK (pass.ok);
+    CHECK (! pass.rolledBack);
+
+    // A heavy gain cut violates the loudness threshold and must roll back.
+    REQUIRE (chain.setParameter ("slot-a", 1, 0.05));
+    const auto fail = mixology::verifyChainRender (chain, left.data(), right.data(), frames, 48000.0);
+    CHECK (! fail.ok);
+    CHECK (fail.rolledBack);
+    CHECK (! fail.issues.empty());
+    CHECK (chain.getParameter ("slot-a", 1) == Catch::Approx (1.0));
+}
+
+TEST_CASE ("mixology chain config is stored and reported", "[chain]")
+{
+    MixologyPlugin plugin;
+    plugin.prepare ({ 48000.0, 512 });
+
+    const std::string state = plugin.uiAction ("chain_config", "slot-a|overlay-channel-strip|C:\\missing-plugin.vst3");
+    CHECK (state.find ("\"chain\"") != std::string::npos);
+    CHECK (state.find ("\"active\":false") != std::string::npos);
+
+    // A parameter write with no loaded slot is rejected, not fatal.
+    const std::string afterParam = plugin.uiAction ("chain_param", "slot-a|1|0.5");
+    CHECK (! afterParam.empty());
+
+    // The missing module must not crash prepare; the chain stays inactive.
+    plugin.prepare ({ 48000.0, 512 });
+    const std::string cleared = plugin.uiAction ("chain_clear", "");
+    CHECK (cleared.find ("\"chain\"") != std::string::npos);
+}
+
+TEST_CASE ("plugin chain loads the real Overlay plugins", "[chain][.integration]")
+{
+    // Machine-dependent by design: hidden behind [.integration] so the default
+    // suite stays portable. Runs with: opk_mixology_tests "[integration]".
+    struct Target
+    {
+        const char* id;
+        const char* path;
+    };
+    const std::vector<Target> targets {
+        { "overlay-channel-strip", "C:\\Program Files\\Common Files\\VST3\\Overlay Channel Strip.vst3" },
+        { "vocalprep", "C:\\Program Files\\Common Files\\VST3\\Vocal Prep.vst3" },
+        { "overlay-master", "C:\\Program Files\\Common Files\\VST3\\Overlay Master.vst3" },
+        { "overlay-lo-fi", "C:\\Program Files\\Common Files\\VST3\\Overlay Lo-Fi.vst3" },
+        { "overlay-modulator", "C:\\Program Files\\Common Files\\VST3\\Overlay Modulator.vst3" },
+        { "overlay-space", "E:\\VST PLUGINS\\overlay-vst3-sdk\\osse\\opk\\build\\verify-msvc\\VST3\\Release\\Overlay Space.vst3" },
+    };
+
+    std::vector<std::string> paths;
+    for (const auto& target : targets)
+        if (std::filesystem::exists (target.path))
+            paths.push_back (target.path);
+    if (paths.empty())
+    {
+        SUCCEED ("no Overlay VST3 installed on this machine");
+        return;
+    }
+
+    mixology::PluginChain chain;
+    std::string error;
+    REQUIRE (chain.scan (paths, &error));
+    for (const auto& target : targets)
+    {
+        if (! std::filesystem::exists (target.path))
+            continue;
+        std::string loadError;
+        const bool loaded = chain.load ({ target.id, target.id, target.path }, &loadError);
+        INFO (loadError);
+        CHECK (loaded);
+    }
+    REQUIRE (chain.prepare (48000.0, 512, 2, &error));
+    CHECK (chain.totalLatencySamples() >= 0);
+
+    std::vector<float> left (512), right (512);
+    for (int i = 0; i < 512; ++i)
+    {
+        const float v = 0.1f * std::sin (2.0f * 3.14159265f * 440.0f * static_cast<float> (i) / 48000.0f);
+        left[static_cast<std::size_t> (i)] = v;
+        right[static_cast<std::size_t> (i)] = v;
+    }
+    float* channels[] = { left.data(), right.data() };
+    opk::AudioBlock block { channels, 2, 512 };
+    opk::ProcessContext context {};
+    chain.process (context, block, {});
+
+    bool finite = true;
+    for (const float v : left)
+        finite = finite && std::isfinite (v);
+    CHECK (finite);
+
+    // Prove parameter control on the first slot: pick an output/mix-ish param,
+    // push it, and check the next block changes.
+    const auto slotInfos = chain.slots();
+    if (! slotInfos.empty())
+    {
+        const std::string slotId = slotInfos.front().id;
+        opk::app::ParameterInfo chosen {};
+        int chosenScore = -1;
+        for (int i = 0; i < slotInfos.front().parameterCount; ++i)
+        {
+            opk::app::ParameterInfo info {};
+            if (! chain.parameterInfo (slotId, i, &info) || info.isBypass)
+                continue;
+            const int score = std::regex_search (info.title, std::regex ("output|mix|gain|drive|sat", std::regex::icase)) ? 2 : 1;
+            if (score > chosenScore)
+            {
+                chosenScore = score;
+                chosen = info;
+            }
+        }
+        if (chosenScore > 0)
+        {
+            CHECK (chain.setParameter (slotId, chosen.id, 0.5));
+            for (auto& v : left) v = 0.1f;
+            for (auto& v : right) v = 0.1f;
+            chain.process (context, block, {});
+            bool changed = false;
+            for (const float v : left)
+                changed = changed || std::fabs (v - 0.1f) > 1e-6f;
+            CHECK (changed);
+        }
+    }
+
+    chain.release();
+    CHECK (chain.empty());
+
+    // The plugin's own chain path: configure the real plugins, prepare (which
+    // builds the chain and runs the probe verification), and inspect the state.
+    {
+        MixologyPlugin plugin;
+        std::string config;
+        for (const auto& target : targets)
+            if (std::filesystem::exists (target.path))
+                config += std::string (target.id) + "|" + target.id + "|" + target.path + "\n";
+
+        plugin.uiAction ("chain_config", config);
+        plugin.prepare ({ 48000.0, 512 });
+        const std::string state = plugin.uiStateJson();
+        CHECK (state.find ("\"active\":true") != std::string::npos);
+        CHECK (state.find ("\"ran\":true") != std::string::npos);
+        CHECK (state.find ("\"available\"") != std::string::npos);
+    }
+}
+
 TEST_CASE ("ChordStudio bridge is disabled by default", "[bridge]")
 {
     mixology::ChordStudioBridge bridge;
@@ -434,6 +804,22 @@ TEST_CASE ("ChordStudio bridge is disabled by default", "[bridge]")
     CHECK (typed[0].method == "automixApplySession");
     CHECK (typed[1].method == "gen.regenerate");
     CHECK (typed[2].method == "io.export_stems");
+
+    // Direct mixer routes for controlling the other channels.
+    bridge.requestChainState();
+    bridge.addInsert (0, "OverlayChannelStrip");
+    bridge.addMasterInsert ("OverlayMaster");
+    bridge.setTrackMix (0, -6.0, 0.25);
+    bridge.setSlotBypass ("track", 0, 1, true);
+    bridge.setChannelRouting (0, 0, 0, 1);
+    const auto routes = bridge.drain();
+    REQUIRE (routes.size() == 6);
+    CHECK (routes[0].method == "getChainState");
+    CHECK (routes[1].params.at ("pluginID") == "OverlayChannelStrip");
+    CHECK (routes[2].method == "addMasterInsertFromCatalog");
+    CHECK (routes[3].params.at ("gain") == "-6.000000");
+    CHECK (routes[4].params.at ("bypass") == "1");
+    CHECK (routes[5].method == "setChannelRouting");
 }
 
 TEST_CASE ("parameter registry matches the generated schema", "[params]")

@@ -27,7 +27,8 @@ namespace
               gainDb (spec.getD ("gainDb", 0.0)),
               colorDb (spec.getD ("transformerColorDb", 1.2)),
               asym (spec.getD ("stageAsymmetry", 0.02)),
-              osFactor ((int) globalValue (globals, "oversampling", 16.0))
+              osFactor ((int) globalValue (globals, "lineOversampling",
+                                           globalValue (globals, "oversampling", 16.0)))
         {
         }
 

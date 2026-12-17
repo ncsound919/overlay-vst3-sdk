@@ -15,7 +15,7 @@ output gain.
 
 | Piece | Source | Treatment |
 |---|---|---|
-| Parameter set, ranges, defaults, choices | `Source/PluginProcessor.cpp` `createParameterLayout()`, `Source/Ids.h` | Re-expressed in `params.json` (121 parameters) |
+| Parameter set, ranges, defaults, choices | `Source/PluginProcessor.cpp` `createParameterLayout()`, `Source/Ids.h` | Re-expressed in `params.json` (121 parameters, plus 22 preamp controls from Vocal Prep) |
 | Module chain and process order | `Source/PluginProcessor.cpp` `processBlock()` | Mirrored in `src/OverlayLoFiPlugin.h` |
 | `LoFiDsp.h` (walkers, crackle, dropout, predelay, shaping) | `Source/LoFiDsp.h` | Copied to `src/dsp/LoFiDsp.h` |
 | `fx::Biquad` / `BiquadCoeffs` | Overlay shared fx | `src/dsp/Biquad.h` (same RBJ coefficients) |
@@ -45,11 +45,20 @@ and the echo section time/sync/division/feedback/tone/width/duck/mod/ping-pong).
 `codec_disorder` is registered but does not affect the sound - the original
 reads it and never uses it either.
 
+## Preamp (2026-12-15)
+
+The full mic preamp from Vocal Prep runs at the top of the chain, after input gain:
+ten circuit models, drive, 2nd/3rd harmonics, transformer + hysteresis, the 610
+tone stack, the 1073 EQ, low shelf, auto gain, pad/phase and output. The DSP is a
+verbatim copy under `src/preamp/` (4x oversampled). The stage reports a constant
+38-sample latency and a bypass ring keeps the dry path aligned when `pre_on` is off.
+
 ## Parameters
 
-121 parameters, all lowercase OPK IDs, grouped as Drift, Noise, Wobble,
-Distortion, Saturation, Digital, Space, Magnetic, Codec, Echo and Master.
-Ranges, defaults and choice indices match the JUCE plugin.
+143 parameters, all lowercase OPK IDs, grouped as Drift, Noise, Wobble,
+Distortion, Saturation, Digital, Space, Magnetic, Codec, Echo, Master and
+Preamp. Ranges, defaults and choice indices match the JUCE plugin; the 22
+preamp controls come from Vocal Prep.
 
 ## UI
 
@@ -59,9 +68,11 @@ work in place of the bespoke FFT analyser display.
 
 ## Tests
 
-`src/OverlayLoFiPluginTests.cpp`, six Catch2 cases: finite/audible stereo
-render, determinism across instances, neutral-settings passthrough, parameter
-extremes, the real MP3 encode/decode path, and state round-trip.
+`src/OverlayLoFiPluginTests.cpp`, ten Catch2 cases: finite/audible stereo
+render, determinism across instances, neutral-settings passthrough (delayed by
+the reported preamp latency), parameter extremes, the real MP3 encode/decode
+path, state round-trip, preamp parameter ids, preamp render, preamp bypass with
+constant latency, and measured-vs-reported latency for all ten preamp models.
 
 ## Deviations
 
@@ -81,5 +92,5 @@ extremes, the real MP3 encode/decode path, and state round-trip.
 
 - VST3 SDK validator: 47 tests passed, 0 failed.
 - pluginval strictness 5 (GUI included): SUCCESS; strictness 10: SUCCESS.
-- Catch2 suite: 6 cases / 524 assertions, pass (recorded in the plugin README
-  and reproduced with `opk_overlay_lo_fi_tests.exe` on 2026-12-12).
+- Catch2 suite: 10 cases / 547 assertions, pass (recorded in the plugin README
+  and reproduced with `opk_overlay_lo_fi_tests.exe` on 2026-12-15).

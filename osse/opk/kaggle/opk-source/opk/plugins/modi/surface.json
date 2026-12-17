@@ -4,26 +4,1188 @@
   "columns": 12,
   "pages": [
     {
-      "id": "main",
-      "title": "Main",
+      "id": "oscillator",
+      "title": "Oscillator",
       "groups": [
         {
-          "title": "Filter",
-          "span": 6,
+          "title": "Oscillator",
+          "span": 12,
           "widgets": [
             {
-              "kind": "knob",
-              "param": "cutoff"
+              "kind": "select",
+              "param": "osc1_range",
+              "options": [
+                "32'",
+                "16'",
+                "8'",
+                "4'",
+                "2'"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "osc2_range",
+              "options": [
+                "32'",
+                "16'",
+                "8'",
+                "4'",
+                "2'"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "osc3_range",
+              "options": [
+                "32'",
+                "16'",
+                "8'",
+                "4'",
+                "2'"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "osc1_wave",
+              "options": [
+                "Triangle",
+                "Saw",
+                "Square",
+                "Pulse"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "osc2_wave",
+              "options": [
+                "Triangle",
+                "Saw",
+                "Square",
+                "Pulse"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "osc3_wave",
+              "options": [
+                "Triangle",
+                "Saw",
+                "Square",
+                "Pulse"
+              ]
             },
             {
               "kind": "knob",
-              "param": "resonance"
+              "param": "osc2_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "osc3_freq"
+            },
+            {
+              "kind": "toggle",
+              "param": "osc_sync"
+            },
+            {
+              "kind": "knob",
+              "param": "cross_mod"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixer",
+      "title": "Mixer",
+      "groups": [
+        {
+          "title": "Mixer",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mix_osc1"
+            },
+            {
+              "kind": "knob",
+              "param": "mix_osc2"
+            },
+            {
+              "kind": "knob",
+              "param": "mix_osc3"
+            },
+            {
+              "kind": "knob",
+              "param": "mix_noise"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-env",
+      "title": "Filter/Env",
+      "groups": [
+        {
+          "title": "Filter/Env",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "filter_cutoff"
+            },
+            {
+              "kind": "knob",
+              "param": "filter_res"
+            },
+            {
+              "kind": "knob",
+              "param": "filter_drive"
+            },
+            {
+              "kind": "knob",
+              "param": "filter_env"
+            },
+            {
+              "kind": "knob",
+              "param": "filter_keytrack"
+            },
+            {
+              "kind": "knob",
+              "param": "fenv_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "fenv_decay"
+            },
+            {
+              "kind": "knob",
+              "param": "fenv_sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "fenv_release"
+            },
+            {
+              "kind": "knob",
+              "param": "aenv_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "aenv_decay"
+            },
+            {
+              "kind": "knob",
+              "param": "aenv_sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "aenv_release"
+            },
+            {
+              "kind": "knob",
+              "param": "analog_drift"
+            },
+            {
+              "kind": "knob",
+              "param": "master_volume"
+            },
+            {
+              "kind": "select",
+              "param": "filter_type",
+              "options": [
+                "Ladder LP24",
+                "SVF LP12",
+                "SVF BP12",
+                "SVF HP12"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "hpf_cutoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Voice",
+      "groups": [
+        {
+          "title": "Voice",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "transpose"
+            },
+            {
+              "kind": "knob",
+              "param": "voice_count"
+            },
+            {
+              "kind": "knob",
+              "param": "pitch_offset"
+            },
+            {
+              "kind": "knob",
+              "param": "fine_tune"
+            },
+            {
+              "kind": "knob",
+              "param": "legato"
+            },
+            {
+              "kind": "knob",
+              "param": "glide_time"
+            },
+            {
+              "kind": "knob",
+              "param": "bend_range"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lfo-mod",
+      "title": "LFO/Mod",
+      "groups": [
+        {
+          "title": "LFO/Mod 1",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "lfo1_rate"
+            },
+            {
+              "kind": "select",
+              "param": "lfo1_wave",
+              "options": [
+                "Sine",
+                "Tri",
+                "Saw",
+                "Square",
+                "S&H"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "lfo1_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "lfo2_rate"
+            },
+            {
+              "kind": "select",
+              "param": "lfo2_wave",
+              "options": [
+                "Sine",
+                "Tri",
+                "Saw",
+                "Square",
+                "S&H"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "lfo2_depth"
+            },
+            {
+              "kind": "select",
+              "param": "mod1_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod1_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod1_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod2_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod2_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod2_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod3_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod3_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod3_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod4_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod4_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod4_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod5_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod5_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LFO/Mod 2",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod5_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod6_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod6_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod6_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod7_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod7_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod7_amt"
+            },
+            {
+              "kind": "select",
+              "param": "mod8_src",
+              "options": [
+                "Off",
+                "LFO 1",
+                "LFO 2",
+                "Filter Env",
+                "Amp Env",
+                "Velocity",
+                "Key Track",
+                "Drift",
+                "Bend",
+                "Macro 1",
+                "Macro 2",
+                "Macro 3",
+                "Macro 4",
+                "Macro 5",
+                "Macro 6",
+                "Macro 7",
+                "Macro 8"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "mod8_dst",
+              "options": [
+                "Off",
+                "Cutoff",
+                "Resonance",
+                "Drive",
+                "Pitch",
+                "Detune",
+                "Amp",
+                "Pan",
+                "FX LP Cut",
+                "FX Phaser Depth",
+                "FX Delay Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "mod8_amt"
+            },
+            {
+              "kind": "knob",
+              "param": "mod1_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod1_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod2_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod2_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod3_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod3_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod4_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod4_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod5_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod5_lock"
+            }
+          ]
+        },
+        {
+          "title": "LFO/Mod 3",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mod6_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod6_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod7_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod7_lock"
+            },
+            {
+              "kind": "knob",
+              "param": "mod8_offset"
+            },
+            {
+              "kind": "toggle",
+              "param": "mod8_lock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx",
+      "title": "FX",
+      "groups": [
+        {
+          "title": "FX 1",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "fx_delay_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_delay_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_delay_time"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_delay_feedback"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_delay_tone"
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_reverb_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_reverb_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_reverb_size"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_reverb_damp"
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_phaser_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_phaser_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_phaser_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_phaser_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_phaser_fb"
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_flanger_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_flanger_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_flanger_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_flanger_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_flanger_fb"
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_sat_on"
+            }
+          ]
+        },
+        {
+          "title": "FX 2",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "fx_sat_drive"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_sat_tone"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_sat_mix"
+            },
+            {
+              "kind": "select",
+              "param": "fx_sat_mode",
+              "options": [
+                "Tape",
+                "Tube",
+                "Fuzz",
+                "Overdrive"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_filter_on"
+            },
+            {
+              "kind": "select",
+              "param": "fx_filter_type",
+              "options": [
+                "Beasty 24dB",
+                "TB-303 Acid",
+                "SEM StateVar",
+                "MS-20 Scream",
+                "Juno HPF"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_cutoff"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_lp"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_hp"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_res"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_drive"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_filter_mix"
+            },
+            {
+              "kind": "toggle",
+              "param": "fx_chorus_on"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_chorus_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_chorus_rate"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_chorus_depth"
+            },
+            {
+              "kind": "knob",
+              "param": "fx_chorus_tone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth",
+      "title": "Synth",
+      "groups": [
+        {
+          "title": "Synth",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "synth_mode",
+              "options": [
+                "Analog",
+                "FM",
+                "Additive",
+                "Wavefold",
+                "Unison"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "fm_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "fm_index"
+            },
+            {
+              "kind": "knob",
+              "param": "harm_count"
+            },
+            {
+              "kind": "knob",
+              "param": "harm_tilt"
+            },
+            {
+              "kind": "knob",
+              "param": "fold_amount"
+            },
+            {
+              "kind": "knob",
+              "param": "uni_voices"
+            },
+            {
+              "kind": "knob",
+              "param": "uni_detune"
+            },
+            {
+              "kind": "knob",
+              "param": "ana_spread"
+            },
+            {
+              "kind": "knob",
+              "param": "fm_feed"
+            },
+            {
+              "kind": "knob",
+              "param": "harm_odd"
+            },
+            {
+              "kind": "knob",
+              "param": "fold_bias"
+            },
+            {
+              "kind": "knob",
+              "param": "uni_sub"
+            },
+            {
+              "kind": "knob",
+              "param": "ana_pwm"
+            },
+            {
+              "kind": "select",
+              "param": "fm_algo",
+              "options": [
+                "2-OP",
+                "3-OP",
+                "PARALLEL"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "harm_stretch"
+            },
+            {
+              "kind": "knob",
+              "param": "fold_stages"
+            },
+            {
+              "kind": "knob",
+              "param": "uni_phase"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comb-xy",
+      "title": "Comb/XY",
+      "groups": [
+        {
+          "title": "Comb/XY",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "comb_on"
+            },
+            {
+              "kind": "select",
+              "param": "comb_mode",
+              "options": [
+                "Layer",
+                "Ring",
+                "Fold",
+                "Split"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "comb_balance"
+            },
+            {
+              "kind": "knob",
+              "param": "comb_detune"
+            },
+            {
+              "kind": "knob",
+              "param": "comb_spread"
+            },
+            {
+              "kind": "knob",
+              "param": "xy_x"
+            },
+            {
+              "kind": "knob",
+              "param": "xy_y"
+            },
+            {
+              "kind": "select",
+              "param": "xy_x_dst",
+              "options": [
+                "Cutoff",
+                "Detune",
+                "Drive",
+                "Pan",
+                "LFO Rate",
+                "Reverb Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "xy_x_amt"
+            },
+            {
+              "kind": "select",
+              "param": "xy_y_dst",
+              "options": [
+                "Cutoff",
+                "Detune",
+                "Drive",
+                "Pan",
+                "LFO Rate",
+                "Reverb Mix"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "xy_y_amt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arp-macros",
+      "title": "Arp/Macros",
+      "groups": [
+        {
+          "title": "Arp/Macros",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "arp_on"
+            },
+            {
+              "kind": "select",
+              "param": "arp_mode",
+              "options": [
+                "Up",
+                "Down",
+                "Up-Down",
+                "Random",
+                "As Played",
+                "Chord"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "arp_rate",
+              "options": [
+                "1/2",
+                "1/4",
+                "1/8",
+                "1/8T",
+                "1/16",
+                "1/16T",
+                "1/32",
+                "1/4T"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "arp_octaves"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_gate"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_swing"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_steps"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_prob"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_accent"
+            },
+            {
+              "kind": "toggle",
+              "param": "arp_latch"
+            },
+            {
+              "kind": "knob",
+              "param": "arp_bpm"
+            },
+            {
+              "kind": "knob",
+              "param": "macro1"
+            },
+            {
+              "kind": "knob",
+              "param": "macro2"
+            },
+            {
+              "kind": "knob",
+              "param": "macro3"
+            },
+            {
+              "kind": "knob",
+              "param": "macro4"
+            },
+            {
+              "kind": "knob",
+              "param": "macro5"
+            },
+            {
+              "kind": "knob",
+              "param": "macro6"
+            },
+            {
+              "kind": "knob",
+              "param": "macro7"
+            },
+            {
+              "kind": "knob",
+              "param": "macro8"
             }
           ]
         },
         {
           "title": "Output",
-          "span": 6,
+          "span": 12,
           "tone": "inset",
           "widgets": [
             {
@@ -33,10 +1195,76 @@
             {
               "kind": "meter",
               "meter": "out.r"
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "groups": [
+        {
+          "title": "Preset",
+          "span": 12,
+          "widgets": [
             {
-              "kind": "knob",
-              "param": "level"
+              "kind": "preset"
+            }
+          ]
+        },
+        {
+          "title": "XY Pad",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "xy",
+              "param": "xy_x",
+              "paramY": "xy_y"
+            }
+          ]
+        },
+        {
+          "title": "Keyboard",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "keys"
+            }
+          ]
+        },
+        {
+          "title": "CC Automation",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "automation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Analysis",
+      "groups": [
+        {
+          "title": "Scope",
+          "span": 12,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Spectrum",
+          "span": 12,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "spectrum"
             }
           ]
         }

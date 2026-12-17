@@ -14,6 +14,7 @@ export interface ParamDescriptor {
   skew: number;
   smoothMs: number;
   vst3Id: number;
+  options: readonly string[];
   ui: { control: ParamControl; group: string };
 }
 
@@ -37,6 +38,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x1c2cbbc3,
+    options: [],
     ui: { control: "toggle", group: "Noise" },
   },
   {
@@ -50,6 +52,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x6502b1ea,
+    options: ["Vinyl","Hiss","Hum 60","Crackle","Sample","Hum 50","Tape","Radio","VHS","Dust","Static","8-bit Noise"],
     ui: { control: "choice", group: "Noise" },
   },
   {
@@ -63,6 +66,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5c9c2888,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -76,6 +80,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1b653cc2,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -89,6 +94,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x52344ed7,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -102,6 +108,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x25bcd753,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -115,6 +122,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5403ccfe,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -128,6 +136,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x1eb7b2a2,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -141,6 +150,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0xc210c4,
+    options: [],
     ui: { control: "knob", group: "Noise" },
   },
   {
@@ -154,6 +164,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0xbb146c8,
+    options: [],
     ui: { control: "toggle", group: "Wobble" },
   },
   {
@@ -167,6 +178,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x3b17e933,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -180,6 +192,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x37a0b9df,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -193,6 +206,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7528ace2,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -206,6 +220,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5c8a7495,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -219,6 +234,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x44f505f9,
+    options: [],
     ui: { control: "slider", group: "Wobble" },
   },
   {
@@ -232,6 +248,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x2f0c1a58,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -245,6 +262,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x275eb6fe,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -258,6 +276,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5ae217c7,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -271,6 +290,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x7279094d,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -284,6 +304,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x748399cf,
+    options: [],
     ui: { control: "knob", group: "Wobble" },
   },
   {
@@ -297,6 +318,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x78a9b6e4,
+    options: [],
     ui: { control: "toggle", group: "Distortion" },
   },
   {
@@ -310,6 +332,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x3fc7e596,
+    options: ["Tape","Tube","Fold","Clip","Fuzz","Diode","Preamp","Cassette"],
     ui: { control: "choice", group: "Distortion" },
   },
   {
@@ -323,6 +346,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x66e77bab,
+    options: [],
     ui: { control: "knob", group: "Distortion" },
   },
   {
@@ -336,6 +360,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x79a779e0,
+    options: [],
     ui: { control: "knob", group: "Distortion" },
   },
   {
@@ -349,6 +374,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x779e7c5e,
+    options: [],
     ui: { control: "knob", group: "Distortion" },
   },
   {
@@ -362,6 +388,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x3c707015,
+    options: [],
     ui: { control: "slider", group: "Distortion" },
   },
   {
@@ -375,6 +402,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x2f4fcc8b,
+    options: [],
     ui: { control: "knob", group: "Distortion" },
   },
   {
@@ -388,6 +416,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x3a0a46ef,
+    options: ["Focus","Cut"],
     ui: { control: "choice", group: "Distortion" },
   },
   {
@@ -401,6 +430,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x35cda235,
+    options: [],
     ui: { control: "toggle", group: "Digital" },
   },
   {
@@ -414,6 +444,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x388d2c7e,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -427,6 +458,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x69f1756c,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -440,6 +472,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4cce7790,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -453,6 +486,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x43d8558a,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -466,6 +500,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x289db502,
+    options: [],
     ui: { control: "slider", group: "Digital" },
   },
   {
@@ -479,6 +514,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x14c6b27d,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -492,6 +528,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x16d142ff,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -505,6 +542,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x1cf59b64,
+    options: [],
     ui: { control: "toggle", group: "Digital" },
   },
   {
@@ -518,6 +556,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1c41d334,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -531,6 +570,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1c5e41e1,
+    options: [],
     ui: { control: "knob", group: "Digital" },
   },
   {
@@ -544,6 +584,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x1f3cd707,
+    options: [],
     ui: { control: "toggle", group: "Space" },
   },
   {
@@ -557,6 +598,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x64261b94,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -570,6 +612,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6a34d5b6,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -583,6 +626,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4c9eded8,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -596,6 +640,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x735e35aa,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -609,6 +654,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x76c65c58,
+    options: [],
     ui: { control: "slider", group: "Space" },
   },
   {
@@ -622,6 +668,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0xf7e07ce,
+    options: ["Classic","Room","Plate","Spring","Lo-Fi","Hall","Chamber","Bright Hall","Dark Room","Tape Verb","Ambient","Cathedral","Studio","Gated","Vinyl Room","Wide Plate","Small Room","Large Hall","Spring Bright","Plate Dark","Ambience","Lo-Fi Spring","Cassette Space","Gated Plate"],
     ui: { control: "choice", group: "Space" },
   },
   {
@@ -635,6 +682,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0xaee07e7,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -648,6 +696,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x62ddc16a,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -661,6 +710,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x64e851ec,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -674,6 +724,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x2739eb1b,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -687,6 +738,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6b3494bd,
+    options: [],
     ui: { control: "knob", group: "Space" },
   },
   {
@@ -700,6 +752,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x61d72b6d,
+    options: [],
     ui: { control: "toggle", group: "Magnetic" },
   },
   {
@@ -713,6 +766,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x78ea7597,
+    options: [],
     ui: { control: "knob", group: "Magnetic" },
   },
   {
@@ -726,6 +780,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4b6851ea,
+    options: [],
     ui: { control: "knob", group: "Magnetic" },
   },
   {
@@ -739,6 +794,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x40d77ffa,
+    options: [],
     ui: { control: "slider", group: "Magnetic" },
   },
   {
@@ -752,6 +808,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x12f3ace8,
+    options: [],
     ui: { control: "knob", group: "Magnetic" },
   },
   {
@@ -765,6 +822,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x12ee2940,
+    options: [],
     ui: { control: "toggle", group: "Magnetic" },
   },
   {
@@ -778,6 +836,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x57279f16,
+    options: [],
     ui: { control: "knob", group: "Magnetic" },
   },
   {
@@ -791,6 +850,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7a22beb4,
+    options: [],
     ui: { control: "knob", group: "Magnetic" },
   },
   {
@@ -804,6 +864,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x7275027,
+    options: ["Magnetic","Codec"],
     ui: { control: "choice", group: "Magnetic" },
   },
   {
@@ -817,6 +878,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0xcc32fdb,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -830,6 +892,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7fcbef58,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -843,6 +906,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x56c893a,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -856,6 +920,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5b6caae0,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -869,6 +934,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5e639912,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -882,6 +948,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x227b4945,
+    options: ["Repeat","Freeze","Loss","PLC","Spectral"],
     ui: { control: "choice", group: "Codec" },
   },
   {
@@ -895,6 +962,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x81d456b,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -908,6 +976,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6eb9c6af,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -921,6 +990,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x50477cc8,
+    options: [],
     ui: { control: "slider", group: "Codec" },
   },
   {
@@ -934,6 +1004,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4a0f7481,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -947,6 +1018,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1094fb91,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -960,6 +1032,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x653e6ce4,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -973,6 +1046,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x6b679bbd,
+    options: [],
     ui: { control: "toggle", group: "Codec" },
   },
   {
@@ -986,6 +1060,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x5a0b1bac,
+    options: ["Stereo","Joint","Mono"],
     ui: { control: "choice", group: "Codec" },
   },
   {
@@ -999,6 +1074,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x98058de,
+    options: [],
     ui: { control: "toggle", group: "Codec" },
   },
   {
@@ -1012,6 +1088,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x12b8fd26,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -1025,6 +1102,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x7197018a,
+    options: ["Perceptual","Flat"],
     ui: { control: "choice", group: "Codec" },
   },
   {
@@ -1038,6 +1116,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x20466fda,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -1051,6 +1130,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x624d3a6,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -1064,6 +1144,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x62068ecb,
+    options: ["Simulation","MP3"],
     ui: { control: "choice", group: "Codec" },
   },
   {
@@ -1077,6 +1158,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4358fd5b,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -1090,6 +1172,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x4a31587a,
+    options: [],
     ui: { control: "knob", group: "Codec" },
   },
   {
@@ -1103,6 +1186,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x34a4c6cc,
+    options: [],
     ui: { control: "toggle", group: "Echo" },
   },
   {
@@ -1116,6 +1200,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.5,
     smoothMs: 20,
     vst3Id: 0x709e76f8,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1129,6 +1214,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0xda66a1e,
+    options: ["ms","Tempo"],
     ui: { control: "choice", group: "Echo" },
   },
   {
@@ -1142,6 +1228,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x367deffc,
+    options: ["1/16","1/8","1/8D","1/8T","1/4","1/4D","1/4T","3/8","1/2","3/4","1/1"],
     ui: { control: "choice", group: "Echo" },
   },
   {
@@ -1155,6 +1242,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4d992a0e,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1168,6 +1256,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x691500dd,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1181,6 +1270,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x45b392eb,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1194,6 +1284,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x405b13fd,
+    options: [],
     ui: { control: "slider", group: "Echo" },
   },
   {
@@ -1207,6 +1298,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x244186a4,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1220,6 +1312,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x405696cf,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1233,6 +1326,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5893ed4c,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1246,6 +1340,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x651e83f9,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1259,6 +1354,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x5f13ed2b,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1272,6 +1368,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x704b351b,
+    options: [],
     ui: { control: "knob", group: "Echo" },
   },
   {
@@ -1285,6 +1382,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x47482875,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1298,6 +1396,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4b08d262,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1311,6 +1410,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x5c714e81,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1324,6 +1424,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x15876e1f,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1337,6 +1438,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x79a94f04,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1350,6 +1452,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6beaf9cf,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1363,6 +1466,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x21632dd,
+    options: [],
     ui: { control: "toggle", group: "Master" },
   },
   {
@@ -1376,6 +1480,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x5980f301,
+    options: ["Tilt","Mid","Lo-Fi Speaker"],
     ui: { control: "choice", group: "Master" },
   },
   {
@@ -1389,6 +1494,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x3c02cf3a,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1402,6 +1508,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.4,
     smoothMs: 20,
     vst3Id: 0x38badb7e,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1415,6 +1522,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x111a9dc3,
+    options: ["Soft","Hard"],
     ui: { control: "choice", group: "Master" },
   },
   {
@@ -1428,6 +1536,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x7e0b9aff,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1441,6 +1550,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x27f88d8d,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1454,6 +1564,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x53118efb,
+    options: [],
     ui: { control: "knob", group: "Master" },
   },
   {
@@ -1467,6 +1578,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x35ddcd2c,
+    options: [],
     ui: { control: "toggle", group: "Drift" },
   },
   {
@@ -1480,6 +1592,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x2dfe128d,
+    options: [],
     ui: { control: "knob", group: "Drift" },
   },
   {
@@ -1493,6 +1606,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 0.5,
     smoothMs: 20,
     vst3Id: 0x47b66c73,
+    options: [],
     ui: { control: "knob", group: "Drift" },
   },
   {
@@ -1506,6 +1620,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0xc8ff9e9,
+    options: [],
     ui: { control: "knob", group: "Drift" },
   },
   {
@@ -1519,6 +1634,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4d2081dd,
+    options: [],
     ui: { control: "slider", group: "Drift" },
   },
   {
@@ -1532,6 +1648,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x4bef49e1,
+    options: [],
     ui: { control: "toggle", group: "Saturation" },
   },
   {
@@ -1545,6 +1662,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 0,
     vst3Id: 0x6114a485,
+    options: ["Neve BA283","API 2520","Avalon M5","SSL 4000E","REDD EF86","REDD 6DJ8"],
     ui: { control: "choice", group: "Saturation" },
   },
   {
@@ -1558,6 +1676,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x1f0eed54,
+    options: [],
     ui: { control: "knob", group: "Saturation" },
   },
   {
@@ -1571,6 +1690,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x18912181,
+    options: [],
     ui: { control: "knob", group: "Saturation" },
   },
   {
@@ -1584,6 +1704,7 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x6eaa985b,
+    options: [],
     ui: { control: "knob", group: "Saturation" },
   },
   {
@@ -1597,11 +1718,320 @@ export const PARAMS: readonly ParamDescriptor[] = [
     skew: 1,
     smoothMs: 20,
     vst3Id: 0x4b5d7a7e,
+    options: [],
     ui: { control: "slider", group: "Saturation" },
+  },
+  {
+    id: "pre_on",
+    name: "Preamp On",
+    unit: "",
+    kind: "bool",
+    min: 0,
+    max: 1,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x4ade4516,
+    options: [],
+    ui: { control: "toggle", group: "Preamp" },
+  },
+  {
+    id: "pre_model",
+    name: "Pre Model",
+    unit: "",
+    kind: "choice",
+    min: 0,
+    max: 9,
+    default: 1,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0xcfbc098,
+    options: ["Clean","Warm","Iron","Tube","Tube2","Tape","Transformer","Console","610","1073"],
+    ui: { control: "choice", group: "Preamp" },
+  },
+  {
+    id: "pre_trafo",
+    name: "Transformer",
+    unit: "%",
+    kind: "continuous",
+    min: 0,
+    max: 100,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x54a9e8db,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_hyst",
+    name: "Hysteresis",
+    unit: "%",
+    kind: "continuous",
+    min: 0,
+    max: 100,
+    default: 50,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x325a7bb7,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_h2",
+    name: "2nd Harmonic",
+    unit: "%",
+    kind: "continuous",
+    min: 0,
+    max: 100,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0xdb9201,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_h3",
+    name: "3rd Harmonic",
+    unit: "%",
+    kind: "continuous",
+    min: 0,
+    max: 100,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x7fdb906e,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_out",
+    name: "Output",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x4fcffc4d,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_auto",
+    name: "Auto Gain",
+    unit: "",
+    kind: "bool",
+    min: 0,
+    max: 1,
+    default: 1,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x40e7fc80,
+    options: [],
+    ui: { control: "toggle", group: "Preamp" },
+  },
+  {
+    id: "pre_pad",
+    name: "Pre Pad",
+    unit: "",
+    kind: "bool",
+    min: 0,
+    max: 1,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x767f2fdc,
+    options: [],
+    ui: { control: "toggle", group: "Preamp" },
+  },
+  {
+    id: "pre_phase",
+    name: "Pre Phase",
+    unit: "",
+    kind: "bool",
+    min: 0,
+    max: 1,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x3048cce6,
+    options: [],
+    ui: { control: "toggle", group: "Preamp" },
+  },
+  {
+    id: "pre_gain",
+    name: "Pre Gain",
+    unit: "dB",
+    kind: "continuous",
+    min: 0,
+    max: 24,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x7edcef94,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_char",
+    name: "Drive",
+    unit: "%",
+    kind: "continuous",
+    min: 0,
+    max: 100,
+    default: 35,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x1cbf8073,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_low_freq",
+    name: "Pre Low Freq",
+    unit: "Hz",
+    kind: "continuous",
+    min: 30,
+    max: 200,
+    default: 120,
+    skew: 1.089873307251531,
+    smoothMs: 0,
+    vst3Id: 0x74899666,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_low_gain",
+    name: "Pre Low Gain",
+    unit: "dB",
+    kind: "continuous",
+    min: -6,
+    max: 6,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x499c856f,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_tone_lo_f",
+    name: "610 Low Freq",
+    unit: "",
+    kind: "choice",
+    min: 0,
+    max: 2,
+    default: 1,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x1286e08c,
+    options: ["70 Hz","100 Hz","200 Hz"],
+    ui: { control: "choice", group: "Preamp" },
+  },
+  {
+    id: "pre_tone_lo_g",
+    name: "610 Low Gain",
+    unit: "dB",
+    kind: "continuous",
+    min: -9,
+    max: 9,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x1386e21f,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_tone_hi_f",
+    name: "610 High Freq",
+    unit: "",
+    kind: "choice",
+    min: 0,
+    max: 2,
+    default: 1,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x550ee7fe,
+    options: ["4.5 kHz","7 kHz","10 kHz"],
+    ui: { control: "choice", group: "Preamp" },
+  },
+  {
+    id: "pre_tone_hi_g",
+    name: "610 High Gain",
+    unit: "dB",
+    kind: "continuous",
+    min: -9,
+    max: 9,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x560ee991,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_eq_lo_g",
+    name: "1073 LF",
+    unit: "dB",
+    kind: "continuous",
+    min: -16,
+    max: 16,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x3d94b8fd,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_eq_mid_f",
+    name: "1073 MF Freq",
+    unit: "",
+    kind: "choice",
+    min: 0,
+    max: 5,
+    default: 2,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x4883bb1,
+    options: ["360 Hz","700 Hz","1.6 kHz","3.2 kHz","4.8 kHz","7.2 kHz"],
+    ui: { control: "choice", group: "Preamp" },
+  },
+  {
+    id: "pre_eq_mid_g",
+    name: "1073 MF Gain",
+    unit: "dB",
+    kind: "continuous",
+    min: -18,
+    max: 18,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x3883a1e,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
+  },
+  {
+    id: "pre_eq_hi_g",
+    name: "1073 HF",
+    unit: "dB",
+    kind: "continuous",
+    min: -16,
+    max: 16,
+    default: 0,
+    skew: 1,
+    smoothMs: 0,
+    vst3Id: 0x77505d33,
+    options: [],
+    ui: { control: "knob", group: "Preamp" },
   },
 ] as const;
 
-export const PARAM_IDS = ["noise_on", "noise_type", "noise_level", "noise_tone", "noise_follow", "noise_duck", "noise_pre_post", "noise_cut_lo", "noise_cut_hi", "wobble_on", "wobble_balance", "wobble_rate", "wobble_depth", "wobble_stereo", "wobble_mix", "wobble_flutter_rate", "wobble_shape", "wobble_warp", "wobble_focus_lo", "wobble_focus_hi", "distort_on", "distort_mode", "distort_drive", "distort_lo", "distort_hi", "distort_mix", "distort_overload", "distort_cut", "digital_on", "digital_rate", "digital_bits", "digital_balance", "digital_smooth", "digital_mix", "digital_lo", "digital_hi", "digital_cut", "digital_drive", "digital_sputter", "space_on", "space_decay", "space_predelay", "space_damping", "space_width", "space_mix", "space_type", "space_duck", "space_focus_lo", "space_focus_hi", "space_stretch", "space_pan", "magnetic_on", "magnetic_wear", "magnetic_flutter", "magnetic_mix", "magnetic_dropouts", "magnetic_stereo", "magnetic_rate", "magnetic_tone", "magnetic_mode", "codec_quality", "codec_noise", "codec_width", "codec_lossy_formant", "codec_dropouts", "codec_dropout_mode", "codec_stretch", "codec_blur", "codec_mix", "codec_speed", "codec_gate", "codec_jitter", "codec_auto_gain", "codec_stereo_mode", "codec_inverse", "codec_cut", "codec_weighting", "codec_disorder", "codec_smear", "codec_algorithm", "codec_bitrate", "codec_focus_lo", "echo_on", "echo_time", "echo_sync", "echo_div", "echo_feedback", "echo_tone", "echo_width", "echo_mix", "echo_duck", "echo_mod", "echo_ping_pong", "echo_cut_lo", "echo_cut_hi", "echo_smooth", "magnitude", "flux", "tone", "width", "output", "input_gain", "eq_on", "tone_mode", "low_cut", "high_cut", "cut_slope", "width_in", "compress", "clip", "drift_on", "drift_amount", "drift_rate", "drift_stereo", "drift_mix", "sat_on", "sat_model", "sat_second", "sat_third", "sat_gain", "sat_mix"] as const;
+export const PARAM_IDS = ["noise_on", "noise_type", "noise_level", "noise_tone", "noise_follow", "noise_duck", "noise_pre_post", "noise_cut_lo", "noise_cut_hi", "wobble_on", "wobble_balance", "wobble_rate", "wobble_depth", "wobble_stereo", "wobble_mix", "wobble_flutter_rate", "wobble_shape", "wobble_warp", "wobble_focus_lo", "wobble_focus_hi", "distort_on", "distort_mode", "distort_drive", "distort_lo", "distort_hi", "distort_mix", "distort_overload", "distort_cut", "digital_on", "digital_rate", "digital_bits", "digital_balance", "digital_smooth", "digital_mix", "digital_lo", "digital_hi", "digital_cut", "digital_drive", "digital_sputter", "space_on", "space_decay", "space_predelay", "space_damping", "space_width", "space_mix", "space_type", "space_duck", "space_focus_lo", "space_focus_hi", "space_stretch", "space_pan", "magnetic_on", "magnetic_wear", "magnetic_flutter", "magnetic_mix", "magnetic_dropouts", "magnetic_stereo", "magnetic_rate", "magnetic_tone", "magnetic_mode", "codec_quality", "codec_noise", "codec_width", "codec_lossy_formant", "codec_dropouts", "codec_dropout_mode", "codec_stretch", "codec_blur", "codec_mix", "codec_speed", "codec_gate", "codec_jitter", "codec_auto_gain", "codec_stereo_mode", "codec_inverse", "codec_cut", "codec_weighting", "codec_disorder", "codec_smear", "codec_algorithm", "codec_bitrate", "codec_focus_lo", "echo_on", "echo_time", "echo_sync", "echo_div", "echo_feedback", "echo_tone", "echo_width", "echo_mix", "echo_duck", "echo_mod", "echo_ping_pong", "echo_cut_lo", "echo_cut_hi", "echo_smooth", "magnitude", "flux", "tone", "width", "output", "input_gain", "eq_on", "tone_mode", "low_cut", "high_cut", "cut_slope", "width_in", "compress", "clip", "drift_on", "drift_amount", "drift_rate", "drift_stereo", "drift_mix", "sat_on", "sat_model", "sat_second", "sat_third", "sat_gain", "sat_mix", "pre_on", "pre_model", "pre_trafo", "pre_hyst", "pre_h2", "pre_h3", "pre_out", "pre_auto", "pre_pad", "pre_phase", "pre_gain", "pre_char", "pre_low_freq", "pre_low_gain", "pre_tone_lo_f", "pre_tone_lo_g", "pre_tone_hi_f", "pre_tone_hi_g", "pre_eq_lo_g", "pre_eq_mid_f", "pre_eq_mid_g", "pre_eq_hi_g"] as const;
 export type ParamId = (typeof PARAM_IDS)[number];
 
 export const PARAM_BY_ID: Readonly<Record<string, ParamDescriptor>> = Object.fromEntries(

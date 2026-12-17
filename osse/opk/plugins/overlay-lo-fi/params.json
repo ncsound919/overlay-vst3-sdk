@@ -1720,6 +1720,345 @@
         "control": "slider",
         "group": "Saturation"
       }
+    },
+    {
+      "id": "pre_on",
+      "name": "Preamp On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_model",
+      "name": "Pre Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 9,
+      "default": 1,
+      "options": [
+        "Clean",
+        "Warm",
+        "Iron",
+        "Tube",
+        "Tube2",
+        "Tape",
+        "Transformer",
+        "Console",
+        "610",
+        "1073"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_trafo",
+      "name": "Transformer",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_hyst",
+      "name": "Hysteresis",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_h2",
+      "name": "2nd Harmonic",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_h3",
+      "name": "3rd Harmonic",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_out",
+      "name": "Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_auto",
+      "name": "Auto Gain",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_pad",
+      "name": "Pre Pad",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_phase",
+      "name": "Pre Phase",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_gain",
+      "name": "Pre Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_char",
+      "name": "Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_low_freq",
+      "name": "Pre Low Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 30,
+      "max": 200,
+      "default": 120,
+      "skew": 1.089873307251531,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_low_gain",
+      "name": "Pre Low Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_lo_f",
+      "name": "610 Low Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "options": [
+        "70 Hz",
+        "100 Hz",
+        "200 Hz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_lo_g",
+      "name": "610 Low Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -9,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_hi_f",
+      "name": "610 High Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "options": [
+        "4.5 kHz",
+        "7 kHz",
+        "10 kHz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_hi_g",
+      "name": "610 High Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -9,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_lo_g",
+      "name": "1073 LF",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -16,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_mid_f",
+      "name": "1073 MF Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 2,
+      "options": [
+        "360 Hz",
+        "700 Hz",
+        "1.6 kHz",
+        "3.2 kHz",
+        "4.8 kHz",
+        "7.2 kHz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_mid_g",
+      "name": "1073 MF Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_hi_g",
+      "name": "1073 HF",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -16,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     }
   ],
   "meters": [

@@ -6,8 +6,8 @@ import { METERS as meters1, PLUGIN as meta1, PARAMS as params1 } from './opk-par
 import { SURFACE as surface1 } from './opk-surface.tone-wheel.generated';
 import { METERS as meters2, PLUGIN as meta2, PARAMS as params2 } from './opk-params.ve-1-vinyl.generated';
 import { SURFACE as surface2 } from './opk-surface.ve-1-vinyl.generated';
-import { METERS as meters3, PLUGIN as meta3, PARAMS as params3 } from './opk-params.overlay-reverb.generated';
-import { SURFACE as surface3 } from './opk-surface.overlay-reverb.generated';
+import { METERS as meters3, PLUGIN as meta3, PARAMS as params3 } from './opk-params.overlay-space.generated';
+import { SURFACE as surface3 } from './opk-surface.overlay-space.generated';
 import { METERS as meters4, PLUGIN as meta4, PARAMS as params4 } from './opk-params.overlay-modulator.generated';
 import { SURFACE as surface4 } from './opk-surface.overlay-modulator.generated';
 import { METERS as meters5, PLUGIN as meta5, PARAMS as params5 } from './opk-params.ambios-pad.generated';
@@ -20,99 +20,102 @@ import { METERS as meters8, PLUGIN as meta8, PARAMS as params8 } from './opk-par
 import { SURFACE as surface8 } from './opk-surface.overlay-channel-strip.generated';
 import { METERS as meters9, PLUGIN as meta9, PARAMS as params9 } from './opk-params.beasty.generated';
 import { SURFACE as surface9 } from './opk-surface.beasty.generated';
-import { METERS as meters10, PLUGIN as meta10, PARAMS as params10 } from './opk-params.temporal-delay.generated';
-import { SURFACE as surface10 } from './opk-surface.temporal-delay.generated';
-import { METERS as meters11, PLUGIN as meta11, PARAMS as params11 } from './opk-params.modi.generated';
-import { SURFACE as surface11 } from './opk-surface.modi.generated';
-import { METERS as meters12, PLUGIN as meta12, PARAMS as params12 } from './opk-params.overlay-lo-fi.generated';
-import { SURFACE as surface12 } from './opk-surface.overlay-lo-fi.generated';
-import { METERS as meters13, PLUGIN as meta13, PARAMS as params13 } from './opk-params.overlay-master.generated';
-import { SURFACE as surface13 } from './opk-surface.overlay-master.generated';
-import { METERS as meters14, PLUGIN as meta14, PARAMS as params14 } from './opk-params.aero-amp.generated';
-import { SURFACE as surface14 } from './opk-surface.aero-amp.generated';
-import { METERS as meters15, PLUGIN as meta15, PARAMS as params15 } from './opk-params.self-synth.generated';
-import { SURFACE as surface15 } from './opk-surface.self-synth.generated';
-import { METERS as meters16, PLUGIN as meta16, PARAMS as params16 } from './opk-params.overlay-delay.generated';
-import { SURFACE as surface16 } from './opk-surface.overlay-delay.generated';
-import { METERS as meters17, PLUGIN as meta17, PARAMS as params17 } from './opk-params.beat-house.generated';
-import { SURFACE as surface17 } from './opk-surface.beat-house.generated';
-import { METERS as meters18, PLUGIN as meta18, PARAMS as params18 } from './opk-params.mpc-3000.generated';
-import { SURFACE as surface18 } from './opk-surface.mpc-3000.generated';
-import { METERS as meters19, PLUGIN as meta19, PARAMS as params19 } from './opk-params.chop-station.generated';
-import { SURFACE as surface19 } from './opk-surface.chop-station.generated';
-import { METERS as meters20, PLUGIN as meta20, PARAMS as params20 } from './opk-params.nexus-reverb.generated';
-import { SURFACE as surface20 } from './opk-surface.nexus-reverb.generated';
-import { METERS as meters21, PLUGIN as meta21, PARAMS as params21 } from './opk-params.supa-level.generated';
-import { SURFACE as surface21 } from './opk-surface.supa-level.generated';
-import { METERS as meters22, PLUGIN as meta22, PARAMS as params22 } from './opk-params.vocal-prep.generated';
-import { SURFACE as surface22 } from './opk-surface.vocal-prep.generated';
-import { METERS as meters23, PLUGIN as meta23, PARAMS as params23 } from './opk-params.wavechip.generated';
-import { SURFACE as surface23 } from './opk-surface.wavechip.generated';
-import { METERS as meters24, PLUGIN as meta24, PARAMS as params24 } from './opk-params.stringer.generated';
-import { SURFACE as surface24 } from './opk-surface.stringer.generated';
-import { METERS as meters25, PLUGIN as meta25, PARAMS as params25 } from './opk-params.designer-808.generated';
-import { SURFACE as surface25 } from './opk-surface.designer-808.generated';
-import { METERS as meters26, PLUGIN as meta26, PARAMS as params26 } from './opk-params.effecto.generated';
-import { SURFACE as surface26 } from './opk-surface.effecto.generated';
-import { METERS as meters27, PLUGIN as meta27, PARAMS as params27 } from './opk-params.mixology.generated';
-import { SURFACE as surface27 } from './opk-surface.mixology.generated';
-import { METERS as meters28, PLUGIN as meta28, PARAMS as params28 } from './opk-params.chord-studio-rompler.generated';
-import { SURFACE as surface28 } from './opk-surface.chord-studio-rompler.generated';
-import { METERS as meters29, PLUGIN as meta29, PARAMS as params29 } from './opk-params.custom-studio-tape.generated';
-import { SURFACE as surface29 } from './opk-surface.custom-studio-tape.generated';
-import { METERS as meters30, PLUGIN as meta30, PARAMS as params30 } from './opk-params.percussion.generated';
-import { SURFACE as surface30 } from './opk-surface.percussion.generated';
-import { METERS as meters31, PLUGIN as meta31, PARAMS as params31 } from './opk-params.supersynth.generated';
-import { SURFACE as surface31 } from './opk-surface.supersynth.generated';
-import { METERS as meters32, PLUGIN as meta32, PARAMS as params32 } from './opk-params.mellotron.generated';
-import { SURFACE as surface32 } from './opk-surface.mellotron.generated';
-import { METERS as meters33, PLUGIN as meta33, PARAMS as params33 } from './opk-params.drumcore.generated';
-import { SURFACE as surface33 } from './opk-surface.drumcore.generated';
-import { METERS as meters34, PLUGIN as meta34, PARAMS as params34 } from './opk-params.smokinmelody.generated';
-import { SURFACE as surface34 } from './opk-surface.smokinmelody.generated';
-import { METERS as meters35, PLUGIN as meta35, PARAMS as params35 } from './opk-params.nc-sound-hub.generated';
-import { SURFACE as surface35 } from './opk-surface.nc-sound-hub.generated';
+import { METERS as meters10, PLUGIN as meta10, PARAMS as params10 } from './opk-params.modi.generated';
+import { SURFACE as surface10 } from './opk-surface.modi.generated';
+import { METERS as meters11, PLUGIN as meta11, PARAMS as params11 } from './opk-params.overlay-lo-fi.generated';
+import { SURFACE as surface11 } from './opk-surface.overlay-lo-fi.generated';
+import { METERS as meters12, PLUGIN as meta12, PARAMS as params12 } from './opk-params.overlay-master.generated';
+import { SURFACE as surface12 } from './opk-surface.overlay-master.generated';
+import { METERS as meters13, PLUGIN as meta13, PARAMS as params13 } from './opk-params.aero-amp.generated';
+import { SURFACE as surface13 } from './opk-surface.aero-amp.generated';
+import { METERS as meters14, PLUGIN as meta14, PARAMS as params14 } from './opk-params.self-synth.generated';
+import { SURFACE as surface14 } from './opk-surface.self-synth.generated';
+import { METERS as meters15, PLUGIN as meta15, PARAMS as params15 } from './opk-params.beat-house.generated';
+import { SURFACE as surface15 } from './opk-surface.beat-house.generated';
+import { METERS as meters16, PLUGIN as meta16, PARAMS as params16 } from './opk-params.mpc-3000.generated';
+import { SURFACE as surface16 } from './opk-surface.mpc-3000.generated';
+import { METERS as meters17, PLUGIN as meta17, PARAMS as params17 } from './opk-params.chop-station.generated';
+import { SURFACE as surface17 } from './opk-surface.chop-station.generated';
+import { METERS as meters18, PLUGIN as meta18, PARAMS as params18 } from './opk-params.vocal-prep.generated';
+import { SURFACE as surface18 } from './opk-surface.vocal-prep.generated';
+import { METERS as meters19, PLUGIN as meta19, PARAMS as params19 } from './opk-params.wavechip.generated';
+import { SURFACE as surface19 } from './opk-surface.wavechip.generated';
+import { METERS as meters20, PLUGIN as meta20, PARAMS as params20 } from './opk-params.stringer.generated';
+import { SURFACE as surface20 } from './opk-surface.stringer.generated';
+import { METERS as meters21, PLUGIN as meta21, PARAMS as params21 } from './opk-params.designer-808.generated';
+import { SURFACE as surface21 } from './opk-surface.designer-808.generated';
+import { METERS as meters22, PLUGIN as meta22, PARAMS as params22 } from './opk-params.effecto.generated';
+import { SURFACE as surface22 } from './opk-surface.effecto.generated';
+import { METERS as meters23, PLUGIN as meta23, PARAMS as params23 } from './opk-params.mixology.generated';
+import { SURFACE as surface23 } from './opk-surface.mixology.generated';
+import { METERS as meters24, PLUGIN as meta24, PARAMS as params24 } from './opk-params.chord-studio-rompler.generated';
+import { SURFACE as surface24 } from './opk-surface.chord-studio-rompler.generated';
+import { METERS as meters25, PLUGIN as meta25, PARAMS as params25 } from './opk-params.custom-studio-tape.generated';
+import { SURFACE as surface25 } from './opk-surface.custom-studio-tape.generated';
+import { METERS as meters26, PLUGIN as meta26, PARAMS as params26 } from './opk-params.percussion.generated';
+import { SURFACE as surface26 } from './opk-surface.percussion.generated';
+import { METERS as meters27, PLUGIN as meta27, PARAMS as params27 } from './opk-params.supersynth.generated';
+import { SURFACE as surface27 } from './opk-surface.supersynth.generated';
+import { METERS as meters28, PLUGIN as meta28, PARAMS as params28 } from './opk-params.mellotron.generated';
+import { SURFACE as surface28 } from './opk-surface.mellotron.generated';
+import { METERS as meters29, PLUGIN as meta29, PARAMS as params29 } from './opk-params.drumcore.generated';
+import { SURFACE as surface29 } from './opk-surface.drumcore.generated';
+import { METERS as meters30, PLUGIN as meta30, PARAMS as params30 } from './opk-params.smokinmelody.generated';
+import { SURFACE as surface30 } from './opk-surface.smokinmelody.generated';
+import { METERS as meters31, PLUGIN as meta31, PARAMS as params31 } from './opk-params.nc-sound-hub.generated';
+import { SURFACE as surface31 } from './opk-surface.nc-sound-hub.generated';
+import { METERS as meters32, PLUGIN as meta32, PARAMS as params32 } from './opk-params.perry-synth.generated';
+import { SURFACE as surface32 } from './opk-surface.perry-synth.generated';
+import { METERS as meters33, PLUGIN as meta33, PARAMS as params33 } from './opk-params.supercomp.generated';
+import { SURFACE as surface33 } from './opk-surface.supercomp.generated';
+import { METERS as meters34, PLUGIN as meta34, PARAMS as params34 } from './opk-params.overlay-80.generated';
+import { SURFACE as surface34 } from './opk-surface.overlay-80.generated';
+import { METERS as meters35, PLUGIN as meta35, PARAMS as params35 } from './opk-params.pitcho.generated';
+import { SURFACE as surface35 } from './opk-surface.pitcho.generated';
+import { METERS as meters36, PLUGIN as meta36, PARAMS as params36 } from './opk-params.drumo.generated';
+import { SURFACE as surface36 } from './opk-surface.drumo.generated';
 
 export const PLUGINS = {
   "1330666312": { id: "hello-analog", meta: meta0, params: params0, meters: meters0, surface: surface0 },
   "77825950": { id: "tone-wheel", meta: meta1, params: params1, meters: meters1, surface: surface1 },
   "946777338": { id: "ve-1-vinyl", meta: meta2, params: params2, meters: meters2, surface: surface2 },
-  "1730619312": { id: "overlay-reverb", meta: meta3, params: params3, meters: meters3, surface: surface3 },
+  "1282365571": { id: "overlay-space", meta: meta3, params: params3, meters: meters3, surface: surface3 },
   "2098244284": { id: "overlay-modulator", meta: meta4, params: params4, meters: meters4, surface: surface4 },
   "289836419": { id: "ambios-pad", meta: meta5, params: params5, meters: meters5, surface: surface5 },
   "258711486": { id: "resonance-piano", meta: meta6, params: params6, meters: meters6, surface: surface6 },
   "611755802": { id: "kr106", meta: meta7, params: params7, meters: meters7, surface: surface7 },
   "1200652294": { id: "overlay-channel-strip", meta: meta8, params: params8, meters: meters8, surface: surface8 },
   "522431907": { id: "beasty", meta: meta9, params: params9, meters: meters9, surface: surface9 },
-  "447102356": { id: "temporal-delay", meta: meta10, params: params10, meters: meters10, surface: surface10 },
-  "533738119": { id: "modi", meta: meta11, params: params11, meters: meters11, surface: surface11 },
-  "1282365545": { id: "overlay-lo-fi", meta: meta12, params: params12, meters: meters12, surface: surface12 },
-  "1282365554": { id: "overlay-master", meta: meta13, params: params13, meters: meters13, surface: surface13 },
-  "1057760262": { id: "aero-amp", meta: meta14, params: params14, meters: meters14, surface: surface14 },
-  "281023943": { id: "self-synth", meta: meta15, params: params15, meters: meters15, surface: surface15 },
-  "1282365563": { id: "overlay-delay", meta: meta16, params: params16, meters: meters16, surface: surface16 },
-  "1329113867": { id: "beat-house", meta: meta17, params: params17, meters: meters17, surface: surface17 },
-  "1908355750": { id: "mpc-3000", meta: meta18, params: params18, meters: meters18, surface: surface18 },
-  "1122213712": { id: "chop-station", meta: meta19, params: params19, meters: meters19, surface: surface19 },
-  "1577163001": { id: "nexus-reverb", meta: meta20, params: params20, meters: meters20, surface: surface20 },
-  "1825773391": { id: "supa-level", meta: meta21, params: params21, meters: meters21, surface: surface21 },
-  "1569079327": { id: "vocal-prep", meta: meta22, params: params22, meters: meters22, surface: surface22 },
-  "737503105": { id: "wavechip", meta: meta23, params: params23, meters: meters23, surface: surface23 },
-  "1487842215": { id: "stringer", meta: meta24, params: params24, meters: meters24, surface: surface24 },
-  "1736075655": { id: "designer-808", meta: meta25, params: params25, meters: meters25, surface: surface25 },
-  "1647389341": { id: "effecto", meta: meta26, params: params26, meters: meters26, surface: surface26 },
-  "1198644730": { id: "mixology", meta: meta27, params: params27, meters: meters27, surface: surface27 },
-  "2067962943": { id: "chord-studio-rompler", meta: meta28, params: params28, meters: meters28, surface: surface28 },
-  "451496807": { id: "custom-studio-tape", meta: meta29, params: params29, meters: meters29, surface: surface29 },
-  "2123745712": { id: "percussion", meta: meta30, params: params30, meters: meters30, surface: surface30 },
-  "195240475": { id: "supersynth", meta: meta31, params: params31, meters: meters31, surface: surface31 },
-  "1996404571": { id: "mellotron", meta: meta32, params: params32, meters: meters32, surface: surface32 },
-  "1995171335": { id: "drumcore", meta: meta33, params: params33, meters: meters33, surface: surface33 },
-  "769081041": { id: "smokinmelody", meta: meta34, params: params34, meters: meters34, surface: surface34 },
-  "604635181": { id: "nc-sound-hub", meta: meta35, params: params35, meters: meters35, surface: surface35 },
+  "533738119": { id: "modi", meta: meta10, params: params10, meters: meters10, surface: surface10 },
+  "1282365545": { id: "overlay-lo-fi", meta: meta11, params: params11, meters: meters11, surface: surface11 },
+  "1282365554": { id: "overlay-master", meta: meta12, params: params12, meters: meters12, surface: surface12 },
+  "1057760262": { id: "aero-amp", meta: meta13, params: params13, meters: meters13, surface: surface13 },
+  "281023943": { id: "self-synth", meta: meta14, params: params14, meters: meters14, surface: surface14 },
+  "1329113867": { id: "beat-house", meta: meta15, params: params15, meters: meters15, surface: surface15 },
+  "1908355750": { id: "mpc-3000", meta: meta16, params: params16, meters: meters16, surface: surface16 },
+  "1122213712": { id: "chop-station", meta: meta17, params: params17, meters: meters17, surface: surface17 },
+  "1569079327": { id: "vocal-prep", meta: meta18, params: params18, meters: meters18, surface: surface18 },
+  "737503105": { id: "wavechip", meta: meta19, params: params19, meters: meters19, surface: surface19 },
+  "1487842215": { id: "stringer", meta: meta20, params: params20, meters: meters20, surface: surface20 },
+  "1736075655": { id: "designer-808", meta: meta21, params: params21, meters: meters21, surface: surface21 },
+  "1647389341": { id: "effecto", meta: meta22, params: params22, meters: meters22, surface: surface22 },
+  "1198644730": { id: "mixology", meta: meta23, params: params23, meters: meters23, surface: surface23 },
+  "2067962943": { id: "chord-studio-rompler", meta: meta24, params: params24, meters: meters24, surface: surface24 },
+  "451496807": { id: "custom-studio-tape", meta: meta25, params: params25, meters: meters25, surface: surface25 },
+  "2123745712": { id: "percussion", meta: meta26, params: params26, meters: meters26, surface: surface26 },
+  "195240475": { id: "supersynth", meta: meta27, params: params27, meters: meters27, surface: surface27 },
+  "1996404571": { id: "mellotron", meta: meta28, params: params28, meters: meters28, surface: surface28 },
+  "1995171335": { id: "drumcore", meta: meta29, params: params29, meters: meters29, surface: surface29 },
+  "769081041": { id: "smokinmelody", meta: meta30, params: params30, meters: meters30, surface: surface30 },
+  "604635181": { id: "nc-sound-hub", meta: meta31, params: params31, meters: meters31, surface: surface31 },
+  "166281065": { id: "perry-synth", meta: meta32, params: params32, meters: meters32, surface: surface32 },
+  "2051837473": { id: "supercomp", meta: meta33, params: params33, meters: meters33, surface: surface33 },
+  "248892810": { id: "overlay-80", meta: meta34, params: params34, meters: meters34, surface: surface34 },
+  "902067762": { id: "pitcho", meta: meta35, params: params35, meters: meters35, surface: surface35 },
+  "1400467624": { id: "drumo", meta: meta36, params: params36, meters: meters36, surface: surface36 },
 } as const;
 
 // Numeric-string keys reorder in JS objects; this keeps the schema order.
-export const PLUGIN_IDS = ["1330666312", "77825950", "946777338", "1730619312", "2098244284", "289836419", "258711486", "611755802", "1200652294", "522431907", "447102356", "533738119", "1282365545", "1282365554", "1057760262", "281023943", "1282365563", "1329113867", "1908355750", "1122213712", "1577163001", "1825773391", "1569079327", "737503105", "1487842215", "1736075655", "1647389341", "1198644730", "2067962943", "451496807", "2123745712", "195240475", "1996404571", "1995171335", "769081041", "604635181"] as const;
+export const PLUGIN_IDS = ["1330666312", "77825950", "946777338", "1282365571", "2098244284", "289836419", "258711486", "611755802", "1200652294", "522431907", "533738119", "1282365545", "1282365554", "1057760262", "281023943", "1329113867", "1908355750", "1122213712", "1569079327", "737503105", "1487842215", "1736075655", "1647389341", "1198644730", "2067962943", "451496807", "2123745712", "195240475", "1996404571", "1995171335", "769081041", "604635181", "166281065", "2051837473", "248892810", "902067762", "1400467624"] as const;
 
 export type PluginId = (typeof PLUGIN_IDS)[number];

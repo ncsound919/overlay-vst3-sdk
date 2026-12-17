@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstring>
 #include <span>
+#include <string>
 #include <vector>
 
 #include <catch2/catch_approx.hpp>
@@ -123,6 +124,33 @@ TEST_CASE("Overlay Master linear-phase EQ path is finite", "[overlay-master]") {
     const Render result = render(*plugin, 8);
     CHECK(result.finite);
     CHECK(result.peak > 0.0f);
+}
+
+TEST_CASE("Overlay Master Supa Level parameter ids map to the enum", "[overlay-master][supa]") {
+    auto plugin = std::make_unique<OverlayMasterPlugin>();
+    const auto id = [&plugin](int index) {
+        return std::string(plugin->params().info(index).id);
+    };
+    CHECK(id(opk::plugins::kSlRecover) == "sl_recover");
+    CHECK(id(opk::plugins::kSlTame) == "sl_tame");
+    CHECK(id(opk::plugins::kSlListen) == "sl_listen");
+    CHECK(id(opk::plugins::kSlOn) == "sl_on");
+}
+
+TEST_CASE("Overlay Master Supa Level adds latency and changes the render", "[overlay-master][supa]") {
+    auto plugin = std::make_unique<OverlayMasterPlugin>();
+    plugin->prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    const int base = plugin->latencySamples();
+    set(*plugin, opk::plugins::kSlOn, 1.0f);
+    CHECK(plugin->latencySamples() > base);
+    set(*plugin, opk::plugins::kSlRecover, 0.8f);
+    set(*plugin, opk::plugins::kSlTame, 0.6f);
+    const Render result = render(*plugin, 16);
+    CHECK(result.finite);
+    CHECK(result.peak > 0.0f);
+
+    auto reference = std::make_unique<OverlayMasterPlugin>();
+    CHECK(render(*reference, 16).hash != result.hash);
 }
 
 TEST_CASE("Overlay Master state round-trips", "[overlay-master]") {

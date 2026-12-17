@@ -1,0 +1,503 @@
+{
+  "id": "perry-synth",
+  "name": "Perry Synth",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 166281065,
+  "parameters": [
+    {
+      "id": "osc1_wave",
+      "vst3Id": 1541172185,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "osc1_oct",
+      "vst3Id": 955509314,
+      "min": -2,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "osc1_semi",
+      "vst3Id": 920558622,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "osc1_detune",
+      "vst3Id": 1591917501,
+      "min": -50,
+      "max": 50,
+      "default": 0
+    },
+    {
+      "id": "osc1_shape",
+      "vst3Id": 2031337197,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "osc1_level",
+      "vst3Id": 419855950,
+      "min": 0,
+      "max": 100,
+      "default": 85
+    },
+    {
+      "id": "osc2_wave",
+      "vst3Id": 584254086,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "osc2_oct",
+      "vst3Id": 867598551,
+      "min": -2,
+      "max": 2,
+      "default": -1
+    },
+    {
+      "id": "osc2_semi",
+      "vst3Id": 1297511897,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "osc2_detune",
+      "vst3Id": 1007538458,
+      "min": -50,
+      "max": 50,
+      "default": -7
+    },
+    {
+      "id": "osc2_shape",
+      "vst3Id": 206885976,
+      "min": 0,
+      "max": 100,
+      "default": 42
+    },
+    {
+      "id": "osc2_level",
+      "vst3Id": 357788911,
+      "min": 0,
+      "max": 100,
+      "default": 72
+    },
+    {
+      "id": "osc_mix",
+      "vst3Id": 1295026133,
+      "min": 0,
+      "max": 100,
+      "default": 55
+    },
+    {
+      "id": "os_enabled",
+      "vst3Id": 722757129,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "os_keyfollow",
+      "vst3Id": 1180769514,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "os_vinyl_bypass",
+      "vst3Id": 1461982893,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "os_level",
+      "vst3Id": 575798286,
+      "min": 0,
+      "max": 100,
+      "default": 40
+    },
+    {
+      "id": "os_pitch",
+      "vst3Id": 274567454,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "os_start",
+      "vst3Id": 211146596,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "filter_mode",
+      "vst3Id": 1105825483,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "filter_slope",
+      "vst3Id": 484955911,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "cutoff",
+      "vst3Id": 1801646368,
+      "min": 20,
+      "max": 20000,
+      "default": 4200
+    },
+    {
+      "id": "resonance",
+      "vst3Id": 958726815,
+      "min": 0,
+      "max": 100,
+      "default": 22
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 100,
+      "default": 18
+    },
+    {
+      "id": "keytrack",
+      "vst3Id": 1719115907,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "filter_env_amt",
+      "vst3Id": 1738456498,
+      "min": 0,
+      "max": 100,
+      "default": 58
+    },
+    {
+      "id": "amp_a",
+      "vst3Id": 240113321,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01
+    },
+    {
+      "id": "amp_d",
+      "vst3Id": 290446178,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.24
+    },
+    {
+      "id": "amp_s",
+      "vst3Id": 2085599827,
+      "min": 0,
+      "max": 1,
+      "default": 0.72
+    },
+    {
+      "id": "amp_r",
+      "vst3Id": 2068822208,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.28
+    },
+    {
+      "id": "filt_a",
+      "vst3Id": 886297348,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01
+    },
+    {
+      "id": "filt_d",
+      "vst3Id": 835964491,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.32
+    },
+    {
+      "id": "filt_s",
+      "vst3Id": 1188294490,
+      "min": 0,
+      "max": 1,
+      "default": 0.28
+    },
+    {
+      "id": "filt_r",
+      "vst3Id": 1205072109,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.24
+    },
+    {
+      "id": "lfo_enabled",
+      "vst3Id": 502313038,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "lfo_wave",
+      "vst3Id": 2047497444,
+      "min": 0,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "lfo_rate",
+      "vst3Id": 2124274039,
+      "min": 0.05,
+      "max": 20,
+      "default": 2.8
+    },
+    {
+      "id": "lfo_sync",
+      "vst3Id": 1960820202,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lfo_sync_div",
+      "vst3Id": 1800108922,
+      "min": 0,
+      "max": 5,
+      "default": 3
+    },
+    {
+      "id": "lfo_depth",
+      "vst3Id": 463778906,
+      "min": 0,
+      "max": 100,
+      "default": 24
+    },
+    {
+      "id": "lfo_dest",
+      "vst3Id": 125230757,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "vinyl_bypass",
+      "vst3Id": 1350883840,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "crackle_enabled",
+      "vst3Id": 755870064,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "crackle_gain",
+      "vst3Id": 365426372,
+      "min": 0,
+      "max": 100,
+      "default": 18
+    },
+    {
+      "id": "wow_enabled",
+      "vst3Id": 196934570,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "wow_depth",
+      "vst3Id": 966669382,
+      "min": 0,
+      "max": 100,
+      "default": 22
+    },
+    {
+      "id": "flutter_depth",
+      "vst3Id": 2045122635,
+      "min": 0,
+      "max": 100,
+      "default": 10
+    },
+    {
+      "id": "flutter_rate",
+      "vst3Id": 588692448,
+      "min": 0.1,
+      "max": 20,
+      "default": 5.2
+    },
+    {
+      "id": "sat_enabled",
+      "vst3Id": 104442825,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sat_drive",
+      "vst3Id": 144880592,
+      "min": 0,
+      "max": 100,
+      "default": 28
+    },
+    {
+      "id": "sat_bias",
+      "vst3Id": 1737578221,
+      "min": -100,
+      "max": 100,
+      "default": 8
+    },
+    {
+      "id": "vinyl_filter_enabled",
+      "vst3Id": 317313708,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "low_cut",
+      "vst3Id": 1006817082,
+      "min": 20,
+      "max": 2000,
+      "default": 48
+    },
+    {
+      "id": "high_cut",
+      "vst3Id": 951769982,
+      "min": 1000,
+      "max": 20000,
+      "default": 13500
+    },
+    {
+      "id": "master_volume",
+      "vst3Id": 999969174,
+      "min": 0,
+      "max": 100,
+      "default": 78
+    },
+    {
+      "id": "bpm",
+      "vst3Id": 1575106246,
+      "min": 40,
+      "max": 240,
+      "default": 128
+    },
+    {
+      "id": "polyphony",
+      "vst3Id": 1164545089,
+      "min": 1,
+      "max": 16,
+      "default": 8
+    },
+    {
+      "id": "pitch_bend",
+      "vst3Id": 958808189,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod_wheel",
+      "vst3Id": 1702658203,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "oversample",
+      "vst3Id": 1792891421,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "glide",
+      "vst3Id": 1899544050,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "spread",
+      "vst3Id": 1229586638,
+      "min": 0,
+      "max": 100,
+      "default": 18
+    },
+    {
+      "id": "fm_amount",
+      "vst3Id": 712616565,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "noise_level",
+      "vst3Id": 1553737864,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "sub_level",
+      "vst3Id": 1133439196,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "unison_voices",
+      "vst3Id": 245286355,
+      "min": 1,
+      "max": 7,
+      "default": 1
+    },
+    {
+      "id": "unison_detune",
+      "vst3Id": 322189965,
+      "min": 0,
+      "max": 100,
+      "default": 20
+    },
+    {
+      "id": "supersaw",
+      "vst3Id": 321635425,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:751ad2e013f830ec4f920233e651974e8fc1d9454ffd71b8c870450a535e6f6e",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:c3618a73fdbac508f31d5d90df107aa5993ed302bc6135de90b4e3fa67f35f48",
+    "surface": "sha256:38627eb2d74976a5aa4385c76f76d2729bec4c1f64aeeffb87d3a5f1e2157861"
+  }
+}

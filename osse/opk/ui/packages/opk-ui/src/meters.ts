@@ -54,6 +54,14 @@ export function useMeter(id: string): number {
   return useSyncExternalStore(subscribe, () => values[id] ?? Number.NEGATIVE_INFINITY);
 }
 
+/**
+ * Current meter value without subscribing. For components that already
+ * re-render on a frame (scope, meters) and need many related values at once.
+ */
+export function meterValue(id: string): number {
+  return values[id] ?? Number.NEGATIVE_INFINITY;
+}
+
 export function useMeterInfo(id: string): MeterDescriptor | undefined {
   const subscribe = useCallback((listener: () => void) => subscribeTo(id, listener), [id]);
   return useSyncExternalStore(subscribe, () => info[id]);

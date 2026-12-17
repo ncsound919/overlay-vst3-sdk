@@ -1,0 +1,255 @@
+{
+  "version": "opk.ui/2",
+  "theme": "tape",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "tape",
+      "title": "Tape",
+      "groups": [
+        {
+          "title": "Tape Rack",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "rack",
+              "options": [
+                "MK2 Violins",
+                "Cello",
+                "MK2 Flute",
+                "Choir",
+                "M300 Brass",
+                "MK2 Brass",
+                "String Section",
+                "Woodwinds",
+                "M300A",
+                "M300B"
+              ]
+            },
+            {
+              "kind": "keys"
+            },
+            {
+              "kind": "scope"
+            }
+          ]
+        },
+        {
+          "title": "Tape Mix",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "mixa",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "mixb",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "mixc",
+              "size": "lg"
+            },
+            {
+              "kind": "button",
+              "action": "track.a",
+              "label": "A"
+            },
+            {
+              "kind": "button",
+              "action": "track.ab",
+              "label": "A+B"
+            },
+            {
+              "kind": "button",
+              "action": "track.b",
+              "label": "B"
+            },
+            {
+              "kind": "button",
+              "action": "track.bc",
+              "label": "B+C"
+            },
+            {
+              "kind": "button",
+              "action": "track.c",
+              "label": "C"
+            }
+          ]
+        },
+        {
+          "title": "Tape Transport",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "pitch"
+            },
+            {
+              "kind": "knob",
+              "param": "tone"
+            },
+            {
+              "kind": "toggle",
+              "param": "halfspeed"
+            },
+            {
+              "kind": "knob",
+              "param": "volume"
+            },
+            {
+              "kind": "preset"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character",
+      "title": "Character",
+      "groups": [
+        {
+          "title": "Envelope",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "attack"
+            },
+            {
+              "kind": "knob",
+              "param": "release"
+            }
+          ]
+        },
+        {
+          "title": "Tape Motion",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "wow"
+            },
+            {
+              "kind": "knob",
+              "param": "flutter"
+            },
+            {
+              "kind": "knob",
+              "param": "tapewear"
+            },
+            {
+              "kind": "knob",
+              "param": "mechanics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "Studio",
+      "groups": [
+        {
+          "title": "Stereo",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "spread"
+            },
+            {
+              "kind": "knob",
+              "param": "detune"
+            }
+          ]
+        },
+        {
+          "title": "Tape Drive",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "drive"
+            }
+          ]
+        },
+        {
+          "title": "Reverb",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "reverbmix"
+            },
+            {
+              "kind": "knob",
+              "param": "reverbsize"
+            }
+          ]
+        },
+        {
+          "title": "Performance",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "velocityamt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": "Library",
+      "groups": [
+        {
+          "title": "Sample Library",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "file",
+              "action": "samples.load",
+              "label": "Load rack folder (pick any WAV inside it)"
+            },
+            {
+              "kind": "button",
+              "action": "samples.autodetect",
+              "label": "Auto-detect Mellotron Samples"
+            },
+            {
+              "kind": "button",
+              "action": "samples.reload",
+              "label": "Reload last folder"
+            },
+            {
+              "kind": "button",
+              "action": "samples.clear",
+              "label": "Unload samples"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

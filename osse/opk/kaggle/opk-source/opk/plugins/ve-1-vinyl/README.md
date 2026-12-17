@@ -58,11 +58,16 @@ cmake --build --preset windows-msvc-debug --target opk_ve-1-vinyl opk_ve1_vinyl_
 
 The VST3 bundle lands in `build/msvc-debug/VST3/Debug/VE-1 Vinyl.vst3`.
 
+## Validation
+
+- VST3 SDK validator: **47/47 passed** (recorded).
+- Catch2: 6 cases / 35 assertions, all passed (`opk_ve1_vinyl_tests.exe`, run
+  2026-12-12): determinism, finite/audible output, parameter response, extreme
+  values, stylus tracing, state round-trip.
+- pluginval strictness 5 (Debug, in-process): SUCCESS.
+
 ## Status
 
-- VST3 SDK validator: **47/47 passed**.
-- Catch2 tests: 6 cases - determinism, finite/audible output, parameter
-  response, extreme values, stylus tracing, state round-trip.
 - Not yet: shared UI bundle rebuild (blocked by a TSX error in `opk-ui`),
-  pluginval, AAX build of this plugin, turntable dynamics (the engine lists
+  AAX build of this plugin, turntable dynamics (the engine lists
   `TurntableDynamics` as future work and does not ship it yet).

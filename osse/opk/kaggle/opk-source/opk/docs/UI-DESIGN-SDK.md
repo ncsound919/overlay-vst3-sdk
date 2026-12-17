@@ -109,7 +109,9 @@ self-hosted Latin woff2 fonts, size variants, and the declarative `SurfaceDef`
 v2 renderer (12-column grid, group spans/tones, widget spans and sizes, page
 tabs, schema-validated bindings) plus a browser-only `?lab=1` Surface Lab
 route. Editable value readouts, a browser-only design mode with live validation
-and JSON export, and a 9-test Playwright interaction suite are also in.
+and JSON export (plus cross-group drag and a live preview of the draft), and an
+11-test Playwright interaction suite are also in. The same WebView2 host serves
+the CLAP `clap.gui` extension as well as VST3.
 Widgets carry their polished states: knob ticks, bipolar zero, wheel and drag
 feedback; meter peak-hold plus clip latch; a triggered stereo scope; a
 smoothed dB spectrum with peak hold; a stereo correlation readout; and a

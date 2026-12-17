@@ -42,9 +42,11 @@
 #include "mixology/Dsp/ReferencePlayer.h"
 #include "mixology/Dsp/SpectrumAnalyzer.h"
 #include "mixology/Engine/ChainResolver.h"
+#include "mixology/Engine/ChainVerifier.h"
 #include "mixology/Engine/ChordStudioBridge.h"
 #include "mixology/Engine/MixConsole.h"
 #include "mixology/Engine/OverlaySessionWriter.h"
+#include "mixology/Engine/PluginChain.h"
 #include "mixology/Json.h"
 
 #include "opk_params.generated.h"
@@ -160,6 +162,7 @@ class MixologyPlugin final : public Plugin
         response_.setFrequencyGrid(grid.data(), kResponsePoints);
 
         reset();
+        configureChain();
     }
 
     void reset() override
@@ -200,7 +203,7 @@ class MixologyPlugin final : public Plugin
     int latencySamples() const override { return fixedLatencySamples_; }
 
     // --------------------------------------------------------------- process --
-    OPK_NONBLOCKING void process(const ProcessContext&, const AudioBlock& audio,
+    OPK_NONBLOCKING void process(const ProcessContext& context, const AudioBlock& audio,
                                  std::span<const Event> events) noexcept override
     {
         const rt::ScopedNoDenormals noDenormals;
@@ -217,6 +220,15 @@ class MixologyPlugin final : public Plugin
 
         // Bypass is bit-transparent: leave the buffer exactly as it arrived.
         if (p(kBypass) > 0.5f) return;
+
+        // Hosted Overlay chain runs as the front end of the strip; Mixology's own
+        // limiter stays the final safety net. The topology is fixed for the life
+        // of this block (configured in prepare()).
+        if (chainActive_)
+        {
+            opk::AudioBlock chainBlock{audio.channels, audio.numChannels, audio.numFrames};
+            chain_.process(context, chainBlock, events);
+        }
 
         const int frames = audio.numFrames;
         const int channels = std::min(audio.numChannels, 2);
@@ -324,6 +336,7 @@ class MixologyPlugin final : public Plugin
                 i, targets_[static_cast<std::size_t>(i)].load(std::memory_order_relaxed)));
         }
         writer.writeString(referencePath_);
+        writer.writeString(chainConfig_);
     }
 
     bool loadState(StateReader& reader) override
@@ -354,6 +367,11 @@ class MixologyPlugin final : public Plugin
                 referenceStore_.loadWav(referencePath_, error);
             }
         }
+
+        // Optional: older state chunks end after the reference path.
+        std::string_view chainConfig;
+        if (reader.readString(chainConfig))
+            chainConfig_.assign(chainConfig);
         return true;
     }
 
@@ -464,6 +482,38 @@ class MixologyPlugin final : public Plugin
         bridge.set("enabled", Value::boolean(bridge_.isEnabled()));
         root.set("bridge", std::move(bridge));
 
+        Value chain = Value::object();
+        chain.set("active", Value::boolean(chainActive_));
+        chain.set("slots", Value::number(static_cast<double>(chain_.slots().size())));
+        chain.set("latencySamples", Value::number(static_cast<double>(chain_.totalLatencySamples())));
+        chain.set("configBytes", Value::number(static_cast<double>(chainConfig_.size())));
+        if (! lastUiError_.empty()) chain.set("error", Value::text(lastUiError_));
+        Value available = Value::array();
+        for (const auto& plugin : chain_.availablePlugins())
+        {
+            Value item = Value::object();
+            item.set("name", Value::text(plugin.name));
+            item.set("modulePath", Value::text(plugin.modulePath));
+            item.set("instrument", Value::boolean(plugin.isInstrument));
+            available.add(std::move(item));
+        }
+        chain.set("available", std::move(available));
+
+        Value verification = Value::object();
+        verification.set("ran", Value::boolean(chainVerification_.ran));
+        verification.set("ok", Value::boolean(chainVerification_.ok));
+        verification.set("rolledBack", Value::boolean(chainVerification_.rolledBack));
+        verification.set("lufsBefore", Value::number(chainVerification_.lufsBefore));
+        verification.set("lufsAfter", Value::number(chainVerification_.lufsAfter));
+        verification.set("truePeak", Value::number(chainVerification_.truePeak));
+        verification.set("correlation", Value::number(chainVerification_.correlation));
+        Value issueList = Value::array();
+        for (const auto& issue : chainVerification_.issues) issueList.add(Value::text(issue));
+        verification.set("issues", std::move(issueList));
+        chain.set("verification", std::move(verification));
+
+        root.set("chain", std::move(chain));
+
         return root.dump();
     }
 
@@ -514,6 +564,57 @@ class MixologyPlugin final : public Plugin
             bridge_.setEnabled(true);
             bridge_.revertSession();
             planStatus_ = "open";
+            return uiStateJson();
+        }
+
+        if (actionId == "chain_scan")
+        {
+            // payload: a directory of VST3 bundles (e.g. the OPK build output).
+            const std::string dir(payload);
+            std::string error;
+            if (dir.empty() || ! chain_.scan({dir}, &error))
+                lastUiError_ = error.empty() ? "chain_scan needs a plugin directory" : error;
+            else
+                lastUiError_.clear();
+            return uiStateJson();
+        }
+
+        if (actionId == "chain_config")
+        {
+            // Stores the config; the chain itself is (re)built in prepare() so
+            // the audio thread never sees a topology change.
+            chainConfig_ = std::string(payload);
+            lastUiError_ = "chain configuration stored; it applies on the next prepare";
+            return uiStateJson();
+        }
+
+        if (actionId == "chain_clear")
+        {
+            chainConfig_.clear();
+            lastUiError_ = "chain configuration cleared; it applies on the next prepare";
+            return uiStateJson();
+        }
+
+        if (actionId == "chain_param")
+        {
+            // payload: slotId|paramId|normalized
+            const auto parts = split(std::string(payload), '|');
+            if (parts.size() >= 3)
+            {
+                try
+                {
+                    const auto paramId = static_cast<std::uint32_t>(std::stoul(parts[1]));
+                    const double value = std::stod(parts[2]);
+                    if (!chain_.setParameter(parts[0], paramId, value))
+                        lastUiError_ = "chain parameter rejected: " + parts[0];
+                    else
+                        lastUiError_.clear();
+                }
+                catch (...)
+                {
+                    lastUiError_ = "invalid chain_param payload";
+                }
+            }
             return uiStateJson();
         }
 
@@ -618,6 +719,117 @@ class MixologyPlugin final : public Plugin
     // when the source's body resonance sits inside the sibling's danger band.
     static constexpr const char* kDipSource = "inst_preset_lead_vocal";
     static constexpr const char* kDipSibling = "inst_preset_808_sub";
+
+    static std::vector<std::string> split(const std::string& text, char separator)
+    {
+        std::vector<std::string> parts;
+        std::string current;
+        for (const char c : text)
+        {
+            if (c == separator)
+            {
+                parts.push_back(current);
+                current.clear();
+            }
+            else
+            {
+                current.push_back(c);
+            }
+        }
+        parts.push_back(current);
+        return parts;
+    }
+
+    /// (Re)builds the hosted chain from chainConfig_. Only called from
+    /// prepare(), when the host guarantees no processing is running.
+    void configureChain()
+    {
+        chainActive_ = false;
+        chain_.release();
+        if (chainConfig_.empty()) return;
+
+        std::vector<ChainSlotConfig> configs;
+        std::vector<std::string> modulePaths;
+        std::string line;
+        const auto consume = [&]() {
+            if (line.empty()) return;
+            const auto parts = split(line, '|');
+            line.clear();
+            if (parts.size() < 3) return;
+            configs.push_back({parts[0], parts[1], parts[2]});
+            modulePaths.push_back(parts[2]);
+        };
+        for (const char c : chainConfig_)
+        {
+            if (c == '\n')
+                consume();
+            else if (c != '\r')
+                line.push_back(c);
+        }
+        consume();
+        if (configs.empty()) return;
+
+        std::string error;
+        if (!chain_.scan(modulePaths, &error))
+        {
+            lastUiError_ = error;
+            return;
+        }
+        for (const auto& config : configs)
+        {
+            if (!chain_.load(config, &error))
+            {
+                lastUiError_ = error;
+                chain_.release();
+                return;
+            }
+        }
+        if (!chain_.prepare(sampleRate_, maxBlockSize_, 2, &error))
+        {
+            lastUiError_ = error;
+            chain_.release();
+            return;
+        }
+        chainActive_ = true;
+        runChainProbe();
+    }
+
+    /// Renders a deterministic 1 s probe through the freshly configured chain
+    /// and records the measurement. Runs in prepare(), never on the audio thread.
+    void runChainProbe()
+    {
+        chainVerification_ = {};
+        if (! chainActive_) return;
+
+        constexpr int kFrames = 48000;
+        std::vector<float> left (kFrames);
+        std::vector<float> right (kFrames);
+        std::uint32_t seed = 0x12345678u;
+        float smoothL = 0.0f;
+        float smoothR = 0.0f;
+        for (int i = 0; i < kFrames; ++i)
+        {
+            seed = seed * 1664525u + 1013904223u;
+            const float noiseL = static_cast<float> ((seed >> 8) & 0xFFFFu) / 32768.0f - 1.0f;
+            seed = seed * 1664525u + 1013904223u;
+            const float noiseR = static_cast<float> ((seed >> 8) & 0xFFFFu) / 32768.0f - 1.0f;
+            smoothL = 0.98f * smoothL + 0.02f * noiseL;
+            smoothR = 0.98f * smoothR + 0.02f * noiseR;
+            left[static_cast<std::size_t> (i)] = smoothL * 4.0f;
+            right[static_cast<std::size_t> (i)] = smoothR * 4.0f;
+        }
+
+        const auto result = verifyChainRender (chain_, left.data(), right.data(), kFrames,
+                                               sampleRate_, {}, maxBlockSize_, false);
+        chainVerification_.ran = true;
+        chainVerification_.ok = result.ok;
+        chainVerification_.rolledBack = result.rolledBack;
+        chainVerification_.lufsBefore = result.lufsBefore;
+        chainVerification_.lufsAfter = result.lufsAfter;
+        chainVerification_.truePeak = result.truePeakDbtpAfter;
+        chainVerification_.correlation = result.correlationAfter;
+        chainVerification_.issues = result.issues;
+    }
 
     float p(int index) const noexcept
     {
@@ -895,6 +1107,22 @@ class MixologyPlugin final : public Plugin
     float dcY1_[2] = {0.0f, 0.0f};
 
     // Assistant / UI state (message thread only).
+    struct ChainVerification
+    {
+        bool ran { false };
+        bool ok { false };
+        bool rolledBack { false };
+        double lufsBefore { -70.0 };
+        double lufsAfter { -70.0 };
+        double truePeak { -140.0 };
+        double correlation { 0.0 };
+        std::vector<std::string> issues;
+    };
+
+    PluginChain chain_;
+    ChainVerification chainVerification_;
+    std::string chainConfig_;
+    bool chainActive_ = false;
     ChordStudioBridge bridge_;
     std::string planStatus_ = "open";
     std::vector<std::pair<std::string, std::string>> proposalStatus_;

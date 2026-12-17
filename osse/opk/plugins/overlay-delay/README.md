@@ -3,6 +3,11 @@
 OPK port of the Overlay Delay JUCE plugin (`E:\VST PLUGINS\Overlay-Delay`).
 The echo engine now runs on `opk::Plugin`; no JUCE code remains.
 
+**Status: retired as a standalone plugin (2026-12-16).** The delay engine ships
+inside Overlay Space (`plugins/overlay-space`), which pins this plugin's
+header and parameter surface. This directory keeps the engine and its
+host-free tests as the reference implementation.
+
 ## Signal path
 
 ```
@@ -13,6 +18,14 @@ width -> output gain -> dry/wet -> output
 Styles: Single, Dual, PingPong, Ratio, Rhythm. Modes: Digital, Tape, BBD,
 Pitch, Reverse, Ghost. Groove, feel, accent, ducking, freeze and diffusion are
 the original's.
+
+The **Engine** switch selects the echo loop above (Overlay) or Temporal-Delay's
+tape engine (Temporal), vendored in `src/dsp/TemporalDelayEngine.h` with
+`src/dsp/Csdsp.h` supplying its minimal JUCE surface. In Temporal mode the
+shared controls map as: time (sync/free) -> delay time, feedback, diffusion,
+low/high cut, drive (0..24 dB -> 0..1), width, duck + duck release -> ducking
+and its release, mix and output. Wow, Flutter and Temporal Ping Pong are
+Temporal-only parameters.
 
 ## What was ported
 
@@ -35,6 +48,8 @@ the original's.
   host parameters after a UI action, so the knobs follow.
 - **Echo pattern preview** is `uiStateJson()` (`echo.left/right` with time and
   level per repeat), drawn by the `echo` surface widget.
+- **Engine palette**: the surface's `engineSwitch` repaints the accent tokens
+  (badge, panel borders, knobs and visualizers) when the Engine changes.
 - **Legacy `division`** is registered and migrated into `note_div` on state
   load when the chunk has no `note_div`.
 
@@ -48,13 +63,14 @@ the original's.
 
 ## Parameters
 
-58 parameters generated from `params.json`: mode, style, freeze, tempo sync
+62 parameters generated from `params.json`: mode, style, freeze, tempo sync
 and note division, time/ratio/groove/feel/accent/feedback, drive/age/saturation,
 modulation, diffusion and ducking, output filters/width/mix/gain, the Rhythm
 Echo pattern (length, grid, taps, shape, pan, One, 8 positions and 8 levels),
-ChordSync (group, source, tempo), the legacy division and the shared unified
-layer. Ranges, defaults and choice indices match the JUCE plugin. IDs are OPK's
-lowercase schema, so automation from the JUCE build does not map automatically.
+ChordSync (group, source, tempo), the legacy division, the shared unified layer
+and the Temporal fusion (engine, wow, flutter, Temporal ping pong). Ranges,
+defaults and choice indices match the JUCE plugin. IDs are OPK's lowercase
+schema, so automation from the JUCE build does not map automatically.
 
 ## Build and test
 
@@ -72,11 +88,12 @@ The VST3 bundle lands in `build/msvc-debug/VST3/Debug/Overlay Delay.vst3`.
 - VST3 SDK validator: **47 tests passed, 0 failed**.
 - pluginval strictness 5 including GUI: **SUCCESS**.
 - pluginval strictness 10: **SUCCESS**.
-- Catch2 suite: **9 cases, 536 assertions**, pass.
+- Catch2 suite: **13 cases, 1052 assertions**, pass.
 
 ## Tests
 
-Nine Catch2 cases: finite/audible stereo render, determinism across instances,
-dry passthrough at mix 0, first-echo timing at a 100 ms delay, tap/half/double
-actions, tap tempo, legacy division migration, parameter extremes, and state
-round-trip.
+Thirteen Catch2 cases: finite/audible stereo render, determinism across
+instances, dry passthrough at mix 0, first-echo timing at a 100 ms delay,
+tap/half/double actions, tap tempo, legacy division migration, parameter
+extremes, state round-trip, and four Temporal-engine cases (finite/audible,
+determinism, differs from the Overlay engine, dry passthrough at mix 0).

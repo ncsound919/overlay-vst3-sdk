@@ -11,6 +11,7 @@ and libFuzzer.
 | VST3 builds, pluginval, WebView2 UI | Local Windows (MSVC) | Kaggle is Linux: no WebView2, no VST3 host |
 | ASan / UBSan core + tests | Kaggle (or local clang preset) | Clean Linux toolchain, disposable |
 | libFuzzer state target | Kaggle | Needs Clang + `-fsanitize=fuzzer` |
+| Preset forge (Wavechip / Overlay 80 / Perry Synth) | Kaggle or local | Batch generation is CPU-bound and reproducible from a seed |
 
 ## Layout
 
@@ -18,9 +19,15 @@ and libFuzzer.
 kaggle/
   opk-source/          source snapshot staged for the dataset (generated)
     dataset-metadata.json
-  opk-sanitizers/      the kernel
+  opk-sanitizers/      the sanitizer kernel
     kernel-metadata.json
     opk-sanitizers.py
+  preset-forge/        diversity-aware preset generation
+    presetforge/       schema, descriptors, archive, design rules, forge
+    forge.py           local CLI
+    preset-forge.py    Kaggle kernel entry
+    kernel-metadata.json
+    tests/
 ```
 
 The dataset contains a filtered copy of the OPK source (no build dirs, no
@@ -47,6 +54,28 @@ kaggle kernels push -p kaggle/opk-sanitizers
 kaggle kernels status terrenceperry/opk-sanitizers
 kaggle kernels output terrenceperry/opk-sanitizers -p kaggle/output
 ```
+
+## Preset forge
+
+`preset-forge/` generates complete preset banks for Wavechip, Overlay 80 and
+Perry Synth from their `params.json` schemas. Selection runs through a
+MAP-Elites archive over perceptual descriptors plus a novelty floor, so a
+batch covers the sound space instead of repeating one region.
+
+```powershell
+# local
+python kaggle/preset-forge/forge.py --engine all --count 64 --seed 20261214 --out kaggle/preset-forge/out
+
+# Kaggle (after staging the dataset)
+kaggle kernels push -p kaggle/preset-forge
+kaggle kernels status tap4500/opk-preset-forge
+kaggle kernels output tap4500/opk-preset-forge -p kaggle/output-forge
+```
+
+Kernel knobs: `FORGE_COUNT`, `FORGE_SEED`, `FORGE_BUCKETS`, `FORGE_ENGINES`.
+Outputs land in `out/banks/<engine>-bank.json` plus `out/report.md` and
+`out/summary.md`. See `preset-forge/README.md` for the design and the existing
+preset inventory.
 
 ## Last verified run
 

@@ -1,0 +1,658 @@
+{
+  "id": "vocal-prep",
+  "name": "Vocal Prep",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1569079327,
+  "parameters": [
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad",
+      "vst3Id": 1498807978,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "in_auto",
+      "vst3Id": 636405704,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "stage_target",
+      "vst3Id": 1832528423,
+      "min": -30,
+      "max": -6,
+      "default": -18
+    },
+    {
+      "id": "out_trim",
+      "vst3Id": 522221820,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "ride",
+      "vst3Id": 88177039,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "target",
+      "vst3Id": 845187144,
+      "min": -24,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 1,
+      "max": 200,
+      "default": 5
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 50,
+      "max": 2000,
+      "default": 250
+    },
+    {
+      "id": "ride_mode",
+      "vst3Id": 309797955,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "ride_amount",
+      "vst3Id": 1258043052,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "ride_range",
+      "vst3Id": 889676549,
+      "min": 0,
+      "max": 24,
+      "default": 12
+    },
+    {
+      "id": "ride_detector",
+      "vst3Id": 1309072518,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "hpf_on",
+      "vst3Id": 984690187,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "hpf_freq",
+      "vst3Id": 24034756,
+      "min": 20,
+      "max": 1000,
+      "default": 80
+    },
+    {
+      "id": "hpf_slope",
+      "vst3Id": 1995247653,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lpf_on",
+      "vst3Id": 1610847431,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lpf_freq",
+      "vst3Id": 304777776,
+      "min": 2000,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "lpf_slope",
+      "vst3Id": 1372867489,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "lo_freq",
+      "vst3Id": 330965211,
+      "min": 30,
+      "max": 150,
+      "default": 80
+    },
+    {
+      "id": "lo_gain",
+      "vst3Id": 653498162,
+      "min": -12,
+      "max": 6,
+      "default": -4
+    },
+    {
+      "id": "lo_q",
+      "vst3Id": 1566967848,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.7
+    },
+    {
+      "id": "mid_freq",
+      "vst3Id": 1368813840,
+      "min": 100,
+      "max": 3000,
+      "default": 400
+    },
+    {
+      "id": "mid_gain",
+      "vst3Id": 1591245473,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "mid_q",
+      "vst3Id": 2091518893,
+      "min": 0.1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "hi_freq",
+      "vst3Id": 1745261665,
+      "min": 2,
+      "max": 16000,
+      "default": 10000
+    },
+    {
+      "id": "hi_gain",
+      "vst3Id": 735799960,
+      "min": -12,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "hi_q",
+      "vst3Id": 1414763818,
+      "min": 0.1,
+      "max": 4,
+      "default": 0.7
+    },
+    {
+      "id": "nr",
+      "vst3Id": 1194739065,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "amount",
+      "vst3Id": 2005257801,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "floor",
+      "vst3Id": 954666013,
+      "min": 0,
+      "max": 100,
+      "default": 5
+    },
+    {
+      "id": "pre_model",
+      "vst3Id": 217825432,
+      "min": 0,
+      "max": 9,
+      "default": 1
+    },
+    {
+      "id": "pre_trafo",
+      "vst3Id": 1420421339,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_hyst",
+      "vst3Id": 844790711,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "pre_h2",
+      "vst3Id": 14389761,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_h3",
+      "vst3Id": 2145095790,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_out",
+      "vst3Id": 1339030605,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pre_auto",
+      "vst3Id": 1088945280,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pre_pad",
+      "vst3Id": 1988046812,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_phase",
+      "vst3Id": 810077414,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_gain",
+      "vst3Id": 2128408468,
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pre_char",
+      "vst3Id": 482312307,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "pre_low_freq",
+      "vst3Id": 1955173990,
+      "min": 30,
+      "max": 200,
+      "default": 120
+    },
+    {
+      "id": "pre_low_gain",
+      "vst3Id": 1234994543,
+      "min": -6,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "nr_auto",
+      "vst3Id": 438087485,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ride_auto",
+      "vst3Id": 844451287,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "smart",
+      "vst3Id": 781707218,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mic_on",
+      "vst3Id": 718687128,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mic_profile",
+      "vst3Id": 10692790,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mic_pattern",
+      "vst3Id": 357005489,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mic_dist",
+      "vst3Id": 1021038689,
+      "min": 1,
+      "max": 100,
+      "default": 15
+    },
+    {
+      "id": "res_on",
+      "vst3Id": 1265296427,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "res_mode",
+      "vst3Id": 708397785,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "res_depth",
+      "vst3Id": 902432139,
+      "min": 0,
+      "max": 24,
+      "default": 12
+    },
+    {
+      "id": "res_sens",
+      "vst3Id": 1840126037,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "res_sharp",
+      "vst3Id": 402272754,
+      "min": 1,
+      "max": 16,
+      "default": 6
+    },
+    {
+      "id": "res_speed",
+      "vst3Id": 1906587301,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "res_mix",
+      "vst3Id": 1775409148,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "res_lo",
+      "vst3Id": 1785549711,
+      "min": 80,
+      "max": 2000,
+      "default": 200
+    },
+    {
+      "id": "res_hi",
+      "vst3Id": 1348743237,
+      "min": 2000,
+      "max": 16000,
+      "default": 12000
+    },
+    {
+      "id": "pre_tone_lo_f",
+      "vst3Id": 310829196,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "pre_tone_lo_g",
+      "vst3Id": 327606815,
+      "min": -9,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "pre_tone_hi_f",
+      "vst3Id": 1427040254,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "pre_tone_hi_g",
+      "vst3Id": 1443817873,
+      "min": -9,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_lo_g",
+      "vst3Id": 1033156861,
+      "min": -16,
+      "max": 16,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_mid_f",
+      "vst3Id": 76037041,
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    {
+      "id": "pre_eq_mid_g",
+      "vst3Id": 59259422,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_hi_g",
+      "vst3Id": 2001755443,
+      "min": -16,
+      "max": 16,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "in.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "in.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "ride_gain",
+      "min": -24,
+      "max": 24
+    },
+    {
+      "id": "stage_level",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "noise_floor",
+      "min": -90,
+      "max": 0
+    },
+    {
+      "id": "res_reduction",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_bands",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "id": "res_f1",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c1",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f2",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c2",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f3",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c3",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f4",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c4",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f5",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c5",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f6",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c6",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f7",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c7",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f8",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c8",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f9",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c9",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f10",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c10",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f11",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c11",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f12",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c12",
+      "min": -24,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:563cd2902a5a86634dd0055740bcbfd8a994916ecf46ec90ae88028b61475ad8",
+    "meters": "sha256:8d455713178801fde1535b25dddbece2296a4ed2025e6332e326c26795597ee0",
+    "plugin": "sha256:a18520c19b8aed05cba67997ad4b56367b084c328938c025f5d50c3b006d5bf4",
+    "surface": "sha256:2e84c5823c37c12bb6dc6a8947f49510916f6fa5d6c30d0d72b508c4fda4b333"
+  }
+}

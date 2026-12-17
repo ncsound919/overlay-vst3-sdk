@@ -1,0 +1,13 @@
+{
+  "plugin": "E:\\VST PLUGINS\\osse\\opk\\build\\msvc-release\\VST3\\Release\\Tone Wheel.vst3",
+  "parameter": "Drive",
+  "parameterIndex": 3,
+  "frames": 48000,
+  "silent": false,
+  "finite": true,
+  "diffRampVsLow": 0.150608628988266,
+  "diffRampVsHigh": 0.3169974386692047,
+  "diffLowVsHigh": 0.3169955313205719,
+  "automationReadBackMaxError": 0.0,
+  "pass": true
+}

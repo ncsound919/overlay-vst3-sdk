@@ -20,7 +20,7 @@ stringer sources. `AnalogCore.hpp` is byte-identical to the pinned
 except for their includes: the JUCE utility surface they used
 (`jlimit/jmax/jmin`, `MathConstants`, `uint32`) is supplied by
 `StringerCompat.h`, a minimal one-line-helper shim in the same style as the
-beasty and temporal-delay ports. No JUCE is linked. Edit the engine upstream,
+beasty and kr106 ports. No JUCE is linked. Edit the engine upstream,
 never here.
 
 `DispersionBank::prepare()` runs the per-note allpass solve once in

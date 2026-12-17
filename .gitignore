@@ -1,6 +1,11 @@
 # Build output
 build/
 out/
+**/build-release/
+**/_deps/
+**/__pycache__/
+osse/opk/plugins/vocal-prep/kaggle/profile/
+osse/opk/plugins/pitcho/dist/
 *.user
 .vs/
 

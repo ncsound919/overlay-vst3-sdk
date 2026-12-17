@@ -1,6 +1,9 @@
 #include "CustomStudioTapePlugin.h"
 
+#include <chrono>
 #include <cstring>
+
+#include "dsp/Performance.h"
 
 namespace opk::plugins {
 namespace {
@@ -27,6 +30,8 @@ float clampToRange(const ParamInfo& info, float value) {
 const std::vector<std::string>& CustomStudioTapePlugin::chainSlotOrder() { return kChainOrder; }
 
 CustomStudioTapePlugin::CustomStudioTapePlugin() {
+    tape::perf::registerInstance();
+
     static_assert(opk::generated::kCustomStudioTapeParams.size() == kNumParams,
                   "params.json and the Param enum are out of sync");
     opk::generated::registerCustomStudioTapeParams(params_);
@@ -50,6 +55,10 @@ CustomStudioTapePlugin::CustomStudioTapePlugin() {
             programNames_.push_back(machine.value("name", std::string("Untitled")));
         }
     }
+}
+
+CustomStudioTapePlugin::~CustomStudioTapePlugin() {
+    tape::perf::unregisterInstance();
 }
 
 const PluginInfo& CustomStudioTapePlugin::info() const noexcept {
@@ -120,6 +129,9 @@ void CustomStudioTapePlugin::reset() {
     if (dryDelayBuffer_.getNumSamples() > 0) dryDelayBuffer_.clear();
     if (dryBuffer_.getNumSamples() > 0) dryBuffer_.clear();
 
+    silentBlocks_ = 0;
+    silenceGated_ = false;
+
     vuLeft_ = vuRight_ = -20.0f;
     peakLeft_ = peakRight_ = 0.0f;
 
@@ -136,7 +148,7 @@ int CustomStudioTapePlugin::latencySamples() const {
 bool CustomStudioTapePlugin::isStructural(ParamIndex index) noexcept {
     return (index >= kChassis && index <= kKnobSet) || index == kTapeSpeed ||
            index == kEqStandard || index == kOversampling || index == kEngine ||
-           index == kNeuralTape;
+           index == kNeuralTape || index == kRole || index == kPerformance;
 }
 
 nlohmann::json CustomStudioTapePlugin::buildGlobals() const {
@@ -158,6 +170,13 @@ nlohmann::json CustomStudioTapePlugin::buildGlobals() const {
     globals["tapeSpeed"] = kSpeedValues[std::clamp(targetIndex(kTapeSpeed), 0, 3)];
     globals["eqStandard"] = kEqStandards[std::clamp(targetIndex(kEqStandard), 0, 3)];
 
+    globals["glue"] = target(kGlue);
+    globals["thd"] = target(kThd);
+    globals["analog"] = target(kAnalog);
+    globals["sumTracks"] = target(kSumTracks);
+    globals["sumTrimDb"] = target(kSumTrimDb);
+    globals["thdFlavor"] = target(kThdFlavor);
+
     // The erase head is a tape-domain stage: in the plugin's live signal path
     // it contributes print-through bleed but must not attenuate the programme
     // material the way a standalone erase measurement does.
@@ -168,8 +187,13 @@ nlohmann::json CustomStudioTapePlugin::buildGlobals() const {
 
 std::shared_ptr<CustomStudioTapePlugin::Chain> CustomStudioTapePlugin::buildChain(
     int oversamplingFactor) const {
+    const auto role = tape::perf::roleFromIndex(targetIndex(kRole));
+    const auto quality = tape::perf::qualityFromIndex(targetIndex(kPerformance));
+    const auto budget = tape::perf::makeBudget(role, quality, oversamplingFactor);
+
     auto globals = buildGlobals();
-    globals["oversampling"] = (double)oversamplingFactor;
+    globals["oversampling"] = (double)budget.tapeFactor;
+    globals["lineOversampling"] = (double)budget.lineFactor;
 
     auto chain = std::make_shared<Chain>();
 
@@ -185,7 +209,10 @@ std::shared_ptr<CustomStudioTapePlugin::Chain> CustomStudioTapePlugin::buildChai
     // Neural Capture is a full-machine snapshot: the embedded model already
     // includes the preamps, tape, heads, EQ and hiss. Bypass the modular slots
     // in this mode, but keep the same input/output/mix path.
-    if (target(kEngine) >= 0.5f) {
+    //
+    // Channel instances stay modular on purpose: the neural capture is a full
+    // machine and would defeat the per-track budget.
+    if (target(kEngine) >= 0.5f && role != tape::perf::Role::channel) {
         const auto tapeName = target(kNeuralTape) >= 0.5f ? std::string("scotch")
                                                           : std::string("maxell");
 
@@ -203,6 +230,19 @@ std::shared_ptr<CustomStudioTapePlugin::Chain> CustomStudioTapePlugin::buildChai
     } else {
         for (std::size_t slotIndex = 0; slotIndex < kChainOrder.size(); ++slotIndex) {
             const auto& slot = kChainOrder[slotIndex];
+
+            // Channel instances skip transport-owned and cosmetic stages: one
+            // master owns wow/flutter, erase, meters and chassis hum.
+            if (role == tape::perf::Role::channel) {
+                if ((slot == "transport" && !budget.includeTransport) ||
+                    (slot == "eraseHead" && !budget.includeEraseHead) ||
+                    (slot == "capstan" && !budget.includeCapstan) ||
+                    (slot == "meterBridge" && !budget.includeMeterBridge) ||
+                    (slot == "chassis" && !budget.includeChassis)) {
+                    continue;
+                }
+            }
+
             const auto id = selectedComponentId(static_cast<int>(slotIndex));
             auto spec = tape::makeSpecFor(slot, id);
             auto component = prepareComponent(tape::ComponentFactory::create(spec, globals));
@@ -218,6 +258,13 @@ std::shared_ptr<CustomStudioTapePlugin::Chain> CustomStudioTapePlugin::buildChai
                     chain->components.push_back(std::move(eq));
             }
         }
+    }
+
+    // Master role: the summing amplifier and master-tape return after the
+    // machine. One instance on the mix bus, so it gets the full chain.
+    if (role == tape::perf::Role::master) {
+        if (auto master = prepareComponent(tape::makeSummingMaster(globals)))
+            chain->components.push_back(std::move(master));
     }
 
     for (const auto& component : chain->components) {
@@ -294,6 +341,13 @@ void CustomStudioTapePlugin::updateRuntimeGlobals() noexcept {
     runtime_.crosstalk.store(target(kCrosstalk), std::memory_order_relaxed);
     runtime_.printThrough.store(target(kPrintThrough), std::memory_order_relaxed);
     runtime_.inputGainDb.store(target(kInputGainDb), std::memory_order_relaxed);
+
+    runtime_.glue.store(target(kGlue), std::memory_order_relaxed);
+    runtime_.thd.store(target(kThd), std::memory_order_relaxed);
+    runtime_.analog.store(target(kAnalog), std::memory_order_relaxed);
+    runtime_.sumTracks.store(target(kSumTracks), std::memory_order_relaxed);
+    runtime_.sumTrimDb.store(target(kSumTrimDb), std::memory_order_relaxed);
+    runtime_.thdFlavour.store(targetIndex(kThdFlavor), std::memory_order_relaxed);
 }
 
 void CustomStudioTapePlugin::paramChanged(ParamIndex index, float plainValue) noexcept {
@@ -365,6 +419,44 @@ OPK_NONBLOCKING void CustomStudioTapePlugin::process(const ProcessContext& conte
     // Non-owning view over the host buffers: the chain processes in place.
     juce::AudioBuffer<float> buffer(audio.channels, audio.numChannels, 0, numSamples);
 
+    // Hosts do not guarantee finite input, and one NaN would latch every IIR
+    // and ADAA state for the rest of the session.
+    for (int ch = 0; ch < buffer.getNumChannels(); ++ch) {
+        auto* x = buffer.getWritePointer(ch);
+        for (int i = 0; i < numSamples; ++i)
+            if (!std::isfinite(x[i])) x[i] = 0.0f;
+    }
+
+    // Channel-role silence gate: after every tail that can hold audio has
+    // flushed, a silent track stops paying for the machine. The dry ring keeps
+    // running, so waking up cannot leak stale material.
+    const bool gateEnabled = targetIndex(kRole) == 1 && targetIndex(kPerformance) != 2;
+
+    if (gateEnabled) {
+        float inputPeak = 0.0f;
+        for (int ch = 0; ch < buffer.getNumChannels(); ++ch) {
+            const auto* x = buffer.getReadPointer(ch);
+            for (int i = 0; i < numSamples; ++i)
+                inputPeak = juce::jmax(inputPeak, std::abs(x[i]));
+        }
+
+        if (inputPeak < 1.0e-5f) {
+            ++silentBlocks_;
+        } else {
+            silentBlocks_ = 0;
+            silenceGated_ = false;
+        }
+
+        const int chainLatency = chain != nullptr ? chain->latency : 0;
+        const int tailSamples = juce::jmax(chainLatency, 4096) + (int)(0.1 * sampleRate_);
+        const int flushBlocks = tailSamples / juce::jmax(1, numSamples) + 2;
+
+        if (silentBlocks_ > flushBlocks) silenceGated_ = true;
+    } else {
+        silentBlocks_ = 0;
+        silenceGated_ = false;
+    }
+
     const bool bypassed = target(kBypass) > 0.5f;
 
     const int drySamples = juce::jmin(numSamples, dryBuffer_.getNumSamples());
@@ -396,10 +488,23 @@ OPK_NONBLOCKING void CustomStudioTapePlugin::process(const ProcessContext& conte
 
     juce::MidiBuffer midi;
 
-    if (chain != nullptr && !bypassed) {
+    if (silenceGated_) {
+        buffer.clear();
+    } else if (chain != nullptr && !bypassed) {
+        const auto start = std::chrono::steady_clock::now();
+
         for (auto& component : chain->components) {
             if (component) component->process(buffer, midi);
         }
+
+        const auto elapsed =
+            std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        const auto blockSeconds = (double)numSamples / juce::jmax(1.0, sampleRate_);
+        const auto measured = blockSeconds > 0.0 ? (float)(elapsed / blockSeconds) : 0.0f;
+        const auto previousLoad = dspLoad_.load(std::memory_order_relaxed);
+        dspLoad_.store(previousLoad + 0.1f * (measured - previousLoad),
+                       std::memory_order_relaxed);
+        tape::perf::publishLoad(measured);
 
         const auto outputGain =
             (float)juce::Decibels::decibelsToGain((double)target(kOutputGainDb));

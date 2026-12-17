@@ -1,0 +1,762 @@
+{
+  "id": "supersynth",
+  "name": "SuperSynth",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 195240475,
+  "parameters": [
+    {
+      "id": "engine",
+      "vst3Id": 1845876795,
+      "min": 0,
+      "max": 45,
+      "default": 0
+    },
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "dx7.voice",
+      "vst3Id": 74681486,
+      "min": 0,
+      "max": 63,
+      "default": 7
+    },
+    {
+      "id": "linn.s0.on",
+      "vst3Id": 376855998,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s0.gain",
+      "vst3Id": 809562652,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s0.tune",
+      "vst3Id": 1249068701,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s0.pan",
+      "vst3Id": 647214146,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s1.on",
+      "vst3Id": 309707519,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s1.gain",
+      "vst3Id": 1226355577,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s1.tune",
+      "vst3Id": 91232496,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s1.pan",
+      "vst3Id": 673854869,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s2.on",
+      "vst3Id": 773581052,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s2.gain",
+      "vst3Id": 1066931258,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s2.tune",
+      "vst3Id": 707859887,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s2.pan",
+      "vst3Id": 1383639304,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s3.on",
+      "vst3Id": 1328565021,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s3.gain",
+      "vst3Id": 177968855,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s3.tune",
+      "vst3Id": 1984187874,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s3.pan",
+      "vst3Id": 1416189339,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s4.on",
+      "vst3Id": 86960354,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s4.gain",
+      "vst3Id": 806428000,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s4.tune",
+      "vst3Id": 1859899281,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s4.pan",
+      "vst3Id": 901823286,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s5.on",
+      "vst3Id": 2125615651,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s5.gain",
+      "vst3Id": 1180755693,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s5.tune",
+      "vst3Id": 970535108,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s5.pan",
+      "vst3Id": 1311447945,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s6.on",
+      "vst3Id": 74803520,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s6.gain",
+      "vst3Id": 1918993646,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s6.tune",
+      "vst3Id": 612450883,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s6.pan",
+      "vst3Id": 1688637532,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s7.on",
+      "vst3Id": 544435681,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s7.gain",
+      "vst3Id": 1510300763,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s7.tune",
+      "vst3Id": 593716182,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s7.pan",
+      "vst3Id": 1673804719,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s8.on",
+      "vst3Id": 508294518,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s8.gain",
+      "vst3Id": 1581712884,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s8.tune",
+      "vst3Id": 1766229029,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s8.pan",
+      "vst3Id": 1941037690,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "linn.s9.on",
+      "vst3Id": 2010066007,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "linn.s9.gain",
+      "vst3Id": 1256175185,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.8
+    },
+    {
+      "id": "linn.s9.tune",
+      "vst3Id": 2049796504,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "linn.s9.pan",
+      "vst3Id": 244652237,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "synth.cutoff",
+      "vst3Id": 155846320,
+      "min": 20,
+      "max": 20000,
+      "default": 8000
+    },
+    {
+      "id": "synth.resonance",
+      "vst3Id": 1899234127,
+      "min": 0.1,
+      "max": 12,
+      "default": 1
+    },
+    {
+      "id": "synth.envamount",
+      "vst3Id": 894238280,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "synth.attack",
+      "vst3Id": 1426898125,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01
+    },
+    {
+      "id": "synth.decay",
+      "vst3Id": 1123466157,
+      "min": 0.01,
+      "max": 8,
+      "default": 0.4
+    },
+    {
+      "id": "synth.sustain",
+      "vst3Id": 901533242,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "synth.release",
+      "vst3Id": 1693837806,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.4
+    },
+    {
+      "id": "synth.lforate",
+      "vst3Id": 92974298,
+      "min": 0.01,
+      "max": 20,
+      "default": 1
+    },
+    {
+      "id": "synth.lfodepth",
+      "vst3Id": 2028046845,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "synth.wave",
+      "vst3Id": 1259740580,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "synth.drive",
+      "vst3Id": 1917721383,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "synth.keytrack",
+      "vst3Id": 1568414579,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "synth.glide",
+      "vst3Id": 387769250,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "synth.spread",
+      "vst3Id": 1450569406,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.lfo1.rate",
+      "vst3Id": 1300624795,
+      "min": 0.01,
+      "max": 20,
+      "default": 1
+    },
+    {
+      "id": "mod.lfo1.depth",
+      "vst3Id": 1695045198,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.lfo1.shape",
+      "vst3Id": 558765210,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "mod.lfo2.rate",
+      "vst3Id": 435003228,
+      "min": 0.01,
+      "max": 20,
+      "default": 1
+    },
+    {
+      "id": "mod.lfo2.depth",
+      "vst3Id": 876208823,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.lfo2.shape",
+      "vst3Id": 1519333083,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "mod.env1.attack",
+      "vst3Id": 1685279989,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01
+    },
+    {
+      "id": "mod.env1.decay",
+      "vst3Id": 1363472517,
+      "min": 0.01,
+      "max": 8,
+      "default": 0.2
+    },
+    {
+      "id": "mod.env1.sustain",
+      "vst3Id": 1429849282,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "mod.env1.release",
+      "vst3Id": 1717199078,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3
+    },
+    {
+      "id": "mod.env1.amount",
+      "vst3Id": 421873473,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.env2.attack",
+      "vst3Id": 896560878,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.01
+    },
+    {
+      "id": "mod.env2.decay",
+      "vst3Id": 1837646336,
+      "min": 0.01,
+      "max": 8,
+      "default": 0.2
+    },
+    {
+      "id": "mod.env2.sustain",
+      "vst3Id": 1763064371,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "mod.env2.release",
+      "vst3Id": 1819091075,
+      "min": 0.01,
+      "max": 10,
+      "default": 0.3
+    },
+    {
+      "id": "mod.env2.amount",
+      "vst3Id": 1100945806,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot1.src",
+      "vst3Id": 1370930726,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot1.dst",
+      "vst3Id": 332697851,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot1.amt",
+      "vst3Id": 1305404618,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot1.on",
+      "vst3Id": 1296350953,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot2.src",
+      "vst3Id": 1433855651,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot2.dst",
+      "vst3Id": 274713910,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot2.amt",
+      "vst3Id": 1408502467,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot2.on",
+      "vst3Id": 307214698,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot3.src",
+      "vst3Id": 280565904,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot3.dst",
+      "vst3Id": 1985577973,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot3.amt",
+      "vst3Id": 984627272,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot3.on",
+      "vst3Id": 245185931,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot4.src",
+      "vst3Id": 251479205,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot4.dst",
+      "vst3Id": 1030308280,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot4.amt",
+      "vst3Id": 572620913,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot4.on",
+      "vst3Id": 993938564,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot5.src",
+      "vst3Id": 404834938,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot5.dst",
+      "vst3Id": 1179746191,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot5.amt",
+      "vst3Id": 2034873534,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot5.on",
+      "vst3Id": 2085703173,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot6.src",
+      "vst3Id": 670270743,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot6.dst",
+      "vst3Id": 1598500410,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot6.amt",
+      "vst3Id": 1009843495,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot6.on",
+      "vst3Id": 681440326,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot7.src",
+      "vst3Id": 388186148,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot7.dst",
+      "vst3Id": 12019929,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot7.amt",
+      "vst3Id": 426159116,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot7.on",
+      "vst3Id": 2097860007,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mod.slot8.src",
+      "vst3Id": 1386023113,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "mod.slot8.dst",
+      "vst3Id": 1384358300,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "mod.slot8.amt",
+      "vst3Id": 545769317,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mod.slot8.on",
+      "vst3Id": 1321716944,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:b3cc9039a1663e9f94e181ca890fd05631785f4e2f8674d0d4db4312302b5386",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:a3f9975b9ba9cc42531ff0cdd862781d914911815cfebbd23bd3bc768c29a0cf",
+    "surface": "sha256:b3a5f696ca04881ef907ea55c6e7764fead3304c566208d0a5857fb7c30daa4e"
+  }
+}

@@ -1,0 +1,68 @@
+// Host-free tests for the Custom Studio Tape OPK port.
+//
+// The first part is the original JUCE unit-test suite from
+// Custom-Studio-Tape/native/Tests/ComponentDspTests.cpp, re-expressed in
+// Catch2: every beginTest block is a SECTION and every expect* call is a
+// Catch2 assertion. The helper measurements (Goertzel probes, delay traces,
+// envelopes) are unchanged. The plugin-level section at the end adds OPK
+// determinism, extremes, state round-trip, parameter-surface and program
+// cases; ContractTests-style catalog checks close the file.
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <functional>
+#include <numeric>
+#include <set>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include <catch2/catch_approx.hpp>
+#include <catch2/catch_test_macros.hpp>
+#include <nlohmann/json.hpp>
+
+#include "CustomStudioTapePlugin.h"
+#include "dsp/Compat.h"
+#include "dsp/Components.h"
+#include "dsp/MachineData.h"
+#include "dsp/NeuralCapture.h"
+#include "dsp/TapeDsp.h"
+
+namespace tape::tests {
+
+// Shared harness: the JUCE UnitTest assertion helpers, backed by Catch2.
+struct MachineTest {
+    explicit MachineTest(std::string name) : name_(std::move(name)) {}
+    virtual ~MachineTest() = default;
+
+    virtual void runTest() {}
+
+    void beginTest(const char*) {}
+
+    void expect(bool condition) { CHECK(condition); }
+
+    void expect(bool condition, const std::string& message) {
+        INFO(message);
+        CHECK(condition);
+    }
+
+    template <typename A, typename B>
+    void expectEquals(const A& actual, const B& expected, const std::string& message = {}) {
+        if (!message.empty()) INFO(message);
+        CHECK(actual == expected);
+    }
+
+    void expectWithinAbsoluteError(double actual, double expected, double tolerance,
+                                   const std::string& message = {}) {
+        if (!message.empty()) INFO(message);
+        CHECK(std::abs(actual - expected) <= tolerance);
+    }
+
+    std::string name_;
+};
+
+} // namespace tape::tests
+

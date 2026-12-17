@@ -1299,6 +1299,111 @@
       "min": 0,
       "max": 1,
       "default": 1
+    },
+    {
+      "id": "sl_recover",
+      "vst3Id": 975270437,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sl_tame",
+      "vst3Id": 1350571990,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sl_bias",
+      "vst3Id": 752526838,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sl_brighten",
+      "vst3Id": 1748293444,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sl_boost",
+      "vst3Id": 331597730,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sl_listen",
+      "vst3Id": 416158632,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "sl_limit",
+      "vst3Id": 318580698,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_out_gain",
+      "vst3Id": 233367933,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "sl_link",
+      "vst3Id": 1052207555,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_min_phase",
+      "vst3Id": 1455161225,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_punch",
+      "vst3Id": 1392141489,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_ear_wt",
+      "vst3Id": 2069334949,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_loud_match",
+      "vst3Id": 263706317,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_tone_learn",
+      "vst3Id": 1532043666,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sl_on",
+      "vst3Id": 581878378,
+      "min": 0,
+      "max": 1,
+      "default": 0
     }
   ],
   "meters": [
@@ -1321,12 +1426,27 @@
       "id": "corr",
       "min": -1,
       "max": 1
+    },
+    {
+      "id": "sl_true_peak",
+      "min": -140,
+      "max": 12
+    },
+    {
+      "id": "sl_match",
+      "min": -12,
+      "max": 12
+    },
+    {
+      "id": "sl_limit_active",
+      "min": 0,
+      "max": 1
     }
   ],
   "hashes": {
-    "parameters": "sha256:96de855f1d6405cafa5951d514230ba1300af36d695cf5f3285e4dbe73765d59",
-    "meters": "sha256:01d8650112baab3071e5e135738babbce31057dc8dd562d8aa20c5d4bad89b1a",
-    "plugin": "sha256:84450394199f43663946055230aefa49e888be3215e473296d3757c4f1dcf831",
-    "surface": "sha256:04bc919a07d130daab776e9af0cab25367465e80ecd712c5f0ea17e91f2ca776"
+    "parameters": "sha256:61634709ad38d18b24dd03beafae0b34255bd05de8420d2fa1b21078dde7cdf2",
+    "meters": "sha256:08b76115537a36aca27f0fde14e5d648db0d68d120f917845f3c64f0d722d1f1",
+    "plugin": "sha256:83f2b3251a9ced10f0f7ed5357ae317fb37afc7f425591062739be078486883c",
+    "surface": "sha256:cdd06c4df26f4551337a348e8227559d723d352311e2ab8752bca91080ff27ef"
   }
 }

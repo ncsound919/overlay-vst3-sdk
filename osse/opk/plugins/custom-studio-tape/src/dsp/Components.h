@@ -21,6 +21,11 @@ namespace tape
        processor inserts it right after the play head. */
     std::unique_ptr<TapeComponent> makeReplayEq (const nlohmann::json& globals);
 
+    /* Summing/master section: transformer stages, glue compressor, calibrated
+       THD and the track-density noise/crosstalk model. Appended after the
+       machine chain in Master role. */
+    std::unique_ptr<TapeComponent> makeSummingMaster (const nlohmann::json& globals);
+
     /* Cosmetic slot: bit-exact bypass. */
     std::unique_ptr<TapeComponent> makeKnobSet (const ComponentSpec&, const nlohmann::json& globals);
 } // namespace tape

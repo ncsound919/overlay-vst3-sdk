@@ -7,13 +7,9 @@ target_include_directories(supa_level_dsp PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/sr
 target_compile_features(supa_level_dsp PUBLIC cxx_std_20)
 opk_apply_warnings(supa_level_dsp)
 
-opk_add_vst3_plugin(opk_supa-level
-  NAME "Supa Level"
-  ENTRY "${CMAKE_CURRENT_SOURCE_DIR}/vst3/SupaLevelVst3.cpp"
-  INCLUDES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-target_link_libraries(opk_supa-level PRIVATE supa_level_dsp)
+# Retired as a standalone plugin: the engine is absorbed into Overlay Channel
+# Strip and Overlay Master (src/supalevel in each). Only the DSP library and
+# its host-free tests remain here.
 
 # Host-free tests (Catch2 is fetched by the top-level CMakeLists).
 add_executable(opk_supa_level_tests src/SupaLevelPluginTests.cpp)

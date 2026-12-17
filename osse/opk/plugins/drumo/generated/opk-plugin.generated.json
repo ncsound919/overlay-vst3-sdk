@@ -1,0 +1,1951 @@
+{
+  "id": "drumo",
+  "name": "DrumO",
+  "vendor": "Overlay",
+  "version": "0.2.0",
+  "uniqueId": 1400467624,
+  "parameters": [
+    {
+      "id": "kit",
+      "vst3Id": 1828174647,
+      "min": 0,
+      "max": 23,
+      "default": 0
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "bpm",
+      "vst3Id": 1575106246,
+      "min": 40,
+      "max": 240,
+      "default": 120
+    },
+    {
+      "id": "swing",
+      "vst3Id": 876997961,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "length",
+      "vst3Id": 63976981,
+      "min": 1,
+      "max": 16,
+      "default": 16
+    },
+    {
+      "id": "humanize",
+      "vst3Id": 1156082404,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx.drive",
+      "vst3Id": 165160653,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "fx.crush",
+      "vst3Id": 1046885958,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx.downsample",
+      "vst3Id": 1792596617,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx.tone",
+      "vst3Id": 969325219,
+      "min": 0,
+      "max": 1,
+      "default": 0.75
+    },
+    {
+      "id": "fx.lowcut",
+      "vst3Id": 1657392365,
+      "min": 20,
+      "max": 500,
+      "default": 20
+    },
+    {
+      "id": "fx.drive.mode",
+      "vst3Id": 1810244022,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "fx.wobble",
+      "vst3Id": 1288491426,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx.wobble.rate",
+      "vst3Id": 145429462,
+      "min": 0.1,
+      "max": 10,
+      "default": 0.8
+    },
+    {
+      "id": "fx.noise",
+      "vst3Id": 1408688851,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx.comp",
+      "vst3Id": 2142227652,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "fx.bypass",
+      "vst3Id": 803282563,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre.on",
+      "vst3Id": 768837793,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre.model",
+      "vst3Id": 1295085637,
+      "min": 0,
+      "max": 9,
+      "default": 1
+    },
+    {
+      "id": "pre.drive",
+      "vst3Id": 277154448,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "pre.out",
+      "vst3Id": 1992130108,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "sum.on",
+      "vst3Id": 342386667,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sum.drive",
+      "vst3Id": 1007196598,
+      "min": 0,
+      "max": 1,
+      "default": 0.1
+    },
+    {
+      "id": "sum.noise",
+      "vst3Id": 559775164,
+      "min": -120,
+      "max": -60,
+      "default": -110
+    },
+    {
+      "id": "pad.01.level",
+      "vst3Id": 2110262195,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.01.tune",
+      "vst3Id": 623021981,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.01.decay",
+      "vst3Id": 1081829667,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.01.pan",
+      "vst3Id": 437839682,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.mute",
+      "vst3Id": 1350002586,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.synth",
+      "vst3Id": 1424924955,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.body",
+      "vst3Id": 578610603,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.01.noise",
+      "vst3Id": 1231395199,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.metal",
+      "vst3Id": 1427045910,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.pitch",
+      "vst3Id": 1582723295,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.01.penv",
+      "vst3Id": 185003608,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.01.filter",
+      "vst3Id": 278220333,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.01.drive",
+      "vst3Id": 1681473273,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.level",
+      "vst3Id": 1056995882,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.02.tune",
+      "vst3Id": 1358141154,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.02.decay",
+      "vst3Id": 1334753810,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.02.pan",
+      "vst3Id": 1206814875,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.mute",
+      "vst3Id": 185797229,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.synth",
+      "vst3Id": 2031971986,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.body",
+      "vst3Id": 752725200,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.02.noise",
+      "vst3Id": 1097474918,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.metal",
+      "vst3Id": 1546629287,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.pitch",
+      "vst3Id": 1588708506,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.02.penv",
+      "vst3Id": 1955914251,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.02.filter",
+      "vst3Id": 1776573270,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.02.drive",
+      "vst3Id": 1576843484,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.level",
+      "vst3Id": 1324008281,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.03.tune",
+      "vst3Id": 81813167,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.03.decay",
+      "vst3Id": 1276273201,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.03.pan",
+      "vst3Id": 1174264840,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.mute",
+      "vst3Id": 78910752,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.synth",
+      "vst3Id": 745836141,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.body",
+      "vst3Id": 446808321,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.03.noise",
+      "vst3Id": 1016736189,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.metal",
+      "vst3Id": 77509168,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.pitch",
+      "vst3Id": 1450264749,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.03.penv",
+      "vst3Id": 1357858934,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.03.filter",
+      "vst3Id": 1476766275,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.03.drive",
+      "vst3Id": 224289059,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.level",
+      "vst3Id": 161913192,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.04.tune",
+      "vst3Id": 344488388,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.04.decay",
+      "vst3Id": 1378524136,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.04.pan",
+      "vst3Id": 1102073481,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.mute",
+      "vst3Id": 1879732459,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.synth",
+      "vst3Id": 482069412,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.body",
+      "vst3Id": 393888942,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.04.noise",
+      "vst3Id": 876375476,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.metal",
+      "vst3Id": 456680913,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.pitch",
+      "vst3Id": 88882488,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.04.penv",
+      "vst3Id": 854549057,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.04.filter",
+      "vst3Id": 2100630884,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.04.drive",
+      "vst3Id": 618585070,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.level",
+      "vst3Id": 282041431,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.05.tune",
+      "vst3Id": 1233852561,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.05.decay",
+      "vst3Id": 2023160351,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.05.pan",
+      "vst3Id": 692448822,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.mute",
+      "vst3Id": 1077437582,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.synth",
+      "vst3Id": 1788345543,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.body",
+      "vst3Id": 2138065183,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.05.noise",
+      "vst3Id": 630282675,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.metal",
+      "vst3Id": 1192302130,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.pitch",
+      "vst3Id": 2135403683,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.05.penv",
+      "vst3Id": 385062852,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.05.filter",
+      "vst3Id": 1273432673,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.05.drive",
+      "vst3Id": 1534238125,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.level",
+      "vst3Id": 2117822158,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.06.tune",
+      "vst3Id": 2115153110,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.06.decay",
+      "vst3Id": 1638009758,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.06.pan",
+      "vst3Id": 1464430255,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.mute",
+      "vst3Id": 1734975761,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.synth",
+      "vst3Id": 1523931102,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.body",
+      "vst3Id": 373176804,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.06.noise",
+      "vst3Id": 1932359914,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.metal",
+      "vst3Id": 1969159091,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.pitch",
+      "vst3Id": 1392237022,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.06.penv",
+      "vst3Id": 1936481767,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.06.filter",
+      "vst3Id": 276307882,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.06.drive",
+      "vst3Id": 1249192656,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.level",
+      "vst3Id": 2080027981,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.07.tune",
+      "vst3Id": 2133887811,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.07.decay",
+      "vst3Id": 1144549389,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.07.pan",
+      "vst3Id": 1479263068,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.mute",
+      "vst3Id": 321719876,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.synth",
+      "vst3Id": 1256341449,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.body",
+      "vst3Id": 1825119557,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.07.noise",
+      "vst3Id": 1023872257,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.metal",
+      "vst3Id": 195232396,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.pitch",
+      "vst3Id": 1488773569,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.07.penv",
+      "vst3Id": 879981282,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.07.filter",
+      "vst3Id": 248246759,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.07.drive",
+      "vst3Id": 257355143,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.level",
+      "vst3Id": 1031045340,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.08.tune",
+      "vst3Id": 1423749784,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.08.decay",
+      "vst3Id": 1572910948,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.08.pan",
+      "vst3Id": 35277773,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.mute",
+      "vst3Id": 117209375,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.synth",
+      "vst3Id": 52546272,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.body",
+      "vst3Id": 1147000466,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.08.noise",
+      "vst3Id": 1102731256,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.metal",
+      "vst3Id": 527789117,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.pitch",
+      "vst3Id": 1695052380,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.08.penv",
+      "vst3Id": 1057108109,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.08.filter",
+      "vst3Id": 1230480664,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.08.drive",
+      "vst3Id": 2092480306,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.level",
+      "vst3Id": 772029243,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.09.tune",
+      "vst3Id": 1140182309,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.09.decay",
+      "vst3Id": 976779323,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.09.pan",
+      "vst3Id": 1731663226,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.mute",
+      "vst3Id": 543706978,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.synth",
+      "vst3Id": 1726531507,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.body",
+      "vst3Id": 441457187,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.09.noise",
+      "vst3Id": 853807735,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.metal",
+      "vst3Id": 1587089630,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.pitch",
+      "vst3Id": 1996428135,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.09.penv",
+      "vst3Id": 702060768,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.09.filter",
+      "vst3Id": 40514757,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.09.drive",
+      "vst3Id": 1714256529,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.level",
+      "vst3Id": 595726345,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.10.tune",
+      "vst3Id": 326387935,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.10.decay",
+      "vst3Id": 1674803169,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.10.pan",
+      "vst3Id": 187440888,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.mute",
+      "vst3Id": 1022498320,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.synth",
+      "vst3Id": 918908701,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.body",
+      "vst3Id": 1725506833,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.10.noise",
+      "vst3Id": 45477037,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.metal",
+      "vst3Id": 428852576,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.pitch",
+      "vst3Id": 1178909437,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.10.penv",
+      "vst3Id": 1231072102,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.10.filter",
+      "vst3Id": 984557107,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.10.drive",
+      "vst3Id": 1030506099,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.level",
+      "vst3Id": 1912765082,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.11.tune",
+      "vst3Id": 305502354,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.11.decay",
+      "vst3Id": 1739667330,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.11.pan",
+      "vst3Id": 182950667,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.mute",
+      "vst3Id": 1319898973,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.synth",
+      "vst3Id": 1768592130,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.body",
+      "vst3Id": 723661216,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.11.noise",
+      "vst3Id": 1039775830,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.metal",
+      "vst3Id": 920528471,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.pitch",
+      "vst3Id": 737771946,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.11.penv",
+      "vst3Id": 1934392955,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.11.filter",
+      "vst3Id": 826648198,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.11.drive",
+      "vst3Id": 1436850412,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.level",
+      "vst3Id": 1965293219,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.12.tune",
+      "vst3Id": 1388385421,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.12.decay",
+      "vst3Id": 1312861907,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.12.pan",
+      "vst3Id": 1190293810,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.mute",
+      "vst3Id": 1457929930,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.synth",
+      "vst3Id": 2078113803,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.body",
+      "vst3Id": 724068347,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.12.noise",
+      "vst3Id": 605187247,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.metal",
+      "vst3Id": 637406406,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.pitch",
+      "vst3Id": 1042820399,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.12.penv",
+      "vst3Id": 907613768,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.12.filter",
+      "vst3Id": 969832669,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.12.drive",
+      "vst3Id": 1469047881,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.level",
+      "vst3Id": 989312324,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.13.tune",
+      "vst3Id": 1857347360,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.13.decay",
+      "vst3Id": 1663537340,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.13.pan",
+      "vst3Id": 1594009157,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.mute",
+      "vst3Id": 344780455,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.synth",
+      "vst3Id": 1113717368,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.body",
+      "vst3Id": 1050882890,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.13.noise",
+      "vst3Id": 200374192,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.metal",
+      "vst3Id": 1517070437,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.pitch",
+      "vst3Id": 1785708900,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.13.penv",
+      "vst3Id": 1990059093,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.13.filter",
+      "vst3Id": 1717843120,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.13.drive",
+      "vst3Id": 1578838826,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.level",
+      "vst3Id": 794912765,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.14.tune",
+      "vst3Id": 370152499,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.14.decay",
+      "vst3Id": 320632445,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.14.pan",
+      "vst3Id": 869513740,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.mute",
+      "vst3Id": 1787258612,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.synth",
+      "vst3Id": 1407766393,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.body",
+      "vst3Id": 1840306197,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.14.noise",
+      "vst3Id": 221961713,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.metal",
+      "vst3Id": 391987196,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.pitch",
+      "vst3Id": 1717997521,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.14.penv",
+      "vst3Id": 1275145618,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.14.filter",
+      "vst3Id": 832869399,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.14.drive",
+      "vst3Id": 1605831319,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.level",
+      "vst3Id": 1302377470,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.15.tune",
+      "vst3Id": 222793158,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.15.decay",
+      "vst3Id": 841752910,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.15.pan",
+      "vst3Id": 436029599,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.mute",
+      "vst3Id": 913960449,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.synth",
+      "vst3Id": 1823983758,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.body",
+      "vst3Id": 1651875316,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.15.noise",
+      "vst3Id": 673490458,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.metal",
+      "vst3Id": 456969827,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.pitch",
+      "vst3Id": 1441872942,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.15.penv",
+      "vst3Id": 86668759,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.15.filter",
+      "vst3Id": 1925673050,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.15.drive",
+      "vst3Id": 1108519008,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.level",
+      "vst3Id": 220491847,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.16.tune",
+      "vst3Id": 1670897089,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pad.16.decay",
+      "vst3Id": 930493263,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.16.pan",
+      "vst3Id": 1859017830,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.mute",
+      "vst3Id": 18473662,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.synth",
+      "vst3Id": 794052599,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.body",
+      "vst3Id": 1116631663,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "pad.16.noise",
+      "vst3Id": 1445057955,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.metal",
+      "vst3Id": 1099518434,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.pitch",
+      "vst3Id": 1643573555,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pad.16.penv",
+      "vst3Id": 1514119220,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pad.16.filter",
+      "vst3Id": 56696337,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pad.16.drive",
+      "vst3Id": 289887805,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.01.level",
+      "vst3Id": 1529305861,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.01.tune",
+      "vst3Id": 2067263195,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.01.decay",
+      "vst3Id": 221916725,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.01.pan",
+      "vst3Id": 1827714596,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.01.mute",
+      "vst3Id": 1092471804,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.02.level",
+      "vst3Id": 748568384,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.02.tune",
+      "vst3Id": 676514076,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.02.decay",
+      "vst3Id": 414123568,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.02.pan",
+      "vst3Id": 199238993,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.02.mute",
+      "vst3Id": 83149251,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.03.level",
+      "vst3Id": 997903151,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.03.tune",
+      "vst3Id": 1208645033,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.03.decay",
+      "vst3Id": 1664509223,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.03.pan",
+      "vst3Id": 708408670,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.03.mute",
+      "vst3Id": 844038502,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.04.level",
+      "vst3Id": 554304546,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.04.tune",
+      "vst3Id": 1407829562,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.04.decay",
+      "vst3Id": 668675290,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.04.pan",
+      "vst3Id": 1717978659,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.04.mute",
+      "vst3Id": 2136235621,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.05.level",
+      "vst3Id": 284536305,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.05.tune",
+      "vst3Id": 92959463,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.05.decay",
+      "vst3Id": 405634617,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.05.pan",
+      "vst3Id": 1727005328,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.05.mute",
+      "vst3Id": 1454986520,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.06.level",
+      "vst3Id": 2047737772,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.06.tune",
+      "vst3Id": 1443431400,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.06.decay",
+      "vst3Id": 468621108,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.06.pan",
+      "vst3Id": 446303069,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.06.mute",
+      "vst3Id": 1909516655,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.07.level",
+      "vst3Id": 2023835275,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.07.tune",
+      "vst3Id": 2042962613,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.07.decay",
+      "vst3Id": 128288267,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.07.pan",
+      "vst3Id": 32141962,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.07.mute",
+      "vst3Id": 380948786,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.08.level",
+      "vst3Id": 1339946206,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.08.tune",
+      "vst3Id": 370655782,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "fxpad.08.decay",
+      "vst3Id": 136991022,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "fxpad.08.pan",
+      "vst3Id": 141983615,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fxpad.08.mute",
+      "vst3Id": 1061926241,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "id": "seq.step",
+      "min": -1,
+      "max": 15
+    },
+    {
+      "id": "seq.clock",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "fx.gr",
+      "min": 0,
+      "max": 24
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:758cc8ad92200cfb70eb5ff4d2ecec2e9f7c5653a30ee6b4612b1335b9cb183b",
+    "meters": "sha256:7a5278ebe60986afd6a3bc82422ada3a12f2482eab196ab05b7c4cf5f5a60052",
+    "plugin": "sha256:b887c2495494f8c85a8698dadf0dde046682362c106d389eb7e497912e24d942",
+    "surface": "sha256:28734ef6f6dc42a6aed099369395ffb15b6896e9e04ed8d33da7cdedeac9ed42"
+  }
+}

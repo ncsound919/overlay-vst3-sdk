@@ -152,6 +152,139 @@
       "default": 0,
       "smoothMs": 30,
       "ui": { "control": "knob", "group": "Output" }
+    },
+    {
+      "id": "algorithm",
+      "name": "Algorithm",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Algorithm" }
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": { "control": "choice", "group": "Nexus" }
+    },
+    {
+      "id": "size",
+      "name": "Size",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.2,
+      "max": 20,
+      "default": 3.2,
+      "skew": 0.3543583976937076,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "damping",
+      "name": "Damping",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "diffusion",
+      "name": "Diffusion",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "early",
+      "name": "Early Refl.",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "stereo",
+      "name": "Stereo Offset",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 25,
+      "default": 15,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "eq_low",
+      "name": "EQ Low",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "eq_mid",
+      "name": "EQ Mid",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "eq_high",
+      "name": "EQ High",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "knob", "group": "Nexus" }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": { "control": "toggle", "group": "Nexus" }
     }
   ],
   "meters": [

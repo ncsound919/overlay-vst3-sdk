@@ -13,7 +13,8 @@ and the AAX bundle builds against Avid's SDK with host-free bridge tests. The
 React UI runs in an embedded WebView2 with live meters, and build/validation
 events are recorded in Gearbase's shared memory. `opk verify` scores the whole
 release in one deterministic pass, and `opk new` scaffolds another plugin from
-the same schemas. Next: a real-DAW automation pass and porting a real engine. See
+the same schemas. The real-DAW automation pass runs through Lemon Studio
+(`tools/opk-daw-pass`); next is porting a real engine. See
 [`docs/AUDIT-v0.1.md`](docs/AUDIT-v0.1.md) for the current audit, gaps and
 tooling roadmap.
 
@@ -25,6 +26,7 @@ tooling roadmap.
 | Later format | CLAP through the same core (CLAP is MIT, pure C ABI) |
 | Platform | Windows first (WebView2 UI); macOS/Linux when hardware exists |
 | Role | Internal SDK and developer product, integrated with Gearbase |
+| License | MIT, copyright Overlay365 LLC (`LICENSE`) |
 | JUCE | Not used anywhere in OPK |
 | Steinberg code | Only inside `adapters/vst3`; `opk_core` stays format-neutral |
 
@@ -54,7 +56,7 @@ The goal is to consolidate the best existing engine code, not rewrite it.
 | `Ambios/{Pad,Granular,Wash}*.h` | Voice engines | JUCE-free engine headers behind a thin shell |
 | `VE-1/vinyl-engine` | Vinyl tracing, crackle, transport, RIAA later | JUCE-free C++17 engine with tests |
 | `gearbase/dsp/engine` | Circuit/device models (MNA, diodes, transistors, tape, vinyl replay) | C++20, validated against reference corpora |
-| `Self-Synth/core` | Generative/music-theory/harness modules where useful | Portable C++20 core; AGPL - licensing decision needed before reuse |
+| `Self-Synth/core` | Generative/music-theory/harness modules where useful | Portable C++20 core; the owner relicensed the AGPL-3.0 upstream code for OPK (see `PROVENANCE.md`) |
 | `shared/chord-engine` | Chord/voice-leading utilities | Shared workspace module |
 
 Vendored code is referenced from its canonical location, never edited in
@@ -78,6 +80,7 @@ Presets cover the tooling matrix (`cmake --list-presets`):
 |---|---|
 | `windows-debug` / `windows-release` | MinGW g++ build + Catch2 tests |
 | `windows-msvc-debug` | MSVC build (run from `vcvars64`) |
+| `windows-msvc-release` | MSVC Release build (run from `vcvars64`; capped at 2 parallel jobs so an 8 GB machine does not run the compiler out of heap) |
 | `windows-release-bench` | Google Benchmark targets (`opk_benchmarks`) |
 | `windows-debug-tracy` | Tracy-instrumented build |
 | `windows-clang-asan` / `windows-clang-ubsan` | Clang sanitizer builds (run from `vcvars64`, LLVM on PATH) |
@@ -89,6 +92,43 @@ The fuzz target takes a seed corpus:
 ```powershell
 opk/build/clang-fuzz/fuzz/opk_state_fuzzer.exe opk/fuzz/corpus/state
 ```
+
+Release gate for the whole fleet (bundle shape, SDK validator, pluginval 5/10
+on every built bundle):
+
+```powershell
+bun tools/opk-fleet-gate/gate.ts --build-dir build/msvc-release `
+  --json tools/opk-fleet-gate/reports/fleet-gate.json `
+  --md tools/opk-fleet-gate/reports/fleet-gate.md
+```
+
+Add `--gui` to include pluginval's GUI tests. A skipped check is never a pass,
+and strictness 10 is mandatory for a release sign-off.
+
+Performance is gated separately. The `windows-release-bench` preset builds the
+Google Benchmark targets, and the budget gate compares them against
+`benchmarks/budgets.json` (absolute ceilings) and `benchmarks/baseline.json`
+(regression detector):
+
+```powershell
+cmake --preset windows-release-bench
+cmake --build --preset windows-release-bench
+bun tools/opk-bench-gate/gate.ts --exe build/release-bench/benchmarks/opk_benchmarks.exe
+```
+
+`opk verify` runs the same gate as its `bench` check when the benchmark
+executables exist. See `benchmarks/README.md` for the budget/baseline workflow
+and how to put another plugin's process loop under the gate.
+
+The Inno Setup installer is built from the same release tree:
+
+```powershell
+./tools/opk-installer/build-installer.ps1
+```
+
+See `tools/opk-installer/README.md` for signing and the owner decisions it
+still waits on. The real-DAW automation pass is specified in
+`docs/DAW-AUTOMATION-PASS.md`.
 
 AAX (Pro Tools) is optional and needs the Avid SDK, which is not vendored:
 
@@ -135,6 +175,9 @@ opk/
   tools/opk-codegen/  one parameter schema -> C++ / TypeScript / docs
   tools/opk-new/      plugin project generator
   tools/opk-verify/   deterministic release checks, one verdict and score
+  tools/opk-installer/ Inno Setup packaging for the release tree
+  tools/opk-daw-probe/ headless VST3 automation probe (DawDreamer)
+  tools/opk-daw-pass/ real-DAW automation pass through Lemon Studio
   plugins/            plugins created by `opk new`
   specs/              module specs
   docs/ADR/           architecture decisions

@@ -64,6 +64,11 @@ enum Param : int {
     kUniMix,
     kUniOversample,
     kUniAutogain,
+    // Temporal-Delay engine fusion (append-only).
+    kEngine,
+    kWow,
+    kFlutter,
+    kTemporalPingPong,
     kNumParams,
 };
 

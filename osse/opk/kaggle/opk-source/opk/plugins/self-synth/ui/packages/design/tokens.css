@@ -1,0 +1,183 @@
+/* Self-Synth design tokens — AGPL-3.0-or-later
+ *
+ * Derived from the Overlay365 brand system:
+ *   brand/color/palette.css        fixed palette + semantic dark map
+ *   brand/typography/typography.md families and technical-value rule
+ *   brand/rules/design-rules.md    density 8, one accent, 4pt grid, 6-12px radii
+ *
+ * Dark site surface, not the OpenHub/opencode indigo app layer: the brand
+ * explicitly says not to mix those accents in one surface. Gold is the single
+ * accent; cyan is the signature cool partner, used for live/status only.
+ *
+ * No brand logo files are committed here: brand/README.md states the marks are
+ * internal brand assets, not open-source.
+ */
+
+/* Brand faces, bundled locally (OFL). No runtime network requests. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans-variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-variable.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Fixed brand palette (theme-independent) ---- */
+  --brand-midnight: #05060a;
+  --brand-graphite: #0e1117;
+  --brand-slate-deep: #141924;
+  --brand-cyan-elec: #22d3ee;
+  --brand-gold: #f5c451;
+  --brand-gold-soft: #f7d983;
+  --brand-amber-deep: #f59e0b;
+  --brand-soft-white: #f6f7f9;
+
+  /* ---- Semantic dark map (brand/color/palette.css) ---- */
+  --ss-canvas: var(--brand-midnight);
+  --ss-surface: var(--brand-graphite);
+  --ss-surface-raised: var(--brand-slate-deep);
+  --ss-surface-sunken: #0a0c12; /* derived: never pure #000 */
+  --ss-ink: var(--brand-soft-white);
+  --ss-muted: rgba(246, 247, 249, 0.60);
+  /* Brand .40 is decorative-only; .48 holds AA (4.7:1) for 8-9px micro labels. */
+  --ss-faint: rgba(246, 247, 249, 0.48);
+  --ss-line: rgba(255, 255, 255, 0.10);
+  --ss-line-strong: rgba(255, 255, 255, 0.20);
+  --ss-accent: var(--brand-gold);
+  --ss-accent-soft: rgba(245, 196, 81, 0.12);
+  --ss-on-accent: var(--brand-midnight);
+  --ss-focus-ring: var(--brand-gold);
+
+  /* ---- Status only (never decoration) ---- */
+  --ss-live: var(--brand-cyan-elec);
+  --ss-success: #4caf7d; /* app-layer token from the brand's dark preset */
+  --ss-warning: var(--brand-amber-deep);
+  --ss-danger: #e5484d; /* app-layer token from the brand's dark preset */
+
+  /* ---- Typography: two families for dense product UI ---- */
+  --ss-font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --ss-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --ss-text-2xs: 0.5rem;   /* 8px  — micro labels */
+  --ss-text-xs: 0.625rem;  /* 10px — eyebrows, control labels */
+  --ss-text-sm: 0.6875rem; /* 11px — dense controls */
+  --ss-text-base: 0.75rem; /* 12px — list rows */
+  --ss-text-md: 0.8125rem; /* 13px — body */
+  --ss-text-lg: 1rem;      /* 16px */
+  --ss-text-xl: 1.25rem;   /* 20px */
+  --ss-text-2xl: 1.875rem; /* 30px — preset name */
+  --ss-leading-tight: 1.2;
+  --ss-leading-normal: 1.5;
+
+  /* ---- 4pt spacing grid ---- */
+  --ss-space-1: 4px;
+  --ss-space-2: 8px;
+  --ss-space-3: 12px;
+  --ss-space-4: 16px;
+  --ss-space-5: 20px;
+  --ss-space-6: 24px;
+  --ss-space-8: 32px;
+  --ss-space-10: 40px;
+  --ss-space-12: 48px;
+  --ss-space-16: 64px;
+
+  /* ---- Radii: one documented 4-12px scale ---- */
+  --ss-radius-xs: 4px;
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 10px;
+  --ss-radius-xl: 12px;
+  --ss-radius-pill: 999px;
+
+  /* ---- Motion: functional, <= 200ms ---- */
+  --ss-duration-instant: 80ms;
+  --ss-duration-fast: 120ms;
+  --ss-duration-normal: 180ms;
+  --ss-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Layout contract ---- */
+  --ss-topbar-height: 52px;
+  --ss-statusbar-height: 28px;
+  --ss-browser-width: 284px;
+  --ss-inspector-width: 304px;
+  --ss-mixer-width: 338px;
+  --ss-panel-gap: 12px;
+}
+
+@media (max-width: 1360px) {
+  :root {
+    --ss-browser-width: 248px;
+    --ss-inspector-width: 286px;
+    --ss-mixer-width: 316px;
+  }
+}
+
+/* ---- Per-pack theme overrides: applied to .ss-app when a pack is active ---- */
+[data-pack-theme="synth-80s"] {
+  --ss-accent: #f5c451;
+  --ss-accent-soft: rgba(245, 196, 81, 0.12);
+  --ss-focus-ring: #f5c451;
+  --ss-glow: rgba(245, 196, 81, 0.15);
+}
+
+[data-pack-theme="yacht-rock-80s"] {
+  --ss-accent: #38bdf8;
+  --ss-accent-soft: rgba(56, 189, 248, 0.12);
+  --ss-focus-ring: #38bdf8;
+  --ss-glow: rgba(56, 189, 248, 0.15);
+}
+
+[data-pack-theme="neo-soul"] {
+  --ss-accent: #fb923c;
+  --ss-accent-soft: rgba(251, 146, 60, 0.12);
+  --ss-focus-ring: #fb923c;
+  --ss-glow: rgba(251, 146, 60, 0.15);
+}
+
+[data-pack-theme="synth-70s"] {
+  --ss-accent: #ea580c;
+  --ss-accent-soft: rgba(234, 88, 12, 0.12);
+  --ss-focus-ring: #ea580c;
+  --ss-glow: rgba(234, 88, 12, 0.15);
+}
+
+[data-pack-theme="cinematic"] {
+  --ss-accent: #0284c7;
+  --ss-accent-soft: rgba(2, 132, 199, 0.12);
+  --ss-focus-ring: #0284c7;
+  --ss-glow: rgba(2, 132, 199, 0.15);
+}
+
+[data-pack-theme="vibes"] {
+  --ss-accent: #f472b6;
+  --ss-accent-soft: rgba(244, 114, 182, 0.12);
+  --ss-focus-ring: #f472b6;
+  --ss-glow: rgba(244, 114, 182, 0.15);
+}
+
+[data-pack-theme="house"] {
+  --ss-accent: #a3e635;
+  --ss-accent-soft: rgba(163, 230, 53, 0.12);
+  --ss-focus-ring: #a3e635;
+  --ss-glow: rgba(163, 230, 53, 0.15);
+}
+
+[data-pack-theme="synth-90s"] {
+  --ss-accent: #a855f7;
+  --ss-accent-soft: rgba(168, 85, 247, 0.12);
+  --ss-focus-ring: #a855f7;
+  --ss-glow: rgba(168, 85, 247, 0.15);
+}

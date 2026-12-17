@@ -89,6 +89,7 @@ struct Biquad {
 
 struct ChannelStrip {
   double sr = 44100.0;
+  bool srInitialized = false;
   bool enabled = true;
   // params
   float hpfHz = 20.0f;
@@ -114,7 +115,14 @@ struct ChannelStrip {
     neve.reset();
   }
   void setSampleRate(double sampleRate) {
-    sr = Biquad::safeSr(sampleRate);
+    const double safe = Biquad::safeSr(sampleRate);
+    // Engine::syncChannelStrips() re-applies the rate every render block.
+    // Re-preparing an unchanged rate would reset the NeveStage (ADAA history,
+    // DC blocker, gain smoothing) at block rate and invalidate the biquad
+    // coefficient cache for nothing.
+    if (srInitialized && safe == sr) return;
+    sr = safe;
+    srInitialized = true;
     coeffKey = 0;
     neve.prepare(sr);
   }

@@ -268,6 +268,60 @@ export const SURFACE: SurfaceDef = {
           ]
         },
         {
+          "title": "Summing / Master",
+          "span": 12,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "role",
+              "options": [
+                "Insert",
+                "Channel",
+                "Master"
+              ]
+            },
+            {
+              "kind": "select",
+              "param": "performance",
+              "options": [
+                "Eco",
+                "Balanced",
+                "High"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "sum_tracks"
+            },
+            {
+              "kind": "knob",
+              "param": "glue"
+            },
+            {
+              "kind": "knob",
+              "param": "thd"
+            },
+            {
+              "kind": "select",
+              "param": "thd_flavor",
+              "options": [
+                "Tape",
+                "Triode",
+                "Transformer"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "analog"
+            },
+            {
+              "kind": "knob",
+              "param": "sum_trim_db"
+            }
+          ]
+        },
+        {
           "title": "Output",
           "span": 4,
           "tone": "inset",
@@ -338,4 +392,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:20788741c968ca4ec2693bf68bb252b8825ba3639735813c56cc9c559e26d6c7";
+export const SURFACE_HASH = "sha256:90e092ef4e30a0b52b58c2375ba4ad571c8eef249df862f6d1fc7cd64d56937b";

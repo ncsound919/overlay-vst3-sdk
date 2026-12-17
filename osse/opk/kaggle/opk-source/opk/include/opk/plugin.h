@@ -7,6 +7,7 @@
 
 #include "opk/events.h"
 #include "opk/meters.h"
+#include "opk/modulation.h"
 #include "opk/params.h"
 #include "opk/process.h"
 #include "opk/rt/realtime.h"
@@ -53,6 +54,16 @@ class Plugin {
     virtual void prepare(const PrepareContext& context) = 0;
     virtual void reset() = 0;
 
+    // Host-visible audio buses. 0 means the adapter's default: one stereo main
+    // input (effects only) plus one stereo main output. A plugin with a
+    // sidechain or extra outputs returns its full bus list and handles them in
+    // processBuses(). Setup only, never called on the audio thread.
+    virtual int numBuses() const noexcept { return 0; }
+    virtual BusInfo busInfo(int index) const noexcept {
+        (void)index;
+        return {};
+    }
+
     // Processing latency in samples (host PDC). The adapter reports it to the
     // host; keep it constant for a given configuration when possible.
     virtual int latencySamples() const { return 0; }
@@ -62,12 +73,25 @@ class Plugin {
     OPK_NONBLOCKING virtual void process(const ProcessContext& context, const AudioBlock& audio,
                                          std::span<const Event> events) noexcept = 0;
 
+    // Multi-bus entry point used by the adapters. The default forwards the main
+    // output block to process(); a plugin with a sidechain overrides it and
+    // reads buses.inputs beyond index 0. Same real-time contract as process().
+    OPK_NONBLOCKING virtual void processBuses(const ProcessContext& context,
+                                             const AudioBuses& buses,
+                                             std::span<const Event> events) noexcept {
+        process(context, buses.outputs.empty() ? AudioBlock{} : buses.outputs[0], events);
+    }
+
     // Host automation or preset changed a parameter. plainValue is in the
     // parameter's own units. Called on the message thread; store into atomics.
     virtual void paramChanged(ParamIndex index, float plainValue) noexcept {
         (void)index;
         (void)plainValue;
     }
+
+    // Optional modulation matrix. The adapter ticks it once per block and
+    // folds its offsets into normalised parameter events. Null = no modulation.
+    virtual ModMatrix* modulation() noexcept { return nullptr; }
 
     // Current plain value of a parameter. The adapter reads this after state
     // load to resynchronise the host's parameter values.
@@ -103,5 +127,11 @@ class Plugin {
         return {};
     }
 };
+
+// Fold the plugin's modulation matrix into parameter events for one block.
+// Adapters call this once per process() before dispatching events. RT-safe;
+// does nothing when the plugin has no modulation matrix.
+void applyModulation(Plugin& plugin, EventList& events, int frames,
+                     double sampleRate) noexcept;
 
 } // namespace opk

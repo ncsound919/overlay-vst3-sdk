@@ -19,6 +19,78 @@ enum class RideDetector
     rms  = 1
 };
 
+// BS.1770 K-weighting (high shelf + high pass), used to make the rider's RMS
+// detector perceptual. Coefficients follow Supa-Level's LoudnessMatcher.
+class KWeighting
+{
+public:
+    void prepare (double sr)
+    {
+        sr_ = sr > 0.0 ? sr : 48000.0;
+        design (shelf_, true, 1681.9744509555319, 0.7071752369554196, 3.99984385397);
+        design (hp_, false, 38.13547087602444, 0.5003270373238773, 0.0);
+        reset ();
+    }
+
+    void reset () noexcept
+    {
+        shelf_.reset ();
+        hp_.reset ();
+    }
+
+    float process (float x) noexcept
+    {
+        return (float) hp_.process (shelf_.process ((double) x));
+    }
+
+private:
+    struct Biquad
+    {
+        double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0, z1 = 0, z2 = 0;
+        double process (double x) noexcept
+        {
+            const double y = b0 * x + z1;
+            z1 = b1 * x - a1 * y + z2;
+            z2 = b2 * x - a2 * y;
+            return y;
+        }
+        void reset () noexcept { z1 = z2 = 0.0; }
+    };
+
+    void design (Biquad& bq, bool shelf, double f0, double q, double gainDb)
+    {
+        const double A  = std::pow (10.0, gainDb / 40.0);
+        const double w0 = 2.0 * 3.14159265358979323846 * std::min (f0, sr_ * 0.49) / sr_;
+        const double cw = std::cos (w0);
+        const double sw = std::sin (w0);
+        const double alpha = sw / (2.0 * q);
+        double b0, b1, b2, a0, a1, a2;
+        if (shelf)
+        {
+            const double sqA = 2.0 * std::sqrt (A) * alpha;
+            b0 = A * ((A + 1.0) + (A - 1.0) * cw + sqA);
+            b1 = -2.0 * A * ((A - 1.0) + (A + 1.0) * cw);
+            b2 = A * ((A + 1.0) + (A - 1.0) * cw - sqA);
+            a0 = (A + 1.0) - (A - 1.0) * cw + sqA;
+            a1 = 2.0 * ((A - 1.0) - (A + 1.0) * cw);
+            a2 = (A + 1.0) - (A - 1.0) * cw - sqA;
+        }
+        else
+        {
+            b0 = (1.0 + cw) / 2.0;
+            b1 = -(1.0 + cw);
+            b2 = (1.0 + cw) / 2.0;
+            a0 = 1.0 + alpha;
+            a1 = -2.0 * cw;
+            a2 = 1.0 - alpha;
+        }
+        bq = { b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0, 0.0, 0.0 };
+    }
+
+    Biquad shelf_, hp_;
+    double sr_ = 48000.0;
+};
+
 // Vocal rider: holds the vocal at a target level with a configurable
 // direction, amount, movement range and detector. Attack/release are time
 // constants in milliseconds.
@@ -32,7 +104,11 @@ public:
     Rider () = default;
 
     void prepare (double sr) noexcept;
-    void setTarget (double targetDb) noexcept { targetLevel_ = std::pow (10.0, targetDb / 20.0); }
+    void setTarget (double targetDb) noexcept
+    {
+        targetLevel_ = std::pow (10.0, targetDb / 20.0);
+        targetDb_    = 20.0f * std::log10 ((float) targetLevel_ + 1e-9f);
+    }
     void setAttack (double ms) noexcept;
     void setRelease (double ms) noexcept;
     void setAmount (double percent0to100) noexcept;
@@ -80,10 +156,14 @@ private:
     static constexpr float kSilenceLevel = 1.0e-4f;
 
     double       targetLevel_ = 0.25; // -12 dB
+    float        targetDb_    = 20.0f * std::log10 (0.25f + 1e-9f);
     double       attackMs_    = 5.0;
     double       releaseMs_   = 250.0;
     double       sr_          = 48000.0;
     double       kAtk_ = 1.0, kRel_ = 1.0;
+    double       kRelSlow_ = 1.0; // second release stage, for a natural tail
+    // Ignore gain moves this small: stops flutter around the target.
+    static constexpr float kDeadbandDb = 0.15f;
     double       amount_     = 1.0;
     double       rangeDb_    = 12.0;
     RideMode     mode_       = RideMode::down;

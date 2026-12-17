@@ -28,10 +28,20 @@ if (Test-Path $SynthFoundation) {
     throw "synth-foundation not found at '$SynthFoundation'"
 }
 
+# The preset forge kernel imports this package from the mounted dataset.
+$forge = Join-Path $OpkRoot 'kaggle\preset-forge'
+if (Test-Path $forge) {
+    $forgeStage = Join-Path $stage 'opk\kaggle\preset-forge'
+    New-Item -ItemType Directory -Force -Path $forgeStage | Out-Null
+    Copy-Item (Join-Path $forge 'presetforge') $forgeStage -Recurse -Force
+    Get-ChildItem $forgeStage -Recurse -Directory -Filter '__pycache__' |
+        Remove-Item -Recurse -Force
+}
+
 @'
 {
   "title": "OPK source snapshot",
-  "id": "terrenceperry/opk-source",
+  "id": "tap4500/opk-source",
   "licenses": [
     {
       "name": "other"

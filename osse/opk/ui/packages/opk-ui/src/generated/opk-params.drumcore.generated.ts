@@ -14,6 +14,7 @@ export interface ParamDescriptor {
   skew: number;
   smoothMs: number;
   vst3Id: number;
+  options: readonly string[];
   ui: { control: ParamControl; group: string };
 }
 
@@ -27,47 +28,120 @@ export const PLUGIN = {
 
 export const PARAMS: readonly ParamDescriptor[] = [
   {
-    id: "cutoff",
-    name: "Cutoff",
-    unit: "Hz",
-    kind: "continuous",
-    min: 20,
-    max: 20000,
-    default: 1800,
-    skew: 1,
-    smoothMs: 20,
-    vst3Id: 0x6b62f120,
-    ui: { control: "knob", group: "Filter" },
-  },
-  {
-    id: "resonance",
-    name: "Resonance",
-    unit: "%",
-    kind: "continuous",
+    id: "preset",
+    name: "Preset",
+    unit: "",
+    kind: "choice",
     min: 0,
-    max: 1,
-    default: 0.2,
+    max: 18,
+    default: 16,
     skew: 1,
-    smoothMs: 20,
-    vst3Id: 0x3925029f,
-    ui: { control: "knob", group: "Filter" },
+    smoothMs: 0,
+    vst3Id: 0x7510291e,
+    options: ["EDM Kick","Trap Sub","Boom Bap Kick","Techno Kick","EDM Snare","Boom Bap Snare","Trap Snare","EDM Clap","Boom Bap Clap","Trap Clap","Closed Hat","Open Hat","Trap Hat","FM Hat","Floor Tom","Rack Tom","EDM Kit","Boom Bap Kit","Trap Kit"],
+    ui: { control: "choice", group: "Kit" },
   },
   {
-    id: "level",
-    name: "Level",
+    id: "master",
+    name: "Master",
     unit: "dB",
     kind: "continuous",
     min: -24,
-    max: 6,
-    default: -6,
+    max: 12,
+    default: 0,
     skew: 1,
     smoothMs: 20,
-    vst3Id: 0x1b99e7dd,
+    vst3Id: 0x4a8dbf33,
+    options: [],
     ui: { control: "knob", group: "Output" },
+  },
+  {
+    id: "level_kick",
+    name: "Kick Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x130ac90,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
+  },
+  {
+    id: "level_snare",
+    name: "Snare Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x1917c8eb,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
+  },
+  {
+    id: "level_clap",
+    name: "Clap Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x4b3863d8,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
+  },
+  {
+    id: "level_hat",
+    name: "Hat Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x6d48ae1f,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
+  },
+  {
+    id: "level_hat_open",
+    name: "Open Hat Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x1d975f28,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
+  },
+  {
+    id: "level_tom",
+    name: "Tom Level",
+    unit: "dB",
+    kind: "continuous",
+    min: -24,
+    max: 12,
+    default: 0,
+    skew: 1,
+    smoothMs: 20,
+    vst3Id: 0x3d24e622,
+    options: [],
+    ui: { control: "knob", group: "Voice Levels" },
   },
 ] as const;
 
-export const PARAM_IDS = ["cutoff", "resonance", "level"] as const;
+export const PARAM_IDS = ["preset", "master", "level_kick", "level_snare", "level_clap", "level_hat", "level_hat_open", "level_tom"] as const;
 export type ParamId = (typeof PARAM_IDS)[number];
 
 export const PARAM_BY_ID: Readonly<Record<string, ParamDescriptor>> = Object.fromEntries(
@@ -97,9 +171,16 @@ export const METERS: readonly MeterDescriptor[] = [
     min: -60,
     max: 6,
   },
+  {
+    id: "voices",
+    name: "Active Voices",
+    unit: "",
+    min: 0,
+    max: 48,
+  },
 ] as const;
 
-export const METER_IDS = ["out.l", "out.r"] as const;
+export const METER_IDS = ["out.l", "out.r", "voices"] as const;
 export type MeterId = (typeof METER_IDS)[number];
 
 export const METER_BY_ID: Readonly<Record<string, MeterDescriptor>> = Object.fromEntries(

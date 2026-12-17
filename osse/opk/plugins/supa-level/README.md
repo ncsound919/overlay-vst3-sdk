@@ -3,8 +3,10 @@
 OPK port of the Supa Level JUCE plugin
 (`E:\VST PLUGINS\Supa-Level\source\supalevel`). No JUCE code remains.
 
-**Status: complete** - the full spectral engine, every plugin parameter and
-the complete UI surface are ported and validated.
+**Status: retired as a standalone plugin.** The engine is absorbed into
+Overlay Channel Strip and Overlay Master (`src/supalevel/` in each), which own
+the `sl_*` parameter surfaces. This directory keeps the engine library and its
+host-free tests as the shared reference implementation.
 
 Supa Level is a psychoacoustic balancer: a 1024/256 Hann STFT, 24-Bark masking
 with temporal (forward) masking, an excess-normalised Tame/Recover gain rule
@@ -21,7 +23,7 @@ K-weighted loudness-matched A/B.
 | `PluginProcessor::processBlock` (parameter read, bypass/dry delay, meters) | `src/SupaLevelPlugin.h` `process()` on `opk::Plugin` |
 | `PluginProcessor` state chunk (`SUPL` magic + XML) | OPK's versioned CRC chunk via `saveState`/`loadState` |
 | `Source/PluginEditor` + WebView UI | `surface.json` -> shared OPK React UI (knobs, toggles, listen mode, meters, gain curve, scope, spectrum) |
-| `vst-unified` layer (`uniMix`, `uniOversample`, `uniAutogain`) | Dropped: OPK owns the standard layer (same decision as `overlay-reverb`, `overlay-modulator`, `overlay-channel-strip`, `nexus-reverb`) |
+| `vst-unified` layer (`uniMix`, `uniOversample`, `uniAutogain`) | Dropped: OPK owns the standard layer (same decision as `overlay-reverb`, `overlay-modulator`, `overlay-channel-strip`) |
 
 The meter snapshot (`truePeakDb`, `matchDb`, `punch`, `limitActive`, 64-bin
 gain curve) is published through `opk::MeterRegistry` and `opk::ResponseCurve`;

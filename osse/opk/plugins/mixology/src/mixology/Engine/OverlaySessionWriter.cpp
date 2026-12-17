@@ -7,82 +7,16 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <map>
 
+#include "ChainCompiler.h"
 #include "Data/TechniqueLibrary.h"
 
 namespace mixology
 {
     namespace
     {
-        double round2 (double v) { return std::round (v * 100.0) / 100.0; }
-
-        // Overlay Channel Strip band selection: the plugin has a low shelf, an
-        // lmf and hmf peaking pair and a high shelf. Pick the band whose range
-        // contains the technique's nominal frequency.
-        void addChannelStripBand (OverlayInstanceSpec& inst, double freqHz, double gainDb, double q)
-        {
-            if (freqHz <= 0.0)
-                return;
-
-            inst.params["eqOn"] = 1.0;
-            if (freqHz < 300.0)
-            {
-                inst.params["lowFreq"] = round2 (freqHz);
-                inst.params["lowGain"] = round2 (gainDb);
-            }
-            else if (freqHz < 1500.0)
-            {
-                inst.params["lmfFreq"] = round2 (freqHz);
-                inst.params["lmfGain"] = round2 (gainDb);
-                inst.params["lmfQ"] = round2 (q > 0.0 ? q : 1.4);
-            }
-            else if (freqHz < 6000.0)
-            {
-                inst.params["hmfFreq"] = round2 (freqHz);
-                inst.params["hmfGain"] = round2 (gainDb);
-                inst.params["hmfQ"] = round2 (q > 0.0 ? q : 1.4);
-            }
-            else
-            {
-                inst.params["highFreq"] = round2 (freqHz);
-                inst.params["highGain"] = round2 (gainDb);
-            }
-        }
-
-        // Overlay Master exposes 8 EQ bands as eq<n>On/Type/Freq/Gain/Q. Use a
-        // deterministic band slot by frequency so repeated resolutions are stable.
-        int masterEqBandForFreq (double freqHz)
-        {
-            if (freqHz < 120.0)  return 1; // low shelf-ish
-            if (freqHz < 350.0)  return 2;
-            if (freqHz < 1000.0) return 3;
-            if (freqHz < 3000.0) return 4;
-            if (freqHz < 7000.0) return 5;
-            if (freqHz < 12000.0) return 6;
-            return 7; // high shelf-ish / air
-        }
-
-        void addMasterEqBand (OverlayInstanceSpec& inst, double freqHz, double gainDb, double q,
-                              const std::string& approx)
-        {
-            if (freqHz <= 0.0)
-                return;
-            const int band = masterEqBandForFreq (freqHz);
-            const std::string prefix = "eq" + std::to_string (band);
-            inst.params["eqOn"] = 1.0;
-            inst.params[prefix + "On"] = 1.0;
-            // 0=Bell,1=LowShelf,2=HighShelf,3=LowPass,4=HighPass (Overlay Master enum order).
-            double type = 0.0;
-            if (approx == "biquad_lowshelf") type = 1.0;
-            else if (approx == "biquad_highshelf") type = 2.0;
-            else if (approx == "biquad_lowpass") type = 3.0;
-            else if (approx == "biquad_highpass_resonant") type = 4.0;
-            inst.params[prefix + "Type"] = type;
-            inst.params[prefix + "Freq"] = round2 (freqHz);
-            inst.params[prefix + "Gain"] = round2 (gainDb);
-            inst.params[prefix + "Q"] = round2 (q > 0.0 ? q : 0.707);
-        }
-
         json::Value insertValue (const OverlayInstanceSpec& spec)
         {
             json::Value params = json::Value::object();
@@ -95,150 +29,92 @@ namespace mixology
             inst.set ("params", std::move (params));
             return inst;
         }
+
+        ChainStepSource toChainStep (const ResolvedChainStep& step)
+        {
+            ChainStepSource src;
+            src.techniqueId = step.techniqueId;
+            src.bus = busName (step.bus);
+            src.intensity = step.intensity;
+            src.orderWeight = static_cast<double> (step.stepIndex);
+            src.instances = static_cast<double> (step.instanceCount);
+            const double nan = std::numeric_limits<double>::quiet_NaN();
+            src.freqHz = nan;
+            src.gainDb = nan;
+            src.qFactor = nan;
+            auto it = step.scaledParameters.find ("frequency");
+            if (it != step.scaledParameters.end()) src.freqHz = it->second.value;
+            it = step.scaledParameters.find ("gain");
+            if (it != step.scaledParameters.end()) src.gainDb = it->second.value;
+            it = step.scaledParameters.find ("q_factor");
+            if (it != step.scaledParameters.end()) src.qFactor = it->second.value;
+            return src;
+        }
+
+        ChainCompileResult compileBus (const ResolutionResult& resolution, BusTarget bus)
+        {
+            std::vector<ChainStepSource> steps;
+            const auto it = resolution.stepsByBus.find (bus);
+            if (it != resolution.stepsByBus.end())
+                for (const auto& step : it->second)
+                    steps.push_back (toChainStep (step));
+            return compileChain (steps);
+        }
+
+        /// The overlay-session export can only carry plugins the ChordStudio host loads.
+        const OverlayPluginDef* hostPluginFor (const std::string& pluginId)
+        {
+            static const std::map<std::string, std::string> aliases {
+                { "overlay-channel-strip", "Overlay Channel Strip" },
+                { "overlay-delay", "Overlay Delay" },
+                { "overlay-lo-fi", "Overlay Lo-Fi" },
+                { "overlay-master", "Overlay Master" },
+                { "overlay-modulator", "Overlay Modulator" },
+                { "overlay-reverb", "Overlay Reverb" },
+            };
+            const auto it = aliases.find (pluginId);
+            return it == aliases.end() ? nullptr : findOverlayPlugin (it->second);
+        }
+
+        std::vector<json::Value> hostInsertValues (const ChainCompileResult& compiled)
+        {
+            std::vector<json::Value> out;
+            for (const auto& insert : compiled.inserts)
+            {
+                const OverlayPluginDef* def = hostPluginFor (insert.plugin);
+                if (def == nullptr)
+                    continue;
+                OverlayInstanceSpec spec;
+                spec.plugin = def->displayName;
+                spec.purpose = insert.purpose;
+                spec.params = insert.params;
+                out.push_back (insertValue (spec));
+            }
+            return out;
+        }
     }
 
     bool mapTechniqueToOverlay (const ResolvedChainStep& step, OverlayInstanceSpec& out, std::string& skipReason)
     {
         out = OverlayInstanceSpec { };
-        const Technique* tech = findTechnique (step.techniqueId);
-        if (tech == nullptr)
+        const auto compiled = compileChain ({ toChainStep (step) }, false);
+        for (const auto& insert : compiled.inserts)
         {
-            skipReason = "unknown technique id '" + step.techniqueId + "'";
-            return false;
-        }
-
-        const double intensity = step.intensity;
-        const double freq = tech->dspFreqHz;
-        const double gain = tech->dspGainDb * intensity;
-        const double q = tech->dspQFactor;
-        const std::string& approx = tech->dspApproxType;
-        const bool masterBus = step.bus == BusTarget::master;
-
-        if (approx == "biquad_peaking" || approx == "biquad_highshelf" || approx == "biquad_lowshelf")
-        {
-            if (masterBus)
-            {
-                out.plugin = "Overlay Master";
-                out.purpose = tech->name + " (master contour)";
-                addMasterEqBand (out, freq, gain, q, approx);
-            }
-            else
-            {
-                out.plugin = "Overlay Channel Strip";
-                out.purpose = tech->name + " (" + tech->signature + ")";
-                addChannelStripBand (out, freq, gain, q);
-            }
+            const OverlayPluginDef* def = hostPluginFor (insert.plugin);
+            if (def == nullptr)
+                continue;
+            out.plugin = def->displayName;
+            out.purpose = insert.purpose;
+            out.params = insert.params;
             return true;
         }
 
-        if (approx == "biquad_lowpass")
-        {
-            if (masterBus)
-            {
-                out.plugin = "Overlay Master";
-                out.purpose = tech->name + " (master top-end contour)";
-                addMasterEqBand (out, freq > 0.0 ? freq : 16800.0, 0.0, 0.707, approx);
-            }
-            else
-            {
-                out.plugin = "Overlay Channel Strip";
-                out.purpose = tech->name + " (master top-end contour)";
-                out.params["lpfOn"] = 1.0;
-                out.params["lpfFreq"] = round2 (freq > 0.0 ? freq : 16800.0);
-            }
-            return true;
-        }
-
-        if (approx == "biquad_highpass_resonant")
-        {
-            out.plugin = "Overlay Channel Strip";
-            out.purpose = tech->name;
-            out.params["hpfOn"] = 1.0;
-            out.params["hpfFreq"] = round2 (freq > 0.0 ? freq : 110.0);
-            return true;
-        }
-
-        if (approx == "dynamics_comp")
-        {
-            if (masterBus)
-            {
-                out.plugin = "Overlay Master";
-                out.purpose = tech->name + " (master dynamics)";
-                out.params["dynOn"] = 1.0;
-                // Conservative single-band glue defaults on band 1; host can refine.
-                out.params["dyn1On"] = 1.0;
-                out.params["dyn1Thresh"] = round2 (-18.0 - 6.0 * intensity);
-                out.params["dyn1Ratio"] = round2 (2.0 + 3.0 * intensity);
-                out.params["dyn1Atk"] = 10.0;
-                out.params["dyn1Rel"] = 100.0;
-            }
-            else
-            {
-                out.plugin = "Overlay Channel Strip";
-                out.purpose = tech->name + " (" + tech->signature + ")";
-                out.params["compOn"] = 1.0;
-                out.params["compThresh"] = -18.0 - 6.0 * intensity;
-                out.params["compRatio"] = round2 (2.0 + 3.0 * intensity);
-                out.params["compAttack"] = 10.0;
-                out.params["compRelease"] = 100.0;
-                out.params["compMix"] = 1.0;
-            }
-            return true;
-        }
-
-        if (approx == "waveshaper_saturation")
-        {
-            if (masterBus)
-            {
-                out.plugin = "Overlay Master";
-                out.purpose = tech->name + " (master exciter)";
-                out.params["excOn"] = 1.0;
-                out.params["exc1Drive"] = round2 (0.2 + 0.6 * intensity);
-                out.params["exc1Mix"] = round2 (0.3 + 0.4 * intensity);
-            }
-            else
-            {
-                out.plugin = "Overlay Channel Strip";
-                out.purpose = tech->name + " (harmonic drive)";
-                out.params["satOn"] = 1.0;
-                out.params["satDrive"] = round2 (0.2 + 0.6 * intensity);
-                out.params["satMix"] = round2 (0.3 + 0.4 * intensity);
-            }
-            return true;
-        }
-
-        if (approx == "delay_feedback")
-        {
-            if (step.techniqueId == "delay_flow_timed")
-            {
-                out.plugin = "Overlay Delay";
-                out.purpose = tech->name;
-                out.params["mix"] = round2 (0.15 + 0.2 * intensity);
-                out.params["timeMs"] = 350.0;
-                out.params["feedback"] = round2 (0.2 + 0.2 * intensity);
-                return true;
-            }
-            // The reverb throw is the only other delay_feedback technique.
-            out.plugin = "Overlay Reverb";
-            out.purpose = tech->name;
-            out.params["mix"] = round2 (0.2 + 0.2 * intensity);
-            out.params["predelay"] = 20.0;
-            return true;
-        }
-
-        if (approx == "stereo_pan_width")
-        {
-            skipReason = "routing/width move; the host applies it as channel routing, not an insert";
-            return false;
-        }
-
-        if (approx == "none")
-        {
-            skipReason = "utility/pitch move with no Overlay FX equivalent";
-            return false;
-        }
-
-        skipReason = "no Overlay FX mapping for approx type '" + approx + "'";
+        if (! compiled.skippedReasons.empty())
+            skipReason = compiled.skippedReasons.front();
+        else if (! compiled.errors.empty())
+            skipReason = compiled.errors.front();
+        else
+            skipReason = "no plugin in this chain is supported by the overlay-session host";
         return false;
     }
 
@@ -276,42 +152,9 @@ namespace mixology
         {
             if (b.bus == BusTarget::master)
             {
-                // Merge Overlay Master moves into a single insert so the host sees
-                // one coherent master chain rather than many duplicate instances.
-                OverlayInstanceSpec mergedMaster;
-                bool hasMergedMaster = false;
-
-                for (const auto& step : resolution.stepsByBus.at (BusTarget::master))
-                {
-                    OverlayInstanceSpec spec;
-                    std::string skip;
-                    if (! mapTechniqueToOverlay (step, spec, skip))
-                        continue;
-
-                    if (spec.plugin == "Overlay Master")
-                    {
-                        if (! hasMergedMaster)
-                        {
-                            mergedMaster = spec;
-                            hasMergedMaster = true;
-                        }
-                        else
-                        {
-                            mergedMaster.purpose += "; " + spec.purpose;
-                            for (const auto& kv : spec.params)
-                                mergedMaster.params[kv.first] = kv.second;
-                        }
-                        continue;
-                    }
-
-                    masterInserts.push_back (insertValue (spec));
-                }
-
-                if (hasMergedMaster)
-                {
-                    // Put merged master EQ/dyn/exc first; other master inserts follow.
-                    masterInserts.insert (masterInserts.begin(), insertValue (mergedMaster));
-                }
+                // The compiler merges every technique per plugin, so the host
+                // sees one coherent chain per plugin instead of duplicates.
+                masterInserts = hostInsertValues (compileBus (resolution, BusTarget::master));
                 continue;
             }
 
@@ -327,14 +170,8 @@ namespace mixology
             ch.set ("outputSubmix", json::Value::number (-1));
 
             json::Value inserts = json::Value::array();
-            for (const auto& step : resolution.stepsByBus.at (b.bus))
-            {
-                OverlayInstanceSpec spec;
-                std::string skip;
-                if (! mapTechniqueToOverlay (step, spec, skip))
-                    continue;
-                inserts.add (insertValue (spec));
-            }
+            for (auto& value : hostInsertValues (compileBus (resolution, b.bus)))
+                inserts.add (std::move (value));
             ch.set ("inserts", std::move (inserts));
 
             if (b.bus == BusTarget::bass808 && duckOn)

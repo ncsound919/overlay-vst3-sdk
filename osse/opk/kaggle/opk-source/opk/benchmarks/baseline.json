@@ -1,0 +1,23 @@
+{
+  "schema": "opk.bench-baseline.v1",
+  "benchmarks": {
+    "BM_Crc32_4k": 41852.7,
+    "BM_EventListSort1024": 419463.1,
+    "BM_HelloAnalogProcess512": 124502,
+    "BM_HelloAnalogProcess512Events": 139508.9,
+    "BM_ModMatrixTickProcess": 934.2,
+    "BM_ParamFormatValue": 592.9,
+    "BM_PluginProcess_overlay_master/512": 217878.5,
+    "BM_PluginProcess_overlay_master/64": 24414.1,
+    "BM_PluginProcess_overlay_modulator/512": 41862,
+    "BM_PluginProcess_overlay_modulator/64": 4671.2,
+    "BM_RegistryFind512": 10.5,
+    "BM_RegistryFindMiss": 12.5,
+    "BM_RegistryNormalise": 2.8,
+    "BM_SpscQueueRoundTrip": 6250,
+    "BM_StableParamId": 0.2,
+    "BM_StateRead": 545,
+    "BM_StateWrite": 627.8,
+    "BM_RegistryAdd": 23355.8
+  }
+}

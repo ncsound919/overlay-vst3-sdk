@@ -111,18 +111,25 @@ void noise_floor_manager_apply(NoiseFloorManager* self, NoiseFloorArgs args) {
                                             self->whitening_weights);
 
   // 2. Apply biasing + frequency-dependent floor
+  // log2(10)/20 converts a dB target into the base-2 exponent for exp2f.
+  const float db_to_exp2 = -0.16609640474436812f;
+  const float r_dp_base_db = -20.0f * log10f(reduction_amount + 1e-12f);
   for (uint32_t k = 0U; k < real_spectrum_size; k++) {
     float mask = tonal_mask ? tonal_mask[k] : 0.0f;
+    float r_dp_db;
     if (mask > 0.0f) {
       mask = sqrtf(sqrtf(mask));
+      // Calculate the available reduction budget (in linear amplitude)
+      const float dual_path_reduction =
+          (reduction_amount * (1.0f - mask)) +
+          (tonal_reduction_amount * mask);
+      // Convert budget to dB
+      r_dp_db = -20.0f * log10f(dual_path_reduction + 1e-12f);
+    } else {
+      // With no tonal mask the dual-path budget is reduction_amount, the same
+      // for every unmasked bin: reuse the hoisted log above.
+      r_dp_db = r_dp_base_db;
     }
-
-    // Calculate the available reduction budget (in linear amplitude)
-    float dual_path_reduction =
-        (reduction_amount * (1.0f - mask)) + (tonal_reduction_amount * mask);
-
-    // Convert budget to dB
-    float r_dp_db = -20.0f * log10f(dual_path_reduction + 1e-12f);
     if (r_dp_db < 0.0f) {
       r_dp_db = 0.0f;
     }
@@ -149,8 +156,8 @@ void noise_floor_manager_apply(NoiseFloorManager* self, NoiseFloorArgs args) {
     float target_db = ((1.0f - whitening_factor) * r_dp_db) +
                       (whitening_factor * flattened_db);
 
-    // Convert back to linear floor
-    float whitened_floor = powf(10.0f, -target_db / 20.0f);
+    // Convert back to linear floor: 10^(-target_db/20) = 2^(-target_db*log2(10)/20)
+    float whitened_floor = exp2f(target_db * db_to_exp2);
 
     // Safety clamp (Floor cannot exceed Unity Gain)
     if (whitened_floor > 1.0f) {

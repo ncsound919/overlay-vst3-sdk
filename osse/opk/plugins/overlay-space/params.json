@@ -1,0 +1,1604 @@
+{
+  "plugin": {
+    "id": "overlay-space",
+    "name": "Overlay Space",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1282365571
+  },
+  "params": [
+    {
+      "id": "rv_ir_length",
+      "name": "Reverb IR Length",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 10,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 50,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Impulse"
+      }
+    },
+    {
+      "id": "rv_reverse_ir",
+      "name": "Reverb Reverse IR",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Reverb Impulse"
+      }
+    },
+    {
+      "id": "rv_normalise",
+      "name": "Reverb Normalise",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Reverb Impulse"
+      }
+    },
+    {
+      "id": "rv_quality",
+      "name": "Reverb Quality",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Reverb Impulse"
+      }
+    },
+    {
+      "id": "rv_predelay",
+      "name": "Reverb Predelay",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 250,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Space"
+      }
+    },
+    {
+      "id": "rv_low_cut",
+      "name": "Reverb Low Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 1000,
+      "default": 20,
+      "skew": 0.4,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Space"
+      }
+    },
+    {
+      "id": "rv_high_cut",
+      "name": "Reverb High Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 20000,
+      "skew": 0.4,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Space"
+      }
+    },
+    {
+      "id": "rv_tilt",
+      "name": "Reverb Tilt",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Space"
+      }
+    },
+    {
+      "id": "rv_width",
+      "name": "Reverb Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Space"
+      }
+    },
+    {
+      "id": "rv_mod_rate",
+      "name": "Reverb Mod Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 5,
+      "default": 0.3,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Modulation"
+      }
+    },
+    {
+      "id": "rv_mod_depth",
+      "name": "Reverb Mod Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Modulation"
+      }
+    },
+    {
+      "id": "rv_mix",
+      "name": "Reverb Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Reverb Output"
+      }
+    },
+    {
+      "id": "rv_output",
+      "name": "Reverb Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 30,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Output"
+      }
+    },
+    {
+      "id": "rv_algorithm",
+      "name": "Reverb Algorithm",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Reverb Algorithm"
+      }
+    },
+    {
+      "id": "rv_space",
+      "name": "Reverb Space",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_size",
+      "name": "Reverb Size",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 60,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_decay",
+      "name": "Reverb Decay",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.2,
+      "max": 20,
+      "default": 3.2,
+      "skew": 0.3543583976937076,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_damping",
+      "name": "Reverb Damping",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 45,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_diffusion",
+      "name": "Reverb Diffusion",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 70,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_early",
+      "name": "Reverb Early Refl.",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 40,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_stereo",
+      "name": "Reverb Stereo Offset",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 25,
+      "default": 15,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_eq_low",
+      "name": "Reverb EQ Low",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_eq_mid",
+      "name": "Reverb EQ Mid",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_eq_high",
+      "name": "Reverb EQ High",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_freeze",
+      "name": "Reverb Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Reverb Nexus"
+      }
+    },
+    {
+      "id": "rv_character",
+      "name": "Reverb Character",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Reverb Reverb Character"
+      }
+    },
+    {
+      "id": "rv_mod_shape",
+      "name": "Reverb Mod Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Reverb Reverb Character"
+      }
+    },
+    {
+      "id": "rv_ir_attack",
+      "name": "Reverb IR Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 200,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Reverb IR Shape"
+      }
+    },
+    {
+      "id": "rv_ir_decay",
+      "name": "Reverb IR Decay",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Reverb IR Shape"
+      }
+    },
+    {
+      "id": "rv_ir_balance",
+      "name": "Reverb IR Early / Late",
+      "unit": "",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb Reverb IR Shape"
+      }
+    },
+    {
+      "id": "dl_mode",
+      "name": "Delay Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Character"
+      }
+    },
+    {
+      "id": "dl_style",
+      "name": "Delay Style",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Character"
+      }
+    },
+    {
+      "id": "dl_freeze",
+      "name": "Delay Freeze",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Delay Character"
+      }
+    },
+    {
+      "id": "dl_sync",
+      "name": "Delay Sync",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_time_ms",
+      "name": "Delay Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 1,
+      "max": 2000,
+      "default": 375,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_note_div",
+      "name": "Delay Note",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 19,
+      "default": 8,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_ratio",
+      "name": "Delay L:R Ratio",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_groove",
+      "name": "Delay Groove",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_feel",
+      "name": "Delay Feel",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_accent",
+      "name": "Delay Accent",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_feedback",
+      "name": "Delay Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.1,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_drive",
+      "name": "Delay Drive",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Color"
+      }
+    },
+    {
+      "id": "dl_age",
+      "name": "Delay Age",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Color"
+      }
+    },
+    {
+      "id": "dl_sat_type",
+      "name": "Delay Saturation",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Color"
+      }
+    },
+    {
+      "id": "dl_mod_rate",
+      "name": "Delay Mod Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.05,
+      "max": 8,
+      "default": 0.5,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_mod_depth",
+      "name": "Delay Mod Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_pitch_semis",
+      "name": "Delay Pitch",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_ghost_shift",
+      "name": "Delay Ghost Shift",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": -50,
+      "max": 50,
+      "default": 7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_diffusion",
+      "name": "Delay Diffusion",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Diffusion"
+      }
+    },
+    {
+      "id": "dl_diffusion_size",
+      "name": "Delay Diffusion Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Diffusion"
+      }
+    },
+    {
+      "id": "dl_duck",
+      "name": "Delay Duck",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Diffusion"
+      }
+    },
+    {
+      "id": "dl_duck_threshold",
+      "name": "Delay Duck Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -60,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Diffusion"
+      }
+    },
+    {
+      "id": "dl_duck_release",
+      "name": "Delay Duck Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 20,
+      "max": 2000,
+      "default": 100,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Diffusion"
+      }
+    },
+    {
+      "id": "dl_low_cut",
+      "name": "Delay Low Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 1000,
+      "default": 120,
+      "skew": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_high_cut",
+      "name": "Delay High Cut",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 1000,
+      "max": 20000,
+      "default": 8000,
+      "skew": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_width",
+      "name": "Delay Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_mix",
+      "name": "Delay Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "slider",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_input_gain",
+      "name": "Delay Input",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_output",
+      "name": "Delay Output",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 12,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Output"
+      }
+    },
+    {
+      "id": "dl_rhythm_length",
+      "name": "Delay Rhythm Length",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_grid",
+      "name": "Delay Rhythm Grid",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 3,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_taps",
+      "name": "Delay Rhythm Taps",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_shape",
+      "name": "Delay Rhythm Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pan",
+      "name": "Delay Rhythm Pan",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_one",
+      "name": "Delay Rhythm One",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos1",
+      "name": "Delay Tap 1 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.375,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl1",
+      "name": "Delay Tap 1 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos2",
+      "name": "Delay Tap 2 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.75,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl2",
+      "name": "Delay Tap 2 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos3",
+      "name": "Delay Tap 3 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.125,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl3",
+      "name": "Delay Tap 3 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos4",
+      "name": "Delay Tap 4 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl4",
+      "name": "Delay Tap 4 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos5",
+      "name": "Delay Tap 5 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.625,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl5",
+      "name": "Delay Tap 5 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.45,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos6",
+      "name": "Delay Tap 6 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.875,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl6",
+      "name": "Delay Tap 6 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos7",
+      "name": "Delay Tap 7 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl7",
+      "name": "Delay Tap 7 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_pos8",
+      "name": "Delay Tap 8 Time",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.9375,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_rhythm_lvl8",
+      "name": "Delay Tap 8 Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Rhythm"
+      }
+    },
+    {
+      "id": "dl_sync_group",
+      "name": "Delay Sync Group",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Sync"
+      }
+    },
+    {
+      "id": "dl_sync_source",
+      "name": "Delay Sync Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Sync"
+      }
+    },
+    {
+      "id": "dl_sync_tempo",
+      "name": "Delay Sync Tempo",
+      "unit": "BPM",
+      "kind": "continuous",
+      "min": 20,
+      "max": 300,
+      "default": 120,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Sync"
+      }
+    },
+    {
+      "id": "dl_division",
+      "name": "Delay Division (old)",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Time"
+      }
+    },
+    {
+      "id": "dl_uni_mix",
+      "name": "Delay Uni Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Unified"
+      }
+    },
+    {
+      "id": "dl_uni_oversample",
+      "name": "Delay Uni Oversample",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Unified"
+      }
+    },
+    {
+      "id": "dl_uni_autogain",
+      "name": "Delay Uni Auto Gain",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Delay Unified"
+      }
+    },
+    {
+      "id": "dl_engine",
+      "name": "Delay Engine",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Temporal"
+      }
+    },
+    {
+      "id": "dl_wow",
+      "name": "Delay Wow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.12,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Temporal"
+      }
+    },
+    {
+      "id": "dl_flutter",
+      "name": "Delay Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Temporal"
+      }
+    },
+    {
+      "id": "dl_temporal_ping_pong",
+      "name": "Delay Temporal Ping Pong",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Temporal"
+      }
+    },
+    {
+      "id": "dl_char_style",
+      "name": "Delay Character Style",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Character"
+      }
+    },
+    {
+      "id": "dl_tweak1",
+      "name": "Delay Tweak 1",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Character"
+      }
+    },
+    {
+      "id": "dl_tweak2",
+      "name": "Delay Tweak 2",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Character"
+      }
+    },
+    {
+      "id": "dl_lfo1_rate",
+      "name": "Delay LFO 1 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_lfo1_shape",
+      "name": "Delay LFO 1 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_lfo2_rate",
+      "name": "Delay LFO 2 Rate",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 20,
+      "default": 1.2,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_lfo2_shape",
+      "name": "Delay LFO 2 Shape",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Modulation"
+      }
+    },
+    {
+      "id": "dl_mod1_source",
+      "name": "Delay Mod 1 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod1_target",
+      "name": "Delay Mod 1 Target",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod1_amount",
+      "name": "Delay Mod 1 Amount",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod2_source",
+      "name": "Delay Mod 2 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod2_target",
+      "name": "Delay Mod 2 Target",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod2_amount",
+      "name": "Delay Mod 2 Amount",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod3_source",
+      "name": "Delay Mod 3 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod3_target",
+      "name": "Delay Mod 3 Target",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod3_amount",
+      "name": "Delay Mod 3 Amount",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod4_source",
+      "name": "Delay Mod 4 Source",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod4_target",
+      "name": "Delay Mod 4 Target",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Delay Delay Mod Matrix"
+      }
+    },
+    {
+      "id": "dl_mod4_amount",
+      "name": "Delay Mod 4 Amount",
+      "unit": "%",
+      "kind": "continuous",
+      "min": -100,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay Delay Mod Matrix"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "rv_out.l",
+      "name": "Reverb Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "rv_out.r",
+      "name": "Reverb Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "dl_out.l",
+      "name": "Delay Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "dl_out.r",
+      "name": "Delay Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

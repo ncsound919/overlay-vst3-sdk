@@ -410,6 +410,21 @@
           ]
         }
       ]
+    },
+    {
+      "id": "midi",
+      "title": "MIDI",
+      "groups": [
+        {
+          "title": "CC Automation",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "automation"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

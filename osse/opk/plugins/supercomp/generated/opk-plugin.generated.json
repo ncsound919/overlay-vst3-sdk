@@ -1,0 +1,266 @@
+{
+  "id": "supercomp",
+  "name": "SuperComp",
+  "vendor": "SuperComp",
+  "version": "0.1.0",
+  "uniqueId": 2051837473,
+  "parameters": [
+    {
+      "id": "model",
+      "vst3Id": 814442074,
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "input_db",
+      "vst3Id": 616296398,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "threshold_db",
+      "vst3Id": 1483401699,
+      "min": -60,
+      "max": 0,
+      "default": -18
+    },
+    {
+      "id": "ratio",
+      "vst3Id": 1091706500,
+      "min": 1,
+      "max": 20,
+      "default": 4
+    },
+    {
+      "id": "attack_ms",
+      "vst3Id": 1081866790,
+      "min": 0.02,
+      "max": 200,
+      "default": 10
+    },
+    {
+      "id": "release_ms",
+      "vst3Id": 1536788843,
+      "min": 10,
+      "max": 2500,
+      "default": 100
+    },
+    {
+      "id": "knee_db",
+      "vst3Id": 1482190089,
+      "min": 0,
+      "max": 24,
+      "default": 6
+    },
+    {
+      "id": "mode",
+      "vst3Id": 1819205650,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "secondary",
+      "vst3Id": 1266453457,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "output_db",
+      "vst3Id": 1385409639,
+      "min": -24,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "autogain",
+      "vst3Id": 1945738057,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "bypass",
+      "vst3Id": 1573592237,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sat_pct",
+      "vst3Id": 1036248047,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "sat_mode",
+      "vst3Id": 222228715,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "sat_bias",
+      "vst3Id": 1737578221,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "sat_on",
+      "vst3Id": 1273973217,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "oversampling",
+      "vst3Id": 1919884502,
+      "min": 0,
+      "max": 2,
+      "default": 2
+    },
+    {
+      "id": "quality",
+      "vst3Id": 450187302,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "sc_on",
+      "vst3Id": 688631245,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "sc_listen",
+      "vst3Id": 1462262495,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sc_source",
+      "vst3Id": 1866561985,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sc_detector",
+      "vst3Id": 2139269962,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "sc_hpf",
+      "vst3Id": 1428857998,
+      "min": 20,
+      "max": 500,
+      "default": 80
+    },
+    {
+      "id": "sc_hpf_slope",
+      "vst3Id": 680148338,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "sc_lpf",
+      "vst3Id": 547435290,
+      "min": 1500,
+      "max": 20000,
+      "default": 18000
+    },
+    {
+      "id": "sc_bell_hz",
+      "vst3Id": 1869363752,
+      "min": 100,
+      "max": 8000,
+      "default": 2500
+    },
+    {
+      "id": "sc_bell_db",
+      "vst3Id": 1870055300,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "sc_bell_q",
+      "vst3Id": 1733937981,
+      "min": 0.5,
+      "max": 6,
+      "default": 1.4
+    },
+    {
+      "id": "sc_link",
+      "vst3Id": 740785332,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "sc_ms",
+      "vst3Id": 470228008,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "sc_lookahead_ms",
+      "vst3Id": 501696677,
+      "min": 0,
+      "max": 10,
+      "default": 0.5
+    }
+  ],
+  "meters": [
+    {
+      "id": "gr",
+      "min": 0,
+      "max": 30
+    },
+    {
+      "id": "in",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "sc",
+      "min": -60,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:2ef645ab54d46f4346ec0168c4dbb9ecc0c6fc075e81a52df762fcb182f6459e",
+    "meters": "sha256:2af1e5405637003f6664d8afc3fd9e91eae72040307d19cdaa8dd6c38679cfad",
+    "plugin": "sha256:249769c765b60355c06e7ca57c4253adc41eb41fa7323d54a502dcabe6a11601",
+    "surface": "sha256:5e81a7e5e0c8b07f7d8e46c9ea1312e8e9fba9d387d0e9b3c3a7ee8b4166d614"
+  }
+}

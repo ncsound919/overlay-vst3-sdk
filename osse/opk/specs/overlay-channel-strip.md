@@ -47,6 +47,17 @@ no JUCE code is copied.
   bounded by the range parameter.
 - The response curve is updated only when parameters change.
 
+## Absorbed modules (2026-12-15)
+
+- **Supa Level** (`src/supalevel/`): the full spectral balancer from
+  `plugins/supa-level`, exposed as fifteen `sl_*` parameters. The standalone
+  plugin is retired. Its STFT latency joins the reported PDC while enabled and
+  the padding ring keeps the output aligned.
+- **Vocal Prep extras** (`src/vocal/`): hardware EQ laws (`eq_hw_mode`),
+  resonance analyzer + 12-band suppressor (`res_*`), linked vocal rider
+  (`ride_*`) with 10 ms lookahead, the Smart policy layer (`smart`) and a second
+  SuperComp stage (`comp2_*`). Only `Ids.h` was adapted (`Target` -> `ride_target`).
+
 ## Tests
 
 `src/OverlayChannelStripPluginTests.cpp`: deterministic render, finite/audible

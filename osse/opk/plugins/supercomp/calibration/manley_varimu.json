@@ -1,0 +1,64 @@
+{
+  "profileVersion": 1,
+  "modelId": "manley_varimu",
+  "revision": "manley_varimu.default",
+  "confidence": "high",
+  "provenance": {
+    "method": "reference-capture",
+    "measured": true,
+    "date": "2026-12-02",
+    "sources": [
+      "research/circuitry-deep-modeling.md",
+      "research/circuit-system-lock.md",
+      "tests/dsp/golden/model_calibrated_references.golden.json"
+    ],
+    "revision_notes": "Deterministic reference-capture characterization (DSP render). 5670/T-Bar style baseline. 12AL5 rectifier/HP SC details TBD.",
+    "captures": [
+      {
+        "id": "model_calibrated_references.golden",
+        "kind": "transfer+ballistics+thd+spectrum",
+        "path": "tests/dsp/golden/model_calibrated_references.golden.json",
+        "sha256": "d0148ed4a87c29ad60e772f21977d90cd065ccbca7510ee41c755ebcea46710f",
+        "notes": "Per-model calibrated transfer, ballistics, THD, and alias/reference spectrum capture."
+      },
+      {
+        "id": "model_mode_references.golden",
+        "kind": "program-dependency+mode",
+        "path": "tests/dsp/golden/model_mode_references.golden.json",
+        "sha256": "821207e8240cc356cda56ab5f00eb2dae0793b6756c6a0f7367b36536afee21a",
+        "notes": "Cross-model mode reference capture."
+      }
+    ]
+  },
+  "hiddenTrims": {
+    "outputTrimDb": 0.0
+  },
+  "detector": {
+    "attackScale": 1.0,
+    "releaseScale": 1.0,
+    "manleyHpScHz": 100.0
+  },
+  "gainElement": {
+    "type": "vari-mu",
+    "drive": 1.0,
+    "varimu.gain0": 1.0,
+    "varimu.minGmNorm": 0.05,
+    "varimu.curveKnee": 1.5,
+    "varimu.curveMid": 0.5,
+    "varimu.drive": 1.0,
+    "varimu.evenHarm": 0.02,
+    "varimu.oddHarm": 0.01
+  },
+  "color": {
+    "tubeDrive": 0.2,
+    "transformerDrive": 0.25,
+    "xfmr.drive": 1.0,
+    "xfmr.even": 0.06,
+    "xfmr.odd": 0.08,
+    "xfmr.lfMemory": 0.03,
+    "xfmr.hfTiltDbPerOct": 0.0,
+    "xfmr.outputTrim": 1.0
+  },
+  "recommendedOversampling": "4x",
+  "notes": "Reference-capture calibrated profile (deterministic DSP characterization). Vari-mu transfer/ballistics/THD/alias captures are hash-provenanced; hardware Manley unit captures can supersede."
+}

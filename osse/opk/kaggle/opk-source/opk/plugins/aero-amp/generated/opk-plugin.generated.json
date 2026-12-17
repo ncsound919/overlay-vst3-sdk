@@ -1,0 +1,142 @@
+{
+  "id": "aero-amp",
+  "name": "Aero Amp",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1057760262,
+  "parameters": [
+    {
+      "id": "gain",
+      "vst3Id": 458499838,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "bass",
+      "vst3Id": 1406973818,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "mid",
+      "vst3Id": 1133460453,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "treble",
+      "vst3Id": 963582531,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "presence",
+      "vst3Id": 215175044,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "master",
+      "vst3Id": 1250803507,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "sag",
+      "vst3Id": 1729932698,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "model",
+      "vst3Id": 814442074,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "cab",
+      "vst3Id": 1953775537,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "ts_enable",
+      "vst3Id": 1854731302,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "ts_drive",
+      "vst3Id": 816321455,
+      "min": 0,
+      "max": 100,
+      "default": 40
+    },
+    {
+      "id": "ts_tone",
+      "vst3Id": 208825753,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "ts_level",
+      "vst3Id": 716243589,
+      "min": 0,
+      "max": 100,
+      "default": 70
+    },
+    {
+      "id": "mix",
+      "vst3Id": 1469012833,
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "id": "bypass",
+      "vst3Id": 1573592237,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "in.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "in.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:95b70e0ee5147d8998b79de8f1894b2437dac4f8f9b7bad4d55b65ae5c436c19",
+    "meters": "sha256:ac9d4d6753d3bdb9418c11f566715fc2d102da7c771b2e1345ad068fac2b911b",
+    "plugin": "sha256:bd9cf2274a4216295ce86807c9cea4d9dccb11acdb50a0ad5f6ca7c10efdc9ec",
+    "surface": "sha256:00577e09f7a48a92ae349630173d2a00fb4b262006c6e80cbc67e1b7fcb905cd"
+  }
+}

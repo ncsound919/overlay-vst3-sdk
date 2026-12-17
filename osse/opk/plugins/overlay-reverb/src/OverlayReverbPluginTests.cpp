@@ -217,6 +217,56 @@ TEST_CASE("extreme parameter values stay finite", "[reverb]") {
     }
 }
 
+TEST_CASE("Nexus algorithm renders finite audible stereo", "[reverb][nexus]") {
+    opk::plugins::OverlayReverbPlugin plugin;
+    plugin.paramChanged(opk::plugins::OverlayReverbPlugin::kAlgorithm, 1.0f);
+    const Render result = render(plugin);
+    CHECK(result.finite);
+    CHECK(result.peak > 1.0e-4f);
+    CHECK(result.peak <= 4.0f);
+}
+
+TEST_CASE("Nexus algorithm is deterministic", "[reverb][nexus]") {
+    opk::plugins::OverlayReverbPlugin a;
+    opk::plugins::OverlayReverbPlugin b;
+    a.paramChanged(opk::plugins::OverlayReverbPlugin::kAlgorithm, 1.0f);
+    b.paramChanged(opk::plugins::OverlayReverbPlugin::kAlgorithm, 1.0f);
+    CHECK(render(a).hash == render(b).hash);
+}
+
+TEST_CASE("Nexus algorithm differs from convolution", "[reverb][nexus]") {
+    opk::plugins::OverlayReverbPlugin convolution;
+    opk::plugins::OverlayReverbPlugin nexus;
+    nexus.paramChanged(opk::plugins::OverlayReverbPlugin::kAlgorithm, 1.0f);
+    CHECK(render(convolution).hash != render(nexus).hash);
+}
+
+TEST_CASE("Nexus algorithm state round-trips", "[reverb][nexus][state]") {
+    opk::plugins::OverlayReverbPlugin source;
+    source.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    source.paramChanged(opk::plugins::OverlayReverbPlugin::kAlgorithm, 1.0f);
+    source.paramChanged(opk::plugins::OverlayReverbPlugin::kDecay, 7.5f);
+    source.paramChanged(opk::plugins::OverlayReverbPlugin::kFreeze, 1.0f);
+
+    std::array<std::byte, 4096> buffer{};
+    opk::StateWriter writer(buffer);
+    source.saveState(writer);
+    REQUIRE(writer.finalize());
+
+    opk::StateReader reader(std::span<const std::byte>(buffer.data(), writer.bytesWritten()));
+    REQUIRE(reader.ok());
+
+    opk::plugins::OverlayReverbPlugin destination;
+    destination.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    REQUIRE(destination.loadState(reader));
+    CHECK(destination.paramValue(opk::plugins::OverlayReverbPlugin::kAlgorithm) ==
+          Catch::Approx(1.0f));
+    CHECK(destination.paramValue(opk::plugins::OverlayReverbPlugin::kDecay) ==
+          Catch::Approx(7.5f));
+    CHECK(destination.paramValue(opk::plugins::OverlayReverbPlugin::kFreeze) ==
+          Catch::Approx(1.0f));
+}
+
 TEST_CASE("reverb exposes IR state and loads through a UI action", "[reverb][ui]") {
     const std::filesystem::path wav = writeTestWav();
 

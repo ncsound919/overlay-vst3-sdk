@@ -1252,6 +1252,37 @@
               "param": "img4_width"
             }
           ]
+        },
+        {
+          "title": "Supa Level",
+          "span": 9,
+          "widgets": [
+            { "kind": "toggle", "param": "sl_on" },
+            { "kind": "knob", "param": "sl_recover", "size": "lg" },
+            { "kind": "knob", "param": "sl_tame", "size": "lg" },
+            { "kind": "knob", "param": "sl_bias" },
+            { "kind": "knob", "param": "sl_brighten" },
+            { "kind": "knob", "param": "sl_boost" },
+            { "kind": "knob", "param": "sl_out_gain" },
+            { "kind": "select", "param": "sl_listen", "options": ["Processed", "Bypass", "Delta"] },
+            { "kind": "toggle", "param": "sl_limit" },
+            { "kind": "toggle", "param": "sl_link" },
+            { "kind": "toggle", "param": "sl_min_phase" },
+            { "kind": "toggle", "param": "sl_punch" },
+            { "kind": "toggle", "param": "sl_ear_wt" },
+            { "kind": "toggle", "param": "sl_loud_match" },
+            { "kind": "toggle", "param": "sl_tone_learn" }
+          ]
+        },
+        {
+          "title": "Supa Meters",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "sl_true_peak" },
+            { "kind": "meter", "meter": "sl_match" },
+            { "kind": "meter", "meter": "sl_limit_active" }
+          ]
         }
       ]
     },

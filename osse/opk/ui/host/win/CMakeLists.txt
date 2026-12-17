@@ -44,15 +44,27 @@ target_link_libraries(opk_webview2 PUBLIC nlohmann_json::nlohmann_json)
 # link its own bundle instead (opk_add_vst3_plugin(... UI_BUNDLE <index.html>)).
 set(_opk_ui_dist "${CMAKE_CURRENT_SOURCE_DIR}/../../packages/opk-ui/dist/index.html")
 set(_opk_ui_bundle_cpp "${CMAKE_BINARY_DIR}/generated/OpkUiBundleDefault.cpp")
+# The bundle is ~1 MB of HTML. MSVC runs out of heap compiling it as one
+# translation unit (C1060), so EmbedUi.cmake spreads it over this many parts.
+set(_opk_ui_chunks 24)
+set(_opk_ui_bundle_sources "${_opk_ui_bundle_cpp}")
+set(_opk_ui_byproducts "${_opk_ui_bundle_cpp}")
+math(EXPR _opk_ui_last_chunk "${_opk_ui_chunks} - 1")
+foreach(_i RANGE 0 ${_opk_ui_last_chunk})
+  set(_chunk "${CMAKE_BINARY_DIR}/generated/OpkUiBundleDefault_${_i}.cpp")
+  list(APPEND _opk_ui_bundle_sources "${_chunk}")
+  list(APPEND _opk_ui_byproducts "${_chunk}")
+endforeach()
 add_custom_target(opk_ui_assets
   COMMAND "${CMAKE_COMMAND}"
     "-DOPK_UI_INPUT=${_opk_ui_dist}"
     "-DOPK_UI_OUTPUT=${_opk_ui_bundle_cpp}"
+    "-DOPK_UI_CHUNKS=${_opk_ui_chunks}"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/EmbedUi.cmake"
-  BYPRODUCTS "${_opk_ui_bundle_cpp}"
+  BYPRODUCTS ${_opk_ui_byproducts}
   COMMENT "Embedding OPK React UI"
   VERBATIM)
-add_library(opk_ui_bundle_default STATIC "${_opk_ui_bundle_cpp}")
+add_library(opk_ui_bundle_default STATIC ${_opk_ui_bundle_sources})
 add_dependencies(opk_ui_bundle_default opk_ui_assets)
 target_include_directories(opk_ui_bundle_default PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}")

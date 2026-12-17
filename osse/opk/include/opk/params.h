@@ -1,9 +1,12 @@
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <string_view>
 
 #include <synth_foundation/ParamMeta.h>
+
+#include "opk/spsc_queue.h"
 
 namespace opk {
 
@@ -11,6 +14,16 @@ namespace opk {
 using ParamIndex = std::int32_t;
 inline constexpr ParamIndex kInvalidParam = -1;
 inline constexpr int kMaxParams = 512;
+
+// A parameter change the plugin made itself on the audio thread (MIDI learn,
+// internal macros). The adapter drains it after process() and reports it to the
+// host through the output parameter queue, so host automation and the editor
+// follow the change.
+struct ParamChange {
+    ParamIndex index = kInvalidParam;
+    float normalised = 0.0f;
+};
+using ParamChangeQueue = SpscQueue<ParamChange, 64>;
 
 // Stable 64-bit identity of a parameter's string ID (FNV-1a).
 // A string ID is permanent: once shipped it is never renamed or reused.
@@ -43,6 +56,9 @@ struct ParamInfo {
     std::string_view id;   // stable, never repurposed
     std::string_view name; // host display name
     std::string_view unit; // "dB", "Hz", "%", ""
+    // Choice labels joined with '|' ("Sine|Square|Saw"), empty otherwise.
+    // Only read for ParamKind::Choice; a literal from the generated header.
+    std::string_view choices;
 
     synth_foundation::ParamKind kind = synth_foundation::ParamKind::Continuous;
 
@@ -56,6 +72,14 @@ struct ParamInfo {
     bool modulatable = true;
 
     std::uint64_t stableId() const noexcept { return stableParamId(id); }
+
+    // Human-readable value for hosts and UIs (no allocation): "On"/"Off",
+    // the choice label, or the number with its unit. Returns the text length.
+    std::size_t formatValue(float value, char* buffer, std::size_t capacity) const noexcept;
+
+    // Inverse of formatValue: accepts a choice label (case-insensitive), a
+    // bool word, or a number with an optional unit suffix. Clamps to the range.
+    bool parseValue(std::string_view text, float& value) const noexcept;
 
     float clamp(float value) const noexcept {
         return value < min ? min : (value > max ? max : value);
@@ -82,6 +106,11 @@ class ParamRegistry {
     int size() const noexcept { return count_; }
     bool empty() const noexcept { return count_ == 0; }
 
+    // Open-addressing index over ids_ (0 = empty, otherwise param index + 1).
+    // 2x capacity keeps the load factor at or below 0.5. add() and clear() are
+    // setup-time operations, so probing cost is irrelevant on the audio thread.
+    static constexpr std::uint32_t kHashSlots = kMaxParams * 2;
+
     const ParamInfo& info(ParamIndex index) const noexcept;
     std::uint64_t stableId(ParamIndex index) const noexcept;
 
@@ -94,6 +123,7 @@ class ParamRegistry {
   private:
     ParamInfo infos_[kMaxParams]{};
     std::uint64_t ids_[kMaxParams]{};
+    std::int32_t index_[kHashSlots]{};
     int count_ = 0;
 };
 

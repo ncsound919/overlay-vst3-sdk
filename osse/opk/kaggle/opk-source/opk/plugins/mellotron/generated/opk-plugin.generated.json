@@ -1,0 +1,167 @@
+{
+  "id": "mellotron",
+  "name": "Mellotron",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 1996404571,
+  "parameters": [
+    {
+      "id": "rack",
+      "vst3Id": 213630834,
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "mixa",
+      "vst3Id": 1454129408,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "mixb",
+      "vst3Id": 1504462265,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mixc",
+      "vst3Id": 1487684646,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "tone",
+      "vst3Id": 1550929537,
+      "min": 0,
+      "max": 1,
+      "default": 0.62
+    },
+    {
+      "id": "volume",
+      "vst3Id": 786459023,
+      "min": 0,
+      "max": 1.5,
+      "default": 0.82
+    },
+    {
+      "id": "pitch",
+      "vst3Id": 1026706097,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "wow",
+      "vst3Id": 585688324,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "flutter",
+      "vst3Id": 391927001,
+      "min": 0,
+      "max": 1,
+      "default": 0.08
+    },
+    {
+      "id": "attack",
+      "vst3Id": 1167440125,
+      "min": 0,
+      "max": 2000,
+      "default": 18
+    },
+    {
+      "id": "release",
+      "vst3Id": 272019070,
+      "min": 5,
+      "max": 5000,
+      "default": 260
+    },
+    {
+      "id": "tapewear",
+      "vst3Id": 454185502,
+      "min": 0,
+      "max": 1,
+      "default": 0.18
+    },
+    {
+      "id": "mechanics",
+      "vst3Id": 1229639668,
+      "min": 0,
+      "max": 1,
+      "default": 0.12
+    },
+    {
+      "id": "spread",
+      "vst3Id": 1229586638,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "detune",
+      "vst3Id": 996138284,
+      "min": 0,
+      "max": 1,
+      "default": 0.08
+    },
+    {
+      "id": "drive",
+      "vst3Id": 531555959,
+      "min": 0,
+      "max": 1,
+      "default": 0.15
+    },
+    {
+      "id": "reverbmix",
+      "vst3Id": 1237917025,
+      "min": 0,
+      "max": 1,
+      "default": 0.18
+    },
+    {
+      "id": "reverbsize",
+      "vst3Id": 1955413852,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "velocityamt",
+      "vst3Id": 1923606632,
+      "min": 0,
+      "max": 1,
+      "default": 0.75
+    },
+    {
+      "id": "halfspeed",
+      "vst3Id": 306026447,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:463173bf73379c9e26451c413ccd3638a2857f5c7553d5726fc465b764054529",
+    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
+    "plugin": "sha256:c3dda263c648d746c291b2bfc778044284bf912d7a5c2595b482595e8377545e",
+    "surface": "sha256:51482bf8e1b8cd2ef64598cf8ec907f4853deecb6d39a1c8c98bdd3019525884"
+  }
+}

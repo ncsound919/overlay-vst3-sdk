@@ -1,0 +1,2330 @@
+{
+  "version": 1,
+  "families": {
+    "chassis": {
+      "tube": {
+        "mainsHumHz": 50,
+        "mainsHumDb": -76,
+        "mainsHarmonics": [
+          2,
+          3,
+          5
+        ],
+        "mainsHarmonicRolloffDb": -4,
+        "groundNoiseDb": -95,
+        "mechanicalRumbleHz": 22,
+        "mechanicalRumbleDb": -90,
+        "colorHex": "#3a3a3a",
+        "material": "brushed-steel"
+      },
+      "classic-ss": {
+        "mainsHumHz": 50,
+        "mainsHumDb": -82,
+        "mainsHarmonics": [
+          2,
+          3,
+          5
+        ],
+        "mainsHarmonicRolloffDb": -4,
+        "groundNoiseDb": -95,
+        "mechanicalRumbleHz": 22,
+        "mechanicalRumbleDb": -90,
+        "colorHex": "#3a3a3a",
+        "material": "brushed-steel"
+      },
+      "prosumer": {
+        "mainsHumHz": 50,
+        "mainsHumDb": -88,
+        "mainsHarmonics": [
+          2,
+          3,
+          5
+        ],
+        "mainsHarmonicRolloffDb": -4,
+        "groundNoiseDb": -95,
+        "mechanicalRumbleHz": 22,
+        "mechanicalRumbleDb": -90,
+        "colorHex": "#3a3a3a",
+        "material": "brushed-steel"
+      }
+    },
+    "transport": {
+      "tube": {
+        "reelSizeInch": 10.5,
+        "motorType": "dc-servo",
+        "motorWhineHz": 180,
+        "motorWhineDb": -80,
+        "motorWhineHarmonics": [
+          2,
+          3
+        ],
+        "torqueRippleHz": 12,
+        "torqueRippleDepthMs": 0.004,
+        "scrapeFlutterHz": 45,
+        "scrapeFlutterDepthMs": 0.0015,
+        "startRampMs": 220,
+        "stopRampMs": 300
+      },
+      "classic-ss": {
+        "reelSizeInch": 10.5,
+        "motorType": "dc-servo",
+        "motorWhineHz": 180,
+        "motorWhineDb": -84,
+        "motorWhineHarmonics": [
+          2,
+          3
+        ],
+        "torqueRippleHz": 12,
+        "torqueRippleDepthMs": 0.004,
+        "scrapeFlutterHz": 45,
+        "scrapeFlutterDepthMs": 0.0015,
+        "startRampMs": 180,
+        "stopRampMs": 240
+      },
+      "prosumer": {
+        "reelSizeInch": 10.5,
+        "motorType": "dc-servo",
+        "motorWhineHz": 180,
+        "motorWhineDb": -76,
+        "motorWhineHarmonics": [
+          2,
+          3
+        ],
+        "torqueRippleHz": 12,
+        "torqueRippleDepthMs": 0.004,
+        "scrapeFlutterHz": 45,
+        "scrapeFlutterDepthMs": 0.0015,
+        "startRampMs": 140,
+        "stopRampMs": 200
+      }
+    },
+    "capstan": {
+      "tube": {
+        "wowRateHz": 0.55,
+        "wowDepthMs": 0.45,
+        "flutterRateHz": 8.5,
+        "flutterDepthMs": 0.08,
+        "scrapeRateHz": 62,
+        "scrapeDepthMs": 0.0015,
+        "driftRateHz": 0.03,
+        "driftDepthMs": 0.8,
+        "lfoShape": "sine",
+        "modulationJitter": 0.12
+      },
+      "classic-ss": {
+        "wowRateHz": 0.55,
+        "wowDepthMs": 0.28,
+        "flutterRateHz": 8.5,
+        "flutterDepthMs": 0.045,
+        "scrapeRateHz": 62,
+        "scrapeDepthMs": 0.0015,
+        "driftRateHz": 0.03,
+        "driftDepthMs": 0.8,
+        "lfoShape": "sine",
+        "modulationJitter": 0.12
+      },
+      "prosumer": {
+        "wowRateHz": 0.55,
+        "wowDepthMs": 0.65,
+        "flutterRateHz": 8.5,
+        "flutterDepthMs": 0.12,
+        "scrapeRateHz": 62,
+        "scrapeDepthMs": 0.0015,
+        "driftRateHz": 0.03,
+        "driftDepthMs": 0.8,
+        "lfoShape": "sine",
+        "modulationJitter": 0.12
+      }
+    },
+    "eraseHead": {
+      "tube": {
+        "eraseDepthDb": -74,
+        "eraseBleedDb": -72,
+        "crosstalkHPHz": 350,
+        "crosstalkOrderDbPerOct": -6,
+        "trackSpreadMs": 0.15
+      },
+      "classic-ss": {
+        "eraseDepthDb": -74,
+        "eraseBleedDb": -72,
+        "crosstalkHPHz": 350,
+        "crosstalkOrderDbPerOct": -6,
+        "trackSpreadMs": 0.15
+      },
+      "prosumer": {
+        "eraseDepthDb": -74,
+        "eraseBleedDb": -72,
+        "crosstalkHPHz": 350,
+        "crosstalkOrderDbPerOct": -6,
+        "trackSpreadMs": 0.15
+      }
+    },
+    "recordHead": {
+      "tube": {
+        "gapMicrons": 5,
+        "biasRangeIps": [
+          0.35,
+          0.65
+        ],
+        "recEqPreEmphasisHz": 3200,
+        "recEqGainDb": 0,
+        "inductanceMh": 120,
+        "inductanceResonanceHz": 14000,
+        "inductanceQ": 0.8,
+        "recordSaturationCurve": "asym-tanh",
+        "recordDriveBias": 0.9
+      },
+      "classic-ss": {
+        "gapMicrons": 5,
+        "biasRangeIps": [
+          0.35,
+          0.65
+        ],
+        "recEqPreEmphasisHz": 3200,
+        "recEqGainDb": 0,
+        "inductanceMh": 120,
+        "inductanceResonanceHz": 14000,
+        "inductanceQ": 0.8,
+        "recordSaturationCurve": "asym-tanh",
+        "recordDriveBias": 0.9
+      },
+      "prosumer": {
+        "gapMicrons": 5,
+        "biasRangeIps": [
+          0.35,
+          0.65
+        ],
+        "recEqPreEmphasisHz": 3200,
+        "recEqGainDb": 0,
+        "inductanceMh": 120,
+        "inductanceResonanceHz": 14000,
+        "inductanceQ": 0.8,
+        "recordSaturationCurve": "asym-tanh",
+        "recordDriveBias": 0.9
+      }
+    },
+    "playHead": {
+      "tube": {
+        "gapMicrons": 3.5,
+        "gapLossScale": 1,
+        "headBumpHz": 48,
+        "headBumpDb": 3,
+        "headBumpQ": 1.1,
+        "inductanceMh": 90,
+        "inductanceResonanceHz": 22000,
+        "inductanceQ": 0.9,
+        "hfFringingDb": -0.5
+      },
+      "classic-ss": {
+        "gapMicrons": 3.5,
+        "gapLossScale": 1,
+        "headBumpHz": 55,
+        "headBumpDb": 2,
+        "headBumpQ": 1.1,
+        "inductanceMh": 90,
+        "inductanceResonanceHz": 22000,
+        "inductanceQ": 0.9,
+        "hfFringingDb": -0.5
+      },
+      "prosumer": {
+        "gapMicrons": 3.5,
+        "gapLossScale": 1,
+        "headBumpHz": 42,
+        "headBumpDb": 3.5,
+        "headBumpQ": 1.1,
+        "inductanceMh": 90,
+        "inductanceResonanceHz": 22000,
+        "inductanceQ": 0.9,
+        "hfFringingDb": -0.5
+      }
+    },
+    "preampIn": {
+      "tube": {
+        "topology": "class-a-transformer",
+        "inputZOhm": 1200,
+        "transformerLfHz": 18,
+        "transformerHfHz": 42000,
+        "transformerColorDb": 2.2,
+        "transformerDriveBias": 0.7,
+        "gainDb": 0,
+        "thdPercent": 0.21,
+        "saturationCurve": "tube-3-2",
+        "inputHeadroomDb": 18
+      },
+      "classic-ss": {
+        "topology": "class-a-transformer",
+        "inputZOhm": 1200,
+        "transformerLfHz": 18,
+        "transformerHfHz": 42000,
+        "transformerColorDb": 1.5,
+        "transformerDriveBias": 0.7,
+        "gainDb": 0,
+        "thdPercent": 0.043,
+        "saturationCurve": "tube-3-2",
+        "inputHeadroomDb": 18
+      },
+      "prosumer": {
+        "topology": "class-a-transformer",
+        "inputZOhm": 1200,
+        "transformerLfHz": 18,
+        "transformerHfHz": 42000,
+        "transformerColorDb": 1,
+        "transformerDriveBias": 0.7,
+        "gainDb": 0,
+        "thdPercent": 0.037,
+        "saturationCurve": "tube-3-2",
+        "inputHeadroomDb": 18
+      }
+    },
+    "preampOut": {
+      "tube": {
+        "topology": "line-amp",
+        "outputZOhm": 600,
+        "transformerLfHz": 25,
+        "transformerHfHz": 35000,
+        "transformerColorDb": 1.7600000000000002,
+        "gainDb": 0,
+        "thdPercent": 0.3,
+        "compressionRatio": 1,
+        "attackMs": 12,
+        "releaseMs": 220,
+        "saturationCurve": "line-amp",
+        "outputHeadroomDb": 22
+      },
+      "classic-ss": {
+        "topology": "line-amp",
+        "outputZOhm": 600,
+        "transformerLfHz": 25,
+        "transformerHfHz": 35000,
+        "transformerColorDb": 1.2000000000000002,
+        "gainDb": 0,
+        "thdPercent": 0.16,
+        "compressionRatio": 1,
+        "attackMs": 12,
+        "releaseMs": 220,
+        "saturationCurve": "line-amp",
+        "outputHeadroomDb": 22
+      },
+      "prosumer": {
+        "topology": "line-amp",
+        "outputZOhm": 600,
+        "transformerLfHz": 25,
+        "transformerHfHz": 35000,
+        "transformerColorDb": 0.8,
+        "gainDb": 0,
+        "thdPercent": 0.08,
+        "compressionRatio": 1,
+        "attackMs": 12,
+        "releaseMs": 220,
+        "saturationCurve": "line-amp",
+        "outputHeadroomDb": 22
+      }
+    },
+    "meterBridge": {
+      "tube": {
+        "type": "vu",
+        "ballisticMs": 300,
+        "releaseMs": 1500,
+        "scaleDb": [
+          -20,
+          3
+        ],
+        "targetLevel": -18,
+        "label": "VU"
+      },
+      "classic-ss": {
+        "type": "vu",
+        "ballisticMs": 300,
+        "releaseMs": 1500,
+        "scaleDb": [
+          -20,
+          3
+        ],
+        "targetLevel": -18,
+        "label": "VU"
+      },
+      "prosumer": {
+        "type": "vu",
+        "ballisticMs": 300,
+        "releaseMs": 1500,
+        "scaleDb": [
+          -20,
+          3
+        ],
+        "targetLevel": -18,
+        "label": "VU"
+      }
+    },
+    "knobSet": {
+      "tube": {
+        "material": "phenolic",
+        "shape": "fluted"
+      },
+      "classic-ss": {
+        "material": "phenolic",
+        "shape": "fluted"
+      },
+      "prosumer": {
+        "material": "phenolic",
+        "shape": "fluted"
+      }
+    }
+  },
+  "components": {
+    "chassis": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 MkII Brushed Slate",
+        "year": "1970",
+        "era": "solid-state",
+        "mainsHumHz": 50,
+        "mainsHumDb": -95,
+        "groundNoiseDb": -102,
+        "mechanicalRumbleDb": -97
+      },
+      {
+        "id": "helvetia-s800",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-800 Graphite Console",
+        "year": "1979",
+        "era": "solid-state",
+        "mainsHumHz": 50,
+        "mainsHumDb": -82,
+        "groundNoiseDb": -90,
+        "mechanicalRumbleDb": -84
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Rack Slate",
+        "year": "1954",
+        "era": "tube",
+        "mainsHumHz": 60,
+        "mainsHumDb": -66,
+        "groundNoiseDb": -80,
+        "mechanicalRumbleDb": -80
+      },
+      {
+        "id": "pacific-master102",
+        "family": "classic-ss",
+        "brand": "Pacific",
+        "model": "Master-102 Anodized",
+        "year": "1976",
+        "era": "solid-state",
+        "mainsHumHz": 60,
+        "mainsHumDb": -84,
+        "groundNoiseDb": -90,
+        "mechanicalRumbleDb": -86
+      },
+      {
+        "id": "helvetia-v37",
+        "family": "tube",
+        "brand": "Helvetia",
+        "model": "V-37 Tube Cream",
+        "year": "1960",
+        "era": "tube",
+        "mainsHumHz": 50,
+        "mainsHumDb": -76,
+        "groundNoiseDb": -86,
+        "mechanicalRumbleDb": -86
+      },
+      {
+        "id": "atlantic-c110",
+        "family": "classic-ss",
+        "brand": "Atlantic",
+        "model": "C-110B Studio Blue",
+        "year": "1977",
+        "era": "solid-state",
+        "mainsHumHz": 60,
+        "mainsHumDb": -90,
+        "groundNoiseDb": -98,
+        "mechanicalRumbleDb": -96
+      },
+      {
+        "id": "kuroda-kr90",
+        "family": "classic-ss",
+        "brand": "Kuroda",
+        "model": "KR-90 MkII Charcoal",
+        "year": "1983",
+        "era": "solid-state",
+        "mainsHumHz": 60,
+        "mainsHumDb": -86,
+        "groundNoiseDb": -92,
+        "mechanicalRumbleDb": -90
+      },
+      {
+        "id": "klangwerk-r15",
+        "family": "classic-ss",
+        "brand": "Klangwerk",
+        "model": "R-15A Broadcast Grey",
+        "year": "1973",
+        "era": "solid-state",
+        "mainsHumHz": 50,
+        "mainsHumDb": -92,
+        "groundNoiseDb": -100,
+        "mechanicalRumbleDb": -95
+      },
+      {
+        "id": "berna-h77",
+        "family": "prosumer",
+        "brand": "Berna",
+        "model": "H-77 MkII Silver/Walnut",
+        "year": "1977",
+        "era": "prosumer",
+        "mainsHumHz": 50,
+        "mainsHumDb": -80,
+        "groundNoiseDb": -88,
+        "mechanicalRumbleDb": -88
+      },
+      {
+        "id": "geneva-f4s",
+        "family": "prosumer",
+        "brand": "Geneva",
+        "model": "F-4S Field Portable",
+        "year": "1971",
+        "era": "prosumer",
+        "mainsHumHz": 0,
+        "mainsHumDb": -130,
+        "groundNoiseDb": -130,
+        "mechanicalRumbleDb": -130
+      },
+      {
+        "id": "studiocraft-38",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "SC-38 8-Track Studio",
+        "year": "1982",
+        "era": "prosumer",
+        "mainsHumHz": 60,
+        "mainsHumDb": -70,
+        "groundNoiseDb": -82,
+        "mechanicalRumbleDb": -82
+      },
+      {
+        "id": "detroit-d280",
+        "family": "tube",
+        "brand": "Detroit",
+        "model": "D-280B Burgundy/Chrome",
+        "year": "1967",
+        "era": "tube",
+        "mainsHumHz": 60,
+        "mainsHumDb": -74,
+        "groundNoiseDb": -84,
+        "mechanicalRumbleDb": -84
+      },
+      {
+        "id": "midwest-m79",
+        "family": "classic-ss",
+        "brand": "Midwest",
+        "model": "M-79 Bronze Console",
+        "year": "1974",
+        "era": "solid-state",
+        "mainsHumHz": 60,
+        "mainsHumDb": -88,
+        "groundNoiseDb": -94,
+        "mechanicalRumbleDb": -93
+      }
+    ],
+    "transport": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 10.5\" NAB Servo",
+        "year": "1970",
+        "era": "solid-state",
+        "reelSizeInch": 10.5,
+        "motorWhineHz": 225,
+        "motorWhineDb": -74,
+        "startRampMs": 420,
+        "stopRampMs": 340,
+        "torqueRippleDepthMs": 0.003,
+        "torqueRippleHz": 14.0
+      },
+      {
+        "id": "pacific-master102",
+        "family": "classic-ss",
+        "brand": "Pacific",
+        "model": "M-102 14\" Mastering Platter",
+        "year": "1976",
+        "era": "solid-state",
+        "reelSizeInch": 14,
+        "motorWhineHz": 170,
+        "motorWhineDb": -88,
+        "startRampMs": 260,
+        "stopRampMs": 220,
+        "torqueRippleDepthMs": 0.002,
+        "torqueRippleHz": 9.0,
+        "scrapeFlutterDepthMs": 0.001
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Heavy Induction",
+        "year": "1954",
+        "era": "tube",
+        "reelSizeInch": 10.5,
+        "motorWhineHz": 240,
+        "motorWhineDb": -58,
+        "startRampMs": 100,
+        "stopRampMs": 220
+      },
+      {
+        "id": "kuroda-kr90",
+        "family": "classic-ss",
+        "brand": "Kuroda",
+        "model": "KR-90 Black Anodized",
+        "year": "1983",
+        "era": "solid-state",
+        "reelSizeInch": 10.5,
+        "motorWhineHz": 185,
+        "motorWhineDb": -72,
+        "startRampMs": 620,
+        "stopRampMs": 460,
+        "torqueRippleDepthMs": 0.006,
+        "torqueRippleHz": 10.0
+      },
+      {
+        "id": "berna-h77",
+        "family": "prosumer",
+        "brand": "Berna",
+        "model": "H-77 10.5\" Smoked Bronze",
+        "year": "1977",
+        "era": "prosumer",
+        "reelSizeInch": 10.5,
+        "motorWhineHz": 265,
+        "motorWhineDb": -65,
+        "startRampMs": 420,
+        "stopRampMs": 300
+      },
+      {
+        "id": "geneva-f4s",
+        "family": "prosumer",
+        "brand": "Geneva",
+        "model": "F-4S 5\" Field Spool",
+        "year": "1971",
+        "era": "prosumer",
+        "reelSizeInch": 5,
+        "motorWhineHz": 320,
+        "motorWhineDb": -62,
+        "startRampMs": 300,
+        "stopRampMs": 240
+      },
+      {
+        "id": "studiocraft-38",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "SC-38 7\" Cine/Studio",
+        "year": "1982",
+        "era": "prosumer",
+        "reelSizeInch": 7,
+        "motorWhineHz": 290,
+        "motorWhineDb": -56,
+        "startRampMs": 380,
+        "stopRampMs": 300
+      }
+    ],
+    "capstan": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Quartz-Locked",
+        "year": "1970",
+        "era": "solid-state",
+        "wowDepthMs": 0.0579,
+        "flutterDepthMs": 0.0056
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Synchronous Rim",
+        "year": "1954",
+        "era": "tube",
+        "wowDepthMs": 0.4051,
+        "flutterDepthMs": 0.0169
+      },
+      {
+        "id": "midwest-m79",
+        "family": "classic-ss",
+        "brand": "Midwest",
+        "model": "M-79 Dual-Wrap Loop",
+        "year": "1974",
+        "era": "solid-state",
+        "wowDepthMs": 0.22,
+        "flutterDepthMs": 0.012
+      },
+      {
+        "id": "tokyo-dd5000",
+        "family": "classic-ss",
+        "brand": "Tokyo Servo",
+        "model": "DD-5003 Direct Drive",
+        "year": "1986",
+        "era": "solid-state",
+        "wowDepthMs": 0.02,
+        "flutterDepthMs": 0.0015
+      },
+      {
+        "id": "trackmaster-a8",
+        "family": "prosumer",
+        "brand": "TrackMaster",
+        "model": "TM-A8 Belt-Driven",
+        "year": "1982",
+        "era": "prosumer",
+        "wowDepthMs": 0.19,
+        "flutterDepthMs": 0.01
+      },
+      {
+        "id": "geneva-f4s",
+        "family": "prosumer",
+        "brand": "Geneva",
+        "model": "F-4S Quartz Tach",
+        "year": "1971",
+        "era": "prosumer",
+        "wowDepthMs": 0.1157,
+        "flutterDepthMs": 0.0094
+      }
+    ],
+    "eraseHead": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Ferrite Dual-Gap",
+        "year": "1970",
+        "era": "solid-state",
+        "eraseDepthDb": -86,
+        "eraseBleedDb": -78
+      },
+      {
+        "id": "atlantic-c110",
+        "family": "classic-ss",
+        "brand": "Atlantic",
+        "model": "C-110 Wide-Track Copper",
+        "year": "1977",
+        "era": "solid-state",
+        "eraseDepthDb": -74,
+        "eraseBleedDb": -56
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Brass Shield",
+        "year": "1954",
+        "era": "tube",
+        "eraseDepthDb": -72,
+        "eraseBleedDb": -50
+      },
+      {
+        "id": "studiocraft-38",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "SC-38 Narrow 8-Track",
+        "year": "1982",
+        "era": "prosumer",
+        "eraseDepthDb": -70,
+        "eraseBleedDb": -44
+      }
+    ],
+    "recordHead": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Butterfly Permalloy",
+        "year": "1970",
+        "era": "solid-state",
+        "gapMicrons": 6.35,
+        "biasRangeIps": [
+          0,
+          1
+        ],
+        "recEqPreEmphasisHz": 3300.0,
+        "recEqGainDb": 0.8,
+        "inductanceResonanceHz": 15500.0,
+        "inductanceQ": 0.85,
+        "recordDriveBias": 0.88,
+        "stageAsymmetry": 0.0012,
+        "recordSaturationCurve": "asym-tanh",
+        "biasLinearity": 1.18
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Deep-Gap Copper",
+        "year": "1954",
+        "era": "tube",
+        "gapMicrons": 10,
+        "biasRangeIps": [
+          0,
+          1
+        ],
+        "recEqPreEmphasisHz": 3200.0,
+        "recEqGainDb": 0.0,
+        "inductanceResonanceHz": 14000.0,
+        "inductanceQ": 0.8,
+        "recordDriveBias": 0.9,
+        "stageAsymmetry": 0.002,
+        "recordSaturationCurve": "asym-tanh",
+        "biasLinearity": 1.0
+      },
+      {
+        "id": "kuroda-kr90",
+        "family": "classic-ss",
+        "brand": "Kuroda",
+        "model": "KR-90 Permalloy Block",
+        "year": "1983",
+        "era": "solid-state",
+        "gapMicrons": 6,
+        "biasRangeIps": [
+          0,
+          1
+        ],
+        "recEqPreEmphasisHz": 3400.0,
+        "recEqGainDb": 1.5,
+        "inductanceResonanceHz": 16000.0,
+        "inductanceQ": 0.9,
+        "recordDriveBias": 0.95,
+        "stageAsymmetry": 0.0012,
+        "recordSaturationCurve": "asym-tanh",
+        "biasLinearity": 1.25
+      },
+      {
+        "id": "klangwerk-r15",
+        "family": "classic-ss",
+        "brand": "Klangwerk",
+        "model": "R-15A Twin-Core Butterfly",
+        "year": "1973",
+        "era": "solid-state",
+        "gapMicrons": 8,
+        "biasRangeIps": [
+          0,
+          1
+        ],
+        "recEqPreEmphasisHz": 3000.0,
+        "recEqGainDb": 0.0,
+        "inductanceResonanceHz": 13500.0,
+        "inductanceQ": 0.75,
+        "recordDriveBias": 0.88,
+        "stageAsymmetry": 0.001,
+        "recordSaturationCurve": "asym-tanh",
+        "biasLinearity": 1.2
+      },
+      {
+        "id": "berna-h77",
+        "family": "prosumer",
+        "brand": "Berna",
+        "model": "H-77 Consumer Alloy",
+        "year": "1977",
+        "era": "prosumer",
+        "gapMicrons": 7.5,
+        "biasRangeIps": [
+          0.075,
+          0.925
+        ],
+        "recEqPreEmphasisHz": 3600.0,
+        "recEqGainDb": 1.5,
+        "inductanceResonanceHz": 11000.0,
+        "inductanceQ": 0.7,
+        "recordDriveBias": 1.05,
+        "stageAsymmetry": 0.0035,
+        "recordSaturationCurve": "asym-tanh",
+        "biasLinearity": 0.85
+      }
+    ],
+    "playHead": [
+      {
+        "id": "helvetia-s80",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 3.0ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¾ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¾ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âµm Mu-Metal",
+        "year": "1970",
+        "era": "solid-state",
+        "gapMicrons": 3,
+        "headBumpHz": 58.0,
+        "headBumpDb": 2.2,
+        "headBumpQ": 1.1,
+        "hfFringingDb": 0.0,
+        "inductanceResonanceHz": 22000,
+        "inductanceQ": 0.9,
+        "gapLossScale": 1.0
+      },
+      {
+        "id": "kuroda-kr90",
+        "family": "classic-ss",
+        "brand": "Kuroda",
+        "model": "KR-90 Tight-Gap",
+        "year": "1983",
+        "era": "solid-state",
+        "gapMicrons": 2.54,
+        "headBumpHz": 52,
+        "headBumpDb": 1.4,
+        "headBumpQ": 0.95,
+        "hfFringingDb": 0.0,
+        "inductanceResonanceHz": 24000.0,
+        "inductanceQ": 1.0,
+        "gapLossScale": 1.0
+      },
+      {
+        "id": "pacific-m350",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "M-350 Hyperbolic Brass",
+        "year": "1954",
+        "era": "tube",
+        "gapMicrons": 4.2,
+        "headBumpHz": 68,
+        "headBumpDb": 3.8,
+        "headBumpQ": 1.35,
+        "hfFringingDb": -0.8,
+        "inductanceResonanceHz": 18000,
+        "inductanceQ": 0.75,
+        "gapLossScale": 1.0
+      },
+      {
+        "id": "pacific-master102",
+        "family": "classic-ss",
+        "brand": "Pacific",
+        "model": "M-102 Ferrite Mastering",
+        "year": "1976",
+        "era": "solid-state",
+        "gapMicrons": 5.08,
+        "headBumpHz": 42,
+        "headBumpDb": 1.1,
+        "headBumpQ": 0.9,
+        "hfFringingDb": 0.1,
+        "inductanceResonanceHz": 23000,
+        "inductanceQ": 0.85,
+        "gapLossScale": 1.0
+      },
+      {
+        "id": "helvetia-v47",
+        "family": "tube",
+        "brand": "Helvetia",
+        "model": "V-47 Valve Contour",
+        "year": "1964",
+        "era": "tube",
+        "gapMicrons": 3.2,
+        "headBumpHz": 64,
+        "headBumpDb": 3.2,
+        "headBumpQ": 1.25,
+        "hfFringingDb": -0.3,
+        "inductanceResonanceHz": 20000,
+        "inductanceQ": 0.8,
+        "gapLossScale": 1.0
+      },
+      {
+        "id": "studiocraft-38",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "SC-38 Narrow-Track",
+        "year": "1982",
+        "era": "prosumer",
+        "gapMicrons": 2.54,
+        "headBumpHz": 78,
+        "headBumpDb": 3.5,
+        "headBumpQ": 1.4,
+        "hfFringingDb": -0.4,
+        "inductanceResonanceHz": 19000,
+        "inductanceQ": 0.85,
+        "gapLossScale": 1.0
+      }
+    ],
+    "preampIn": [
+      {
+        "id": "britannia-73",
+        "family": "classic-ss",
+        "brand": "Britannia",
+        "model": "Class-A 73 Input Iron",
+        "year": "1970",
+        "era": "solid-state",
+        "uiEvenHarm": 0.72,
+        "uiOddHarm": 0.25,
+        "gainDb": 0.0,
+        "thdPercent": 0.043,
+        "transformerColorDb": 1.5,
+        "transformerLfHz": 18.0,
+        "transformerHfHz": 42000.0,
+        "stageAsymmetry": 0.02,
+        "inputHeadroomDb": 18.0
+      },
+      {
+        "id": "pacific-351-tube",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "351 Dual-Triode Valve",
+        "year": "1958",
+        "era": "tube",
+        "uiEvenHarm": 0.9,
+        "uiOddHarm": 0.35,
+        "gainDb": 0.0,
+        "thdPercent": 0.35,
+        "transformerColorDb": 2.6,
+        "transformerLfHz": 22.0,
+        "transformerHfHz": 28000.0,
+        "stageAsymmetry": 0.045,
+        "inputHeadroomDb": 16.0
+      },
+      {
+        "id": "klangwerk-v76",
+        "family": "tube",
+        "brand": "Klangwerk",
+        "model": "V-76 Pentode Cassette",
+        "year": "1959",
+        "era": "tube",
+        "uiEvenHarm": 0.82,
+        "uiOddHarm": 0.22,
+        "gainDb": 0.0,
+        "thdPercent": 0.28,
+        "transformerColorDb": 2.2,
+        "transformerLfHz": 20.0,
+        "transformerHfHz": 32000.0,
+        "stageAsymmetry": 0.038,
+        "inputHeadroomDb": 17.0
+      },
+      {
+        "id": "helvetia-discrete",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Balanced Card",
+        "year": "1970",
+        "era": "solid-state",
+        "uiEvenHarm": 0.28,
+        "uiOddHarm": 0.18,
+        "transformerLfHz": 12.0,
+        "gainDb": 0.0,
+        "thdPercent": 0.05,
+        "transformerColorDb": 0.6,
+        "transformerHfHz": 60000.0,
+        "stageAsymmetry": 0.01,
+        "inputHeadroomDb": 22.0
+      },
+      {
+        "id": "westlake-2520",
+        "family": "classic-ss",
+        "brand": "Westlake",
+        "model": "2520 Potted Op-Amp",
+        "year": "1971",
+        "era": "solid-state",
+        "uiEvenHarm": 0.35,
+        "uiOddHarm": 0.78,
+        "gainDb": 0.0,
+        "thdPercent": 0.12,
+        "transformerColorDb": 0.9,
+        "transformerLfHz": 15.0,
+        "transformerHfHz": 50000.0,
+        "stageAsymmetry": 0.008,
+        "inputHeadroomDb": 24.0
+      },
+      {
+        "id": "studiocraft-opamp",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "SC-38 Unbalanced IC",
+        "year": "1982",
+        "era": "prosumer",
+        "uiEvenHarm": 0.22,
+        "uiOddHarm": 0.85,
+        "gainDb": 0.0,
+        "thdPercent": 0.06,
+        "transformerColorDb": 0.4,
+        "transformerLfHz": 18.0,
+        "transformerHfHz": 55000.0,
+        "stageAsymmetry": 0.006,
+        "inputHeadroomDb": 20.0
+      }
+    ],
+    "preampOut": [
+      {
+        "id": "klangwerk-v76",
+        "family": "tube",
+        "brand": "Klangwerk",
+        "model": "V-76 Output Iron",
+        "year": "1959",
+        "era": "tube",
+        "uiOutDrive": 0.72,
+        "uiLowEndSag": 0.75,
+        "gainDb": 0.0,
+        "thdPercent": 0.3,
+        "transformerLfHz": 25.0,
+        "transformerHfHz": 35000.0,
+        "compressionRatio": 1.0,
+        "compThresholdDb": -18.0,
+        "attackMs": 12.0,
+        "releaseMs": 220.0,
+        "transformerColorDb": 1.76,
+        "stageAsymmetry": 0.02
+      },
+      {
+        "id": "helvetia-discrete",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Line Driver",
+        "year": "1970",
+        "era": "solid-state",
+        "uiOutDrive": 0.28,
+        "uiLowEndSag": 0.2,
+        "transformerLfHz": 18.0,
+        "gainDb": 0.0,
+        "thdPercent": 0.06,
+        "transformerHfHz": 60000.0,
+        "compressionRatio": 1.0,
+        "compThresholdDb": -18.0,
+        "attackMs": 12.0,
+        "releaseMs": 220.0,
+        "transformerColorDb": 0.8,
+        "stageAsymmetry": 0.01
+      },
+      {
+        "id": "pacific-351-tube",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "351 6V6 Tube Out",
+        "year": "1958",
+        "era": "tube",
+        "uiOutDrive": 0.88,
+        "uiLowEndSag": 0.85,
+        "gainDb": 0.0,
+        "thdPercent": 0.34,
+        "transformerLfHz": 28.0,
+        "transformerHfHz": 26000.0,
+        "compressionRatio": 1.0,
+        "compThresholdDb": -18.0,
+        "attackMs": 12.0,
+        "releaseMs": 220.0,
+        "transformerColorDb": 2.2,
+        "stageAsymmetry": 0.035
+      },
+      {
+        "id": "britannia-1166",
+        "family": "classic-ss",
+        "brand": "Britannia",
+        "model": "Gapped-Core Iron Out",
+        "year": "1972",
+        "era": "solid-state",
+        "uiOutDrive": 0.78,
+        "uiLowEndSag": 0.65,
+        "gainDb": 0.0,
+        "thdPercent": 0.22,
+        "transformerLfHz": 25.0,
+        "transformerHfHz": 34000.0,
+        "compressionRatio": 1.05,
+        "compThresholdDb": -12.0,
+        "attackMs": 15.0,
+        "releaseMs": 260.0,
+        "transformerColorDb": 1.6,
+        "stageAsymmetry": 0.018
+      },
+      {
+        "id": "pacific-servo-out",
+        "family": "classic-ss",
+        "brand": "Pacific",
+        "model": "M-102 Direct Servo",
+        "year": "1976",
+        "era": "solid-state",
+        "uiOutDrive": 0.15,
+        "uiLowEndSag": 0.08,
+        "gainDb": 0.0,
+        "thdPercent": 0.03,
+        "transformerLfHz": 10.0,
+        "transformerHfHz": 70000.0,
+        "compressionRatio": 1.0,
+        "compThresholdDb": -18.0,
+        "attackMs": 12.0,
+        "releaseMs": 220.0,
+        "transformerColorDb": 0.4,
+        "stageAsymmetry": 0.006
+      }
+    ],
+    "meterBridge": [
+      {
+        "id": "pacific-350-vu",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "350 Incandescent VU",
+        "year": "1954",
+        "era": "tube",
+        "type": "vu",
+        "ballisticMs": 300,
+        "releaseMs": 300,
+        "label": "VU"
+      },
+      {
+        "id": "helvetia-wide-vu",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "S-80 Wide-Scale VU",
+        "year": "1970",
+        "era": "solid-state",
+        "type": "vu",
+        "ballisticMs": 280,
+        "releaseMs": 300,
+        "label": "VU"
+      },
+      {
+        "id": "broadcast-ppm",
+        "family": "classic-ss",
+        "brand": "Broadcast Labs",
+        "model": "PPM Type IIa Peak",
+        "year": "1968",
+        "era": "solid-state",
+        "type": "ppm-bbc",
+        "ballisticMs": 10,
+        "releaseMs": 1200,
+        "label": "PPM"
+      },
+      {
+        "id": "kuroda-led-bridge",
+        "family": "classic-ss",
+        "brand": "Kuroda",
+        "model": "24-Segment Peak LED",
+        "year": "1984",
+        "era": "solid-state",
+        "type": "led-segment",
+        "ballisticMs": 1,
+        "releaseMs": 180,
+        "label": "PEAK"
+      },
+      {
+        "id": "geneva-field-meter",
+        "family": "prosumer",
+        "brand": "Geneva",
+        "model": "F-4S Precision dB Meter",
+        "year": "1971",
+        "era": "prosumer",
+        "type": "ppm-quasi",
+        "ballisticMs": 21,
+        "releaseMs": 450,
+        "label": "PPM"
+      }
+    ],
+    "knobSet": [
+      {
+        "id": "helvetia-machined",
+        "family": "classic-ss",
+        "brand": "Helvetia",
+        "model": "Machined Aluminum Skirted",
+        "year": "1970",
+        "era": "solid-state",
+        "shape": "skirted",
+        "material": "aluminium"
+      },
+      {
+        "id": "pacific-phenolic",
+        "family": "tube",
+        "brand": "Pacific",
+        "model": "Fluted Phenolic & Brass",
+        "year": "1954",
+        "era": "tube",
+        "shape": "fluted",
+        "material": "phenolic"
+      },
+      {
+        "id": "britannia-pointer",
+        "family": "classic-ss",
+        "brand": "Britannia",
+        "model": "RAF Pointer Blue/Grey",
+        "year": "1970",
+        "era": "solid-state",
+        "shape": "pointer",
+        "material": "plastic"
+      },
+      {
+        "id": "westlake-fluted",
+        "family": "classic-ss",
+        "brand": "Westlake",
+        "model": "Fluted Black & Brushed Cap",
+        "year": "1972",
+        "era": "solid-state",
+        "shape": "fluted",
+        "material": "phenolic"
+      },
+      {
+        "id": "geneva-knurled",
+        "family": "prosumer",
+        "brand": "Geneva",
+        "model": "Knurled Swiss Brass/Steel",
+        "year": "1971",
+        "era": "prosumer",
+        "shape": "knurled",
+        "material": "brass"
+      },
+      {
+        "id": "studiocraft-ribbed",
+        "family": "prosumer",
+        "brand": "StudioCraft",
+        "model": "Ribbed Studio Charcoal",
+        "year": "1982",
+        "era": "prosumer",
+        "shape": "ribbed",
+        "material": "abs"
+      }
+    ]
+  },
+  "machines": [
+    {
+      "id": "pacific-m350",
+      "name": "Pacific M-350",
+      "brand": "Pacific",
+      "model": "M-350 Mono/Stereo",
+      "year": "1954",
+      "era": "tube",
+      "components": {
+        "chassis": "pacific-m350",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "pacific-m350",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "pacific-351-tube",
+        "preampOut": "pacific-351-tube",
+        "tapeFormula": "heritage-111",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.2,
+        "wowFlutter": 0.42,
+        "noise": 0.52,
+        "crosstalk": 0.35,
+        "drive": 0.72,
+        "headroom": 0.48,
+        "printThrough": 0.28
+      }
+    },
+    {
+      "id": "pacific-m351",
+      "name": "Pacific M-351",
+      "brand": "Pacific",
+      "model": "M-351 Vacuum Tube",
+      "year": "1958",
+      "era": "tube",
+      "components": {
+        "chassis": "pacific-m350",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "pacific-m350",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "pacific-351-tube",
+        "preampOut": "pacific-351-tube",
+        "tapeFormula": "heritage-203",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.1,
+        "wowFlutter": 0.35,
+        "noise": 0.44,
+        "crosstalk": 0.28,
+        "drive": 0.68,
+        "headroom": 0.56,
+        "printThrough": 0.22
+      }
+    },
+    {
+      "id": "pacific-p601",
+      "name": "Pacific P-601",
+      "brand": "Pacific",
+      "model": "P-601 Portable Tube",
+      "year": "1956",
+      "era": "tube",
+      "components": {
+        "chassis": "pacific-m350",
+        "transport": "studiocraft-38",
+        "capstan": "trackmaster-a8",
+        "eraseHead": "pacific-m350",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "pacific-351-tube",
+        "preampOut": "pacific-351-tube",
+        "tapeFormula": "heritage-150",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "nab",
+        "bias": -0.25,
+        "wowFlutter": 0.55,
+        "noise": 0.62,
+        "crosstalk": 0.38,
+        "drive": 0.78,
+        "headroom": 0.42,
+        "printThrough": 0.32
+      }
+    },
+    {
+      "id": "helvetia-v37",
+      "name": "Helvetia V-37",
+      "brand": "Helvetia",
+      "model": "V-37 Mastering Valve",
+      "year": "1960",
+      "era": "tube",
+      "components": {
+        "chassis": "helvetia-v37",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "helvetia-v47",
+        "preampIn": "klangwerk-v76",
+        "preampOut": "klangwerk-v76",
+        "tapeFormula": "bavaria-468",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": 0.05,
+        "wowFlutter": 0.16,
+        "noise": 0.28,
+        "crosstalk": 0.16,
+        "drive": 0.55,
+        "headroom": 0.68,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "helvetia-v47",
+      "name": "Helvetia V-47",
+      "brand": "Helvetia",
+      "model": "V-47 4-Track Valve",
+      "year": "1964",
+      "era": "tube",
+      "components": {
+        "chassis": "helvetia-v37",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "helvetia-s80",
+        "playHead": "helvetia-v47",
+        "preampIn": "klangwerk-v76",
+        "preampOut": "pacific-351-tube",
+        "tapeFormula": "heritage-203",
+        "meterBridge": "broadcast-ppm",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": -0.08,
+        "wowFlutter": 0.22,
+        "noise": 0.34,
+        "crosstalk": 0.26,
+        "drive": 0.66,
+        "headroom": 0.62,
+        "printThrough": 0.18
+      }
+    },
+    {
+      "id": "klangwerk-r10",
+      "name": "Klangwerk R-10",
+      "brand": "Klangwerk",
+      "model": "R-10 Broadcast Tube",
+      "year": "1962",
+      "era": "tube",
+      "components": {
+        "chassis": "klangwerk-r15",
+        "transport": "pacific-m350",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "helvetia-v47",
+        "preampIn": "klangwerk-v76",
+        "preampOut": "klangwerk-v76",
+        "tapeFormula": "rm-lp35",
+        "meterBridge": "broadcast-ppm",
+        "knobSet": "britannia-pointer"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": 0,
+        "wowFlutter": 0.2,
+        "noise": 0.3,
+        "crosstalk": 0.14,
+        "drive": 0.58,
+        "headroom": 0.66,
+        "printThrough": 0.14
+      }
+    },
+    {
+      "id": "klangwerk-r15",
+      "name": "Klangwerk R-15A",
+      "brand": "Klangwerk",
+      "model": "R-15A Studio Master",
+      "year": "1973",
+      "era": "tube",
+      "components": {
+        "chassis": "klangwerk-r15",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "helvetia-s80",
+        "preampIn": "klangwerk-v76",
+        "preampOut": "klangwerk-v76",
+        "tapeFormula": "bavaria-468",
+        "meterBridge": "broadcast-ppm",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": 0.08,
+        "wowFlutter": 0.12,
+        "noise": 0.24,
+        "crosstalk": 0.12,
+        "drive": 0.48,
+        "headroom": 0.76,
+        "printThrough": 0.08
+      }
+    },
+    {
+      "id": "detroit-d280",
+      "name": "Detroit D-280",
+      "brand": "Detroit",
+      "model": "D-280B Studio",
+      "year": "1967",
+      "era": "tube",
+      "components": {
+        "chassis": "detroit-d280",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "westlake-2520",
+        "preampOut": "pacific-351-tube",
+        "tapeFormula": "mtc-406",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.12,
+        "wowFlutter": 0.28,
+        "noise": 0.38,
+        "crosstalk": 0.24,
+        "drive": 0.7,
+        "headroom": 0.58,
+        "printThrough": 0.2
+      }
+    },
+    {
+      "id": "broadcast-rt11",
+      "name": "Broadcast RT-11",
+      "brand": "Broadcast Labs",
+      "model": "RT-11 Tube Console",
+      "year": "1953",
+      "era": "tube",
+      "components": {
+        "chassis": "pacific-m350",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "pacific-m350",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "pacific-351-tube",
+        "preampOut": "klangwerk-v76",
+        "tapeFormula": "heritage-111",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "nab",
+        "bias": -0.28,
+        "wowFlutter": 0.45,
+        "noise": 0.56,
+        "crosstalk": 0.32,
+        "drive": 0.76,
+        "headroom": 0.44,
+        "printThrough": 0.3
+      }
+    },
+    {
+      "id": "pacific-mm1000",
+      "name": "Pacific MM-1000",
+      "brand": "Pacific",
+      "model": "MM-1000 16-Track",
+      "year": "1968",
+      "era": "solid-state",
+      "components": {
+        "chassis": "pacific-m350",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "britannia-73",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "mtc-406",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.1,
+        "wowFlutter": 0.24,
+        "noise": 0.36,
+        "crosstalk": 0.25,
+        "drive": 0.68,
+        "headroom": 0.62,
+        "printThrough": 0.16
+      }
+    },
+    {
+      "id": "pacific-mm1200",
+      "name": "Pacific MM-1200",
+      "brand": "Pacific",
+      "model": "MM-1200 24-Track",
+      "year": "1974",
+      "era": "solid-state",
+      "components": {
+        "chassis": "atlantic-c110",
+        "transport": "pacific-master102",
+        "capstan": "helvetia-s80",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "kuroda-kr90",
+        "playHead": "pacific-m350",
+        "preampIn": "westlake-2520",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "mtc-456",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.05,
+        "wowFlutter": 0.18,
+        "noise": 0.28,
+        "crosstalk": 0.2,
+        "drive": 0.64,
+        "headroom": 0.7,
+        "printThrough": 0.14
+      }
+    },
+    {
+      "id": "pacific-master102",
+      "name": "Pacific Master-102",
+      "brand": "Pacific",
+      "model": "Master-102 1/2\" Master",
+      "year": "1976",
+      "era": "solid-state",
+      "components": {
+        "chassis": "pacific-master102",
+        "transport": "pacific-master102",
+        "capstan": "tokyo-dd5000",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "kuroda-kr90",
+        "playHead": "pacific-master102",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "pacific-servo-out",
+        "tapeFormula": "mtc-499",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 30,
+        "eqStandard": "aes",
+        "bias": 0.1,
+        "wowFlutter": 0.06,
+        "noise": 0.12,
+        "crosstalk": 0.08,
+        "drive": 0.42,
+        "headroom": 0.88,
+        "printThrough": 0.06
+      }
+    },
+    {
+      "id": "helvetia-s80",
+      "name": "Helvetia S-80",
+      "brand": "Helvetia",
+      "model": "S-80 MkII 1/2\" Master",
+      "year": "1970",
+      "era": "solid-state",
+      "components": {
+        "chassis": "helvetia-s80",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "helvetia-s80",
+        "playHead": "helvetia-s80",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-911",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": 0,
+        "wowFlutter": 0.1,
+        "noise": 0.18,
+        "crosstalk": 0.12,
+        "drive": 0.52,
+        "headroom": 0.78,
+        "printThrough": 0.08
+      }
+    },
+    {
+      "id": "helvetia-s800",
+      "name": "Helvetia S-800",
+      "brand": "Helvetia",
+      "model": "S-800 MkIII 24-Track",
+      "year": "1979",
+      "era": "solid-state",
+      "components": {
+        "chassis": "helvetia-s800",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "helvetia-s80",
+        "playHead": "helvetia-s80",
+        "preampIn": "britannia-73",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "mtc-456",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.06,
+        "wowFlutter": 0.12,
+        "noise": 0.22,
+        "crosstalk": 0.16,
+        "drive": 0.62,
+        "headroom": 0.74,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "helvetia-s820",
+      "name": "Helvetia S-820",
+      "brand": "Helvetia",
+      "model": "S-820 Mastering",
+      "year": "1986",
+      "era": "solid-state",
+      "components": {
+        "chassis": "helvetia-s800",
+        "transport": "pacific-master102",
+        "capstan": "tokyo-dd5000",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "pacific-master102",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "pacific-servo-out",
+        "tapeFormula": "rm-900",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 30,
+        "eqStandard": "aes",
+        "bias": 0.15,
+        "wowFlutter": 0.05,
+        "noise": 0.1,
+        "crosstalk": 0.08,
+        "drive": 0.44,
+        "headroom": 0.92,
+        "printThrough": 0.05
+      }
+    },
+    {
+      "id": "atlantic-c110",
+      "name": "Atlantic C-110",
+      "brand": "Atlantic",
+      "model": "C-110B 2-Track",
+      "year": "1977",
+      "era": "solid-state",
+      "components": {
+        "chassis": "atlantic-c110",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "kuroda-kr90",
+        "playHead": "kuroda-kr90",
+        "preampIn": "westlake-2520",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "mtc-456",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.05,
+        "wowFlutter": 0.15,
+        "noise": 0.24,
+        "crosstalk": 0.18,
+        "drive": 0.6,
+        "headroom": 0.72,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "atlantic-c24",
+      "name": "Atlantic C-24",
+      "brand": "Atlantic",
+      "model": "C-24 24-Track",
+      "year": "1979",
+      "era": "solid-state",
+      "components": {
+        "chassis": "atlantic-c110",
+        "transport": "kuroda-kr90",
+        "capstan": "helvetia-s80",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "kuroda-kr90",
+        "playHead": "kuroda-kr90",
+        "preampIn": "westlake-2520",
+        "preampOut": "pacific-servo-out",
+        "tapeFormula": "midwest-996",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": 0.06,
+        "wowFlutter": 0.14,
+        "noise": 0.2,
+        "crosstalk": 0.18,
+        "drive": 0.58,
+        "headroom": 0.82,
+        "printThrough": 0.1
+      }
+    },
+    {
+      "id": "kuroda-kr5050",
+      "name": "Kuroda KR-5050",
+      "brand": "Kuroda",
+      "model": "KR-5050 BIII",
+      "year": "1978",
+      "era": "solid-state",
+      "components": {
+        "chassis": "kuroda-kr90",
+        "transport": "kuroda-kr90",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "kuroda-kr90",
+        "playHead": "kuroda-kr90",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "mtc-457",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "studiocraft-ribbed"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": 0,
+        "wowFlutter": 0.16,
+        "noise": 0.25,
+        "crosstalk": 0.15,
+        "drive": 0.54,
+        "headroom": 0.72,
+        "printThrough": 0.14
+      }
+    },
+    {
+      "id": "kuroda-kr90",
+      "name": "Kuroda KR-90",
+      "brand": "Kuroda",
+      "model": "KR-90 MkII 24-Track",
+      "year": "1983",
+      "era": "solid-state",
+      "components": {
+        "chassis": "kuroda-kr90",
+        "transport": "kuroda-kr90",
+        "capstan": "tokyo-dd5000",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "kuroda-kr90",
+        "playHead": "kuroda-kr90",
+        "preampIn": "westlake-2520",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "midwest-996",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": 0.08,
+        "wowFlutter": 0.1,
+        "noise": 0.16,
+        "crosstalk": 0.14,
+        "drive": 0.56,
+        "headroom": 0.85,
+        "printThrough": 0.09
+      }
+    },
+    {
+      "id": "kuroda-kr80",
+      "name": "Kuroda KR-80",
+      "brand": "Kuroda",
+      "model": "KR-80 24-Track",
+      "year": "1986",
+      "era": "solid-state",
+      "components": {
+        "chassis": "kuroda-kr90",
+        "transport": "kuroda-kr90",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "kuroda-kr90",
+        "playHead": "kuroda-kr90",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "mtc-456",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "studiocraft-ribbed"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": 0.02,
+        "wowFlutter": 0.12,
+        "noise": 0.2,
+        "crosstalk": 0.15,
+        "drive": 0.58,
+        "headroom": 0.78,
+        "printThrough": 0.1
+      }
+    },
+    {
+      "id": "detroit-d284",
+      "name": "Detroit D-284",
+      "brand": "Detroit",
+      "model": "D-284 8-Track 1\"",
+      "year": "1969",
+      "era": "solid-state",
+      "components": {
+        "chassis": "detroit-d280",
+        "transport": "pacific-m350",
+        "capstan": "pacific-m350",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "pacific-m350",
+        "playHead": "pacific-m350",
+        "preampIn": "britannia-73",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "heritage-226",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "pacific-phenolic"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.08,
+        "wowFlutter": 0.22,
+        "noise": 0.3,
+        "crosstalk": 0.2,
+        "drive": 0.68,
+        "headroom": 0.64,
+        "printThrough": 0.15
+      }
+    },
+    {
+      "id": "midwest-m79",
+      "name": "Midwest M-79",
+      "brand": "Midwest",
+      "model": "M-79 Dual-Loop 24-Track",
+      "year": "1974",
+      "era": "solid-state",
+      "components": {
+        "chassis": "midwest-m79",
+        "transport": "pacific-master102",
+        "capstan": "midwest-m79",
+        "eraseHead": "atlantic-c110",
+        "recordHead": "kuroda-kr90",
+        "playHead": "helvetia-s80",
+        "preampIn": "westlake-2520",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "heritage-226",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "westlake-fluted"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.02,
+        "wowFlutter": 0.08,
+        "noise": 0.22,
+        "crosstalk": 0.15,
+        "drive": 0.62,
+        "headroom": 0.74,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "tokyo-dd5000",
+      "name": "Tokyo DD-5003",
+      "brand": "Tokyo Servo",
+      "model": "DD-5003V Mastering",
+      "year": "1986",
+      "era": "solid-state",
+      "components": {
+        "chassis": "kuroda-kr90",
+        "transport": "kuroda-kr90",
+        "capstan": "tokyo-dd5000",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "pacific-master102",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "pacific-servo-out",
+        "tapeFormula": "franco-900",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 30,
+        "eqStandard": "aes",
+        "bias": 0.12,
+        "wowFlutter": 0.04,
+        "noise": 0.08,
+        "crosstalk": 0.06,
+        "drive": 0.38,
+        "headroom": 0.94,
+        "printThrough": 0.04
+      }
+    },
+    {
+      "id": "nordic-tr55",
+      "name": "Nordic TR-55",
+      "brand": "Nordic Audio",
+      "model": "TR-55 Studio 24-Track",
+      "year": "1980",
+      "era": "solid-state",
+      "components": {
+        "chassis": "klangwerk-r15",
+        "transport": "helvetia-s80",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "helvetia-s80",
+        "preampIn": "britannia-73",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-911",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "britannia-pointer"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "iec",
+        "bias": 0.04,
+        "wowFlutter": 0.11,
+        "noise": 0.18,
+        "crosstalk": 0.12,
+        "drive": 0.54,
+        "headroom": 0.8,
+        "printThrough": 0.09
+      }
+    },
+    {
+      "id": "berna-h77a",
+      "name": "Berna H-77A",
+      "brand": "Berna",
+      "model": "H-77A MkIV 1/4\"",
+      "year": "1967",
+      "era": "prosumer",
+      "components": {
+        "chassis": "berna-h77",
+        "transport": "berna-h77",
+        "capstan": "geneva-f4s",
+        "eraseHead": "studiocraft-38",
+        "recordHead": "berna-h77",
+        "playHead": "helvetia-v47",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-lp35",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "iec",
+        "bias": -0.1,
+        "wowFlutter": 0.28,
+        "noise": 0.36,
+        "crosstalk": 0.24,
+        "drive": 0.62,
+        "headroom": 0.54,
+        "printThrough": 0.2
+      }
+    },
+    {
+      "id": "berna-h77b",
+      "name": "Berna H-77B",
+      "brand": "Berna",
+      "model": "H-77B MkII Stereo",
+      "year": "1977",
+      "era": "prosumer",
+      "components": {
+        "chassis": "berna-h77",
+        "transport": "berna-h77",
+        "capstan": "geneva-f4s",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "berna-h77",
+        "playHead": "helvetia-s80",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-lp35",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "nab",
+        "bias": -0.05,
+        "wowFlutter": 0.24,
+        "noise": 0.32,
+        "crosstalk": 0.2,
+        "drive": 0.6,
+        "headroom": 0.6,
+        "printThrough": 0.16
+      }
+    },
+    {
+      "id": "berna-pr99",
+      "name": "Berna PR-99",
+      "brand": "Berna",
+      "model": "PR-99 MkIII Broadcast",
+      "year": "1981",
+      "era": "prosumer",
+      "components": {
+        "chassis": "berna-h77",
+        "transport": "berna-h77",
+        "capstan": "helvetia-s80",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "berna-h77",
+        "playHead": "helvetia-s80",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-lp90",
+        "meterBridge": "helvetia-wide-vu",
+        "knobSet": "helvetia-machined"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": 0.04,
+        "wowFlutter": 0.15,
+        "noise": 0.24,
+        "crosstalk": 0.15,
+        "drive": 0.52,
+        "headroom": 0.72,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "studiocraft-38",
+      "name": "StudioCraft SC-38",
+      "brand": "StudioCraft",
+      "model": "SC-38 8-Track 1/2\"",
+      "year": "1982",
+      "era": "prosumer",
+      "components": {
+        "chassis": "studiocraft-38",
+        "transport": "studiocraft-38",
+        "capstan": "trackmaster-a8",
+        "eraseHead": "studiocraft-38",
+        "recordHead": "berna-h77",
+        "playHead": "studiocraft-38",
+        "preampIn": "studiocraft-opamp",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "mtc-407",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "studiocraft-ribbed"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.18,
+        "wowFlutter": 0.38,
+        "noise": 0.48,
+        "crosstalk": 0.36,
+        "drive": 0.76,
+        "headroom": 0.45,
+        "printThrough": 0.25
+      }
+    },
+    {
+      "id": "studiocraft-80",
+      "name": "StudioCraft SC-80",
+      "brand": "StudioCraft",
+      "model": "SC-80 8-Track",
+      "year": "1976",
+      "era": "prosumer",
+      "components": {
+        "chassis": "studiocraft-38",
+        "transport": "studiocraft-38",
+        "capstan": "trackmaster-a8",
+        "eraseHead": "studiocraft-38",
+        "recordHead": "berna-h77",
+        "playHead": "studiocraft-38",
+        "preampIn": "studiocraft-opamp",
+        "preampOut": "britannia-1166",
+        "tapeFormula": "mtc-456",
+        "meterBridge": "pacific-350-vu",
+        "knobSet": "studiocraft-ribbed"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "nab",
+        "bias": -0.12,
+        "wowFlutter": 0.34,
+        "noise": 0.44,
+        "crosstalk": 0.32,
+        "drive": 0.72,
+        "headroom": 0.52,
+        "printThrough": 0.22
+      }
+    },
+    {
+      "id": "trackmaster-a8",
+      "name": "TrackMaster TM-A8",
+      "brand": "TrackMaster",
+      "model": "TM-A8 8-Track 1/4\"",
+      "year": "1982",
+      "era": "prosumer",
+      "components": {
+        "chassis": "studiocraft-38",
+        "transport": "studiocraft-38",
+        "capstan": "trackmaster-a8",
+        "eraseHead": "studiocraft-38",
+        "recordHead": "berna-h77",
+        "playHead": "studiocraft-38",
+        "preampIn": "studiocraft-opamp",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "mtc-407",
+        "meterBridge": "kuroda-led-bridge",
+        "knobSet": "studiocraft-ribbed"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "nab",
+        "bias": -0.22,
+        "wowFlutter": 0.62,
+        "noise": 0.64,
+        "crosstalk": 0.52,
+        "drive": 0.82,
+        "headroom": 0.36,
+        "printThrough": 0.34
+      }
+    },
+    {
+      "id": "geneva-f4s",
+      "name": "Geneva F-4S",
+      "brand": "Geneva",
+      "model": "F-4S Field Portable",
+      "year": "1971",
+      "era": "prosumer",
+      "components": {
+        "chassis": "geneva-f4s",
+        "transport": "geneva-f4s",
+        "capstan": "geneva-f4s",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "kuroda-kr90",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "helvetia-discrete",
+        "tapeFormula": "rm-lp35",
+        "meterBridge": "geneva-field-meter",
+        "knobSet": "geneva-knurled"
+      },
+      "globals": {
+        "tapeSpeed": 7.5,
+        "eqStandard": "ccir",
+        "bias": 0.04,
+        "wowFlutter": 0.2,
+        "noise": 0.22,
+        "crosstalk": 0.14,
+        "drive": 0.48,
+        "headroom": 0.68,
+        "printThrough": 0.12
+      }
+    },
+    {
+      "id": "geneva-t5",
+      "name": "Geneva T-5",
+      "brand": "Geneva",
+      "model": "T-5 Transportable",
+      "year": "1983",
+      "era": "prosumer",
+      "components": {
+        "chassis": "geneva-f4s",
+        "transport": "geneva-f4s",
+        "capstan": "tokyo-dd5000",
+        "eraseHead": "helvetia-s80",
+        "recordHead": "klangwerk-r15",
+        "playHead": "pacific-master102",
+        "preampIn": "helvetia-discrete",
+        "preampOut": "pacific-servo-out",
+        "tapeFormula": "bavaria-468",
+        "meterBridge": "geneva-field-meter",
+        "knobSet": "geneva-knurled"
+      },
+      "globals": {
+        "tapeSpeed": 15,
+        "eqStandard": "ccir",
+        "bias": 0.08,
+        "wowFlutter": 0.08,
+        "noise": 0.14,
+        "crosstalk": 0.1,
+        "drive": 0.42,
+        "headroom": 0.8,
+        "printThrough": 0.08
+      }
+    },
+    {
+      "id": "thames-series7",
+      "name": "Thames Series 7",
+      "brand": "Thames Audio",
+      "model": "Series 7 British",
+      "year": "1968",
+      "era": "prosumer",
+      "components": {
+        "chassis": "berna-h77",
+        "transport": "studiocraft-38",
+        "capstan": "pacific-m350",
+        "eraseHead": "pacific-m350",
+        "recordHead": "berna-h77",
+        "playHead": "helvetia-v47",
+        "preampIn": "britannia-73",
+        "preampOut": "klangwerk-v76",
+        "tapeFormula": "heritage-150",
+        "meterBridge": "broadcast-ppm",
+        "knobSet": "britannia-pointer"
+      },
+      "globals": {
+        "tapeSpeed": 3.75,
+        "eqStandard": "iec",
+        "bias": -0.24,
+        "wowFlutter": 0.52,
+        "noise": 0.6,
+        "crosstalk": 0.34,
+        "drive": 0.74,
+        "headroom": 0.42,
+        "printThrough": 0.28
+      }
+    }
+  ]
+}

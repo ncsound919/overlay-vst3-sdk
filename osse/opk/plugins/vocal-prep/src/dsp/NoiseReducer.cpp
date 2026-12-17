@@ -84,10 +84,6 @@ void NoiseReducer::syncParams() {
     params_.reduction_gain = 1.0f - strength;
     // Residue noise-floor whitening (0..1).
     params_.whitening_factor = static_cast<float>(std::fmin(1.0, std::fmax(0.0, floorPercent_ / 100.0)));
-    // At zero amount the engine must be fully transparent: switch off the
-    // broadband oversubtraction and the tonal reducer (which otherwise still
-    // attenuates tonal content), while keeping the processing latency.
-    params_.suppression_strength = strength > 0.001f ? 1.0f : 0.0f;
     // The tonal reducer is left neutral: at the wrapper's original 0.1 it
     // attenuates the vocal itself more than the noise (measured 6 dB off the
     // 500 Hz probe), so broadband suppression does the work instead.
@@ -100,6 +96,21 @@ void NoiseReducer::syncParams() {
     params_.noise_estimation_method = SPECBLEACH_NOISE_ESTIMATION_MARTIN;
     // Protect transients (consonants/breaths) from over-reduction.
     params_.transient_protection_enable = true;
+
+    // Perceptual masking veto: leave residue where it would be inaudible
+    // under the masking threshold (Virag / Johnston-style), the same idea
+    // professional de-noisers use to kill musical noise.
+    params_.masking_depth = 0.6f;
+
+    // Joint time-frequency smoothing. NLM 2D + DFTT is libspecbleach's
+    // equivalent of an advanced/extreme quality mode: patch-based smoothing of
+    // the SNR map, then quefrency refinement. Deeper reduction produces more
+    // musical noise, so the refinement scales with the amount.
+    params_.smoothing_mode = SPECBLEACH_SMOOTHING_NLM_2D_DFTT;
+    params_.dftt_strength = 1.0f + strength * 1.5f;
+
+    // Oversubtraction ramps with the amount instead of jumping to full.
+    params_.suppression_strength = strength > 0.001f ? (0.55f + 0.45f * strength) : 0.0f;
 
     specbleach_denoiser_load_parameters(d_, &params_,
                                         static_cast<uint32_t>(sizeof(params_)));

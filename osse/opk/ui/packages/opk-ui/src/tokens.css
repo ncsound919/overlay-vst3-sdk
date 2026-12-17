@@ -41,6 +41,14 @@
   --opk-fast: 110ms;
   --opk-med: 180ms;
   --opk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* knob face (engine switches re-tint these at the surface root) */
+  --knob-face-hi: #454d55;
+  --knob-face-mid: #232930;
+  --knob-face-lo: #0c0f12;
+  --knob-bevel-hi: rgba(255, 255, 255, 0.35);
+  --knob-bevel-mid: rgba(255, 255, 255, 0.05);
+  --knob-bevel-lo: rgba(0, 0, 0, 0.55);
 }
 
 /* ------------------------------------------------------------------ rack -- */

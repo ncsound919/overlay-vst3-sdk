@@ -33,6 +33,7 @@
 #include "dsp/Biquad.h"
 #include "dsp/Convolution.h"
 #include "dsp/IrLoader.h"
+#include "dsp/NexusReverbEngine.h"
 #include "opk_params.generated.h"
 
 namespace opk::plugins {
@@ -61,6 +62,19 @@ class OverlayReverbPlugin final : public Plugin {
         kModDepth,
         kMix,
         kOutput,
+        // Nexus Reverb FDN fusion (append-only).
+        kAlgorithm,
+        kSpace,
+        kSize,
+        kDecay,
+        kDamping,
+        kDiffusion,
+        kEarly,
+        kStereo,
+        kEqLow,
+        kEqMid,
+        kEqHigh,
+        kFreeze,
         kNumParams,
     };
 
@@ -181,6 +195,8 @@ class OverlayReverbPlugin final : public Plugin {
         modLfoL_.prepare(sampleRate_);
         modLfoR_.prepare(sampleRate_, 0.25);
 
+        nexusEngine_.prepare(sampleRate_, maxBlockSize_);
+
         prepared_ = true;
 
         // Re-derive the IR at the new rate: the stored file IR is resampled,
@@ -202,6 +218,7 @@ class OverlayReverbPlugin final : public Plugin {
 
         predelayL_.reset();
         predelayR_.reset();
+        nexusEngine_.reset();
         modL_.reset();
         modR_.reset();
         modLfoL_.reset();
@@ -249,8 +266,18 @@ class OverlayReverbPlugin final : public Plugin {
         audioEpoch_.fetch_add(1, std::memory_order_acq_rel);
         dsp::Convolution* engine = convActive_.load(std::memory_order_acquire);
 
-        const int capacity = static_cast<int>(scratchL_.size());
         const int channels = std::min(audio.numChannels, 2);
+        if (channels <= 0 || audio.numFrames <= 0) return;
+
+        // Algorithm 1 hands the block to the Nexus FDN engine; algorithm 0 is
+        // the convolution path below.
+        if (static_cast<int>(targets_[static_cast<std::size_t>(kAlgorithm)].load(
+                std::memory_order_relaxed)) == 1) {
+            processNexus(audio, channels);
+            return;
+        }
+
+        const int capacity = static_cast<int>(scratchL_.size());
         float peakL = 0.0f;
         float peakR = 0.0f;
 
@@ -675,6 +702,57 @@ class OverlayReverbPlugin final : public Plugin {
     }
 
     // ----------------------------------------------------------- per-block --
+    // Nexus FDN path. Overlay's predelay / low-high cut / width / mod rate and
+    // depth / mix / output are shared; the remaining Nexus controls are the
+    // appended params. Every smoother is advanced exactly once per block.
+    void processNexus(const AudioBlock& audio, int channels) noexcept {
+        for (int p = 0; p < kNumParams; ++p) {
+            smoothed_[static_cast<std::size_t>(p)].setTarget(
+                targets_[static_cast<std::size_t>(p)].load(std::memory_order_relaxed));
+        }
+        auto next = [this](int index) {
+            return smoothed_[static_cast<std::size_t>(index)].next();
+        };
+
+        nexus::Settings s;
+        s.mode = std::clamp(static_cast<int>(next(kSpace)), 0, 3);
+        s.size = next(kSize);
+        s.decay = next(kDecay);
+        s.damping = next(kDamping);
+        s.preDelay = next(kPredelay);
+        s.diffusion = next(kDiffusion);
+        s.early = next(kEarly);
+        s.modDepth = next(kModDepth) * 100.0f;
+        s.modRate = next(kModRate);
+        s.stereo = next(kStereo);
+        s.width = next(kWidth);
+        s.eqLow = next(kEqLow);
+        s.eqMid = next(kEqMid);
+        s.eqHigh = next(kEqHigh);
+        s.lowCut = next(kLowCut);
+        s.highCut = next(kHighCut);
+        s.mix = std::clamp(next(kMix), 0.0f, 1.0f);
+        s.outputDb = next(kOutput);
+        s.freeze = next(kFreeze) > 0.5f;
+
+        float* left = audio.channels[0];
+        float* right = channels > 1 ? audio.channels[1] : nullptr;
+        nexusEngine_.process(left, right, audio.numFrames, s);
+
+        float peakL = 0.0f;
+        float peakR = 0.0f;
+        for (int i = 0; i < audio.numFrames; ++i) {
+            const float l = left[i];
+            const float r = right != nullptr ? right[i] : l;
+            peakL = std::max(peakL, std::fabs(l));
+            peakR = std::max(peakR, std::fabs(r));
+            scope_.write(l, r);
+        }
+
+        meters_.setValue(meterL_, 20.0f * std::log10(std::max(peakL, 1e-6f)));
+        meters_.setValue(meterR_, 20.0f * std::log10(std::max(peakR, 1e-6f)));
+    }
+
     void updateControl() noexcept {
         for (int p = 0; p < kNumParams; ++p) {
             smoothed_[static_cast<std::size_t>(p)].setTarget(
@@ -772,6 +850,8 @@ class OverlayReverbPlugin final : public Plugin {
     dsp::StereoBiquad highCut_;
     dsp::StereoBiquad tiltLow_;
     dsp::StereoBiquad tiltHigh_;
+
+    nexus::Engine nexusEngine_;
 
     dsp::SineLfo modLfoL_;
     dsp::SineLfo modLfoR_;

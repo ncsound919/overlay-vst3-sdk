@@ -21,6 +21,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 #include "shared/utils/tonal_detector.h"
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "shared/configurations.h"
 #include "shared/utils/simd_utils.h"
@@ -37,26 +38,159 @@ static void insertion_sort(float* arr, int n) {
   }
 }
 
+// Sliding median over the fixed median window. The window advances one bin
+// per step, so the sorted buffer is updated by removing the leaving value and
+// inserting the entering one (O(W)) instead of re-copying and re-sorting the
+// whole window every bin (O(W^2)). The multiset is identical, so the median is
+// bit-identical to the sort-based version. Non-finite profiles fall back to
+// the original path to keep its exact (if unusual) behaviour.
 static void tonal_estimate_floor(const float* detection_profile, uint32_t size,
                                  float* tonal_mask) {
   uint32_t half_win = TONAL_MEDIAN_FILTER_WINDOW / 2U;
   float win_buf[TONAL_MEDIAN_FILTER_WINDOW];
 
-  for (uint32_t k = 0U; k < size; k++) {
-    int start_idx = (int)k - (int)half_win;
-    if (start_idx < 0) {
-      start_idx = 0;
+  bool finite = true;
+  for (uint32_t k = 0U; k < size && finite; k++) {
+    finite = isfinite(detection_profile[k]);
+  }
+  if (!finite) {
+    for (uint32_t k = 0U; k < size; k++) {
+      int start_idx = (int)k - (int)half_win;
+      if (start_idx < 0) {
+        start_idx = 0;
+      }
+      int end_idx = (int)k + (int)half_win;
+      if (end_idx >= (int)size) {
+        end_idx = (int)size - 1;
+      }
+      int count = end_idx - start_idx + 1;
+      for (int i = 0; i < count; i++) {
+        win_buf[i] = detection_profile[start_idx + i];
+      }
+      insertion_sort(win_buf, count);
+      tonal_mask[k] = win_buf[count / 2];
     }
-    int end_idx = (int)k + (int)half_win;
-    if (end_idx >= (int)size) {
-      end_idx = (int)size - 1;
-    }
-    int count = end_idx - start_idx + 1;
+    return;
+  }
 
-    for (int i = 0; i < count; i++) {
-      win_buf[i] = detection_profile[start_idx + i];
+  const int last = (int)size - 1;
+  int count = 0;
+  const int first_end = (int)half_win < last ? (int)half_win : last;
+  for (int i = 0; i <= first_end; i++) {
+    win_buf[count++] = detection_profile[i];
+  }
+  insertion_sort(win_buf, count);
+  tonal_mask[0] = win_buf[count / 2];
+
+  for (uint32_t k = 1U; k < size; k++) {
+    const bool has_leaving = (int)k - 1 - (int)half_win >= 0;
+    const bool has_entering = (int)k - 1 + (int)half_win < last;
+
+    if (has_leaving && has_entering) {
+      const float leaving = detection_profile[k - 1 - half_win];
+      const float entering = detection_profile[k + half_win];
+
+      if (entering != leaving) {
+        // win_buf is sorted: binary-search the leaving value (lower bound).
+        int lo = 0;
+        int hi = count;
+        while (lo < hi) {
+          const int mid = lo + ((hi - lo) >> 1);
+          if (win_buf[mid] < leaving) {
+            lo = mid + 1;
+          } else {
+            hi = mid;
+          }
+        }
+        const int remove_pos = lo;
+
+        // Binary-search where the entering value belongs in the original
+        // sorted array. Replace-remove-and-insert in a single shift of the
+        // segment between the two positions instead of two full tail shifts.
+        // The leaving value bounds the search: below it, or after it.
+        if (entering < leaving) {
+          hi = remove_pos;
+        } else {
+          lo = remove_pos + 1;
+        }
+        while (lo < hi) {
+          const int mid = lo + ((hi - lo) >> 1);
+          if (win_buf[mid] < entering) {
+            lo = mid + 1;
+          } else {
+            hi = mid;
+          }
+        }
+        const int insert_pos = lo;
+
+        if (remove_pos < count && win_buf[remove_pos] == leaving) {
+          if (entering < leaving) {
+            memmove(&win_buf[insert_pos + 1], &win_buf[insert_pos],
+                    (size_t)(remove_pos - insert_pos) * sizeof(float));
+            win_buf[insert_pos] = entering;
+          } else {
+            memmove(&win_buf[remove_pos], &win_buf[remove_pos + 1],
+                    (size_t)(insert_pos - 1 - remove_pos) * sizeof(float));
+            win_buf[insert_pos - 1] = entering;
+          }
+        }
+      } else {
+        // Equal values: find the leaving copy and overwrite it in place.
+        int lo = 0;
+        int hi = count;
+        while (lo < hi) {
+          const int mid = lo + ((hi - lo) >> 1);
+          if (win_buf[mid] < leaving) {
+            lo = mid + 1;
+          } else {
+            hi = mid;
+          }
+        }
+        if (lo < count && win_buf[lo] == leaving) {
+          win_buf[lo] = entering;
+        }
+      }
+      tonal_mask[k] = win_buf[count / 2];
+      continue;
     }
-    insertion_sort(win_buf, count);
+
+    if (has_leaving) {
+      const float leaving = detection_profile[k - 1 - half_win];
+      int lo = 0;
+      int hi = count;
+      while (lo < hi) {
+        const int mid = lo + ((hi - lo) >> 1);
+        if (win_buf[mid] < leaving) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      const int pos = lo;
+      if (pos < count && win_buf[pos] == leaving) {
+        memmove(&win_buf[pos], &win_buf[pos + 1],
+                (size_t)(count - 1 - pos) * sizeof(float));
+        count--;
+      }
+    }
+    if (has_entering) {
+      const float entering = detection_profile[k + half_win];
+      int lo = 0;
+      int hi = count;
+      while (lo < hi) {
+        const int mid = lo + ((hi - lo) >> 1);
+        if (win_buf[mid] <= entering) {
+          lo = mid + 1;
+        } else {
+          hi = mid;
+        }
+      }
+      const int pos = lo;
+      memmove(&win_buf[pos + 1], &win_buf[pos],
+              (size_t)(count - pos) * sizeof(float));
+      win_buf[pos] = entering;
+      count++;
+    }
     tonal_mask[k] = win_buf[count / 2];
   }
 }

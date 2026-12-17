@@ -1,0 +1,182 @@
+{
+  "version": "opk.ui/2",
+  "theme": "pitch",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "voice",
+      "title": "Voice",
+      "groups": [
+        {
+          "title": "Synth",
+          "span": 4,
+          "widgets": [
+            { "kind": "select", "param": "sub.wave", "options": ["Sine", "Triangle", "Fat Sub", "Square"] },
+            { "kind": "knob", "param": "tune", "size": "sm" },
+            { "kind": "knob", "param": "pitch.drop", "size": "sm" },
+            { "kind": "knob", "param": "pitch.decay", "size": "sm" },
+            { "kind": "knob", "param": "attack", "size": "sm" },
+            { "kind": "knob", "param": "decay", "size": "sm" },
+            { "kind": "knob", "param": "body", "size": "sm" },
+            { "kind": "knob", "param": "punch", "size": "sm" },
+            { "kind": "knob", "param": "noise", "size": "sm" },
+            { "kind": "segmented", "param": "env.curve", "options": ["Expo", "Linear", "Soft"] },
+            { "kind": "select", "param": "glide.mode", "options": ["Off", "Always", "Legato"] },
+            { "kind": "knob", "param": "glide.time", "size": "sm" }
+          ]
+        },
+        {
+          "title": "Sample",
+          "span": 4,
+          "widgets": [
+            { "kind": "file", "action": "loadSample", "label": "Load Sample" },
+            { "kind": "button", "action": "clearSample", "label": "Clear Sample" },
+            { "kind": "toggle", "param": "sample.on" },
+            { "kind": "knob", "param": "sample.level", "size": "sm" },
+            { "kind": "knob", "param": "sample.tune", "size": "sm" },
+            { "kind": "knob", "param": "sample.start", "size": "sm" },
+            { "kind": "knob", "param": "sample.root", "size": "sm" },
+            { "kind": "toggle", "param": "sample.reverse" }
+          ]
+        },
+        {
+          "title": "X-Sub",
+          "span": 4,
+          "widgets": [
+            { "kind": "select", "param": "super.mode", "options": ["Octave", "Fifth", "Harmonic", "Pure"] },
+            { "kind": "knob", "param": "super.level", "size": "sm" },
+            { "kind": "knob", "param": "super.drive", "size": "sm" },
+            { "kind": "knob", "param": "super.width", "size": "sm" }
+          ]
+        },
+        {
+          "title": "Mixer",
+          "span": 6,
+          "widgets": [
+            { "kind": "fader", "param": "sub.level" },
+            { "kind": "fader", "param": "super.level" },
+            { "kind": "fader", "param": "sample.level" },
+            { "kind": "select", "param": "blend.mode", "options": ["Sum", "Morph", "Stack", "Split"] },
+            { "kind": "knob", "param": "blend.morph" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        },
+        {
+          "title": "Oscilloscope",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "scope" },
+            { "kind": "spectrum" },
+            { "kind": "meter", "meter": "voices" }
+          ]
+        },
+        {
+          "title": "Performance",
+          "span": 12,
+          "widgets": [
+            { "kind": "keys" },
+            { "kind": "preset" },
+            { "kind": "button", "action": "randomize", "label": "Randomize" },
+            { "kind": "button", "action": "init", "label": "Init Patch" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "title": "Tone",
+      "groups": [
+        {
+          "title": "Filter",
+          "span": 4,
+          "widgets": [
+            { "kind": "select", "param": "filter.mode", "options": ["Lowpass", "Bandpass", "Highpass"] },
+            { "kind": "knob", "param": "cutoff", "size": "sm" },
+            { "kind": "knob", "param": "resonance", "size": "sm" },
+            { "kind": "knob", "param": "filter.env", "size": "sm" },
+            { "kind": "knob", "param": "filter.drive", "size": "sm" }
+          ]
+        },
+        {
+          "title": "Drive",
+          "span": 4,
+          "widgets": [
+            { "kind": "toggle", "param": "sat.on" },
+            { "kind": "segmented", "param": "sat.type", "options": ["Soft", "Hard", "Tape", "Fold", "Tube"] },
+            { "kind": "knob", "param": "sat.drive", "size": "sm" },
+            { "kind": "knob", "param": "sat.mix", "size": "sm" },
+            { "kind": "knob", "param": "sat.low", "size": "sm" },
+            { "kind": "knob", "param": "sat.mid", "size": "sm" },
+            { "kind": "knob", "param": "sat.high", "size": "sm" },
+            { "kind": "toggle", "param": "sat.multi" }
+          ]
+        },
+        {
+          "title": "Compress",
+          "span": 4,
+          "widgets": [
+            { "kind": "toggle", "param": "comp.on" },
+            { "kind": "knob", "param": "comp.amount", "size": "sm" },
+            { "kind": "knob", "param": "comp.attack", "size": "sm" },
+            { "kind": "knob", "param": "comp.release", "size": "sm" },
+            { "kind": "knob", "param": "comp.mix", "size": "sm" },
+            { "kind": "knob", "param": "comp.low", "size": "sm" },
+            { "kind": "knob", "param": "comp.mid", "size": "sm" },
+            { "kind": "knob", "param": "comp.high", "size": "sm" },
+            { "kind": "toggle", "param": "comp.multi" }
+          ]
+        },
+        {
+          "title": "EQ",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "eq.on" },
+            { "kind": "knob", "param": "eq.low", "size": "sm" },
+            { "kind": "knob", "param": "eq.mid", "size": "sm" },
+            { "kind": "knob", "param": "eq.high", "size": "sm" },
+            { "kind": "knob", "param": "eq.mid.freq", "size": "sm" },
+            { "kind": "toggle", "param": "eq.multi" }
+          ]
+        },
+        {
+          "title": "Master",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "knob", "param": "width", "size": "sm" },
+            { "kind": "knob", "param": "mono.below", "size": "sm" },
+            { "kind": "knob", "param": "out.gain", "size": "lg" },
+            { "kind": "knob", "param": "clip.ceiling", "size": "sm" },
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macros",
+      "title": "Macros",
+      "groups": [
+        {
+          "title": "Cube",
+          "span": 6,
+          "widgets": [
+            { "kind": "xy", "param": "cube.x", "paramY": "cube.y" },
+            { "kind": "knob", "param": "cube.z", "size": "sm" },
+            { "kind": "knob", "param": "cube.morph", "size": "sm" },
+            { "kind": "knob", "param": "cube.bend", "size": "sm" }
+          ]
+        },
+        {
+          "title": "Modulation",
+          "span": 6,
+          "widgets": [
+            { "kind": "automation" }
+          ]
+        }
+      ]
+    }
+  ]
+}

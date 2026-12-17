@@ -23,7 +23,8 @@ namespace
               colorDb (spec.getD ("transformerColorDb", 1.5)),
               asym (spec.getD ("stageAsymmetry", 0.02)),
               gainFromGlobals (globalValue (globals, "inputGainDb", 0.0)),
-              oversamplingFactor ((int) globalValue (globals, "oversampling", 16.0))
+              oversamplingFactor ((int) globalValue (globals, "lineOversampling",
+                                                     globalValue (globals, "oversampling", 16.0)))
         {
         }
 

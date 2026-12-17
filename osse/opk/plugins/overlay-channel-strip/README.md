@@ -23,7 +23,7 @@ per-band dynamics) -> LPF -> mono/width -> output trim
 | `fx::DynamicEqBand` / `fx::Biquad` | Superseded by the newer `dyneq-band` engine (`src/dyneq/DynamicBand.h`, `Svf.h`, `MatchedBiquad.h`) |
 | Console voicing (Clean/SSL/Neve/API) | Same Q law and gain staging over the band parameters |
 | Per-band dynamics | `dyneq::DynamicBand` detector, threshold, range, attack/release |
-| APVTS parameters | `params.json` -> `opk_params.generated.h` (99 params) |
+| APVTS parameters | `params.json` -> `opk_params.generated.h` (143 params after the Supa Level and Vocal Prep merges) |
 | Web editor | `surface.json` -> shared OPK React UI, with a live response curve |
 | `vst-unified` layer | Dropped: OPK owns the standard layer |
 
@@ -51,7 +51,7 @@ The VST3 bundle lands in `build/msvc-debug/VST3/Debug/Overlay Channel Strip.vst3
 ## Validation
 
 - pluginval strictness 5 (Debug, GUI): pass.
-- Catch2 suite: 7 cases, 215 assertions, pass.
+- Catch2 suite: 13 cases, 324 assertions, pass.
 
 ## Presets
 
@@ -87,3 +87,26 @@ The compressor is the SuperComp circuit engine, adopted as a pinned copy under
 - Latency is fixed and reported: max SuperComp oversampling + 20 ms lookahead +
   38 samples of saturator delay. The plugin pads its output to that total, so
   host PDC is constant across every chain configuration.
+
+## Supa Level (absorbed)
+
+The standalone Supa Level plugin is retired into the strip: its spectral
+balancer engine (`src/supalevel/`, 1024/256 Hann STFT, 24-Bark masking,
+tame/recover gain, min-phase reconstruction, loudness-matched A/B) runs after
+the chain and before the utility stage. Fifteen `sl_*` parameters mirror the
+original controls. Its STFT latency is added to the reported PDC only while
+`sl_on` is enabled; the padding ring keeps the output aligned either way.
+
+## Vocal-grade extras (ported from Vocal Prep)
+
+- `eq_hw_mode` applies the Pultec / 1073 / SSL / API switch detents, gain laws
+  and Q behaviour to the eight console bands (`src/vocal/EqHardware.h`).
+- Resonance analyzer + 12-band suppressor (`res_*`): adaptive detection or a
+  static Analyze / Apply / Clear set, with depth, sensitivity, sharpness,
+  speed, mix and a frequency window.
+- Linked vocal rider (`ride_*`) with a 10 ms detector lookahead, direction,
+  amount, range, peak/RMS detector and auto.
+- Smart (`smart`) is the Vocal Prep policy layer: on a 2 s cadence it may
+  rewrite the resonance depth and rider target from the analyzer snapshot.
+- A second SuperComp stage (`comp2_*`) runs after the rider, each stage with
+  its own circuit model.

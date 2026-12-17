@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstring>
 #include <span>
+#include <string>
 #include <vector>
 
 #include <catch2/catch_approx.hpp>
@@ -128,14 +129,105 @@ TEST_CASE("Overlay Lo-Fi neutral settings pass audio through", "[overlay-lo-fi]"
     opk::ProcessContext context;
     context.sampleRate = kSampleRate;
     context.maxBlockSize = kBlockSize;
+    const int latency = plugin.latencySamples();
     plugin.process(context, opk::AudioBlock{channels, 2, kBlockSize}, {});
 
+    // The always-in-path preamp reports a constant latency and the bypass ring
+    // aligns the dry path to it, so the neutral chain is the dry signal delayed
+    // by exactly that many samples.
     for (int i = 0; i < kBlockSize; ++i) {
-        CHECK(left[static_cast<std::size_t>(i)] ==
-              Catch::Approx(dryLeft[static_cast<std::size_t>(i)]).margin(1.0e-6f));
-        CHECK(right[static_cast<std::size_t>(i)] ==
-              Catch::Approx(dryRight[static_cast<std::size_t>(i)]).margin(1.0e-6f));
+        const int dryIndex = i - latency;
+        if (dryIndex < 0) {
+            CHECK(left[static_cast<std::size_t>(i)] == 0.0f);
+            CHECK(right[static_cast<std::size_t>(i)] == 0.0f);
+        } else {
+            CHECK(left[static_cast<std::size_t>(i)] ==
+                  Catch::Approx(dryLeft[static_cast<std::size_t>(dryIndex)]).margin(1.0e-6f));
+            CHECK(right[static_cast<std::size_t>(i)] ==
+                  Catch::Approx(dryRight[static_cast<std::size_t>(dryIndex)]).margin(1.0e-6f));
+        }
     }
+}
+
+TEST_CASE("Overlay Lo-Fi preamp parameter ids map to the enum", "[overlay-lo-fi][preamp]") {
+    OverlayLoFiPlugin plugin;
+    const auto id = [&plugin](int index) {
+        return std::string(plugin.params().info(index).id);
+    };
+    CHECK(id(opk::plugins::kPreOn) == "pre_on");
+    CHECK(id(opk::plugins::kPreModel) == "pre_model");
+    CHECK(id(opk::plugins::kPreGain) == "pre_gain");
+    CHECK(id(opk::plugins::kPreToneLoF) == "pre_tone_lo_f");
+    CHECK(id(opk::plugins::kPreEqMidF) == "pre_eq_mid_f");
+    CHECK(id(opk::plugins::kPreEqHiG) == "pre_eq_hi_g");
+}
+
+TEST_CASE("Lo-Fi preamp model latency matches the reported latency", "[overlay-lo-fi][preamp]") {
+    constexpr int n = 4096;
+    for (int model = 0; model < 10; ++model) {
+        vocalprep::Preamp pre;
+        pre.prepare(kSampleRate, n);
+        pre.setModel(static_cast<vocalprep::PreModel>(model));
+        pre.setPreGainDb(0.0);
+        pre.setChar(0.0);
+        pre.setHarmonics(0.0, 0.0);
+        pre.setTransformer(0.0);
+        pre.setHysteresis(0.0);
+        pre.setAutoGain(false);
+        pre.setOutputDb(0.0);
+        pre.reset();
+
+        std::vector<float> buffer(static_cast<std::size_t>(n), 0.0f);
+        buffer[0] = 0.1f;
+        pre.process(buffer.data(), n);
+
+        int peak = 0;
+        float maxValue = 0.0f;
+        for (int i = 0; i < n; ++i) {
+            if (std::fabs(buffer[static_cast<std::size_t>(i)]) > maxValue) {
+                maxValue = std::fabs(buffer[static_cast<std::size_t>(i)]);
+                peak = i;
+            }
+        }
+        INFO("model " << model << " reported " << pre.latencyInSamples() << " measured "
+                      << peak);
+        CHECK(std::abs(peak - pre.latencyInSamples()) <= 2);
+    }
+}
+
+TEST_CASE("Overlay Lo-Fi preamp stage renders finite audible audio", "[overlay-lo-fi]") {
+    OverlayLoFiPlugin plugin;
+    set(plugin, opk::plugins::kPreOn, 1.0f);
+    set(plugin, opk::plugins::kPreModel, 1.0f); // Warm
+    set(plugin, opk::plugins::kPreGain, 12.0f);
+    set(plugin, opk::plugins::kPreChar, 80.0f);
+    const Render result = render(plugin, 8);
+    CHECK(result.finite);
+    CHECK(result.peak > 0.001f);
+
+    // The stage is really in the path: the same input through the bypass
+    // renders differently.
+    OverlayLoFiPlugin bypass;
+    set(bypass, opk::plugins::kPreOn, 0.0f);
+    CHECK(render(bypass, 8).hash != result.hash);
+}
+
+TEST_CASE("Overlay Lo-Fi preamp bypass stays finite with constant latency",
+          "[overlay-lo-fi]") {
+    OverlayLoFiPlugin off;
+    set(off, opk::plugins::kPreOn, 0.0f);
+    off.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    const int latencyOff = off.latencySamples();
+    CHECK(latencyOff >= 1);
+
+    OverlayLoFiPlugin on;
+    set(on, opk::plugins::kPreOn, 1.0f);
+    on.prepare(opk::PrepareContext{kSampleRate, kBlockSize});
+    CHECK(on.latencySamples() == latencyOff);
+
+    const Render result = render(off, 8);
+    CHECK(result.finite);
+    CHECK(off.latencySamples() == latencyOff);
 }
 
 TEST_CASE("Overlay Lo-Fi stays finite at parameter extremes", "[overlay-lo-fi]") {

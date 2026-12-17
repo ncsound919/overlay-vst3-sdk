@@ -91,7 +91,9 @@ with the same message types, so React work needs no DAW and no native build.
   `action`, `init`, `plugin.state`.
 - Actions: a surface `file` widget sends `action` with `file: true`; the
   adapter shows a native file chooser and forwards the path to
-  `opk::Plugin::uiAction()`. A `curve` widget sends `action` with a `payload`
+  `opk::Plugin::uiAction()`. When the action payload is `folder`, the adapter
+  shows a native folder chooser instead (used e.g. by DrumO's user sample
+  folder). A `curve` widget sends `action` with a `payload`
   string. The plugin's refreshed `uiStateJson()` is posted back as
   `plugin.state`. The init message carries the same payload as `plugin`.
   Non-file actions are forwarded directly.

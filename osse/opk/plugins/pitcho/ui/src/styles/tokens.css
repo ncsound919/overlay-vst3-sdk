@@ -1,0 +1,81 @@
+/* Overlay UI protocol tokens - canonical values from ui protocol/tokens.json.
+   Never restate hex values inline in component CSS. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --s-canvas: #08080a;
+  --s-inset: #0a0a0c;
+  --s-shell: #0e0e11;
+  --s-panel: #141417;
+  --s-raised: #1a1a1f;
+  --s-control: #202026;
+
+  /* lines */
+  --line: #26262c;
+  --line-soft: rgba(255, 255, 255, 0.055);
+  --line-strong: rgba(255, 255, 255, 0.11);
+  --seam-hi: rgba(255, 255, 255, 0.05);
+  --seam-lo: rgba(0, 0, 0, 0.7);
+
+  /* text */
+  --t-white: #fbf9f5;
+  --t-hi: #f1eee7;
+  --t-mid: #b5b0a6;
+  --t-low: #8b867d;
+  --t-dim: #63605a;
+
+  /* accent + semantics */
+  --a: #ff8a00;
+  --a-hot: #ffc98a;
+  --a-dim: rgba(255, 138, 0, 0.14);
+  --a-line: rgba(255, 138, 0, 0.34);
+  --a-glow: rgba(255, 138, 0, 0.22);
+  --mod: #35d0d8;
+  --ok: #55d18b;
+  --danger: #ff5a4a;
+  --gr: #e0567a;
+  --lcd: #ffb347;
+  --lcd-bg: #120c05;
+
+  /* type */
+  --f-ui: "Archivo Variable", Archivo, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-micro: 9px;
+  --fs-label: 10px;
+  --fs-value: 11px;
+  --fs-ui: 12px;
+  --fs-sec: 15px;
+  --fs-title: 22px;
+
+  /* space */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+
+  /* radii */
+  --r-1: 4px;
+  --r-2: 6px;
+  --r-3: 8px;
+  --r-4: 12px;
+
+  /* motion */
+  --mo-fast: 110ms;
+  --mo-med: 170ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --press: translateY(1px);
+
+  /* shared focus ring */
+  --focus-ring: 0 0 0 1.5px rgba(255, 138, 0, 0.55), 0 0 10px rgba(255, 138, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

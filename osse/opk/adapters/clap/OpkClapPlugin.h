@@ -36,6 +36,9 @@ class OpkClapPlugin final : public opk::UiHost {
     void uiNoteOn(int note, float velocity) override;
     void uiNoteOff(int note) override;
     void uiAction(std::string_view actionId, std::string_view payload, bool wantsFile) override;
+    bool uiCustomProtocol() const override;
+    bool uiHandleRawMessage(std::string_view json) override;
+    void uiPumpRawMessages(std::vector<std::string>& out) override;
 
   private:
     OpkClapPlugin(const clap_host_t* host, const clap_plugin_descriptor_t* descriptor,

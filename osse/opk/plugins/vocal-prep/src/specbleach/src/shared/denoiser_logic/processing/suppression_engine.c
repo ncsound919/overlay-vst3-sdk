@@ -116,7 +116,8 @@ static void calculate_berouti_per_bin(const SuppressionEngine* self,
     } else if (ratio >= higher_ratio) {
       alpha[k] = ALPHA_MIN;
     } else {
-      const float snr_db = 10.0F * log10f(ratio);
+      // 10*log10(ratio) == 10*log10(2)*log2(ratio)
+      const float snr_db = 3.010299956639812F * log2f(ratio);
       const float normalized_snr =
           (snr_db - SUPPRESSION_LOWER_SNR_DB) / snr_range_db;
       alpha[k] =

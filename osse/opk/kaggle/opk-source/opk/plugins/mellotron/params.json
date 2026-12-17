@@ -1,0 +1,307 @@
+{
+  "plugin": {
+    "id": "mellotron",
+    "name": "Mellotron",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 1996404571
+  },
+  "params": [
+    {
+      "id": "rack",
+      "name": "Rack",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "mixa",
+      "name": "Mix A",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "mixb",
+      "name": "Mix B",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "mixc",
+      "name": "Mix C",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.62,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.82,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Output"
+      }
+    },
+    {
+      "id": "pitch",
+      "name": "Pitch",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Tape"
+      }
+    },
+    {
+      "id": "wow",
+      "name": "Wow",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "attack",
+      "name": "Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0,
+      "max": 2000,
+      "default": 18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "release",
+      "name": "Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 5,
+      "max": 5000,
+      "default": 260,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "tapewear",
+      "name": "Tape Wear",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "mechanics",
+      "name": "Mechanics",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Character"
+      }
+    },
+    {
+      "id": "spread",
+      "name": "Spread",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "detune",
+      "name": "Detune",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.15,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "reverbmix",
+      "name": "Reverb Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "reverbsize",
+      "name": "Reverb Size",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.55,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "velocityamt",
+      "name": "Velocity Amount",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.75,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Studio"
+      }
+    },
+    {
+      "id": "halfspeed",
+      "name": "Half Speed",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Tape"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

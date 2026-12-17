@@ -270,9 +270,7 @@ namespace tape
 
     int oversamplingFactorFor (int index)
     {
-        // Exactly the source mapping: the parameter offers 2x/4x/8x/16x but the
-        // engine caps the cascade at 8x, so the fourth choice resolves to 8x.
-        const int factors[] = { 2, 4, 8 };
-        return factors[(size_t) juce::jlimit (0, 2, index)];
+        const int factors[] = { 2, 4, 8, 16 };
+        return factors[(size_t) juce::jlimit (0, 3, index)];
     }
 } // namespace tape

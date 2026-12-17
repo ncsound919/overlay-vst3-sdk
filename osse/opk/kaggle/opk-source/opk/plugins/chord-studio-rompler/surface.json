@@ -1,0 +1,355 @@
+{
+  "version": "opk.ui/2",
+  "theme": "rack",
+  "columns": 12,
+  "pages": [
+    {
+      "id": "sampler",
+      "title": "Sampler",
+      "groups": [
+        {
+          "title": "Sample",
+          "span": 6,
+          "widgets": [
+            { "kind": "file", "action": "loadbank", "label": "Load Bank Folder..." },
+            { "kind": "file", "action": "loadsample", "label": "Load Sample..." },
+            { "kind": "button", "action": "sample.prev", "label": "Previous" },
+            { "kind": "button", "action": "sample.next", "label": "Next" },
+            { "kind": "file", "action": "addpackroot", "label": "Add Pack Root..." },
+            { "kind": "button", "action": "packs.rescan", "label": "Rescan Packs" },
+            { "kind": "scope" },
+            { "kind": "keys" }
+          ]
+        },
+        {
+          "title": "Voice",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "sustainmode", "options": ["Loop", "Crossfade", "Granular"] },
+            { "kind": "select", "param": "pitchmode", "options": ["Chromatic", "Time Preserve"] },
+            { "kind": "select", "param": "genmode", "options": ["Off", "Random", "Cycle"] },
+            { "kind": "knob", "param": "genprobability" },
+            { "kind": "toggle", "param": "loopenabled" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" },
+            { "kind": "knob", "param": "volume" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loop-grain",
+      "title": "Loop & Grain",
+      "groups": [
+        {
+          "title": "Loop / Fade",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "loopenabled" },
+            { "kind": "knob", "param": "crossfade" },
+            { "kind": "knob", "param": "loopstart" },
+            { "kind": "knob", "param": "loopend" },
+            { "kind": "select", "param": "crossfadecurve", "options": ["Gain", "Power"] }
+          ]
+        },
+        {
+          "title": "Grain Cloud",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "grainsize" },
+            { "kind": "knob", "param": "density" },
+            { "kind": "knob", "param": "spray" },
+            { "kind": "knob", "param": "spread" },
+            { "kind": "knob", "param": "graindrift" },
+            { "kind": "select", "param": "grainwindow", "options": ["Hann", "Tukey"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "title": "Filter",
+      "groups": [
+        {
+          "title": "Filter",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "filtertype", "options": ["Low Pass", "Band Pass", "High Pass"] },
+            { "kind": "knob", "param": "filtercutoff" },
+            { "kind": "knob", "param": "filterreso" },
+            { "kind": "knob", "param": "filterdrive" },
+            { "kind": "knob", "param": "filterenvamount" },
+            { "kind": "knob", "param": "filterkeytrack" }
+          ]
+        },
+        {
+          "title": "Filter Envelope",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "filterattack" },
+            { "kind": "knob", "param": "filterdecay" },
+            { "kind": "knob", "param": "filtersustain" },
+            { "kind": "knob", "param": "filterrelease" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amp-lfo",
+      "title": "Amp & LFO",
+      "groups": [
+        {
+          "title": "Amp Envelope",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "attack" },
+            { "kind": "knob", "param": "decay" },
+            { "kind": "knob", "param": "sustain" },
+            { "kind": "knob", "param": "release" }
+          ]
+        },
+        {
+          "title": "LFO",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "lfo1rate" },
+            { "kind": "knob", "param": "lfo1depth" },
+            { "kind": "select", "param": "lfo1shape", "options": ["Sine", "Triangle", "Saw", "Square"] },
+            { "kind": "knob", "param": "lfo2rate" },
+            { "kind": "knob", "param": "lfo2depth" },
+            { "kind": "select", "param": "lfo2shape", "options": ["Sine", "Triangle", "Saw", "Square"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod",
+      "title": "Mod Matrix",
+      "groups": [
+        {
+          "title": "Mod 1",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "mod1source", "options": ["None", "LFO 1", "LFO 2", "Filter Env", "Amp Env", "Velocity", "Mod Wheel", "Key Track"] },
+            { "kind": "select", "param": "mod1dest", "options": ["None", "Cutoff", "Resonance", "Pitch", "Level", "Grain Size", "Grain Density"] },
+            { "kind": "knob", "param": "mod1amount" }
+          ]
+        },
+        {
+          "title": "Mod 2",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "mod2source", "options": ["None", "LFO 1", "LFO 2", "Filter Env", "Amp Env", "Velocity", "Mod Wheel", "Key Track"] },
+            { "kind": "select", "param": "mod2dest", "options": ["None", "Cutoff", "Resonance", "Pitch", "Level", "Grain Size", "Grain Density"] },
+            { "kind": "knob", "param": "mod2amount" }
+          ]
+        },
+        {
+          "title": "Mod 3",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "mod3source", "options": ["None", "LFO 1", "LFO 2", "Filter Env", "Amp Env", "Velocity", "Mod Wheel", "Key Track"] },
+            { "kind": "select", "param": "mod3dest", "options": ["None", "Cutoff", "Resonance", "Pitch", "Level", "Grain Size", "Grain Density"] },
+            { "kind": "knob", "param": "mod3amount" }
+          ]
+        },
+        {
+          "title": "Mod 4",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "mod4source", "options": ["None", "LFO 1", "LFO 2", "Filter Env", "Amp Env", "Velocity", "Mod Wheel", "Key Track"] },
+            { "kind": "select", "param": "mod4dest", "options": ["None", "Cutoff", "Resonance", "Pitch", "Level", "Grain Size", "Grain Density"] },
+            { "kind": "knob", "param": "mod4amount" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chord",
+      "title": "Chord",
+      "groups": [
+        {
+          "title": "Chord Engine",
+          "span": 6,
+          "widgets": [
+            { "kind": "toggle", "param": "chordenabled" },
+            { "kind": "select", "param": "chordmode", "options": ["Off", "Trigger", "Sequence"] },
+            { "kind": "select", "param": "chordinputmode", "options": ["Off", "Note Map", "Root Transpose", "Chord Trigger", "Follow Detected"] },
+            { "kind": "knob", "param": "chordlength" },
+            { "kind": "select", "param": "chordrate", "options": ["1/4", "1/8", "1/16", "1/32"] },
+            { "kind": "toggle", "param": "chordlatch" },
+            { "kind": "select", "param": "chordkeyroot", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordkeyscale", "options": ["Major", "Minor"] },
+            { "kind": "select", "param": "chordstyle", "options": ["Soul", "Gospel", "R&B", "Neo Soul", "Hip-Hop", "Trap", "Trap Soul", "Lo-Fi", "Deep House", "Jazz Standard"] },
+            { "kind": "knob", "param": "chordseed" }
+          ]
+        },
+        {
+          "title": "Generate",
+          "span": 6,
+          "widgets": [
+            { "kind": "button", "action": "chord.generate", "label": "Generate Progression" },
+            { "kind": "button", "action": "chord.reroll", "label": "Reroll" },
+            { "kind": "button", "action": "chord.randomize", "label": "Randomize" }
+          ]
+        },
+        {
+          "title": "Articulation",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "chordgate" },
+            { "kind": "knob", "param": "chordstrumms" },
+            { "kind": "knob", "param": "chordhumanize" },
+            { "kind": "select", "param": "chordplaymode", "options": ["Block", "Strum", "Arp Up", "Arp Down"] },
+            { "kind": "toggle", "param": "chordbasssplit" },
+            { "kind": "knob", "param": "chordswing" },
+            { "kind": "select", "param": "chordvelcurve", "options": ["Flat", "Down", "Up", "Accent"] },
+            { "kind": "knob", "param": "chordtiminghumanize" },
+            { "kind": "knob", "param": "chordremapvelocity" }
+          ]
+        },
+        {
+          "title": "Triggers",
+          "span": 6,
+          "widgets": [
+            { "kind": "button", "action": "chord.trigger.1", "label": "Trigger 1" },
+            { "kind": "button", "action": "chord.trigger.2", "label": "Trigger 2" },
+            { "kind": "button", "action": "chord.trigger.3", "label": "Trigger 3" },
+            { "kind": "button", "action": "chord.trigger.4", "label": "Trigger 4" },
+            { "kind": "button", "action": "chord.trigger.5", "label": "Trigger 5" },
+            { "kind": "button", "action": "chord.trigger.6", "label": "Trigger 6" },
+            { "kind": "button", "action": "chord.trigger.7", "label": "Trigger 7" },
+            { "kind": "button", "action": "chord.trigger.8", "label": "Trigger 8" },
+            { "kind": "button", "action": "chord.release", "label": "Release" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Steps",
+      "groups": [
+        {
+          "title": "Step 1",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep1root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep1quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep1octave" },
+            { "kind": "knob", "param": "chordstep1inversion" },
+            { "kind": "toggle", "param": "chordstep1enabled" }
+          ]
+        },
+        {
+          "title": "Step 2",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep2root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep2quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep2octave" },
+            { "kind": "knob", "param": "chordstep2inversion" },
+            { "kind": "toggle", "param": "chordstep2enabled" }
+          ]
+        },
+        {
+          "title": "Step 3",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep3root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep3quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep3octave" },
+            { "kind": "knob", "param": "chordstep3inversion" },
+            { "kind": "toggle", "param": "chordstep3enabled" }
+          ]
+        },
+        {
+          "title": "Step 4",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep4root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep4quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep4octave" },
+            { "kind": "knob", "param": "chordstep4inversion" },
+            { "kind": "toggle", "param": "chordstep4enabled" }
+          ]
+        },
+        {
+          "title": "Step 5",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep5root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep5quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep5octave" },
+            { "kind": "knob", "param": "chordstep5inversion" },
+            { "kind": "toggle", "param": "chordstep5enabled" }
+          ]
+        },
+        {
+          "title": "Step 6",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep6root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep6quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep6octave" },
+            { "kind": "knob", "param": "chordstep6inversion" },
+            { "kind": "toggle", "param": "chordstep6enabled" }
+          ]
+        },
+        {
+          "title": "Step 7",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep7root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep7quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep7octave" },
+            { "kind": "knob", "param": "chordstep7inversion" },
+            { "kind": "toggle", "param": "chordstep7enabled" }
+          ]
+        },
+        {
+          "title": "Step 8",
+          "span": 6,
+          "widgets": [
+            { "kind": "select", "param": "chordstep8root", "options": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] },
+            { "kind": "select", "param": "chordstep8quality", "options": ["Maj", "Min", "7", "Maj7", "Min7", "Dim", "Aug", "Sus4", "Sus2", "9", "Min9", "Maj9", "6", "Min6", "Add9", "7Sus4", "Min7b5", "Dim7"] },
+            { "kind": "knob", "param": "chordstep8octave" },
+            { "kind": "knob", "param": "chordstep8inversion" },
+            { "kind": "toggle", "param": "chordstep8enabled" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "title": "Band",
+      "groups": [
+        {
+          "title": "Band Relay",
+          "span": 6,
+          "widgets": [
+            { "kind": "knob", "param": "bandslot" },
+            { "kind": "select", "param": "bandrole", "options": ["Keys", "Bass", "Pads", "Lead", "Guitar", "Strings", "Drums", "Percussion"] },
+            { "kind": "toggle", "param": "bandfollow" },
+            { "kind": "toggle", "param": "bandleader" }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 6,
+          "tone": "inset",
+          "widgets": [
+            { "kind": "meter", "meter": "out.l" },
+            { "kind": "meter", "meter": "out.r" }
+          ]
+        }
+      ]
+    }
+  ]
+}

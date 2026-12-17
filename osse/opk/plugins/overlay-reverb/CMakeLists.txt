@@ -13,13 +13,8 @@ if(MSVC AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     PROPERTIES COMPILE_OPTIONS "/arch:AVX2")
 endif()
 
-opk_add_vst3_plugin(opk_overlay-reverb
-  NAME "Overlay Reverb"
-  ENTRY "${CMAKE_CURRENT_SOURCE_DIR}/vst3/OverlayReverbVst3.cpp"
-  INCLUDES
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated")
-target_sources(opk_overlay-reverb PRIVATE ${_overlay_dsp_sources})
+# Retired as a standalone plugin: the reverb engine ships inside Overlay Space
+# (plugins/overlay-space). Only the engine sources and host-free tests remain.
 
 # Host-free tests (Catch2 is fetched by the top-level CMakeLists).
 add_executable(opk_overlay_reverb_tests
@@ -34,7 +29,6 @@ target_include_directories(opk_overlay_reverb_tests PRIVATE
 opk_apply_warnings(opk_overlay_reverb_tests)
 
 if(_overlay_has_avx2)
-  target_compile_definitions(opk_overlay-reverb PRIVATE OVERLAY_HAVE_AVX2=1)
   target_compile_definitions(opk_overlay_reverb_tests PRIVATE OVERLAY_HAVE_AVX2=1)
 endif()
 

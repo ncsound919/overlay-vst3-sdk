@@ -1,0 +1,58 @@
+{
+  "type": "pack",
+  "data": {
+    "id": "self-synth-default",
+    "name": "Self-Synth Default",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "activePatchId": "patch-init",
+    "patches": [
+      {
+        "id": "patch-init",
+        "name": "Init",
+        "bank": "Factory",
+        "bpm": 120,
+        "key": "C",
+        "layers": [
+          {
+            "soundId": "pad_warm",
+            "label": "Warm Pad",
+            "gain": 1.0,
+            "pan": 0.0,
+            "transpose": 0,
+            "detuneCents": 0.0,
+            "part": "pad",
+            "role": "primary"
+          }
+        ],
+        "fx": {
+          "enabled": true,
+          "chorusMix": 0.2,
+          "chorusRate": 0.8,
+          "tapeMix": 0.0,
+          "tapeDrive": 0.0,
+          "crusher": false,
+          "crusherBits": 12.0,
+          "crusherHold": 1.0,
+          "hiss": 0.0,
+          "hum": 0.0,
+          "reverbMix": 0.15,
+          "reverbSize": 0.6,
+          "reverbDamping": 0.4,
+          "flangerMix": 0.0,
+          "flangerRate": 0.2,
+          "flangerDepth": 0.5,
+          "flangerFeedback": 0.0,
+          "phaserMix": 0.0,
+          "phaserRate": 0.3,
+          "phaserDepth": 0.5,
+          "phaserFeedback": 0.0,
+          "width": 1.0
+        }
+      }
+    ],
+    "libraries": [
+      { "id": "self-synth-default", "name": "Self-Synth Default", "count": 1 }
+    ]
+  }
+}

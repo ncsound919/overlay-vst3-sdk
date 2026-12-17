@@ -3,24 +3,130 @@ import type { SurfaceDef } from '../surface';
 
 export const SURFACE: SurfaceDef = {
   "version": "opk.ui/2",
-  "theme": "pitch",
+  "theme": "rack",
   "columns": 12,
   "pages": [
     {
       "id": "main",
-      "title": "Main",
+      "title": "808 Designer",
       "groups": [
         {
-          "title": "Filter",
+          "title": "Oscillator",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "a_wave",
+              "options": [
+                "Sine",
+                "Triangle",
+                "Saw",
+                "Square",
+                "Supersaw"
+              ]
+            },
+            {
+              "kind": "keys"
+            }
+          ]
+        },
+        {
+          "title": "Pitch Envelope",
           "span": 6,
           "widgets": [
             {
               "kind": "knob",
-              "param": "cutoff"
+              "param": "a_pitch_atk"
             },
             {
               "kind": "knob",
-              "param": "resonance"
+              "param": "a_pitch_dec"
+            },
+            {
+              "kind": "knob",
+              "param": "a_pitch_curve"
+            },
+            {
+              "kind": "knob",
+              "param": "a_pitch_time"
+            }
+          ]
+        },
+        {
+          "title": "Amp Envelope",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "a_decay"
+            },
+            {
+              "kind": "knob",
+              "param": "a_sustain"
+            },
+            {
+              "kind": "knob",
+              "param": "a_level"
+            }
+          ]
+        },
+        {
+          "title": "Glide & Voices",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "g_glide_time"
+            },
+            {
+              "kind": "select",
+              "param": "g_glide_mode",
+              "options": [
+                "Const Time",
+                "Const Rate"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "g_voices"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub",
+      "title": "Sub & Output",
+      "groups": [
+        {
+          "title": "Sub-Harmonic Stack",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "knob",
+              "param": "c_level"
+            },
+            {
+              "kind": "knob",
+              "param": "c_damping"
+            },
+            {
+              "kind": "knob",
+              "param": "c_tilt"
+            }
+          ]
+        },
+        {
+          "title": "Mono Lock",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "m_lock_on"
+            },
+            {
+              "kind": "knob",
+              "param": "m_xover"
             }
           ]
         },
@@ -39,7 +145,83 @@ export const SURFACE: SurfaceDef = {
             },
             {
               "kind": "knob",
-              "param": "level"
+              "param": "out_sub_filter"
+            },
+            {
+              "kind": "knob",
+              "param": "out_clip"
+            },
+            {
+              "kind": "knob",
+              "param": "out_level"
+            }
+          ]
+        },
+        {
+          "title": "Scope",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character",
+      "title": "Analog Character",
+      "groups": [
+        {
+          "title": "Circuit",
+          "span": 8,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "pc_on"
+            },
+            {
+              "kind": "select",
+              "param": "pc_circuit",
+              "options": [
+                "NEVE BA283",
+                "API 2520",
+                "AVALON M5",
+                "SSL 4000 E",
+                "REDD.47 EF86",
+                "REDD.47 6DJ8"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pc_drive"
+            },
+            {
+              "kind": "knob",
+              "param": "pc_iron"
+            },
+            {
+              "kind": "knob",
+              "param": "pc_tone"
+            },
+            {
+              "kind": "knob",
+              "param": "pc_out"
+            }
+          ]
+        },
+        {
+          "title": "Output",
+          "span": 4,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "out.l"
+            },
+            {
+              "kind": "meter",
+              "meter": "out.r"
             }
           ]
         }
@@ -48,4 +230,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea";
+export const SURFACE_HASH = "sha256:f1a80c78c541be789e6916a90d9a54f3c6ec5b606f64d0f477c2b1daf0f23b19";

@@ -231,6 +231,130 @@ export const SURFACE: SurfaceDef = {
               "param": "sat_mix"
             }
           ]
+        },
+        {
+          "title": "Preamp",
+          "span": 12,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "pre_on"
+            },
+            {
+              "kind": "select",
+              "param": "pre_model",
+              "options": [
+                "Clean",
+                "Warm",
+                "Iron",
+                "Tube",
+                "Tube2",
+                "Tape",
+                "Transformer",
+                "Console",
+                "610",
+                "1073"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_gain"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_char"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_h2"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_h3"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_trafo"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_hyst"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_out"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_low_freq"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_low_gain"
+            },
+            {
+              "kind": "select",
+              "param": "pre_tone_lo_f",
+              "options": [
+                "70 Hz",
+                "100 Hz",
+                "200 Hz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_tone_lo_g"
+            },
+            {
+              "kind": "select",
+              "param": "pre_tone_hi_f",
+              "options": [
+                "4.5 kHz",
+                "7 kHz",
+                "10 kHz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_tone_hi_g"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_eq_lo_g"
+            },
+            {
+              "kind": "select",
+              "param": "pre_eq_mid_f",
+              "options": [
+                "360 Hz",
+                "700 Hz",
+                "1.6 kHz",
+                "3.2 kHz",
+                "4.8 kHz",
+                "7.2 kHz"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "pre_eq_mid_g"
+            },
+            {
+              "kind": "knob",
+              "param": "pre_eq_hi_g"
+            },
+            {
+              "kind": "toggle",
+              "param": "pre_auto"
+            },
+            {
+              "kind": "toggle",
+              "param": "pre_pad"
+            },
+            {
+              "kind": "toggle",
+              "param": "pre_phase"
+            }
+          ]
         }
       ]
     },
@@ -730,4 +854,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:1dbb144598cb00feee1cc0c22165da6a60a7b0ca3743d8618984561e8d419f13";
+export const SURFACE_HASH = "sha256:30adc9934e53b1a843843d82e118403c3a1e1bb3e6e1586ecce5360ce0913a10";

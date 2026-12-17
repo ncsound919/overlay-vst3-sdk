@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHIP/STRING — Retro Chiptune &amp; String Modeling Synth</title>
+    <meta
+      name="description"
+      content="Retro chiptune and physical-string VST3 synth: six chip-engine models, a 5-FX rack with granular, dual LFOs and per-knob automation."
+    />
+    <!--
+      Embedded-host bridge. The MPC editor loads this page in a same-origin
+      iframe and exposes a JUCE-compatible backend on the parent window. The
+      ChipString bundle is unmodified: it sees the same __JUCE__ shape it sees
+      inside its own VST3 editor, so the whole UI (presets, automation, keybed,
+      quests) runs with the MPC engine as its DSP.
+    -->
+    <script>
+      (function () {
+        var host = window.parent !== window ? window.parent.__MPC_JUCE_BRIDGE__ : null;
+        if (!host) return;
+        window.__JUCE__ = {
+          backend: {
+            addEventListener: function (id, cb) { return host.addEventListener(id, cb); },
+            removeEventListener: function (token) { host.removeEventListener(token); },
+            emitEvent: function (id, payload) { host.emitEvent(id, payload); },
+          },
+          initialisationData: { __juce__functions: host.functions },
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-D2dYlaPt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-QvjGisGl.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

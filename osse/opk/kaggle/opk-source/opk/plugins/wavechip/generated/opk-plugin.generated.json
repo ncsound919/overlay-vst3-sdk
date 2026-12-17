@@ -1,0 +1,802 @@
+{
+  "id": "wavechip",
+  "name": "Wavechip",
+  "vendor": "Overlay",
+  "version": "0.1.0",
+  "uniqueId": 737503105,
+  "parameters": [
+    {
+      "id": "master_gain",
+      "vst3Id": 1181736839,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "tune_cents",
+      "vst3Id": 2135813387,
+      "min": -100,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "attack_seconds",
+      "vst3Id": 49139891,
+      "min": 0.001,
+      "max": 8,
+      "default": 0.01
+    },
+    {
+      "id": "decay_seconds",
+      "vst3Id": 1318070355,
+      "min": 0.001,
+      "max": 8,
+      "default": 0.1
+    },
+    {
+      "id": "sustain_level",
+      "vst3Id": 548228047,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "release_seconds",
+      "vst3Id": 1442149976,
+      "min": 0.001,
+      "max": 16,
+      "default": 0.3
+    },
+    {
+      "id": "filter_cutoff_hz",
+      "vst3Id": 335381584,
+      "min": 20,
+      "max": 20000,
+      "default": 20000
+    },
+    {
+      "id": "drift_amount",
+      "vst3Id": 771625613,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "drift_rate",
+      "vst3Id": 1203137651,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.5
+    },
+    {
+      "id": "drift_spread",
+      "vst3Id": 855230874,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "drift_warmup",
+      "vst3Id": 2145551513,
+      "min": 0,
+      "max": 60,
+      "default": 2
+    },
+    {
+      "id": "drift_age",
+      "vst3Id": 279692928,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "vector_x",
+      "vst3Id": 1862676173,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "vector_y",
+      "vst3Id": 1845898554,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "vector_env_loop",
+      "vst3Id": 1495856773,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "wave_frame",
+      "vst3Id": 2002157282,
+      "min": 0,
+      "max": 63,
+      "default": 0
+    },
+    {
+      "id": "wave_mips",
+      "vst3Id": 595895794,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chipify_enabled",
+      "vst3Id": 1395182305,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chipify_bits",
+      "vst3Id": 413282280,
+      "min": 4,
+      "max": 16,
+      "default": 8
+    },
+    {
+      "id": "chipify_aliasing",
+      "vst3Id": 899627468,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "chip_to_wave_mode",
+      "vst3Id": 843982151,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chip_to_wave_amount",
+      "vst3Id": 860756040,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "wave_to_chip_mode",
+      "vst3Id": 804952571,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "wave_to_chip_rate",
+      "vst3Id": 1847455338,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "chip_family",
+      "vst3Id": 636883424,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chip_variant",
+      "vst3Id": 103113025,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chip_rack_instances",
+      "vst3Id": 714168684,
+      "min": 1,
+      "max": 8,
+      "default": 1
+    },
+    {
+      "id": "chip_authentic_tuning",
+      "vst3Id": 2086256217,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chip_wave_tri",
+      "vst3Id": 662305091,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chip_wave_saw",
+      "vst3Id": 75766747,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chip_wave_pulse",
+      "vst3Id": 1355740363,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "chip_wave_noise",
+      "vst3Id": 961981268,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chip_pulse_width",
+      "vst3Id": 934272646,
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5
+    },
+    {
+      "id": "chip_attack",
+      "vst3Id": 408276492,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.05
+    },
+    {
+      "id": "chip_decay",
+      "vst3Id": 1961324374,
+      "min": 0.001,
+      "max": 5,
+      "default": 0.45
+    },
+    {
+      "id": "chip_sustain",
+      "vst3Id": 1778855705,
+      "min": 0,
+      "max": 1,
+      "default": 0.65
+    },
+    {
+      "id": "chip_release",
+      "vst3Id": 1122871373,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.4
+    },
+    {
+      "id": "chip_filter_mode",
+      "vst3Id": 787976000,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "chip_cutoff",
+      "vst3Id": 2025020549,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "chip_resonance",
+      "vst3Id": 885952384,
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "chip_filter_curve",
+      "vst3Id": 62206182,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "chip_filter_bias",
+      "vst3Id": 604007070,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chip_clock",
+      "vst3Id": 1776822342,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "chip_dac_bits",
+      "vst3Id": 803960101,
+      "min": 4,
+      "max": 12,
+      "default": 8
+    },
+    {
+      "id": "chip_fm_algo",
+      "vst3Id": 268428913,
+      "min": 0,
+      "max": 7,
+      "default": 0
+    },
+    {
+      "id": "chip_fm_feedback",
+      "vst3Id": 118093789,
+      "min": 0,
+      "max": 7,
+      "default": 3
+    },
+    {
+      "id": "chip_noise_lfsr",
+      "vst3Id": 355705088,
+      "min": 0,
+      "max": 2,
+      "default": 2
+    },
+    {
+      "id": "chip_wave_ram_len",
+      "vst3Id": 1265798342,
+      "min": 16,
+      "max": 128,
+      "default": 32
+    },
+    {
+      "id": "chip_pwm_rate",
+      "vst3Id": 501647031,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "chip_pwm_depth",
+      "vst3Id": 730110362,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "drift_temp_corr",
+      "vst3Id": 179929050,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": "drift_seed",
+      "vst3Id": 1842135584,
+      "min": 1000,
+      "max": 9999,
+      "default": 4242
+    },
+    {
+      "id": "analog_sat",
+      "vst3Id": 1307692846,
+      "min": 0,
+      "max": 1,
+      "default": 0.3
+    },
+    {
+      "id": "analog_lpf",
+      "vst3Id": 370082464,
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "chorus_mix",
+      "vst3Id": 1524682458,
+      "min": 0,
+      "max": 1,
+      "default": 0.4
+    },
+    {
+      "id": "chorus_rate",
+      "vst3Id": 1942957686,
+      "min": 0.05,
+      "max": 5,
+      "default": 0.35
+    },
+    {
+      "id": "delay_mix",
+      "vst3Id": 453724705,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "delay_time",
+      "vst3Id": 1923281572,
+      "min": 0,
+      "max": 1,
+      "default": 0.42
+    },
+    {
+      "id": "reverb_mix",
+      "vst3Id": 1558130328,
+      "min": 0,
+      "max": 1,
+      "default": 0.32
+    },
+    {
+      "id": "lfo1_rate_hz",
+      "vst3Id": 843002433,
+      "min": 0.01,
+      "max": 20,
+      "default": 0.5
+    },
+    {
+      "id": "lfo1_shape",
+      "vst3Id": 1462404321,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "lfo1_sync",
+      "vst3Id": 133505007,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lfo1_sync_div",
+      "vst3Id": 1062093979,
+      "min": 0,
+      "max": 15,
+      "default": 4
+    },
+    {
+      "id": "lfo2_rate_hz",
+      "vst3Id": 1788999084,
+      "min": 0.01,
+      "max": 20,
+      "default": 0.125
+    },
+    {
+      "id": "lfo2_shape",
+      "vst3Id": 368431948,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "lfo2_sync",
+      "vst3Id": 1205164148,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "lfo2_sync_div",
+      "vst3Id": 1900856108,
+      "min": 0,
+      "max": 15,
+      "default": 6
+    },
+    {
+      "id": "filter_env_attack",
+      "vst3Id": 1111611540,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.01
+    },
+    {
+      "id": "filter_env_decay",
+      "vst3Id": 2022839086,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2
+    },
+    {
+      "id": "filter_env_sustain",
+      "vst3Id": 1148207873,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "filter_env_release",
+      "vst3Id": 907049285,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.3
+    },
+    {
+      "id": "mod_env_attack",
+      "vst3Id": 1905759344,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.01
+    },
+    {
+      "id": "mod_env_decay",
+      "vst3Id": 241825890,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.2
+    },
+    {
+      "id": "mod_env_sustain",
+      "vst3Id": 81967197,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "mod_env_release",
+      "vst3Id": 1938770201,
+      "min": 0.001,
+      "max": 10,
+      "default": 0.3
+    },
+    {
+      "id": "wave_warp",
+      "vst3Id": 1821703747,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "wave_bend",
+      "vst3Id": 1619323534,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "chip_noise_filter_route",
+      "vst3Id": 1167765435,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "voice_filter_reso",
+      "vst3Id": 2146082406,
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "filter_env_amount",
+      "vst3Id": 1965499732,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "glide_time",
+      "vst3Id": 619318854,
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    {
+      "id": "legato",
+      "vst3Id": 788622007,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "bend_range",
+      "vst3Id": 1461921124,
+      "min": 1,
+      "max": 24,
+      "default": 2
+    },
+    {
+      "id": "mono_mode",
+      "vst3Id": 876306408,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "unison_voices",
+      "vst3Id": 245286355,
+      "min": 1,
+      "max": 7,
+      "default": 1
+    },
+    {
+      "id": "unison_detune",
+      "vst3Id": 322189965,
+      "min": 0,
+      "max": 100,
+      "default": 18
+    },
+    {
+      "id": "unison_spread",
+      "vst3Id": 1007194711,
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    },
+    {
+      "id": "sub_level",
+      "vst3Id": 1133439196,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "sub_octave",
+      "vst3Id": 202034706,
+      "min": -2,
+      "max": 0,
+      "default": -1
+    },
+    {
+      "id": "sub_shape",
+      "vst3Id": 1090308539,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "voice_filter_mode",
+      "vst3Id": 397833446,
+      "min": 0,
+      "max": 3,
+      "default": 0
+    },
+    {
+      "id": "voice_filter_drive",
+      "vst3Id": 555436507,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "voice_filter_keytrack",
+      "vst3Id": 1189958919,
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "arp_enabled",
+      "vst3Id": 1246812488,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "arp_mode",
+      "vst3Id": 9433212,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "arp_rate_hz",
+      "vst3Id": 1881437724,
+      "min": 0.5,
+      "max": 30,
+      "default": 6
+    },
+    {
+      "id": "arp_gate",
+      "vst3Id": 702753508,
+      "min": 0.1,
+      "max": 1,
+      "default": 0.65
+    },
+    {
+      "id": "arp_octaves",
+      "vst3Id": 1531132548,
+      "min": 1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "id": "fx_comp_amount",
+      "vst3Id": 1190671520,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "fx_stereo_width",
+      "vst3Id": 2026051671,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "fx_delay_feedback",
+      "vst3Id": 1291804651,
+      "min": 0,
+      "max": 0.92,
+      "default": 0.45
+    },
+    {
+      "id": "fx_reverb_size",
+      "vst3Id": 753466756,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "macro1",
+      "vst3Id": 1708679622,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro2",
+      "vst3Id": 1691902003,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro3",
+      "vst3Id": 1675124384,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro4",
+      "vst3Id": 1792567717,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro5",
+      "vst3Id": 1775790098,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro6",
+      "vst3Id": 1759012479,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro7",
+      "vst3Id": 1742234860,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "macro8",
+      "vst3Id": 1859678193,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "min": 0,
+      "max": 8
+    }
+  ],
+  "hashes": {
+    "parameters": "sha256:ebd4476b8af21a437031ea360c48923c9b7158a2853702a5e5a2281fbbcbc77f",
+    "meters": "sha256:7c23701d036fc45042b72d38ad6b79bf2bcb2118594750f046b3639f8ce4f805",
+    "plugin": "sha256:62b44b4e21f42f4e4a56d6a855d5c2f8d3190cc97367f7ee93b40dc7e2ee3acc",
+    "surface": "sha256:b4dc16e64b648bcf4d6f1d7249d48563cb28c0986e38cf4c8ccfd37ba6f3f171"
+  }
+}

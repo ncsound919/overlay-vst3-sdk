@@ -329,7 +329,9 @@ void interpolate_spectrum_gaps(float* spectrum, uint32_t size,
       }
       i = j;
     } else {
-      i++;
+      // No non-gap bin remains: every later bin is also below threshold and
+      // nothing would be modified, so stop instead of rescanning the tail.
+      break;
     }
   }
 }

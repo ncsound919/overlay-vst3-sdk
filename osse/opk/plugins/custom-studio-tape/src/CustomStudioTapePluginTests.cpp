@@ -29,6 +29,7 @@
 #include "dsp/Components.h"
 #include "dsp/MachineData.h"
 #include "dsp/NeuralCapture.h"
+#include "dsp/Performance.h"
 #include "dsp/TapeDsp.h"
 
 namespace tape::tests {
@@ -2327,7 +2328,15 @@ TEST_CASE("custom studio tape registers the full parameter surface", "[custom-st
         {CustomTape::kDryWet, 0.0f, 1.0f, 1.0f},
         {CustomTape::kTapeSpeed, 0.0f, 3.0f, 2.0f},
         {CustomTape::kEqStandard, 0.0f, 3.0f, 0.0f},
-        {CustomTape::kOversampling, 0.0f, 3.0f, 3.0f},
+        {CustomTape::kOversampling, 0.0f, 3.0f, 2.0f},
+        {CustomTape::kRole, 0.0f, 2.0f, 0.0f},
+        {CustomTape::kPerformance, 0.0f, 2.0f, 1.0f},
+        {CustomTape::kSumTracks, 1.0f, 64.0f, 8.0f},
+        {CustomTape::kGlue, 0.0f, 1.0f, 0.35f},
+        {CustomTape::kThd, 0.0f, 1.0f, 0.2f},
+        {CustomTape::kThdFlavor, 0.0f, 2.0f, 0.0f},
+        {CustomTape::kAnalog, 0.0f, 1.0f, 0.4f},
+        {CustomTape::kSumTrimDb, -12.0f, 12.0f, 0.0f},
         {CustomTape::kEngine, 0.0f, 1.0f, 0.0f},
         {CustomTape::kNeuralTape, 0.0f, 1.0f, 0.0f},
         {CustomTape::kBypass, 0.0f, 1.0f, 0.0f},
@@ -2625,6 +2634,266 @@ TEST_CASE("catalog contract: global helpers", "[custom-studio-tape][contract]") 
     CHECK(tape::indexOfEqStandard("bogus") == 0);
     CHECK(tape::oversamplingFactorFor(0) == 2);
     CHECK(tape::oversamplingFactorFor(2) == 8);
-    // The source parameter offers 16x but the engine caps the cascade at 8x.
-    CHECK(tape::oversamplingFactorFor(3) == 8);
+    CHECK(tape::oversamplingFactorFor(3) == 16);
+}
+
+// ===========================================================================
+// Summing / master section and the performance budget.
+// ===========================================================================
+
+namespace {
+
+constexpr double kSumSr = 48000.0;
+constexpr int kSumBlock = 512;
+
+nlohmann::json summingGlobals(double glue, double thd, int flavour, double analog,
+                              double tracks = 8.0, double noise = 0.0) {
+    nlohmann::json o = nlohmann::json::object();
+    o["glue"] = glue;
+    o["thd"] = thd;
+    o["thdFlavor"] = flavour;
+    o["analog"] = analog;
+    o["sumTracks"] = tracks;
+    o["sumTrimDb"] = 0.0;
+    o["crosstalk"] = 0.2;
+    o["noise"] = noise;
+    o["oversampling"] = 2;
+    o["lineOversampling"] = 2;
+    return o;
+}
+
+std::vector<std::vector<float>> renderSumming(const nlohmann::json& globals,
+                                              const std::vector<std::vector<float>>& input) {
+    const int channels = static_cast<int>(input.size());
+    const std::size_t length = input[0].size();
+
+    auto component = tape::makeSummingMaster(globals);
+    component->prepare(kSumSr, kSumBlock, channels);
+    component->reset();
+
+    std::vector<std::vector<float>> output(input.size(), std::vector<float>(length, 0.0f));
+    juce::AudioBuffer<float> block(channels, kSumBlock);
+    juce::MidiBuffer midi;
+
+    for (std::size_t pos = 0; pos < length; pos += static_cast<std::size_t>(kSumBlock)) {
+        const int n = static_cast<int>(
+            juce::jmin(static_cast<std::size_t>(kSumBlock), length - pos));
+        block.clear();
+
+        for (int ch = 0; ch < channels; ++ch)
+            std::copy(input[static_cast<std::size_t>(ch)].begin() + static_cast<std::ptrdiff_t>(pos),
+                      input[static_cast<std::size_t>(ch)].begin() +
+                          static_cast<std::ptrdiff_t>(pos + static_cast<std::size_t>(n)),
+                      block.getWritePointer(ch));
+
+        component->process(block, midi);
+
+        for (int ch = 0; ch < channels; ++ch)
+            std::copy(block.getReadPointer(ch), block.getReadPointer(ch) + n,
+                      output[static_cast<std::size_t>(ch)].begin() +
+                          static_cast<std::ptrdiff_t>(pos));
+    }
+
+    return output;
+}
+
+std::vector<float> sumSine(double hz, double amp, int n) {
+    std::vector<float> x(static_cast<std::size_t>(n), 0.0f);
+
+    for (int i = 0; i < n; ++i)
+        x[static_cast<std::size_t>(i)] = static_cast<float>(
+            amp * std::sin(juce::MathConstants<double>::twoPi * hz * i / kSumSr));
+
+    return x;
+}
+
+std::vector<float> sumTail(const std::vector<float>& x, std::size_t skip = 4800) {
+    if (x.size() <= skip) return {};
+    return {x.begin() + static_cast<std::ptrdiff_t>(skip), x.end()};
+}
+
+double sumRms(const std::vector<float>& x) {
+    double s = 0.0;
+    for (auto v : x) s += static_cast<double>(v) * v;
+    return std::sqrt(s / static_cast<double>(juce::jmax<std::size_t>(1, x.size())));
+}
+
+double sumPeak(const std::vector<float>& x) {
+    double p = 0.0;
+    for (auto v : x) p = std::max(p, std::abs(static_cast<double>(v)));
+    return p;
+}
+
+double sumMag(const std::vector<float>& x, double hz) {
+    double re = 0.0, im = 0.0;
+
+    for (std::size_t n = 0; n < x.size(); ++n) {
+        const auto phase = juce::MathConstants<double>::twoPi * hz *
+                           static_cast<double>(n) / kSumSr;
+        re += x[n] * std::cos(phase);
+        im += x[n] * std::sin(phase);
+    }
+
+    return std::sqrt(re * re + im * im) /
+           static_cast<double>(juce::jmax<std::size_t>(1, x.size()));
+}
+
+struct GateProbe {
+    bool quietZero = false;
+    double wakeEnergy = 0.0;
+};
+
+GateProbe probeGate(CustomTape& plugin) {
+    plugin.prepare(opk::PrepareContext{kPluginSr, kPluginBlock});
+    plugin.paramChanged(CustomTape::kRole, 1.0f);        // Channel
+    plugin.paramChanged(CustomTape::kPerformance, 1.0f);  // Balanced
+
+    std::vector<float> left(kPluginBlock), right(kPluginBlock);
+    opk::ProcessContext context;
+    context.sampleRate = kPluginSr;
+    context.maxBlockSize = kPluginBlock;
+
+    const auto run = [&](double amp) {
+        for (int i = 0; i < kPluginBlock; ++i) {
+            const auto t = static_cast<float>(i) / static_cast<float>(kPluginSr);
+            left[static_cast<std::size_t>(i)] = static_cast<float>(
+                amp * std::sin(juce::MathConstants<double>::twoPi * 440.0 * t));
+            right[static_cast<std::size_t>(i)] = left[static_cast<std::size_t>(i)];
+        }
+
+        float* channels[2] = {left.data(), right.data()};
+        plugin.process(context, opk::AudioBlock{channels, 2, kPluginBlock}, {});
+    };
+
+    for (int b = 0; b < 80; ++b) run(0.0);
+
+    run(1.0e-7);
+    GateProbe probe;
+    probe.quietZero = true;
+
+    for (int i = 0; i < kPluginBlock; ++i)
+        probe.quietZero = probe.quietZero &&
+                          left[static_cast<std::size_t>(i)] == 0.0f &&
+                          right[static_cast<std::size_t>(i)] == 0.0f;
+
+    run(0.2);
+
+    for (int i = 0; i < kPluginBlock; ++i)
+        probe.wakeEnergy += static_cast<double>(left[static_cast<std::size_t>(i)]) *
+                            left[static_cast<std::size_t>(i)];
+
+    return probe;
+}
+
+} // namespace
+
+TEST_CASE("summing master is transparent at zero and reports the THD oversampler latency",
+          "[custom-studio-tape][summing]") {
+    auto component = tape::makeSummingMaster(summingGlobals(0, 0, 0, 0));
+    component->prepare(kSumSr, kSumBlock, 2);
+
+    tape::dsp::Oversampler reference;
+    reference.prepare(2);
+    CHECK(component->latencySamples() == reference.latencySamples());
+
+    const auto input = sumSine(1000.0, 0.25, static_cast<int>(kSumSr));
+    const auto output = renderSumming(summingGlobals(0, 0, 0, 0), {input, input});
+    const auto gainDb = tape::dsp::gainToDb(sumRms(sumTail(output[0])) /
+                                           juce::jmax(1.0e-9, sumRms(sumTail(input))));
+    CHECK(std::abs(gainDb) < 0.5);
+}
+
+TEST_CASE("summing glue reduces peaks only when asked",
+          "[custom-studio-tape][summing]") {
+    const auto input = sumSine(220.0, 0.6, static_cast<int>(kSumSr));
+    const auto clean = renderSumming(summingGlobals(0, 0, 0, 0), {input});
+    const auto glued = renderSumming(summingGlobals(1, 0, 0, 0), {input});
+
+    CHECK(sumPeak(sumTail(glued[0])) < sumPeak(sumTail(clean[0])) * 0.92);
+    CHECK(sumRms(sumTail(glued[0])) < sumRms(sumTail(clean[0])) * 0.98);
+}
+
+TEST_CASE("summing THD adds harmonics and blocks DC",
+          "[custom-studio-tape][summing]") {
+    const auto input = sumSine(220.0, 0.25, static_cast<int>(kSumSr));
+    const auto output = renderSumming(summingGlobals(0, 1, 1, 0), {input});
+
+    const auto h1 = sumMag(output[0], 220.0);
+    const auto h2 = sumMag(output[0], 440.0);
+    const auto h3 = sumMag(output[0], 660.0);
+
+    CHECK(h1 > 0.01);
+    CHECK(h3 / juce::jmax(1.0e-12, h1) > 0.01);
+    CHECK(h2 / juce::jmax(1.0e-12, h1) > 0.005);
+
+    double mean = 0.0;
+    const auto settled = sumTail(output[0]);
+    for (auto v : settled) mean += static_cast<double>(v);
+    mean /= static_cast<double>(juce::jmax<std::size_t>(1, settled.size()));
+    CHECK(std::abs(mean) < 1.0e-4);
+}
+
+TEST_CASE("summing analog adds a floor and inter-channel bleed",
+          "[custom-studio-tape][summing]") {
+    const std::vector<float> silence(static_cast<std::size_t>(kSumSr), 0.0f);
+    const auto floor = renderSumming(summingGlobals(0, 0, 0, 1, 8, 0.8), {silence});
+    CHECK(sumRms(floor[0]) > 1.0e-6);
+
+    const auto left = sumSine(440.0, 0.4, static_cast<int>(kSumSr));
+    const std::vector<float> right(left.size(), 0.0f);
+    const auto stereo = renderSumming(summingGlobals(0, 0, 0, 1, 8, 0.0), {left, right});
+
+    CHECK(sumRms(stereo[1]) > 1.0e-6);
+    CHECK(sumRms(stereo[1]) < sumRms(stereo[0]) * 0.1);
+}
+
+TEST_CASE("summing performance budget splits work between channel and master",
+          "[custom-studio-tape][summing]") {
+    using namespace tape::perf;
+
+    const auto insert = makeBudget(Role::insert, Quality::balanced, 16);
+    CHECK(insert.tapeFactor == 16);
+    CHECK(insert.lineFactor == 2);
+    CHECK(insert.includeTransport);
+    CHECK(insert.includeCapstan);
+
+    const auto channel = makeBudget(Role::channel, Quality::balanced, 16);
+    CHECK(channel.tapeFactor == 4);
+    CHECK(channel.lineFactor == 2);
+    CHECK(!channel.includeTransport);
+    CHECK(!channel.includeEraseHead);
+    CHECK(!channel.includeCapstan);
+    CHECK(!channel.includeMeterBridge);
+    CHECK(!channel.includeChassis);
+    CHECK(channel.silenceGate);
+
+    CHECK(makeBudget(Role::channel, Quality::eco, 16).tapeFactor == 2);
+    CHECK(makeBudget(Role::channel, Quality::high, 16).tapeFactor == 8);
+    CHECK(!makeBudget(Role::channel, Quality::high, 16).silenceGate);
+
+    const auto master = makeBudget(Role::master, Quality::balanced, 16);
+    CHECK(master.tapeFactor == 16);
+    CHECK(master.includeTransport);
+    CHECK(master.includeCapstan);
+}
+
+TEST_CASE("summing roles change latency and the channel gate runs",
+          "[custom-studio-tape][summing]") {
+    CustomTape insert;
+    insert.prepare(opk::PrepareContext{kPluginSr, kPluginBlock});
+    const int insertLatency = insert.latencySamples();
+
+    CustomTape channel;
+    channel.prepare(opk::PrepareContext{kPluginSr, kPluginBlock});
+    channel.paramChanged(CustomTape::kRole, 1.0f);
+    CHECK(channel.latencySamples() < insertLatency);
+
+    CustomTape master;
+    master.prepare(opk::PrepareContext{kPluginSr, kPluginBlock});
+    master.paramChanged(CustomTape::kRole, 2.0f);
+    CHECK(master.latencySamples() > insertLatency);
+
+    const auto probe = probeGate(channel);
+    CHECK(probe.quietZero);
+    CHECK(probe.wakeEnergy > 1.0e-6);
 }

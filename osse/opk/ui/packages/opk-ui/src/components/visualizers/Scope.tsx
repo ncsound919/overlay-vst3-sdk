@@ -33,7 +33,7 @@ function pathFor(samples: Float32Array, start: number): string {
   return parts.join(' ');
 }
 
-export function Scope() {
+export function Scope({ detailed = false }: { detailed?: boolean }) {
   const { frames, data } = useScope();
 
   const left = new Float32Array(frames);
@@ -54,6 +54,7 @@ export function Scope() {
       role="img"
       aria-label="Waveform"
     >
+      <line className="viz-axis viz-zero" x1="0" y1={HEIGHT / 2} x2={WIDTH} y2={HEIGHT / 2} />
       {[0.25, 0.5, 0.75].map((fraction) => (
         <line
           key={fraction}

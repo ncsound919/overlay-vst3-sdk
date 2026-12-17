@@ -2,29 +2,617 @@
   "id": "smokinmelody",
   "name": "SmokinMelody",
   "vendor": "Overlay",
-  "version": "0.1.0",
+  "version": "1.2.0",
   "uniqueId": 769081041,
   "parameters": [
     {
-      "id": "cutoff",
-      "vst3Id": 1801646368,
-      "min": 20,
-      "max": 20000,
-      "default": 1800
+      "id": "seed",
+      "vst3Id": 1346747564,
+      "min": 1,
+      "max": 999999,
+      "default": 1
     },
     {
-      "id": "resonance",
-      "vst3Id": 958726815,
+      "id": "bars",
+      "vst3Id": 1272605771,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "root",
+      "vst3Id": 553455173,
+      "min": 0,
+      "max": 11,
+      "default": 6
+    },
+    {
+      "id": "mode",
+      "vst3Id": 1819205650,
+      "min": 0,
+      "max": 3,
+      "default": 1
+    },
+    {
+      "id": "strain_a",
+      "vst3Id": 1718010516,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "strain_b",
+      "vst3Id": 1768343373,
+      "min": 0,
+      "max": 8,
+      "default": 8
+    },
+    {
+      "id": "blend",
+      "vst3Id": 196886744,
       "min": 0,
       "max": 1,
-      "default": 0.2
+      "default": 0.3
     },
     {
-      "id": "level",
-      "vst3Id": 463071197,
-      "min": -24,
+      "id": "audition",
+      "vst3Id": 2032598126,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "swing",
+      "vst3Id": 876997961,
+      "min": 0,
+      "max": 1,
+      "default": 0.18
+    },
+    {
+      "id": "complexity",
+      "vst3Id": 1673458697,
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "register_low",
+      "vst3Id": 62635609,
+      "min": 0,
+      "max": 127,
+      "default": 48
+    },
+    {
+      "id": "register_high",
+      "vst3Id": 1337208597,
+      "min": 0,
+      "max": 127,
+      "default": 84
+    },
+    {
+      "id": "register_span",
+      "vst3Id": 402541177,
+      "min": 1,
+      "max": 60,
+      "default": 18
+    },
+    {
+      "id": "tempo",
+      "vst3Id": 330216824,
+      "min": 20,
+      "max": 300,
+      "default": 120
+    },
+    {
+      "id": "bass_behavior",
+      "vst3Id": 825634425,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "accent_behavior",
+      "vst3Id": 2001741202,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "drum_bank",
+      "vst3Id": 1175184064,
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "track_progression_mute",
+      "vst3Id": 1520901640,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_bass_mute",
+      "vst3Id": 142172474,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_accents_mute",
+      "vst3Id": 778099388,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_rhythm_mute",
+      "vst3Id": 1640132223,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_progression_solo",
+      "vst3Id": 1773714950,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_bass_solo",
+      "vst3Id": 719532788,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_accents_solo",
+      "vst3Id": 1808779058,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_rhythm_solo",
+      "vst3Id": 1743068633,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "player_enabled",
+      "vst3Id": 656917654,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "blend_mode",
+      "vst3Id": 1366274770,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_trap",
+      "vst3Id": 831889817,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "weight_drill",
+      "vst3Id": 499909147,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_house",
+      "vst3Id": 175791746,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_pop",
+      "vst3Id": 1528693025,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_jazz",
+      "vst3Id": 920146043,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_gospel",
+      "vst3Id": 1425724194,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_hip_hop",
+      "vst3Id": 1658092751,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_rnb",
+      "vst3Id": 1846120824,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "weight_neo_soul",
+      "vst3Id": 1177355826,
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    {
+      "id": "reharm_enabled",
+      "vst3Id": 381176604,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "reharm_flavor",
+      "vst3Id": 1109094763,
+      "min": 0,
+      "max": 5,
+      "default": 1
+    },
+    {
+      "id": "reharm_intensity",
+      "vst3Id": 11044708,
+      "min": 0,
+      "max": 100,
+      "default": 60
+    },
+    {
+      "id": "reharm_substitutions",
+      "vst3Id": 1546840687,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "reharm_modal",
+      "vst3Id": 1360159648,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "reharm_extensions",
+      "vst3Id": 780021785,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "reharm_passing",
+      "vst3Id": 1576947158,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "reharm_inversions",
+      "vst3Id": 1880446633,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "style_keys",
+      "vst3Id": 667227475,
+      "min": 0,
+      "max": 8,
+      "default": 0
+    },
+    {
+      "id": "style_bass",
+      "vst3Id": 1951536780,
+      "min": 0,
       "max": 6,
-      "default": -6
+      "default": 0
+    },
+    {
+      "id": "style_guitar",
+      "vst3Id": 517979213,
+      "min": 0,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "style_strings",
+      "vst3Id": 1354665895,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "style_lead",
+      "vst3Id": 335252949,
+      "min": 0,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "style_pad",
+      "vst3Id": 1993827276,
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    {
+      "id": "agent_critic_on",
+      "vst3Id": 1757550545,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "agent_critic_shift",
+      "vst3Id": 108151580,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "agent_melody_on",
+      "vst3Id": 915707085,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "agent_melody_shift",
+      "vst3Id": 952451184,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "agent_creativity_on",
+      "vst3Id": 28447871,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "agent_creativity_shift",
+      "vst3Id": 1839552182,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "agent_cohesion_on",
+      "vst3Id": 350284373,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "agent_cohesion_shift",
+      "vst3Id": 1718324232,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "song_enabled",
+      "vst3Id": 1834674906,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "song_bars",
+      "vst3Id": 868518647,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "rompler_on",
+      "vst3Id": 1335488614,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "rompler_category",
+      "vst3Id": 386698063,
+      "min": 0,
+      "max": 19,
+      "default": 0
+    },
+    {
+      "id": "rompler_pick",
+      "vst3Id": 1365752318,
+      "min": 0,
+      "max": 2047,
+      "default": 0
+    },
+    {
+      "id": "rompler_level",
+      "vst3Id": 328955051,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "style_vocals",
+      "vst3Id": 1125355157,
+      "min": 0,
+      "max": 10,
+      "default": 0
+    },
+    {
+      "id": "track_vocals_mute",
+      "vst3Id": 1162408157,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "track_vocals_solo",
+      "vst3Id": 1943651019,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "vox_on",
+      "vst3Id": 1727292398,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "vox_vowel",
+      "vst3Id": 50714916,
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "id": "vox_formant",
+      "vst3Id": 1838169242,
+      "min": -12,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "vox_choir",
+      "vst3Id": 1351819970,
+      "min": 1,
+      "max": 4,
+      "default": 3
+    },
+    {
+      "id": "vox_breath",
+      "vst3Id": 814502269,
+      "min": 0,
+      "max": 100,
+      "default": 22
+    },
+    {
+      "id": "vox_vibrato",
+      "vst3Id": 664004468,
+      "min": 0,
+      "max": 100,
+      "default": 30
+    },
+    {
+      "id": "vox_humanize",
+      "vst3Id": 456575418,
+      "min": 0,
+      "max": 100,
+      "default": 55
+    },
+    {
+      "id": "vox_level",
+      "vst3Id": 1858138467,
+      "min": 0,
+      "max": 100,
+      "default": 75
+    },
+    {
+      "id": "synth_preset",
+      "vst3Id": 1161906793,
+      "min": 0,
+      "max": 58,
+      "default": 0
+    },
+    {
+      "id": "mix_progression_gain",
+      "vst3Id": 292561801,
+      "min": -60,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mix_progression_pan",
+      "vst3Id": 693035365,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mix_bass_gain",
+      "vst3Id": 12129373,
+      "min": -60,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mix_bass_pan",
+      "vst3Id": 285762105,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mix_accents_gain",
+      "vst3Id": 1988425497,
+      "min": -60,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mix_accents_pan",
+      "vst3Id": 1035157173,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mix_rhythm_gain",
+      "vst3Id": 924731204,
+      "min": -60,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mix_rhythm_pan",
+      "vst3Id": 630398602,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mix_vocals_gain",
+      "vst3Id": 871552382,
+      "min": -60,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "mix_vocals_pan",
+      "vst3Id": 868456044,
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "mix_master_gain",
+      "vst3Id": 1094109198,
+      "min": -60,
+      "max": 6,
+      "default": 0
     }
   ],
   "meters": [
@@ -37,12 +625,37 @@
       "id": "out.r",
       "min": -60,
       "max": 6
+    },
+    {
+      "id": "progression.lvl",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "bass.lvl",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "accents.lvl",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "rhythm.lvl",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "vocals.lvl",
+      "min": -60,
+      "max": 6
     }
   ],
   "hashes": {
-    "parameters": "sha256:d2584d35ff5ed43ef260c26d4189bc3470d1cee8d7deda927c209ac14823965a",
-    "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
-    "plugin": "sha256:e370626ad839e85ac4c8853c3f0bfd3d4f9255097b2971c5a5429b5735b2c50f",
-    "surface": "sha256:fe29886042a8365346a2dbf45dfecbf12dad13354013edd8ea270e1b7d1940ea"
+    "parameters": "sha256:e4b13a5b27b28348cb617384fcf854e57e082fc0d8ada23da7364b9daff2f53b",
+    "meters": "sha256:7b147068b16faf67dcdb6d9b6b8b7e91689fbbd4729c9af57bd48d9cb5f2aae8",
+    "plugin": "sha256:5eee269c3fc3205b9ae631affbb58614a318ed94ed2f742766480427046b4320",
+    "surface": "sha256:235bd812633838fdeba53b94b94562ddba7e1628031d1c01ed9af54ae705c707"
   }
 }

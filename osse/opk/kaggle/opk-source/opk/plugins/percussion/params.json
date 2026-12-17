@@ -1,0 +1,641 @@
+{
+  "plugin": {
+    "id": "percussion",
+    "name": "Percussion",
+    "vendor": "Overlay",
+    "version": "1.0.0",
+    "uniqueId": 2123745712
+  },
+  "params": [
+    {
+      "id": "tune",
+      "name": "Tune",
+      "unit": "st",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "unit": "x",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "skew": 0.472723,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "snap",
+      "name": "Snap",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "level",
+      "name": "Level",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1.5,
+      "default": 0.9,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Voice"
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Kick Wave",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "pitchdrop",
+      "name": "Pitch Drop",
+      "unit": "st",
+      "kind": "continuous",
+      "min": 0,
+      "max": 36,
+      "default": 12,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "pitchdecay",
+      "name": "Drop Decay",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 5,
+      "max": 200,
+      "default": 30,
+      "skew": 0.37031,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "submix",
+      "name": "Sub Mix",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "cutoff",
+      "name": "Cutoff",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 200,
+      "max": 20000,
+      "default": 12000,
+      "skew": 0.420102,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "resonance",
+      "name": "Resonance",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.15,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "glide",
+      "name": "808 Glide",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "glidetime",
+      "name": "Glide Time",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 5,
+      "max": 500,
+      "default": 120,
+      "skew": 0.47491,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Synthesis"
+      }
+    },
+    {
+      "id": "bpm",
+      "name": "BPM",
+      "unit": "",
+      "kind": "continuous",
+      "min": 40,
+      "max": 240,
+      "default": 120,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "noterepeat",
+      "name": "Note Repeat",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "repeatrate",
+      "name": "Repeat Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "levels",
+      "name": "16 Levels",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "levelsbase",
+      "name": "Levels Base Pad",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 24,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "roundrobin",
+      "name": "Round Robin",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 8,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "velocitylayers",
+      "name": "Velocity Layers",
+      "unit": "",
+      "kind": "int",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "delaytime",
+      "name": "Delay Time",
+      "unit": "s",
+      "kind": "continuous",
+      "min": 0.01,
+      "max": 2,
+      "default": 0.25,
+      "skew": 0.32765,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "delayfb",
+      "name": "Delay Feedback",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 0.9,
+      "default": 0.35,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "delayreturn",
+      "name": "Delay Return",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Delay"
+      }
+    },
+    {
+      "id": "reverbreturn",
+      "name": "Reverb Return",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 20,
+      "ui": {
+        "control": "knob",
+        "group": "Reverb"
+      }
+    },
+    {
+      "id": "arpmode",
+      "name": "Arp",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "arprate",
+      "name": "Arp Rate",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 3,
+      "default": 2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "clocksync",
+      "name": "Clock Sync",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Performance"
+      }
+    },
+    {
+      "id": "uni_mix",
+      "name": "Uni Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "uni_oversample",
+      "name": "Uni Oversample",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Utility"
+      }
+    },
+    {
+      "id": "uni_autogain",
+      "name": "Uni Auto Gain",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Utility"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "voices",
+      "name": "Voices",
+      "unit": "",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "id": "pad.01",
+      "name": "808 Kick",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.02",
+      "name": "909 Kick",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.03",
+      "name": "Acou Kick",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.04",
+      "name": "Trap Snr",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.05",
+      "name": "Acou Snr",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.06",
+      "name": "Ghost Snr",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.07",
+      "name": "Clap",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.08",
+      "name": "Rim",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.09",
+      "name": "Cowbell",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.10",
+      "name": "Hat Closed",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.11",
+      "name": "Hat Open",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.12",
+      "name": "Hat Pedal",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.13",
+      "name": "Hat Rage",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.14",
+      "name": "Hat Detroit",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.15",
+      "name": "Hat Drill",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.16",
+      "name": "Hat Vinyl",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.17",
+      "name": "Shaker",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.18",
+      "name": "Clave",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.19",
+      "name": "Ride",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.20",
+      "name": "Crash",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.21",
+      "name": "Tamb",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.22",
+      "name": "Tom Low",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.23",
+      "name": "Tom Mid",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "pad.24",
+      "name": "Tom High",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    }
+  ]
+}

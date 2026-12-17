@@ -505,6 +505,17 @@ export const SURFACE: SurfaceDef = {
             {
               "kind": "knob",
               "param": "dyn_rel"
+            },
+            {
+              "kind": "select",
+              "param": "eq_hw_mode",
+              "options": [
+                "Modern",
+                "Pultec",
+                "1073",
+                "SSL",
+                "API"
+              ]
             }
           ]
         },
@@ -632,6 +643,293 @@ export const SURFACE: SurfaceDef = {
           ]
         },
         {
+          "title": "Resonance",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "res_on"
+            },
+            {
+              "kind": "select",
+              "param": "res_mode",
+              "options": [
+                "Adaptive",
+                "Static"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "res_depth",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "res_sens"
+            },
+            {
+              "kind": "knob",
+              "param": "res_sharp"
+            },
+            {
+              "kind": "knob",
+              "param": "res_speed"
+            },
+            {
+              "kind": "knob",
+              "param": "res_mix"
+            },
+            {
+              "kind": "knob",
+              "param": "res_lo"
+            },
+            {
+              "kind": "knob",
+              "param": "res_hi"
+            },
+            {
+              "kind": "button",
+              "action": "resonance.analyze",
+              "label": "Analyze"
+            },
+            {
+              "kind": "button",
+              "action": "resonance.apply",
+              "label": "Apply"
+            },
+            {
+              "kind": "button",
+              "action": "resonance.clear",
+              "label": "Clear"
+            },
+            {
+              "kind": "meter",
+              "meter": "res_reduction"
+            },
+            {
+              "kind": "meter",
+              "meter": "res_bands"
+            }
+          ]
+        },
+        {
+          "title": "Rider",
+          "span": 5,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "ride_on"
+            },
+            {
+              "kind": "knob",
+              "param": "ride_target",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "ride_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "ride_release"
+            },
+            {
+              "kind": "select",
+              "param": "ride_mode",
+              "options": [
+                "Down",
+                "Both",
+                "Up"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "ride_amount"
+            },
+            {
+              "kind": "knob",
+              "param": "ride_range"
+            },
+            {
+              "kind": "select",
+              "param": "ride_detector",
+              "options": [
+                "Peak",
+                "RMS"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "ride_auto"
+            },
+            {
+              "kind": "meter",
+              "meter": "ride_gain"
+            }
+          ]
+        },
+        {
+          "title": "Smart",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "smart"
+            },
+            {
+              "kind": "meter",
+              "meter": "smart_active"
+            }
+          ]
+        },
+        {
+          "title": "Compressor 2",
+          "span": 9,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "comp2_on"
+            },
+            {
+              "kind": "select",
+              "param": "comp2_type",
+              "options": [
+                "VCA",
+                "FET",
+                "LA-2A",
+                "CL-1B",
+                "VariMu"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_thresh",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_ratio"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_attack"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_release"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_knee"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_makeup"
+            },
+            {
+              "kind": "knob",
+              "param": "comp2_mix"
+            },
+            {
+              "kind": "meter",
+              "meter": "comp2_gr"
+            }
+          ]
+        },
+        {
+          "title": "Supa Level",
+          "span": 6,
+          "widgets": [
+            {
+              "kind": "toggle",
+              "param": "sl_on"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_recover",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_tame",
+              "size": "lg"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_bias"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_brighten"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_boost"
+            },
+            {
+              "kind": "knob",
+              "param": "sl_out_gain"
+            },
+            {
+              "kind": "select",
+              "param": "sl_listen",
+              "options": [
+                "Processed",
+                "Bypass",
+                "Delta"
+              ]
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_limit"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_link"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_min_phase"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_punch"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_ear_wt"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_loud_match"
+            },
+            {
+              "kind": "toggle",
+              "param": "sl_tone_learn"
+            }
+          ]
+        },
+        {
+          "title": "Supa Meters",
+          "span": 3,
+          "tone": "inset",
+          "widgets": [
+            {
+              "kind": "meter",
+              "meter": "sl_true_peak"
+            },
+            {
+              "kind": "meter",
+              "meter": "sl_match"
+            },
+            {
+              "kind": "meter",
+              "meter": "sl_limit_active"
+            }
+          ]
+        },
+        {
           "title": "Utility",
           "span": 6,
           "tone": "inset",
@@ -703,4 +1001,4 @@ export const SURFACE: SurfaceDef = {
   ]
 } as SurfaceDef;
 
-export const SURFACE_HASH = "sha256:ff2cdef12e6fd7d36526a5b92127a57ba684a7dea705ccddeaae493e3b2d82ae";
+export const SURFACE_HASH = "sha256:51330f6fdd378f1370c94b7ff0066f4354b1ea4402f5cc5946e9ad780fd9c72c";

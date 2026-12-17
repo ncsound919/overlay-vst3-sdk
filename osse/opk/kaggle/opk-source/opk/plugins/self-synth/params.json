@@ -1,0 +1,153 @@
+{
+  "plugin": {
+    "id": "self-synth",
+    "name": "Self-Synth",
+    "vendor": "Overlay",
+    "version": "0.1.0",
+    "uniqueId": 281023943
+  },
+  "params": [
+    {
+      "id": "seed",
+      "name": "Seed",
+      "unit": "",
+      "kind": "continuous",
+      "min": 1,
+      "max": 999999,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Session"
+      }
+    },
+    {
+      "id": "macro_brightness",
+      "name": "Macro Brightness",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_width",
+      "name": "Macro Width",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_character",
+      "name": "Macro Character",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_space",
+      "name": "Macro Space",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_motion",
+      "name": "Macro Motion",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_drive",
+      "name": "Macro Drive",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_depth",
+      "name": "Macro Depth",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    },
+    {
+      "id": "macro_tone",
+      "name": "Macro Tone",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Macros"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    }
+  ]
+}

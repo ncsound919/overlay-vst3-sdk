@@ -7,7 +7,7 @@ const HEIGHT = 96;
 const BARS = 48;
 const FLOOR_DB = -80;
 
-export function Spectrum() {
+export function Spectrum({ detailed = false }: { detailed?: boolean }) {
   const { frames, data } = useScope();
   const smoothed = useRef<Float32Array>(new Float32Array(BARS));
   const peaks = useRef<Float32Array>(new Float32Array(BARS));
@@ -62,6 +62,28 @@ export function Spectrum() {
       role="img"
       aria-label="Spectrum"
     >
+      {detailed &&
+        [0.25, 0.5, 0.75].map((fraction) => (
+          <line
+            key={fraction}
+            className="viz-axis"
+            x1="0"
+            y1={HEIGHT * fraction}
+            x2={WIDTH}
+            y2={HEIGHT * fraction}
+          />
+        ))}
+      {detailed &&
+        [0.25, 0.5, 0.75].map((fraction) => (
+          <line
+            key={`v${fraction}`}
+            className="viz-axis"
+            x1={WIDTH * fraction}
+            y1="0"
+            x2={WIDTH * fraction}
+            y2={HEIGHT}
+          />
+        ))}
       {rects}
     </svg>
   );

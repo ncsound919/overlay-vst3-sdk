@@ -2,6 +2,25 @@
   "version": "opk.ui/2",
   "theme": "tape",
   "columns": 12,
+  "engineSwitch": {
+    "param": "engine",
+    "states": [
+      {
+        "label": "Overlay engine",
+        "accent": "#d9a066",
+        "accentHot": "#f2cfa0",
+        "mod": "#8fa6b8",
+        "glow": "rgba(217, 160, 102, 0.22)"
+      },
+      {
+        "label": "Temporal engine",
+        "accent": "#b48bff",
+        "accentHot": "#ddc9ff",
+        "mod": "#5fe0d0",
+        "glow": "rgba(180, 139, 255, 0.26)"
+      }
+    ]
+  },
   "pages": [
     {
       "id": "main",
@@ -45,6 +64,32 @@
             {
               "kind": "toggle",
               "param": "freeze"
+            }
+          ]
+        },
+        {
+          "title": "Temporal",
+          "span": 4,
+          "widgets": [
+            {
+              "kind": "select",
+              "param": "engine",
+              "options": [
+                "Overlay",
+                "Temporal"
+              ]
+            },
+            {
+              "kind": "knob",
+              "param": "wow"
+            },
+            {
+              "kind": "knob",
+              "param": "flutter"
+            },
+            {
+              "kind": "knob",
+              "param": "temporal_ping_pong"
             }
           ]
         },

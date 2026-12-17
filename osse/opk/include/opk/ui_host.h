@@ -2,6 +2,7 @@
 
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace opk {
 
@@ -34,6 +35,17 @@ class UiHost {
     // chosen path as the payload.
     virtual void uiAction(std::string_view actionId, std::string_view payload,
                           bool wantsFile) = 0;
+
+    // Optional plugin-specific UI protocol. When uiCustomProtocol() is true
+    // the WebView host forwards raw page JSON to uiHandleRawMessage() instead
+    // of parsing the generic OPK bridge messages, and drains outbound messages
+    // through uiPumpRawMessages().
+    virtual bool uiCustomProtocol() const { return false; }
+    virtual bool uiHandleRawMessage(std::string_view json) {
+        (void)json;
+        return false;
+    }
+    virtual void uiPumpRawMessages(std::vector<std::string>& out) { (void)out; }
 };
 
 } // namespace opk

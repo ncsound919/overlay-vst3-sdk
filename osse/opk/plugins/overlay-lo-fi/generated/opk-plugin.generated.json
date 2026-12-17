@@ -851,6 +851,160 @@
       "min": 0,
       "max": 1,
       "default": 0.5
+    },
+    {
+      "id": "pre_on",
+      "vst3Id": 1256080662,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_model",
+      "vst3Id": 217825432,
+      "min": 0,
+      "max": 9,
+      "default": 1
+    },
+    {
+      "id": "pre_trafo",
+      "vst3Id": 1420421339,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_hyst",
+      "vst3Id": 844790711,
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "id": "pre_h2",
+      "vst3Id": 14389761,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_h3",
+      "vst3Id": 2145095790,
+      "min": 0,
+      "max": 100,
+      "default": 0
+    },
+    {
+      "id": "pre_out",
+      "vst3Id": 1339030605,
+      "min": -24,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "id": "pre_auto",
+      "vst3Id": 1088945280,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    {
+      "id": "pre_pad",
+      "vst3Id": 1988046812,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_phase",
+      "vst3Id": 810077414,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": "pre_gain",
+      "vst3Id": 2128408468,
+      "min": 0,
+      "max": 24,
+      "default": 0
+    },
+    {
+      "id": "pre_char",
+      "vst3Id": 482312307,
+      "min": 0,
+      "max": 100,
+      "default": 35
+    },
+    {
+      "id": "pre_low_freq",
+      "vst3Id": 1955173990,
+      "min": 30,
+      "max": 200,
+      "default": 120
+    },
+    {
+      "id": "pre_low_gain",
+      "vst3Id": 1234994543,
+      "min": -6,
+      "max": 6,
+      "default": 0
+    },
+    {
+      "id": "pre_tone_lo_f",
+      "vst3Id": 310829196,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "pre_tone_lo_g",
+      "vst3Id": 327606815,
+      "min": -9,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "pre_tone_hi_f",
+      "vst3Id": 1427040254,
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    {
+      "id": "pre_tone_hi_g",
+      "vst3Id": 1443817873,
+      "min": -9,
+      "max": 9,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_lo_g",
+      "vst3Id": 1033156861,
+      "min": -16,
+      "max": 16,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_mid_f",
+      "vst3Id": 76037041,
+      "min": 0,
+      "max": 5,
+      "default": 2
+    },
+    {
+      "id": "pre_eq_mid_g",
+      "vst3Id": 59259422,
+      "min": -18,
+      "max": 18,
+      "default": 0
+    },
+    {
+      "id": "pre_eq_hi_g",
+      "vst3Id": 2001755443,
+      "min": -16,
+      "max": 16,
+      "default": 0
     }
   ],
   "meters": [
@@ -866,9 +1020,9 @@
     }
   ],
   "hashes": {
-    "parameters": "sha256:e7d0030f5c848156ab9b87479b11cd3953e61f547067550342d42ba530976ed9",
+    "parameters": "sha256:dd66b5a2db87815f4842cb85753f8b4b3778f17a5534cf698473b2e915cbca8c",
     "meters": "sha256:3a43391757c3f649529c552e17b34164a935996291cbd4041d6e0474c0963e98",
-    "plugin": "sha256:c3238a0eb419ab527650556d7bd011de1b37d6bcfa956a6d5d3dc2cd098d17ec",
-    "surface": "sha256:1dbb144598cb00feee1cc0c22165da6a60a7b0ca3743d8618984561e8d419f13"
+    "plugin": "sha256:f8b91c8009aee081cc68c7be6e249349c5bb0540af08f954175868b909c48ac1",
+    "surface": "sha256:30adc9934e53b1a843843d82e118403c3a1e1bb3e6e1586ecce5360ce0913a10"
   }
 }

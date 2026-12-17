@@ -3,7 +3,7 @@
     "id": "vocal-prep",
     "name": "Vocal Prep",
     "vendor": "Overlay",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "uniqueId": 1569079327
   },
   "params": [
@@ -16,7 +16,10 @@
       "max": 24,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Gain" }
+      "ui": {
+        "control": "knob",
+        "group": "Gain"
+      }
     },
     {
       "id": "pad",
@@ -27,7 +30,10 @@
       "max": 1,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Gain" }
+      "ui": {
+        "control": "toggle",
+        "group": "Gain"
+      }
     },
     {
       "id": "in_auto",
@@ -38,7 +44,10 @@
       "max": 1,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Gain" }
+      "ui": {
+        "control": "toggle",
+        "group": "Gain"
+      }
     },
     {
       "id": "stage_target",
@@ -49,7 +58,10 @@
       "max": -6,
       "default": -18,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Gain" }
+      "ui": {
+        "control": "knob",
+        "group": "Gain"
+      }
     },
     {
       "id": "out_trim",
@@ -60,7 +72,10 @@
       "max": 12,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Gain" }
+      "ui": {
+        "control": "knob",
+        "group": "Gain"
+      }
     },
     {
       "id": "ride",
@@ -71,7 +86,10 @@
       "max": 1,
       "default": 1,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Rider" }
+      "ui": {
+        "control": "toggle",
+        "group": "Rider"
+      }
     },
     {
       "id": "target",
@@ -82,7 +100,10 @@
       "max": 0,
       "default": -18,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Rider" }
+      "ui": {
+        "control": "knob",
+        "group": "Rider"
+      }
     },
     {
       "id": "attack",
@@ -93,7 +114,10 @@
       "max": 200,
       "default": 5,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Rider" }
+      "ui": {
+        "control": "knob",
+        "group": "Rider"
+      }
     },
     {
       "id": "release",
@@ -104,7 +128,10 @@
       "max": 2000,
       "default": 250,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Rider" }
+      "ui": {
+        "control": "knob",
+        "group": "Rider"
+      }
     },
     {
       "id": "ride_mode",
@@ -114,8 +141,16 @@
       "min": 0,
       "max": 2,
       "default": 0,
+      "options": [
+        "Down",
+        "Both",
+        "Up"
+      ],
       "smoothMs": 0,
-      "ui": { "control": "choice", "group": "Rider" }
+      "ui": {
+        "control": "choice",
+        "group": "Rider"
+      }
     },
     {
       "id": "ride_amount",
@@ -126,7 +161,10 @@
       "max": 100,
       "default": 100,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Rider" }
+      "ui": {
+        "control": "knob",
+        "group": "Rider"
+      }
     },
     {
       "id": "ride_range",
@@ -137,7 +175,10 @@
       "max": 24,
       "default": 12,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Rider" }
+      "ui": {
+        "control": "knob",
+        "group": "Rider"
+      }
     },
     {
       "id": "ride_detector",
@@ -147,178 +188,679 @@
       "min": 0,
       "max": 1,
       "default": 1,
+      "options": [
+        "Peak",
+        "RMS"
+      ],
       "smoothMs": 0,
-      "ui": { "control": "choice", "group": "Rider" }
+      "ui": {
+        "control": "choice",
+        "group": "Rider"
+      }
     },
     {
-      "id": "hpf_on",
-      "name": "HPF On",
+      "id": "eq1_on",
+      "name": "EQ 1 On",
       "unit": "",
       "kind": "bool",
       "min": 0,
       "max": 1,
       "default": 1,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Filter" }
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 1"
+      }
     },
     {
-      "id": "hpf_freq",
-      "name": "HP Freq",
+      "id": "eq1_type",
+      "name": "EQ 1 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 3,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq1_freq",
+      "name": "EQ 1 Freq",
       "unit": "Hz",
       "kind": "continuous",
       "min": 20,
-      "max": 1000,
+      "max": 20000,
       "default": 80,
-      "skew": 0.2481545156023977,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Filter" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
     },
     {
-      "id": "hpf_slope",
-      "name": "HP Slope",
+      "id": "eq1_gain",
+      "name": "EQ 1 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq1_q",
+      "name": "EQ 1 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 0.707,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq2_on",
+      "name": "EQ 2 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_type",
+      "name": "EQ 2 Type",
       "unit": "",
       "kind": "choice",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "default": 0,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
       "smoothMs": 0,
-      "ui": { "control": "choice", "group": "Filter" }
+      "ui": {
+        "control": "choice",
+        "group": "EQ 2"
+      }
     },
     {
-      "id": "lpf_on",
-      "name": "LPF On",
+      "id": "eq2_freq",
+      "name": "EQ 2 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 80,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_gain",
+      "name": "EQ 2 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": -4,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_q",
+      "name": "EQ 2 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 0.7,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq3_on",
+      "name": "EQ 3 On",
       "unit": "",
       "kind": "bool",
       "min": 0,
       "max": 1,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Filter" }
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 3"
+      }
     },
     {
-      "id": "lpf_freq",
-      "name": "LP Freq",
-      "unit": "Hz",
-      "kind": "continuous",
-      "min": 2000,
-      "max": 20000,
-      "default": 20000,
-      "skew": 1.1792495848393763,
-      "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Filter" }
-    },
-    {
-      "id": "lpf_slope",
-      "name": "LP Slope",
+      "id": "eq3_type",
+      "name": "EQ 3 Type",
       "unit": "",
       "kind": "choice",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "default": 0,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
       "smoothMs": 0,
-      "ui": { "control": "choice", "group": "Filter" }
+      "ui": {
+        "control": "choice",
+        "group": "EQ 3"
+      }
     },
     {
-      "id": "lo_freq",
-      "name": "Lo Freq",
+      "id": "eq3_freq",
+      "name": "EQ 3 Freq",
       "unit": "Hz",
       "kind": "continuous",
-      "min": 30,
-      "max": 150,
-      "default": 80,
-      "skew": 0.7917440691885577,
-      "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
-    },
-    {
-      "id": "lo_gain",
-      "name": "Lo Gain",
-      "unit": "dB",
-      "kind": "continuous",
-      "min": -12,
-      "max": 6,
-      "default": -4,
-      "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
-    },
-    {
-      "id": "lo_q",
-      "name": "Lo Q",
-      "unit": "",
-      "kind": "continuous",
-      "min": 0.1,
-      "max": 4,
-      "default": 0.7,
-      "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
-    },
-    {
-      "id": "mid_freq",
-      "name": "Mid Freq",
-      "unit": "Hz",
-      "kind": "continuous",
-      "min": 100,
-      "max": 3000,
+      "min": 20,
+      "max": 20000,
       "default": 400,
-      "skew": 0.30552836829642077,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
     },
     {
-      "id": "mid_gain",
-      "name": "Mid Gain",
+      "id": "eq3_gain",
+      "name": "EQ 3 Gain",
       "unit": "dB",
       "kind": "continuous",
-      "min": -12,
-      "max": 12,
+      "min": -24,
+      "max": 24,
       "default": 0,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
     },
     {
-      "id": "mid_q",
-      "name": "Mid Q",
+      "id": "eq3_q",
+      "name": "EQ 3 Q",
       "unit": "",
       "kind": "continuous",
       "min": 0.1,
-      "max": 4,
+      "max": 18,
       "default": 1,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
     },
     {
-      "id": "hi_freq",
-      "name": "Hi Freq",
+      "id": "eq4_on",
+      "name": "EQ 4 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq4_type",
+      "name": "EQ 4 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq4_freq",
+      "name": "EQ 4 Freq",
       "unit": "Hz",
       "kind": "continuous",
-      "min": 2,
-      "max": 16000,
-      "default": 10000,
-      "skew": 1.47453451287133,
+      "min": 20,
+      "max": 20000,
+      "default": 2500,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
     },
     {
-      "id": "hi_gain",
-      "name": "Hi Gain",
+      "id": "eq4_gain",
+      "name": "EQ 4 Gain",
       "unit": "dB",
       "kind": "continuous",
-      "min": -12,
-      "max": 6,
+      "min": -24,
+      "max": 24,
       "default": 0,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
     },
     {
-      "id": "hi_q",
-      "name": "Hi Q",
+      "id": "eq4_q",
+      "name": "EQ 4 Q",
       "unit": "",
       "kind": "continuous",
       "min": 0.1,
-      "max": 4,
-      "default": 0.7,
+      "max": 18,
+      "default": 1,
+      "skew": 1,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Bells" }
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq5_on",
+      "name": "EQ 5 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_type",
+      "name": "EQ 5 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_freq",
+      "name": "EQ 5 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 6000,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_gain",
+      "name": "EQ 5 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_q",
+      "name": "EQ 5 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 1,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq6_on",
+      "name": "EQ 6 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_type",
+      "name": "EQ 6 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_freq",
+      "name": "EQ 6 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 10000,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_gain",
+      "name": "EQ 6 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_q",
+      "name": "EQ 6 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 0.7,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq7_on",
+      "name": "EQ 7 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_type",
+      "name": "EQ 7 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 2,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_freq",
+      "name": "EQ 7 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 12000,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_gain",
+      "name": "EQ 7 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_q",
+      "name": "EQ 7 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 0.7,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq8_on",
+      "name": "EQ 8 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_type",
+      "name": "EQ 8 Type",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 7,
+      "default": 6,
+      "options": [
+        "Bell",
+        "Low Shelf",
+        "High Shelf",
+        "Low Cut 12",
+        "Low Cut 24",
+        "High Cut 12",
+        "High Cut 24",
+        "Notch"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_freq",
+      "name": "EQ 8 Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 20,
+      "max": 20000,
+      "default": 20000,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_gain",
+      "name": "EQ 8 Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_q",
+      "name": "EQ 8 Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 18,
+      "default": 0.707,
+      "skew": 1,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
     },
     {
       "id": "nr",
@@ -329,7 +871,10 @@
       "max": 1,
       "default": 1,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Noise Reduction" }
+      "ui": {
+        "control": "toggle",
+        "group": "Noise Reduction"
+      }
     },
     {
       "id": "amount",
@@ -340,7 +885,10 @@
       "max": 100,
       "default": 50,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Noise Reduction" }
+      "ui": {
+        "control": "knob",
+        "group": "Noise Reduction"
+      }
     },
     {
       "id": "floor",
@@ -351,7 +899,10 @@
       "max": 100,
       "default": 5,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Noise Reduction" }
+      "ui": {
+        "control": "knob",
+        "group": "Noise Reduction"
+      }
     },
     {
       "id": "pre_model",
@@ -359,10 +910,25 @@
       "unit": "",
       "kind": "choice",
       "min": 0,
-      "max": 3,
+      "max": 9,
       "default": 1,
+      "options": [
+        "Clean",
+        "Warm",
+        "Iron",
+        "Tube",
+        "Tube2",
+        "Tape",
+        "Transformer",
+        "Console",
+        "610",
+        "1073"
+      ],
       "smoothMs": 0,
-      "ui": { "control": "choice", "group": "Preamp" }
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_trafo",
@@ -373,7 +939,10 @@
       "max": 100,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_hyst",
@@ -384,7 +953,10 @@
       "max": 100,
       "default": 50,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_h2",
@@ -395,7 +967,10 @@
       "max": 100,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_h3",
@@ -406,7 +981,10 @@
       "max": 100,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_out",
@@ -417,7 +995,10 @@
       "max": 12,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_auto",
@@ -428,7 +1009,10 @@
       "max": 1,
       "default": 1,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Preamp" }
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_pad",
@@ -439,7 +1023,10 @@
       "max": 1,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Preamp" }
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_phase",
@@ -450,7 +1037,10 @@
       "max": 1,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "toggle", "group": "Preamp" }
+      "ui": {
+        "control": "toggle",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_gain",
@@ -461,7 +1051,10 @@
       "max": 24,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_char",
@@ -472,7 +1065,10 @@
       "max": 100,
       "default": 35,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_low_freq",
@@ -484,7 +1080,10 @@
       "default": 120,
       "skew": 1.089873307251531,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
     },
     {
       "id": "pre_low_gain",
@@ -495,16 +1094,1426 @@
       "max": 6,
       "default": 0,
       "smoothMs": 0,
-      "ui": { "control": "knob", "group": "Preamp" }
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "nr_auto",
+      "name": "NR Auto",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Noise Reduction"
+      }
+    },
+    {
+      "id": "ride_auto",
+      "name": "Ride Auto",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Rider"
+      }
+    },
+    {
+      "id": "smart",
+      "name": "Smart",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Smart"
+      }
+    },
+    {
+      "id": "mic_on",
+      "name": "Mic Model",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "mic_profile",
+      "name": "Mic Profile",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "options": [
+        "Neutral",
+        "AKG C414",
+        "Coles 4038",
+        "EV RE20",
+        "Neumann U47 FET",
+        "Neumann U87",
+        "Rode K2",
+        "Rode NT2-A",
+        "Sennheiser MD441",
+        "Shure SM57",
+        "Shure SM58",
+        "Sony C-800G"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "mic_pattern",
+      "name": "Mic Pattern",
+      "unit": "",
+      "kind": "continuous",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "mic_dist",
+      "name": "Mic Distance",
+      "unit": "cm",
+      "kind": "continuous",
+      "min": 1,
+      "max": 100,
+      "default": 15,
+      "skew": 0.3543583976937076,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "res_on",
+      "name": "Resonance",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_mode",
+      "name": "Mode",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "options": [
+        "Adaptive",
+        "Static"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_depth",
+      "name": "Depth",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_sens",
+      "name": "Sensitivity",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_sharp",
+      "name": "Sharpness",
+      "unit": "Q",
+      "kind": "continuous",
+      "min": 1,
+      "max": 16,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_speed",
+      "name": "Speed",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 50,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_mix",
+      "name": "Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_lo",
+      "name": "Range Lo",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 80,
+      "max": 2000,
+      "default": 200,
+      "skew": 0.25,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "res_hi",
+      "name": "Range Hi",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 2000,
+      "max": 16000,
+      "default": 12000,
+      "skew": 2.0600427171061453,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Resonance"
+      }
+    },
+    {
+      "id": "pre_tone_lo_f",
+      "name": "610 Low Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "options": [
+        "70 Hz",
+        "100 Hz",
+        "200 Hz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_lo_g",
+      "name": "610 Low Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -9,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_hi_f",
+      "name": "610 High Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "options": [
+        "4.5 kHz",
+        "7 kHz",
+        "10 kHz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_tone_hi_g",
+      "name": "610 High Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -9,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_lo_g",
+      "name": "1073 LF",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -16,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_mid_f",
+      "name": "1073 MF Freq",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 5,
+      "default": 2,
+      "options": [
+        "360 Hz",
+        "700 Hz",
+        "1.6 kHz",
+        "3.2 kHz",
+        "4.8 kHz",
+        "7.2 kHz"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_mid_g",
+      "name": "1073 MF Gain",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -18,
+      "max": 18,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "pre_eq_hi_g",
+      "name": "1073 HF",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -16,
+      "max": 16,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Preamp"
+      }
+    },
+    {
+      "id": "comp1_on",
+      "name": "Comp 1 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_model",
+      "name": "Comp 1 Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Compressor 1"
+      },
+      "options": [
+        "1176",
+        "2A",
+        "3A",
+        "1B",
+        "670",
+        "Mu",
+        "SGB",
+        "160",
+        "2500",
+        "33609"
+      ]
+    },
+    {
+      "id": "comp1_threshold",
+      "name": "Comp 1 Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_ratio",
+      "name": "Comp 1 Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_attack",
+      "name": "Comp 1 Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 200,
+      "default": 10,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_release",
+      "name": "Comp 1 Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 2000,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_knee",
+      "name": "Comp 1 Knee",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_makeup",
+      "name": "Comp 1 Makeup",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp1_mix",
+      "name": "Comp 1 Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 1"
+      }
+    },
+    {
+      "id": "comp2_on",
+      "name": "Comp 2 On",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_model",
+      "name": "Comp 2 Model",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 9,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "Compressor 2"
+      },
+      "options": [
+        "1176",
+        "2A",
+        "3A",
+        "1B",
+        "670",
+        "Mu",
+        "SGB",
+        "160",
+        "2500",
+        "33609"
+      ]
+    },
+    {
+      "id": "comp2_threshold",
+      "name": "Comp 2 Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -18,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_ratio",
+      "name": "Comp 2 Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_attack",
+      "name": "Comp 2 Attack",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 0.1,
+      "max": 200,
+      "default": 10,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_release",
+      "name": "Comp 2 Release",
+      "unit": "ms",
+      "kind": "continuous",
+      "min": 10,
+      "max": 2000,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_knee",
+      "name": "Comp 2 Knee",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 6,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_makeup",
+      "name": "Comp 2 Makeup",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -24,
+      "max": 24,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "comp2_mix",
+      "name": "Comp 2 Mix",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 100,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Compressor 2"
+      }
+    },
+    {
+      "id": "eq1_dyn_on",
+      "name": "EQ 1 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq1_dyn_thresh",
+      "name": "EQ 1 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq1_dyn_ratio",
+      "name": "EQ 1 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq1_dyn_range",
+      "name": "EQ 1 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 1"
+      }
+    },
+    {
+      "id": "eq2_dyn_on",
+      "name": "EQ 2 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_dyn_thresh",
+      "name": "EQ 2 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_dyn_ratio",
+      "name": "EQ 2 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq2_dyn_range",
+      "name": "EQ 2 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 2"
+      }
+    },
+    {
+      "id": "eq3_dyn_on",
+      "name": "EQ 3 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 3"
+      }
+    },
+    {
+      "id": "eq3_dyn_thresh",
+      "name": "EQ 3 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
+    },
+    {
+      "id": "eq3_dyn_ratio",
+      "name": "EQ 3 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
+    },
+    {
+      "id": "eq3_dyn_range",
+      "name": "EQ 3 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 3"
+      }
+    },
+    {
+      "id": "eq4_dyn_on",
+      "name": "EQ 4 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq4_dyn_thresh",
+      "name": "EQ 4 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq4_dyn_ratio",
+      "name": "EQ 4 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq4_dyn_range",
+      "name": "EQ 4 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 4"
+      }
+    },
+    {
+      "id": "eq5_dyn_on",
+      "name": "EQ 5 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_dyn_thresh",
+      "name": "EQ 5 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_dyn_ratio",
+      "name": "EQ 5 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq5_dyn_range",
+      "name": "EQ 5 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 5"
+      }
+    },
+    {
+      "id": "eq6_dyn_on",
+      "name": "EQ 6 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_dyn_thresh",
+      "name": "EQ 6 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_dyn_ratio",
+      "name": "EQ 6 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq6_dyn_range",
+      "name": "EQ 6 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 6"
+      }
+    },
+    {
+      "id": "eq7_dyn_on",
+      "name": "EQ 7 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_dyn_thresh",
+      "name": "EQ 7 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_dyn_ratio",
+      "name": "EQ 7 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq7_dyn_range",
+      "name": "EQ 7 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 7"
+      }
+    },
+    {
+      "id": "eq8_dyn_on",
+      "name": "EQ 8 Dyn",
+      "unit": "",
+      "kind": "bool",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "toggle",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_dyn_thresh",
+      "name": "EQ 8 Dyn Threshold",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": -60,
+      "max": 0,
+      "default": -24,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_dyn_ratio",
+      "name": "EQ 8 Dyn Ratio",
+      "unit": ":1",
+      "kind": "continuous",
+      "min": 1,
+      "max": 20,
+      "default": 4,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "eq8_dyn_range",
+      "name": "EQ 8 Dyn Range",
+      "unit": "dB",
+      "kind": "continuous",
+      "min": 0,
+      "max": 24,
+      "default": 12,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "EQ 8"
+      }
+    },
+    {
+      "id": "mic_deess_freq",
+      "name": "De-ess Freq",
+      "unit": "Hz",
+      "kind": "continuous",
+      "min": 2000,
+      "max": 16000,
+      "default": 7000,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "mic_deess_amt",
+      "name": "De-ess Amt",
+      "unit": "%",
+      "kind": "continuous",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "mic_deess_q",
+      "name": "De-ess Q",
+      "unit": "",
+      "kind": "continuous",
+      "min": 0.3,
+      "max": 8,
+      "default": 1.2,
+      "smoothMs": 0,
+      "ui": {
+        "control": "knob",
+        "group": "Mic"
+      }
+    },
+    {
+      "id": "eq_hw_mode",
+      "name": "EQ Hardware",
+      "unit": "",
+      "kind": "choice",
+      "min": 0,
+      "max": 4,
+      "default": 0,
+      "options": [
+        "Modern",
+        "Pultec EQP-1A",
+        "Neve 1073",
+        "SSL 4000 E",
+        "API 550A"
+      ],
+      "smoothMs": 0,
+      "ui": {
+        "control": "choice",
+        "group": "EQ"
+      }
     }
   ],
   "meters": [
-    { "id": "in.l", "name": "Input L", "unit": "dB", "min": -60, "max": 6 },
-    { "id": "in.r", "name": "Input R", "unit": "dB", "min": -60, "max": 6 },
-    { "id": "out.l", "name": "Output L", "unit": "dB", "min": -60, "max": 6 },
-    { "id": "out.r", "name": "Output R", "unit": "dB", "min": -60, "max": 6 },
-    { "id": "ride_gain", "name": "Ride Gain", "unit": "dB", "min": -24, "max": 24 },
-    { "id": "stage_level", "name": "Stage Level", "unit": "dBFS", "min": -60, "max": 6 },
-    { "id": "noise_floor", "name": "Noise Floor", "unit": "dB", "min": -90, "max": 0 }
+    {
+      "id": "in.l",
+      "name": "Input L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "in.r",
+      "name": "Input R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.l",
+      "name": "Output L",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "out.r",
+      "name": "Output R",
+      "unit": "dB",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "ride_gain",
+      "name": "Ride Gain",
+      "unit": "dB",
+      "min": -24,
+      "max": 24
+    },
+    {
+      "id": "stage_level",
+      "name": "Stage Level",
+      "unit": "dBFS",
+      "min": -60,
+      "max": 6
+    },
+    {
+      "id": "noise_floor",
+      "name": "Noise Floor",
+      "unit": "dB",
+      "min": -90,
+      "max": 0
+    },
+    {
+      "id": "res_reduction",
+      "name": "Res Reduction",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_bands",
+      "name": "Res Bands",
+      "unit": "",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "id": "res_f1",
+      "name": "Res Band 1 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c1",
+      "name": "Res Band 1 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f2",
+      "name": "Res Band 2 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c2",
+      "name": "Res Band 2 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f3",
+      "name": "Res Band 3 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c3",
+      "name": "Res Band 3 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f4",
+      "name": "Res Band 4 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c4",
+      "name": "Res Band 4 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f5",
+      "name": "Res Band 5 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c5",
+      "name": "Res Band 5 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f6",
+      "name": "Res Band 6 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c6",
+      "name": "Res Band 6 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f7",
+      "name": "Res Band 7 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c7",
+      "name": "Res Band 7 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f8",
+      "name": "Res Band 8 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c8",
+      "name": "Res Band 8 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f9",
+      "name": "Res Band 9 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c9",
+      "name": "Res Band 9 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f10",
+      "name": "Res Band 10 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c10",
+      "name": "Res Band 10 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f11",
+      "name": "Res Band 11 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c11",
+      "name": "Res Band 11 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "res_f12",
+      "name": "Res Band 12 Freq",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000
+    },
+    {
+      "id": "res_c12",
+      "name": "Res Band 12 Cut",
+      "unit": "dB",
+      "min": -24,
+      "max": 0
+    },
+    {
+      "id": "comp1_gr",
+      "name": "Comp 1 GR",
+      "unit": "dB",
+      "min": 0,
+      "max": 30
+    },
+    {
+      "id": "comp2_gr",
+      "name": "Comp 2 GR",
+      "unit": "dB",
+      "min": 0,
+      "max": 30
+    },
+    {
+      "id": "smart_active",
+      "name": "Smart Active",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    }
   ]
 }
